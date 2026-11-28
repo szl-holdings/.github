@@ -6151,7 +6151,7 @@
           ".github/scripts/run_hf_terminal_source_tests.py": "sha256:70ceb5ce756bf6965df6b3c42cb85dd6abf7b676ce3a6d150fd74d3609d1710b",
           ".github/scripts/test_hf_release_readiness_terminal.py": "sha256:bc560d882991f74d46fbe174f612cf707fc9381352e8dad936aa7d7205c2e038",
           ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4",
-          ".github/workflows/hf-kernel-card-publish-v2.yml": "sha256:d5ef46b3f9d5894c9eb453f9bb8c4b3093dd4beebc8abe402059812c465b168a",
+          ".github/workflows/hf-kernel-card-publish-v2.yml": "sha256:2f8e3d527531462c5616d7cb64ae1d8128e6d6b3ad049cc8b0634e6e89ac62d1",
           ".github/workflows/hf-release-finalization.yml": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf",
           ".github/workflows/hf-release-readiness-terminal-pr.yml": "sha256:1aeccac6d4f0ffc9e13285fc1577510521a7611d1ae7c2732f35c38c817deb40",
           ".github/workflows/hf-release-readiness-terminal.yml": "sha256:4f05cc8d1101ad61594a1e4359f56883df6e1c08389e67bf2cfd359da945a40c"
