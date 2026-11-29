@@ -5,13 +5,12 @@ on:
     - cron: "23 6 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: v4-criteria-controller
   cancel-in-progress: false
-
-permissions:
-  contents: read
-  issues: write
 
 jobs:
   measure:
@@ -23,12 +22,10 @@ jobs:
           python-version: "3.12"
       - name: run controller
         run: python scripts/v4_criteria_controller.py
-      - name: upload receipt
+      - name: upload receipt and summary
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: v4-criteria-receipt
-          path: receipt_v4_criteria.json
-      - name: comment on issue 606
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api repos/szl-holdings/.github/issues/606/comments -f body="$(cat comment_body.txt)"
+          path: |
+            receipt_v4_criteria.json
+            comment_body.txt
