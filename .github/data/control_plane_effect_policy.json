@@ -12412,6 +12412,68 @@
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-experience-frontier-v4.yml:62"
         ]
       }
+    },
+    ".github/workflows/v4-criteria-controller.yml": {
+      "intent_id": "v4-criteria-controller-v1",
+      "valid_until": "2026-11-30",
+      "source_sha256": "sha256:0adc51950045729a145f917637e7fa2517490a6bac36de7f646a5492ad85a15a",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:actions:artifact:v4-criteria-receipt",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:toolchain:python",
+          "access": "local-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:actions:artifact:v4-criteria-receipt",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.toolchain.install",
+          "resource": "runner:toolchain:python",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 2,
+      "required_controls": {
+        "triggers": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": true,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/v4-criteria-controller.yml": "sha256:0adc51950045729a145f917637e7fa2517490a6bac36de7f646a5492ad85a15a",
+          "scripts/v4_criteria_controller.py": "sha256:2e7313f43444bbab396578a46ae4f7f999fa9c4beb1b5a557b69ded2e4143bb4"
+        },
+        "unknowns": []
+      }
     }
   }
 }
