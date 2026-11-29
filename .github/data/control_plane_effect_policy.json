@@ -12416,7 +12416,7 @@
     ".github/workflows/v4-criteria-controller.yml": {
       "intent_id": "v4-criteria-controller-v1",
       "valid_until": "2026-11-30",
-      "source_sha256": "sha256:0adc51950045729a145f917637e7fa2517490a6bac36de7f646a5492ad85a15a",
+      "source_sha256": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
       "credentials": [],
       "resources": [
         {
@@ -12452,7 +12452,7 @@
           "max_calls": 1
         }
       ],
-      "max_external_writes": 2,
+      "max_external_writes": 1,
       "required_controls": {
         "triggers": [
           "schedule",
