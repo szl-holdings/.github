@@ -51,7 +51,7 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: ${{ inputs.publish-results }}
+          publish_results: false
           repo_token: ${{ secrets.repo-token || github.token }}
 
       - name: Upload artifact
@@ -60,6 +60,16 @@ jobs:
           name: scorecard-results
           path: results.sarif
           retention-days: 7
+
+  public-results:
+    name: Public OpenSSF results
+    if: inputs.publish-results && github.event.repository.visibility == 'public'
+    needs: analysis
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/reusable-scorecard-publication.yml
 
   code-scanning:
     name: Upload SARIF to code scanning
