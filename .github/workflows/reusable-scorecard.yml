@@ -51,7 +51,7 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: ${{ inputs.publish-results }}
+          publish_results: false
           repo_token: ${{ secrets.repo-token || github.token }}
 
       - name: Upload artifact
@@ -60,6 +60,43 @@ jobs:
           name: scorecard-results
           path: results.sarif
           retention-days: 7
+
+  publish:
+    name: Publish signed Scorecard to OpenSSF
+    # The official action signs a fresh measurement of this commit. Keep its
+    # GitHub identity token out of artifact production and SARIF ingestion.
+    if: >-
+      inputs.publish-results &&
+      github.repository_owner == 'szl-holdings' &&
+      github.event.repository.visibility == 'public' &&
+      toJSON(github.event.repository.fork) == 'false' &&
+      github.ref_protected &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name)
+    needs: analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        with:
+          egress-policy: audit
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Publish Scorecard
+        uses: ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc # v2.4.4
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
 
   code-scanning:
     name: Upload SARIF to code scanning
