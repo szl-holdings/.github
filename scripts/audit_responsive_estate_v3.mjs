@@ -31,6 +31,17 @@ export function spaceUrl(repoId, sdk = null) {
   return `https://${host}/`;
 }
 
+// Two-verdict aggregation. NOT_MEASURED is its own verdict and never counts
+// as PASS: an empty or partially unmeasured set stays NOT_MEASURED, and any
+// measured FAIL fails the aggregate.
+export function aggregateVerdict(verdicts) {
+  const values = Array.isArray(verdicts) ? verdicts : [];
+  if (values.length === 0) return "NOT_MEASURED";
+  if (values.every((value) => value === "PASS")) return "PASS";
+  if (values.some((value) => value === "FAIL")) return "FAIL";
+  return "NOT_MEASURED";
+}
+
 async function inventory() {
   const response = await fetch("https://huggingface.co/api/spaces?author=SZLHOLDINGS&limit=100&full=true", {
     headers: { "user-agent": "szl-responsive-estate-v3/1.0" },
@@ -228,14 +239,23 @@ async function auditSurface(browser, surface) {
         finalUrl: page.url(),
         ...measurement,
       };
-      const failed =
-        !result.bodyRendered ||
+      // Two-verdict reporting: availability answers whether a user can reach
+      // the surface at all (HTTP transport plus a rendered body); responsive
+      // answers whether the reached surface meets the measured geometry
+      // contract. The combined pass verdict is unchanged: any failure in
+      // either domain still fails the viewport.
+      const availabilityFailed =
+        !Number.isInteger(result.httpStatus) || result.httpStatus < 200 || result.httpStatus >= 400 ||
+        !result.bodyRendered;
+      const responsiveFailed =
         !result.viewportMeta ||
         result.horizontalOverflow > 1 ||
         result.undersizedTargets.length > 0 ||
         result.offscreen.length > 0 ||
-        result.fixedOversize.length > 0 ||
-        !Number.isInteger(result.httpStatus) || result.httpStatus < 200 || result.httpStatus >= 400;
+        result.fixedOversize.length > 0;
+      result.availabilityVerdict = availabilityFailed ? "FAIL" : "PASS";
+      result.responsiveVerdict = responsiveFailed ? "FAIL" : "PASS";
+      const failed = availabilityFailed || responsiveFailed;
       result.pass = !failed;
       rows.push(result);
       if (failed && (viewport.name === "compact-phone" || viewport.name === "theatre")) {
@@ -245,7 +265,7 @@ async function auditSurface(browser, surface) {
       }
     } catch (error) {
       errors.push({ viewport: viewport.name, message: String(error?.message || error).slice(0, 1000) });
-      rows.push({ ...viewport, httpStatus: response?.status() ?? null, finalUrl: page.url(), pass: false, error: String(error?.message || error).slice(0, 1000) });
+      rows.push({ ...viewport, httpStatus: response?.status() ?? null, finalUrl: page.url(), pass: false, availabilityVerdict: "NOT_MEASURED", responsiveVerdict: "NOT_MEASURED", error: String(error?.message || error).slice(0, 1000) });
     } finally {
       await context.close();
     }
@@ -253,6 +273,8 @@ async function auditSurface(browser, surface) {
   return {
     ...surface,
     pass: rows.every((row) => row.pass),
+    availabilityVerdict: aggregateVerdict(rows.map((row) => row.availabilityVerdict)),
+    responsiveVerdict: aggregateVerdict(rows.map((row) => row.responsiveVerdict)),
     viewports: rows,
     errors,
     pageErrors,
@@ -312,11 +334,27 @@ async function main() {
     surfaceCount: results.length,
     passCount: results.filter((surface) => surface.pass).length,
     failCount: results.filter((surface) => !surface.pass).length,
+    availabilityPassCount: results.filter((surface) => surface.availabilityVerdict === "PASS").length,
+    availabilityFailCount: results.filter((surface) => surface.availabilityVerdict === "FAIL").length,
+    availabilityNotMeasuredCount: results.filter((surface) => surface.availabilityVerdict === "NOT_MEASURED").length,
+    responsivePassCount: results.filter((surface) => surface.responsiveVerdict === "PASS").length,
+    responsiveFailCount: results.filter((surface) => surface.responsiveVerdict === "FAIL").length,
+    responsiveNotMeasuredCount: results.filter((surface) => surface.responsiveVerdict === "NOT_MEASURED").length,
     surfaces: results,
   };
   await fs.writeFile(jsonOut, JSON.stringify(report, null, 2) + "\n", "utf8");
   await fs.writeFile(htmlOut, htmlReport(report), "utf8");
-  console.log(JSON.stringify({ surfaceCount: report.surfaceCount, passCount: report.passCount, failCount: report.failCount }, null, 2));
+  console.log(JSON.stringify({
+    surfaceCount: report.surfaceCount,
+    passCount: report.passCount,
+    failCount: report.failCount,
+    availabilityPassCount: report.availabilityPassCount,
+    availabilityFailCount: report.availabilityFailCount,
+    availabilityNotMeasuredCount: report.availabilityNotMeasuredCount,
+    responsivePassCount: report.responsivePassCount,
+    responsiveFailCount: report.responsiveFailCount,
+    responsiveNotMeasuredCount: report.responsiveNotMeasuredCount,
+  }, null, 2));
   if (report.failCount > 0) process.exitCode = 1;
 }
 

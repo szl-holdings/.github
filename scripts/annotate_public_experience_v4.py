@@ -30,6 +30,32 @@ def criterion(status: str, evidence: str) -> dict[str, str]:
     return {"status": status, "evidence": evidence}
 
 
+def verdict_status(source: dict[str, Any], prefix: str, surface_count: int) -> dict[str, Any]:
+    """Project one two-verdict domain. NOT_MEASURED never becomes PASS."""
+    pass_count = source.get(f"{prefix}PassCount")
+    fail_count = source.get(f"{prefix}FailCount")
+    not_measured_count = source.get(f"{prefix}NotMeasuredCount")
+    counts = (pass_count, fail_count, not_measured_count)
+    if not all(isinstance(value, int) and value >= 0 for value in counts):
+        return {
+            "status": "NOT_MEASURED",
+            "evidence": f"{prefix} verdict counts are not present in the normalized report",
+        }
+    if sum(counts) != surface_count:
+        raise ValueError(f"{prefix} verdict counts are inconsistent")
+    detail = {
+        "passCount": pass_count,
+        "failCount": fail_count,
+        "notMeasuredCount": not_measured_count,
+        "evidence": "normalized v3.1 two-verdict measurement",
+    }
+    if pass_count == surface_count:
+        return {"status": "PASS", **detail}
+    if fail_count:
+        return {"status": "FAIL", **detail}
+    return {"status": "NOT_MEASURED", **detail}
+
+
 def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
     surface_count = source.get("surfaceCount")
     pass_count = source.get("passCount")
@@ -48,6 +74,10 @@ def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
         "developer_experience": criterion("UNAVAILABLE", "no v4 source/version-link probe is wired"),
         "investor_diligence_clarity": criterion("UNAVAILABLE", "no v4 claim-evidence probe is wired"),
     }
+    verdicts = {
+        "availability": verdict_status(source, "availability", surface_count),
+        "responsive": verdict_status(source, "responsive", surface_count),
+    }
     return {
         "schema": V4_SCHEMA,
         "measurementBasis": "v3.1 browser geometry and runtime probe projected onto the v4 release checklist",
@@ -57,6 +87,7 @@ def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
         "passCount": pass_count,
         "failCount": fail_count,
         "criteria": criteria,
+        "verdicts": verdicts,
         "status": "FAIL" if fail_count else "INCOMPLETE",
         "disposition": "HOLD",
         "sourceReportSha256": source_sha256,

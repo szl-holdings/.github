@@ -11,9 +11,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { pathToFileURL } from "node:url";
 import {
   classifyMeasurement,
   surfaceDisposition,
+  rowVerdicts,
+  aggregateVerdict,
   VIEWPORTS,
   CORE_VIEWPORTS,
   MIN_LINK_TARGET_PX,
@@ -161,9 +164,12 @@ function normalizeViewport(row, pageErrorCount) {
     pageErrorCount,
   };
   const policy = classifyMeasurement(measurement);
+  const verdicts = rowVerdicts(policy.failures);
   return {
     ...measurement,
     ...policy,
+    availabilityVerdict: verdicts.availability,
+    responsiveVerdict: verdicts.responsive,
     decorativeFixedOversize: fixed.decorativeFixedOversize,
     rawPass: row.pass,
   };
@@ -200,6 +206,8 @@ function normalizeSurface(surface) {
   return {
     ...surface,
     ...disposition,
+    availabilityVerdict: aggregateVerdict(viewports.map((row) => row.availabilityVerdict)),
+    responsiveVerdict: aggregateVerdict(viewports.map((row) => row.responsiveVerdict)),
     viewports,
     rawPass: surface.pass,
   };
@@ -279,6 +287,12 @@ export function normalizeReport(raw) {
     surfaceCount: surfaces.length,
     passCount: surfaces.filter((surface) => surface.pass).length,
     failCount: surfaces.filter((surface) => !surface.pass).length,
+    availabilityPassCount: surfaces.filter((surface) => surface.availabilityVerdict === "PASS").length,
+    availabilityFailCount: surfaces.filter((surface) => surface.availabilityVerdict === "FAIL").length,
+    availabilityNotMeasuredCount: surfaces.filter((surface) => surface.availabilityVerdict === "NOT_MEASURED").length,
+    responsivePassCount: surfaces.filter((surface) => surface.responsiveVerdict === "PASS").length,
+    responsiveFailCount: surfaces.filter((surface) => surface.responsiveVerdict === "FAIL").length,
+    responsiveNotMeasuredCount: surfaces.filter((surface) => surface.responsiveVerdict === "NOT_MEASURED").length,
     failureCount: surfaces.reduce((total, surface) => total + surface.failureCount, 0),
     warningCount: surfaces.reduce((total, surface) => total + surface.warningCount, 0),
     surfaces,
@@ -306,7 +320,7 @@ async function main() {
   process.exitCode = report.failCount === 0 ? 0 : 1;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error) => {
     console.error(error);
     process.exitCode = 2;

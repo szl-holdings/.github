@@ -118,3 +118,69 @@ export function surfaceDisposition(viewports, lifecycle = {}, expectedViewports 
     availability: lifecycle.availability ?? "OBSERVED",
   };
 }
+
+
+// Two-verdict reporting contract. Availability answers whether a user can
+// reach the surface at all; responsive answers whether the reached surface
+// meets the measured geometry contract. NOT_MEASURED is its own verdict and
+// never counts as PASS anywhere. Runtime errors stay blocking through the
+// existing pass/failCount verdicts and the runtime_reachability criterion;
+// they do not flip these domain verdicts. Any failure code not explicitly
+// classified below is fail-closed: both verdicts read NOT_MEASURED.
+export const AVAILABILITY_FAILURE_CODES = Object.freeze(new Set([
+  "HTTP_ERROR",
+  "BODY_NOT_RENDERED",
+]));
+export const AVAILABILITY_NOT_MEASURED_CODES = Object.freeze(new Set([
+  "HTTP_STATUS_UNAVAILABLE",
+  "BROWSER_PROBE_ERROR",
+]));
+export const RESPONSIVE_FAILURE_CODES = Object.freeze(new Set([
+  "VIEWPORT_META_MISSING",
+  "DOCUMENT_HORIZONTAL_OVERFLOW",
+  "PRIMARY_TARGET_UNDERSIZED",
+  "LINK_TARGET_UNDERSIZED",
+  "ACTIONABLE_CONTENT_OFFSCREEN",
+  "ACTIONABLE_FIXED_CONTENT_OVERSIZE",
+  "UNCLASSIFIED_CONTENT_OFFSCREEN",
+  "UNCLASSIFIED_FIXED_CONTENT_OVERSIZE",
+]));
+export const RESPONSIVE_NOT_MEASURED_CODES = Object.freeze(new Set([
+  "HORIZONTAL_OVERFLOW_UNAVAILABLE",
+  "MEASUREMENT_ARRAY_UNAVAILABLE",
+  "RAW_MEASUREMENT_ARRAY_UNAVAILABLE",
+  "OBSERVED_VIEWPORT_WIDTH_MISMATCH",
+  "BROWSER_PROBE_ERROR",
+]));
+export const RUNTIME_FAILURE_CODES = Object.freeze(new Set([
+  "PAGE_ERROR_COUNT_UNAVAILABLE",
+  "PAGE_RUNTIME_ERROR",
+]));
+
+export function rowVerdicts(failures) {
+  const codes = (Array.isArray(failures) ? failures : [])
+    .map((item) => item?.code)
+    .filter((code) => typeof code === "string");
+  const inAny = (code) => AVAILABILITY_FAILURE_CODES.has(code)
+    || AVAILABILITY_NOT_MEASURED_CODES.has(code)
+    || RESPONSIVE_FAILURE_CODES.has(code)
+    || RESPONSIVE_NOT_MEASURED_CODES.has(code)
+    || RUNTIME_FAILURE_CODES.has(code);
+  const unclassified = codes.some((code) => !inAny(code));
+  return {
+    availability: unclassified || codes.some((code) => AVAILABILITY_NOT_MEASURED_CODES.has(code))
+      ? "NOT_MEASURED"
+      : codes.some((code) => AVAILABILITY_FAILURE_CODES.has(code)) ? "FAIL" : "PASS",
+    responsive: unclassified || codes.some((code) => RESPONSIVE_NOT_MEASURED_CODES.has(code))
+      ? "NOT_MEASURED"
+      : codes.some((code) => RESPONSIVE_FAILURE_CODES.has(code)) ? "FAIL" : "PASS",
+  };
+}
+
+export function aggregateVerdict(verdicts) {
+  const values = Array.isArray(verdicts) ? verdicts : [];
+  if (values.length === 0) return "NOT_MEASURED";
+  if (values.every((value) => value === "PASS")) return "PASS";
+  if (values.some((value) => value === "FAIL")) return "FAIL";
+  return "NOT_MEASURED";
+}

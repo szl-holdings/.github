@@ -54,5 +54,54 @@ class PublicExperienceGateTests(unittest.TestCase):
         self.assertIn("reduced-motion", result.stdout)
 
 
+class AnnotatorTwoVerdictTests(unittest.TestCase):
+    """The v4 annotator must carry the two-verdict domains and never turn
+    missing evidence into PASS."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location(
+            "annotate_public_experience_v4", ROOT / "scripts" / "annotate_public_experience_v4.py"
+        )
+        assert spec is not None and spec.loader is not None
+        cls.annotator = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.annotator)
+
+    def source(self, **extra) -> dict:
+        base: dict = {"surfaceCount": 3, "passCount": 2, "failCount": 1}
+        base.update(extra)
+        return base
+
+    def build(self, source: dict) -> dict:
+        return self.annotator.build_report(source, "0" * 64)
+
+    def test_verdict_block_is_present_and_domains_stay_separate(self) -> None:
+        report = self.build(self.source(
+            availabilityPassCount=2, availabilityFailCount=1, availabilityNotMeasuredCount=0,
+            responsivePassCount=1, responsiveFailCount=1, responsiveNotMeasuredCount=1,
+        ))
+        self.assertEqual(report["verdicts"]["availability"]["status"], "FAIL")
+        self.assertEqual(report["verdicts"]["responsive"]["status"], "FAIL")
+        partial = self.build(self.source(
+            availabilityPassCount=2, availabilityFailCount=0, availabilityNotMeasuredCount=1,
+            responsivePassCount=3, responsiveFailCount=0, responsiveNotMeasuredCount=0,
+        ))
+        self.assertEqual(partial["verdicts"]["availability"]["status"], "NOT_MEASURED")
+        self.assertEqual(partial["verdicts"]["responsive"]["status"], "PASS")
+
+    def test_missing_verdict_counts_read_not_measured_never_pass(self) -> None:
+        report = self.build(self.source())
+        self.assertEqual(report["verdicts"]["availability"]["status"], "NOT_MEASURED")
+        self.assertEqual(report["verdicts"]["responsive"]["status"], "NOT_MEASURED")
+
+    def test_inconsistent_verdict_counts_are_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            self.build(self.source(
+                availabilityPassCount=1, availabilityFailCount=0, availabilityNotMeasuredCount=0,
+            ))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
