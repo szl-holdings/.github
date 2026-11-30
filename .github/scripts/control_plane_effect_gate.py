@@ -154,6 +154,15 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
     # v4.38.2. Classified only with a literal SARIF path and category; a
     # token, ref, sha, checkout_path, matrix or wait-for-processing input
     # changes where or how it writes and stays unclassified.
+    # v2.4.4. Classified as a read-only repository scan driven by the
+    # caller-provided token; the SARIF lands on the runner and the same-run
+    # artifact. Publish-results egress to the OSSF API is reviewed at the
+    # declaration level together with the token input.
+    "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc": (
+        "github.security.scorecard_scan",
+        "github:repository:szl-holdings/.github:contents",
+        "read",
+    ),
     "github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2": (
         "github.code_scanning.sarif_upload",
         "github:repository:szl-holdings/.github:code-scanning",
