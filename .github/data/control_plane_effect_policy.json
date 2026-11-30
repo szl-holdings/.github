@@ -995,7 +995,7 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:d9acde127524d5c81a5b17b851d8d3a6fe1ea79656a4739ba9bd12a779e2ee77",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
       },
       "reviewed_unknowns": {
@@ -3985,7 +3985,7 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:d9acde127524d5c81a5b17b851d8d3a6fe1ea79656a4739ba9bd12a779e2ee77",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
       },
       "reviewed_unknowns": {
@@ -12480,6 +12480,113 @@
           "PYTHON_IMPORT_UNRESOLVED@scripts/v4_criteria_controller.py:12",
           "PYTHON_SOURCE_REVIEW_REQUIRED@scripts/v4_criteria_controller.py:1",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/v4-criteria-controller.yml:24"
+        ]
+      }
+    },
+    ".github/workflows/reusable-scorecard.yml": {
+      "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
+      "valid_until": "2026-11-30",
+      "source_sha256": "sha256:abc59bd7692c70bdde217bd6da84857c869d2d11b72feacec8d78923c137c78b",
+      "credentials": [
+        "GITHUB_TOKEN",
+        "repo"
+      ],
+      "max_external_writes": 3,
+      "required_controls": {
+        "triggers": [
+          "workflow_call"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "resources": [
+        {
+          "key": "github:actions:artifact:scorecard-results",
+          "access": "external-write"
+        },
+        {
+          "key": "github:actions:artifact:scorecard-results:same-run-read",
+          "access": "read"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:code-scanning:scorecard",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:guard:egress",
+          "access": "local-write"
+        },
+        {
+          "key": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.download",
+          "resource": "github:actions:artifact:scorecard-results:same-run-read",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:actions:artifact:scorecard-results",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.code_scanning.sarif_upload",
+          "resource": "github:repository:szl-holdings/.github:code-scanning:scorecard",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.security.scorecard_scan",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.configure",
+          "resource": "runner:guard:egress",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.telemetry",
+          "resource": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write",
+          "max_calls": 1
+        }
+      ],
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/reusable-scorecard.yml": "sha256:abc59bd7692c70bdde217bd6da84857c869d2d11b72feacec8d78923c137c78b"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:42",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:47",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:52",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:60",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:75",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:80",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
         ]
       }
     }
