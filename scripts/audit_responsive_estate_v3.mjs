@@ -19,10 +19,16 @@ const htmlOut = arg("--html-out", "reports/responsive-estate-v3.html");
 const evidenceDir = arg("--evidence-dir", "reports/responsive-estate-v3-evidence");
 const concurrency = Math.max(1, Math.min(6, Number(arg("--concurrency", "3")) || 3));
 
-function spaceUrl(repoId) {
+export function spaceUrl(repoId, sdk = null) {
   const [owner, name] = repoId.split("/", 2);
   const normalized = `${owner}-${name}`.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/-+/g, "-");
-  return `https://${normalized}.hf.space/`;
+  // Static Spaces serve from the *.static.hf.space host; every other SDK
+  // serves from the plain *.hf.space host. Measured 2026-11-30:
+  // SZLHOLDINGS/szl-brand-campaign (sdk=static) answers 404 on the plain
+  // host and 200 on the static host, so probing the plain host for a
+  // static Space measures a URL the product never serves.
+  const host = String(sdk ?? "").toLowerCase() === "static" ? `${normalized}.static.hf.space` : `${normalized}.hf.space`;
+  return `https://${host}/`;
 }
 
 async function inventory() {
@@ -40,7 +46,7 @@ async function inventory() {
   const rows = [...core];
   for (const item of spaces) {
     if (!item?.id || !String(item.id).startsWith("SZLHOLDINGS/")) continue;
-    const url = spaceUrl(String(item.id));
+    const url = spaceUrl(String(item.id), item.sdk);
     if (seen.has(url)) continue;
     seen.add(url);
     rows.push({
