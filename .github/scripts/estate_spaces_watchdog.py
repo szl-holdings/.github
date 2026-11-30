@@ -54,15 +54,7 @@ class HfError(Exception):
     """A measured transport or API failure. Never swallowed."""
 
 
-def http(url: str, token: str, method: str = "GET", timeout: int = 60):
-    request = urllib.request.Request(
-        url,
-        method=method,
-        headers={
-            "Authorization": "Bearer " + token,
-            "User-Agent": "estate-spaces-watchdog/1.1",
-        },
-    )
+def _send(request, timeout: int, label: str):
     last_error = None
     for attempt, wait in enumerate((0,) + RETRY_BACKOFF):
         if attempt:
@@ -77,11 +69,35 @@ def http(url: str, token: str, method: str = "GET", timeout: int = 60):
             return exc.code, exc.read()
         except Exception as exc:  # transport failure, DNS, timeout
             last_error = str(exc)
-    raise HfError(f"{method} {url}: {last_error or 'unreachable'}")
+    raise HfError(f"{label}: {last_error or 'unreachable'}")
+
+
+def http_get(url: str, token: str, timeout: int = 60):
+    request = urllib.request.Request(
+        url,
+        method="GET",
+        headers={
+            "Authorization": "Bearer " + token,
+            "User-Agent": "estate-spaces-watchdog/1.1",
+        },
+    )
+    return _send(request, timeout, f"GET {url}")
+
+
+def http_post(url: str, token: str, timeout: int = 60):
+    request = urllib.request.Request(
+        url,
+        method="POST",
+        headers={
+            "Authorization": "Bearer " + token,
+            "User-Agent": "estate-spaces-watchdog/1.1",
+        },
+    )
+    return _send(request, timeout, f"POST {url}")
 
 
 def list_public_spaces(org: str, token: str) -> list:
-    status, raw = http(f"{HF_API}/api/spaces?author={org}&limit=1000", token)
+    status, raw = http_get(f"{HF_API}/api/spaces?author={org}&limit=1000", token)
     if status != 200:
         raise HfError(f"list spaces HTTP {status}")
     spaces = json.loads(raw.decode("utf-8"))
@@ -97,7 +113,7 @@ def list_public_spaces(org: str, token: str) -> list:
 
 
 def space_stage(repo_id: str, token: str) -> str:
-    status, raw = http(f"{HF_API}/api/spaces/{repo_id}", token)
+    status, raw = http_get(f"{HF_API}/api/spaces/{repo_id}", token)
     if status != 200:
         raise HfError(f"detail {repo_id} HTTP {status}")
     detail = json.loads(raw.decode("utf-8"))
@@ -115,25 +131,27 @@ def ping(url: str) -> tuple:
     """Keep-awake request: HEAD first, GET fallback for servers that do not
     implement HEAD (measured 2026-11-30: 5 estate Spaces answer HEAD with 501).
     Returns (status, method); status 0 means transport failure."""
-    for method in ("HEAD", "GET"):
-        request = urllib.request.Request(url, method=method)
-        try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                if method == "HEAD" or True:
-                    return response.status, method
-        except urllib.error.HTTPError as exc:
-            if method == "HEAD" and exc.code in (405, 501):
-                continue  # server does not implement HEAD; retry with GET
-            return exc.code, method
-        except Exception:
-            if method == "HEAD":
-                continue
-            return 0, method
-    return 0, "HEAD"
+    request = urllib.request.Request(url, method="HEAD")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, "HEAD"
+    except urllib.error.HTTPError as exc:
+        if exc.code not in (405, 501):
+            return exc.code, "HEAD"
+    except Exception:
+        pass  # transport failure on HEAD; retry with GET
+    request = urllib.request.Request(url, method="GET")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.status, "GET"
+    except urllib.error.HTTPError as exc:
+        return exc.code, "GET"
+    except Exception:
+        return 0, "GET"
 
 
 def restart(repo_id: str, token: str) -> int:
-    status, _ = http(f"{HF_API}/api/spaces/{repo_id}/restart", token, method="POST")
+    status, _ = http_post(f"{HF_API}/api/spaces/{repo_id}/restart", token)
     if status not in (200, 201, 202):
         raise HfError(f"restart {repo_id} HTTP {status}")
     return status
