@@ -1,0 +1,63 @@
+name: estate-spaces-watchdog
+
+# Keep-awake ping + restart repair for SZLHOLDINGS public Spaces.
+# Doctrine: fail-closed, measured truth. The governance scorecard
+# (hf.public_spaces_running) independently measures the same estate;
+# this watchdog repairs reality and never manufactures green.
+
+on:
+  schedule:
+    - cron: "23 * * * *"   # hourly per kimi-estate-ops advisory; offset from other estate crons
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: estate-spaces-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    name: spaces/watchdog
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HF_ORG: SZLHOLDINGS
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        with:
+          egress-policy: audit
+
+      - name: Checkout exact watchdog source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Set up exact Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Run spaces watchdog
+        env:
+          HF_WRITE_TOKEN: ${{ secrets.HF_WRITE_TOKEN }}
+          HF_ORG_TOKEN: ${{ secrets.HF_ORG_TOKEN }}
+          HF_ORG_TOKEN1: ${{ secrets.HF_ORG_TOKEN1 }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          python -I .github/scripts/estate_spaces_watchdog.py \
+            --org "$HF_ORG" \
+            --receipt reports/spaces-watchdog/spaces-watchdog.json
+
+      - name: Retain watchdog receipt
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: spaces-watchdog
+          path: reports/spaces-watchdog/
+          if-no-files-found: warn
+          retention-days: 90

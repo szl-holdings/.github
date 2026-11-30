@@ -2124,6 +2124,126 @@
         ]
       }
     },
+    ".github/workflows/estate-spaces-watchdog.yml": {
+      "intent_id": "estate-spaces-watchdog-keepawake-repair-v1",
+      "valid_until": "2026-11-30",
+      "source_sha256": "sha256:5bcdcb52eafe61dbef42da5a0580d32eb906c6020904cac3e202c4a881b77138",
+      "credentials": [
+        "HF_ORG_TOKEN",
+        "HF_ORG_TOKEN1",
+        "HF_TOKEN",
+        "HF_WRITE_TOKEN"
+      ],
+      "resources": [
+        {
+          "key": "github:actions:artifact:spaces-watchdog",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "http:huggingface.co:spaces-restart",
+          "access": "external-write"
+        },
+        {
+          "key": "runner:guard:egress",
+          "access": "local-write"
+        },
+        {
+          "key": "runner:toolchain:python",
+          "access": "local-write"
+        },
+        {
+          "key": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:actions:artifact:spaces-watchdog",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "http.post",
+          "resource": "http:huggingface.co:spaces-restart",
+          "access": "external-write",
+          "max_calls": 10
+        },
+        {
+          "sink": "runner.guard.configure",
+          "resource": "runner:guard:egress",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.telemetry",
+          "resource": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.toolchain.install",
+          "resource": "runner:toolchain:python",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 12,
+      "required_controls": {
+        "triggers": [
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": true,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/scripts/estate_spaces_watchdog.py": "sha256:899563b6cd7af0170d4b45eb025ccb5e50750d85a42163b45de00576502394d3",
+          ".github/workflows/estate-spaces-watchdog.yml": "sha256:5bcdcb52eafe61dbef42da5a0580d32eb906c6020904cac3e202c4a881b77138"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:31",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:36",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:42",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:60",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:134",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:143",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:76",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:88",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:18",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:20",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:25",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:26",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_spaces_watchdog.py:27",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/estate_spaces_watchdog.py:1",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-spaces-watchdog.yml:52",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-spaces-watchdog.yml:53",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-spaces-watchdog.yml:54",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-spaces-watchdog.yml:52",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-spaces-watchdog.yml:53",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:26",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:46"
+        ]
+      }
+    },
     ".github/workflows/final-estate-reconciliation-v5-pr.yml": {
       "intent_id": "final-estate-reconciliation-v5-pr-source-bound-v1",
       "valid_until": "2026-11-30",
