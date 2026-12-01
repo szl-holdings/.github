@@ -507,3 +507,32 @@ test("a JSON-API surface reports responsive NOT_MEASURED at estate level, never 
   assert.equal(report.responsiveNotMeasuredCount, 1);
   assert.equal(report.failCount, 1);
 });
+
+test("keyboard observations apply only to the measured native link at this viewport and destination", () => {
+  const proof = {firstTabStop:true, reachedMain:true, targetId:"content", fragment:"#content", linkIndex:0,
+    destination:"https://example.test/#content", focusedBounds:{left:16, top:16, right:190, bottom:64}};
+  const link = element({tag:"a", role:null, text:"Skip navigation", tabIndex:0, ariaHidden:false,
+    interactive:true, focusable:true, primaryControl:false, linkIndex:0, fragment:"#content"});
+  for (const [candidate, valid] of [
+    [proof, true], [undefined, false], [{...proof, reachedMain:false}, false],
+    [{...proof, firstTabStop:false}, false], [{...proof, linkIndex:1}, false],
+    [{...proof, targetId:"other"}, false], [{...proof, destination:"https://other.test/#content"}, false],
+    [{...proof, focusedBounds:{...proof.focusedBounds,right:700}}, false],
+  ]) {
+    const raw = rawReport();
+    Object.assign(raw.surfaces[0].viewports[0], {finalUrl:"https://example.test/",
+      offscreen:[link], fixedOversize:[link], keyboardBypass:candidate});
+    const row = normalizeReport(raw).surfaces[0].viewports[0];
+    assert.equal(row.focusRevealedNavigation.length, valid ? 1 : 0);
+    assert.equal(row.actionableOffscreen.length, valid ? 0 : 1);
+    assert.equal(row.actionableFixedOversize.length, valid ? 0 : 1);
+    assert.equal(row.pass, valid);
+  }
+  const raw = rawReport();
+  Object.assign(raw.surfaces[0].viewports[0], {finalUrl:"https://example.test/", keyboardBypass:proof,
+    offscreen:[link, {...link, linkIndex:1}], horizontalOverflow:20});
+  const row = normalizeReport(raw).surfaces[0].viewports[0];
+  assert.equal(row.pass,false);
+  assert.equal(row.actionableOffscreen.length,1);
+  assert.ok(codes(row).includes("DOCUMENT_HORIZONTAL_OVERFLOW"));
+});

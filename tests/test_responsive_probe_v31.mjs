@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { inspectPage, classifyDocumentKind } from "../scripts/audit_responsive_estate_v3.mjs";
+import { inspectPage, measureKeyboardBypass, classifyDocumentKind } from "../scripts/audit_responsive_estate_v3.mjs";
 
 test("the real DOM probe distinguishes decoration, custom controls, and assistive labels", async () => {
   const browser = await chromium.launch({ headless: true });
@@ -80,4 +80,42 @@ test("document-kind classification needs both content-type and parsed-body evide
   assert.equal(classifyDocumentKind(null, jsonBody), "unknown");
   assert.equal(classifyDocumentKind("", null), "unknown");
   assert.equal(classifyDocumentKind("application/json", null), "unknown");
+});
+
+test("only a first-Tab link that becomes visible and reaches its main landmark earns a keyboard observation", async () => {
+  const browser = await chromium.launch({ headless: true });
+  const cases = [
+    ["working", "", "", true],
+    ["never revealed", "a:focus{left:-1200px}", "", false],
+    ["covered", "aside{position:fixed;inset:0;z-index:99;background:white}", "<aside></aside>", false],
+    ["second tab stop", "", "<button>First control</button>", false],
+    ["activation prevented", "", "", false],
+    ["missing landmark", "", "", false],
+    ["hidden destination", "main{opacity:0}", "", false],
+  ];
+  try {
+    for (const [name, css, first, valid] of cases) {
+      const context = await browser.newContext({ viewport: {width: 375, height: 812} });
+      try {
+        const page = await context.newPage();
+        const href = name === "missing landmark" ? "#missing" : "#content";
+        const behavior = name === "activation prevented" ? 'onclick="event.preventDefault()"' : "";
+        const html = '<style>a{position:absolute;left:-9999px;top:16px;padding:12px}a:focus{left:16px}'
+          + css + '</style>' + first + '<a href="' + href + '" ' + behavior
+          + '>Skip navigation</a><main id="content" tabindex="-1">Example content area</main>';
+        await page.route("https://example.test/", (route) => route.fulfill({contentType:"text/html", body:html}));
+        await page.goto("https://example.test/");
+        const row = await inspectPage(page);
+        assert.equal(row.offscreen[0].left, -9999, name);
+        await measureKeyboardBypass(page, row);
+        assert.equal(Boolean(row.keyboardBypass), valid, name);
+        assert.equal(row.offscreen[0].left, -9999, "resting geometry is retained");
+        if (valid) assert.equal(row.keyboardBypass.targetId, "content");
+      } finally {
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
 });

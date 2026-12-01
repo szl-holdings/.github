@@ -81,31 +81,53 @@ function isActionable(item) {
   return hasControlSemantics(item) || String(item.text ?? "").trim().length > 0;
 }
 
-function splitOffscreen(items = []) {
+function isMeasuredKeyboardBypass(item, row) {
+  const proof = row.keyboardBypass;
+  if (!proof || proof.firstTabStop !== true || proof.reachedMain !== true || !proof.targetId
+      || !Number.isInteger(item.linkIndex) || item.linkIndex < 0 || item.linkIndex !== proof.linkIndex
+      || item.tag !== "a" || item.role || item.ariaHidden !== false || item.tabIndex !== 0
+      || item.primaryControl !== false || item.interactive !== true || item.focusable !== true
+      || typeof item.fragment !== "string" || !item.fragment.startsWith("#") || item.fragment !== proof.fragment) return false;
+  const r = proof.focusedBounds;
+  try {
+    const source = new URL(row.finalUrl);
+    source.hash = item.fragment;
+    if (source.href !== proof.destination || decodeURIComponent(source.hash.slice(1)) !== proof.targetId) return false;
+  } catch { return false; }
+  return r && [r.left, r.right, r.top, r.bottom].every(Number.isFinite)
+    && r.right - r.left > 1 && r.bottom - r.top > 1 && r.left >= 0 && r.top >= 0
+    && r.right <= row.width && r.bottom <= row.height;
+}
+
+function splitOffscreen(items, row) {
   const actionableOffscreen = [];
+  const focusRevealedNavigation = [];
   const decorativeOffscreen = [];
   const assistiveClipping = [];
   const unclassifiedOffscreen = [];
   for (const item of items) {
-    if (isAssistive(item)) assistiveClipping.push(item);
+    if (isMeasuredKeyboardBypass(item, row)) focusRevealedNavigation.push(item);
+    else if (isAssistive(item)) assistiveClipping.push(item);
     else if (isDecorative(item)) decorativeOffscreen.push(item);
     else if (isActionable(item)) actionableOffscreen.push(item);
     else unclassifiedOffscreen.push(item);
   }
   return {
     actionableOffscreen,
+    focusRevealedNavigation,
     decorativeOffscreen,
     assistiveClipping,
     unclassifiedOffscreen,
   };
 }
 
-function splitFixed(items = []) {
+function splitFixed(items, row) {
   const actionableFixedOversize = [];
   const decorativeFixedOversize = [];
   const assistiveClipping = [];
   const unclassifiedFixedOversize = [];
   for (const item of items) {
+    if (isMeasuredKeyboardBypass(item, row)) continue;
     if (isAssistive(item)) assistiveClipping.push(item);
     else if (isDecorative(item)) decorativeFixedOversize.push(item);
     else if (isActionable(item)) actionableFixedOversize.push(item);
@@ -149,8 +171,8 @@ function normalizeViewport(row, pageErrorCount) {
     }
     return row[field];
   }
-  const offscreen = splitOffscreen(observations("offscreen"));
-  const fixed = splitFixed(observations("fixedOversize"));
+  const offscreen = splitOffscreen(observations("offscreen"), row);
+  const fixed = splitFixed(observations("fixedOversize"), row);
   const targets = splitTargets(observations("undersizedTargets"));
   const clippedText = observations("clippedText");
   const measurement = {
