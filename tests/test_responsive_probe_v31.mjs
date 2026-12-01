@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
-import { inspectPage } from "../scripts/audit_responsive_estate_v3.mjs";
+import { inspectPage, classifyDocumentKind } from "../scripts/audit_responsive_estate_v3.mjs";
 
 test("the real DOM probe distinguishes decoration, custom controls, and assistive labels", async () => {
   const browser = await chromium.launch({ headless: true });
@@ -65,4 +65,19 @@ test("the real DOM probe distinguishes decoration, custom controls, and assistiv
   } finally {
     await browser.close();
   }
+});
+
+
+test("document-kind classification needs both content-type and parsed-body evidence", () => {
+  const jsonBody = JSON.stringify({ service: "gdw", status: "ready" });
+  assert.equal(classifyDocumentKind("application/json", jsonBody), "non-html");
+  assert.equal(classifyDocumentKind("Application/JSON", jsonBody), "non-html");
+  assert.equal(classifyDocumentKind("application/ld+json", JSON.stringify([1, 2, 3])), "non-html");
+  assert.equal(classifyDocumentKind("application/json", jsonBody.slice(0, 8)), "unknown");
+  assert.equal(classifyDocumentKind("application/json", "<html><body>relabeled</body></html>"), "unknown");
+  assert.equal(classifyDocumentKind("text/html", jsonBody), "html");
+  assert.equal(classifyDocumentKind("text/plain", "hello"), "unknown");
+  assert.equal(classifyDocumentKind(null, jsonBody), "unknown");
+  assert.equal(classifyDocumentKind("", null), "unknown");
+  assert.equal(classifyDocumentKind("application/json", null), "unknown");
 });

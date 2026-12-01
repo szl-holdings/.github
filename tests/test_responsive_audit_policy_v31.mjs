@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { classifyMeasurement, surfaceDisposition, rowVerdicts, aggregateVerdict, VIEWPORTS, CORE_VIEWPORTS } from "../scripts/responsive_audit_policy_v31.mjs";
+import { classifyMeasurement, surfaceDisposition, rowVerdicts, aggregateVerdict, VIEWPORTS, CORE_VIEWPORTS, RESPONSIVE_FAILURE_CODES } from "../scripts/responsive_audit_policy_v31.mjs";
 import { normalizeReport } from "../scripts/normalize_responsive_estate_v31.mjs";
 
 function baseline(overrides = {}) {
@@ -440,4 +440,70 @@ test("CLI entry guard matches on every platform, so the CLI never silently no-op
   const legacy = "import.meta.url === " + String.fromCharCode(96)
     + "file://" + String.fromCharCode(36) + "{process.argv[1]}" + String.fromCharCode(96);
   assert.equal(source.includes(legacy), false);
+});
+
+
+test("non-HTML roots: dual evidence classifies responsive NOT_MEASURED, never PASS", () => {
+  const api = classifyMeasurement(baseline({
+    documentKind: "non-html", contentType: "application/json",
+  }));
+  assert.ok(codes(api).includes("NON_HTML_DOCUMENT"));
+  assert.equal(api.pass, false);
+  assert.deepEqual(codes(api).filter((code) => RESPONSIVE_FAILURE_CODES.has(code)), []);
+  const verdicts = rowVerdicts(api.failures);
+  assert.equal(verdicts.availability, "PASS");
+  assert.equal(verdicts.responsive, "NOT_MEASURED");
+});
+
+test("non-HTML classification cannot be claimed without both evidence legs", () => {
+  for (const forgery of [
+    { documentKind: "non-html", viewportMeta: false },
+    { documentKind: "non-html", contentType: "text/plain", viewportMeta: false },
+    { documentKind: "non-html", contentType: "text/html", viewportMeta: false },
+    { documentKind: "unknown", contentType: "application/json", viewportMeta: false },
+    { documentKind: "html", contentType: "application/json", viewportMeta: false },
+    { contentType: "application/json", viewportMeta: false },
+  ]) {
+    const result = classifyMeasurement(baseline(forgery));
+    assert.equal(result.pass, false, JSON.stringify(forgery));
+    assert.ok(codes(result).includes("VIEWPORT_META_MISSING"), JSON.stringify(forgery));
+    assert.equal(rowVerdicts(result.failures).responsive, "FAIL", JSON.stringify(forgery));
+  }
+});
+
+test("non-HTML roots keep availability and runtime errors fully measured", () => {
+  const down = classifyMeasurement(baseline({
+    documentKind: "non-html", contentType: "application/json", httpStatus: 503,
+  }));
+  assert.ok(codes(down).includes("HTTP_ERROR"));
+  assert.equal(rowVerdicts(down.failures).availability, "FAIL");
+  assert.equal(rowVerdicts(down.failures).responsive, "NOT_MEASURED");
+  const unrendered = classifyMeasurement(baseline({
+    documentKind: "non-html", contentType: "application/json", bodyRendered: false,
+  }));
+  assert.ok(codes(unrendered).includes("BODY_NOT_RENDERED"));
+  assert.equal(rowVerdicts(unrendered.failures).availability, "FAIL");
+  const runtime = classifyMeasurement(baseline({
+    documentKind: "non-html", contentType: "application/json", pageErrorCount: 2,
+  }));
+  assert.ok(codes(runtime).includes("PAGE_RUNTIME_ERROR"));
+  assert.equal(runtime.pass, false);
+});
+
+test("a JSON-API surface reports responsive NOT_MEASURED at estate level, never PASS", () => {
+  const raw = rawReport();
+  for (const row of raw.surfaces[0].viewports) {
+    row.documentKind = "non-html";
+    row.contentType = "application/json";
+  }
+  const report = normalizeReport(raw);
+  const surface = report.surfaces[0];
+  assert.equal(surface.pass, false);
+  assert.equal(surface.availabilityVerdict, "PASS");
+  assert.equal(surface.responsiveVerdict, "NOT_MEASURED");
+  assert.equal(report.availabilityPassCount, 1);
+  assert.equal(report.availabilityFailCount, 0);
+  assert.equal(report.responsiveFailCount, 0);
+  assert.equal(report.responsiveNotMeasuredCount, 1);
+  assert.equal(report.failCount, 1);
 });
