@@ -135,7 +135,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/release_admission_verifier.py": "sha256:1c97f477bf34707ff7e325a821bd80d73cb2560e74a188545c93bb2117d97165",
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/attest-and-approve.yml": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997"
         },
         "unknowns": [
@@ -3153,7 +3153,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/gates.yml": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7"
         },
         "unknowns": [
@@ -11409,7 +11409,7 @@
           ".github/scripts/test_hf_module_drift_check.py": "sha256:fdb716fcb6f8eb2b57ee61db7e05624cf1a057455ec78266a8acd152d52cb66f",
           ".github/scripts/test_license_consistency.py": "sha256:a32c4f929a9004a69454b5be1c84e26fd76552ffaa5aa3cc8ad229a911e6b767",
           ".github/scripts/test_required_check_drift.py": "sha256:dae9f0ffd01aa39e51eb4e2928f58478fb06204d8af9a3df03b851c34d80f7fb",
-          ".github/scripts/test_attestation_queue_precondition.py": "sha256:e51afd489b6230a2aeb6933e3067588936b51958adfefc38c68850c1f854ba49",
+          ".github/scripts/test_attestation_queue_precondition.py": "sha256:2297e04803bad3cb164fcda8376df3d91e822cf6e20f313c3a70936a8ad3d653",
           ".github/scripts/test_hf_candidate_plan.py": "sha256:ff41bc0a106ad8322fadf77250dd508a9367367194900fa26343e3e4de628a6c",
           ".github/scripts/test_hf_card_reconcile.py": "sha256:f3a33ff5f33a59ad6fb342a0ba891942502231cfd1a7e82ceffcefc48307b8c3",
           ".github/scripts/test_lockfile_registry_check.py": "sha256:856e95621872cd27f3237520c10276934e0dcbb46100fe34bd719b0447a5f1c4",

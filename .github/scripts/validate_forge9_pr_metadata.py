@@ -35,6 +35,7 @@ REQUIREMENTS = (
 
 def validate(body: str) -> list[str]:
     """Return every missing admission field without interpreting its value."""
+    body = body.replace("\r\n", "\n")
     return [message for message, pattern in REQUIREMENTS if not pattern.search(body)]
 
 
