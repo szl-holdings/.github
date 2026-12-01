@@ -214,6 +214,9 @@ class SpaceOriginTests(unittest.TestCase):
 
     def test_app_redirect_and_non_html_are_not_static_evidence(self):
         for final_url, mime, reason in [("https://huggingface.co/login", "text/html", "off_origin_response"),
+                                        (self.host + ".invalid/", "text/html", "off_origin_response"),
+                                        (self.host + "@example.invalid/", "text/html", "off_origin_response"),
+                                        (self.host + ":8042/", "text/html", "off_origin_response"),
                                         (self.host, "application/json", "non_html_response")]:
             with self.subTest(reason=reason), patch.object(self.controller, "fetch", side_effect=[
                     self.metadata(), (200, "<title>Not the app HTML</title>", final_url, mime)]):

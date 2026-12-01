@@ -3,14 +3,13 @@
 
 Doctrine: measure only what a non-browser client can measure, never fabricate.
 Browser-render criteria are reported as UNAVAILABLE (reason needs_browser).
-Private surfaces returning 401/403 are recorded as auth_required, not failures.
+A Space metadata 401/403 records unavailable access without guessing visibility.
 """
 import datetime
 import json
 import re
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit
 
 SURFACES_PATH = "surfaces/v4_surfaces.json"
 RECEIPT_PATH = "receipt_v4_criteria.json"
@@ -91,7 +90,10 @@ def measure_surface(surface):
         reason = resolution.get("reason")
     status, body, final_url, mime = (None, "", None, None) if reason else fetch(url)
     if not reason and status == 200 and surface.get("kind") == "hf_space":
-        if urlsplit(final_url)[:2] != urlsplit(url)[:2]:
+        # Each configured Space origin is an HTTPS root without credentials or a port.
+        # Require a URL boundary before accepting a path, query, or fragment.
+        origin = url.rstrip("/")
+        if final_url != origin and not final_url.startswith((origin + "/", origin + "?", origin + "#")):
             reason = "off_origin_response"
         elif mime not in {"text/html", "application/xhtml+xml"}:
             reason = "non_html_response"
@@ -154,7 +156,7 @@ def main():
         "measured_at": stamp,
         "note": (
             "static measurements only; browser-render criteria are "
-            "UNAVAILABLE (needs_browser); private surfaces are auth_required"
+            "UNAVAILABLE (needs_browser); Space metadata access failures are recorded separately"
         ),
         "results": results,
     }
