@@ -2,6 +2,11 @@ name: Publish public OpenSSF Scorecard results
 
 on:
   workflow_call:
+    inputs:
+      publish-results:
+        description: Allow this call to publish the public assessment
+        required: true
+        type: boolean
 
 permissions:
   contents: read
@@ -10,10 +15,19 @@ jobs:
   publish:
     name: Sign and publish the public repository score
     if: >-
+      inputs.publish-results &&
+      github.repository_owner == 'szl-holdings' &&
+      github.repository_owner_id == '273360816' &&
       github.event.repository.visibility == 'public' &&
+      toJSON(github.event.repository.fork) == 'false' &&
       github.event.repository.full_name == github.repository &&
+      toJSON(github.ref_protected) == 'true' && github.ref_type == 'branch' &&
+      github.event.repository.default_branch != '' &&
+      github.ref_name == github.event.repository.default_branch &&
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && toJSON(github.event.deleted) == 'false' &&
+        github.event.ref == github.ref && github.event.after == github.sha))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -29,6 +43,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Publish Scorecard
@@ -37,3 +52,4 @@ jobs:
           results_file: public-results.json
           results_format: json
           publish_results: true
+          repo_token: ${{ github.token }}
