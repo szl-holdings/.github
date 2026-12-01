@@ -1,14 +1,14 @@
 {
   "schema": "szl.control-plane-effect-policy/v1",
   "valid_from": "2026-08-30",
-  "valid_until": "2026-11-30",
+  "valid_until": "2027-02-28",
   "default_decision": "deny",
   "unknown_effect": "deny",
   "wildcard_resources": "deny",
   "workflow_declarations": {
     ".github/workflows/attest-and-approve.yml": {
       "intent_id": "forge9-attestor-exact-generation-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997",
       "credentials": [
         "GITHUB_TOKEN",
@@ -690,7 +690,7 @@
     },
     ".github/workflows/auto-merge-llm-router-card-enforcement.yml": {
       "intent_id": "llm-router-card-auto-merge-retired-no-authority-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:5aa99c9807a1687cdf18d9a9c754cf0ee91b85a4a2d665f71717254f35ba7a44",
       "credentials": [],
       "resources": [
@@ -717,7 +717,7 @@
     },
     ".github/workflows/auto-merge-llm-router-flagship-recovery.yml": {
       "intent_id": "llm-router-recovery-auto-merge-retired-no-authority-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:930746c451bbf02c9ba1685d963e5abbcbf62c0156ff91f6bf5a89edb9b95625",
       "credentials": [],
       "resources": [
@@ -744,7 +744,7 @@
     },
     ".github/workflows/auto-merge-llm-router-flagship-v2.yml": {
       "intent_id": "llm-router-v2-auto-merge-retired-no-authority-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:94e45f46e0d4063778fde0a395b5ff210d6c1ac162dcd99641f78d3c53393397",
       "credentials": [],
       "resources": [
@@ -771,7 +771,7 @@
     },
     ".github/workflows/clear-personal-notifications.yml": {
       "intent_id": "github-notification-unread-zero-clearance-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:c2111bc35effe7d61271901e909c148cb25dbd6586ec168497d4fd41e99d186e",
       "credentials": [
         "GH_NOTIFICATIONS_TOKEN",
@@ -922,7 +922,7 @@
     },
     ".github/workflows/control-plane-effect-gate.yml": {
       "intent_id": "cp-ebom-static-boundary-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:af8b9775fbe248fb2b80f3af77cf66d807206f6fe5e28aa8ed4930494085c3ef",
       "credentials": [],
       "resources": [
@@ -1106,7 +1106,7 @@
     },
     ".github/workflows/enforce-llm-router-flagship-card.yml": {
       "intent_id": "llm-router-flagship-anonymous-scheduled-observation-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:fe439b44f1e1b8ccd1fedd389647951fba3ef633fac5508887dce66497a96c4f",
       "credentials": [],
       "resources": [
@@ -1181,7 +1181,7 @@
     },
     ".github/workflows/estate-deadman-contract.yml": {
       "intent_id": "estate-deadman-contract-offline-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:71af0893dd77e0a9e8a86cffab90f538a0be2ef95a4689b2b4411d65f6ceb7e2",
       "credentials": [],
       "resources": [
@@ -1307,7 +1307,7 @@
     },
     ".github/workflows/estate-deadman.yml": {
       "intent_id": "estate-deadman-supervisor-external-soft-exit-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:00de3bf8ba49e80000f90d922159d3bdb224df1286de5ce3161be8be2e66f7d6",
       "credentials": [
         "GITHUB_TOKEN",
@@ -1518,7 +1518,7 @@
     },
     ".github/workflows/estate-governance-scorecard.yml": {
       "intent_id": "estate-governance-scorecard-measurement-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:78872bed672899a9592b5ac786fd3f7879432c2777f5a916828e5bb82d030ca0",
       "credentials": [
         "GH_PAT",
@@ -1692,7 +1692,7 @@
     },
     ".github/workflows/estate-one-fabric-alignment.yml": {
       "intent_id": "estate-one-fabric-alignment-readback-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:14d3677b544d38ad0cd40e209bfdf00523a4fb56df28562674077fe14fd7d55e",
       "credentials": [
         "GITHUB_TOKEN"
@@ -1963,7 +1963,7 @@
     },
     ".github/workflows/estate-operational-inventory.yml": {
       "intent_id": "estate-operational-inventory-contracts-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:6a051e5f58918d140a72caadac6938c4167c872c67bc58fd56291b1e369b4402",
       "credentials": [],
       "resources": [
@@ -2057,7 +2057,7 @@
     },
     ".github/workflows/estate-snapshot-admission.yml": {
       "intent_id": "estate-snapshot-admission-contract-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:70d8cb695974248d71ef478d4fef3771709f236c90d757d086b241b6298e3a0f",
       "credentials": [],
       "resources": [
@@ -2126,7 +2126,7 @@
     },
     ".github/workflows/estate-spaces-watchdog.yml": {
       "intent_id": "estate-spaces-watchdog-keepawake-repair-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:5bcdcb52eafe61dbef42da5a0580d32eb906c6020904cac3e202c4a881b77138",
       "credentials": [
         "HF_ORG_TOKEN",
@@ -2246,7 +2246,7 @@
     },
     ".github/workflows/final-estate-reconciliation-v5-pr.yml": {
       "intent_id": "final-estate-reconciliation-v5-pr-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:97a9d5e1cb2074b23f4d1d631149e3a720a0b72e866eb0c024aeca08127dbf37",
       "credentials": [],
       "resources": [
@@ -2467,7 +2467,7 @@
     },
     ".github/workflows/final-estate-reconciliation-v5.yml": {
       "intent_id": "final-estate-reconciliation-v5-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4",
       "credentials": [
         "GITHUB_TOKEN"
@@ -2730,7 +2730,7 @@
     },
     ".github/workflows/finalize-hf-adaptive-theatre-v3.yml": {
       "intent_id": "hf-adaptive-theatre-manual-finalizer-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:ce9d0b14d5c09c3995e2554922b1b2b1ef105b67f8137fb82a8e4c0d83713285",
       "credentials": [
         "GH_ORG_TOKEN",
@@ -2884,7 +2884,7 @@
     },
     ".github/workflows/frontier-payload-convergence.yml": {
       "intent_id": "frontier-bounded-anonymous-readonly-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:2293b4c109ff0cd65294b93fe6bc8028ceb6c3aa1ac04dc4fe598f0aa2685b24",
       "credentials": [],
       "resources": [
@@ -3109,7 +3109,7 @@
     },
     ".github/workflows/gates.yml": {
       "intent_id": "forge9-gates-exact-generation-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7",
       "credentials": [],
       "resources": [
@@ -3183,7 +3183,7 @@
     },
     ".github/workflows/hf-card-reconcile.yml": {
       "intent_id": "hf-card-reconcile-plan-apply-oidc-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:86eee162e42392dc3ae978336502d4d805081a59b21508f2139323cbbfe08aff",
       "credentials": [
         "GITHUB_TOKEN",
@@ -3587,7 +3587,7 @@
     },
     ".github/workflows/hf-daily-activity.yml": {
       "intent_id": "hf-daily-activity-signed-receipt-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:966f9b1a966d4c381e3e3a670aeffd0803272e1b1f35dc2a2caf2fe22f9a3ef6",
       "credentials": [
         "HF_TOKEN"
@@ -3810,7 +3810,7 @@
     },
     ".github/workflows/hf-dataset-badge-refresh.yml": {
       "intent_id": "hf-dataset-badge-source-ownership-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:fc8558bb8a21771b33b7d87d8f8bcb6a48f9e394e256ea15ac5ef1fadac1ae1e",
       "credentials": [
         "HF_ORG_TOKEN"
@@ -3900,7 +3900,7 @@
     },
     ".github/workflows/hf-dataset-card-admission.yml": {
       "intent_id": "hf-dataset-card-offline-admission-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:7f8fb1523abe6f7469caab7be008c42c13ab858e77f4f90fb4e9b661fb647cf8",
       "credentials": [],
       "resources": [
@@ -3969,7 +3969,7 @@
     },
     ".github/workflows/hf-dataset-register-consistency.yml": {
       "intent_id": "hf-dataset-register-offline-consistency-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:86ebcf8498405a862004f5b90a19d67fa05c754e06a0794b356b5400054ad090",
       "credentials": [],
       "resources": [
@@ -4043,7 +4043,7 @@
     },
     ".github/workflows/hf-inventory-contract.yml": {
       "intent_id": "hf-inventory-offline-candidate-contract-v2",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:b897543a63213442cc08cf7b2f454246f1f3114e9da367521ee799212b0ef55c",
       "credentials": [],
       "resources": [
@@ -4279,7 +4279,7 @@
     },
     ".github/workflows/hf-living-constellation-operator.yml": {
       "intent_id": "hf-living-constellation-runtime-probe-v2",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:5f71d4458a2e465d2d472c625a3e92eabdd8407b6145225cc35000abdad67672",
       "credentials": [
         "HF_ORG_TOKEN",
@@ -4505,7 +4505,7 @@
     },
     ".github/workflows/hf-model-evidence-audit.yml": {
       "intent_id": "hf-model-evidence-public-census-v2",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:108aed86c2136737299993de2491e8142f0f8c3b8096f8afe46400ab0af55e44",
       "credentials": [],
       "resources": [
@@ -4624,7 +4624,7 @@
     },
     ".github/workflows/hf-official-estate-inventory.yml": {
       "intent_id": "hf-inventory-protected-private-cas-readback-v3",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:42223b42e4c86841eb588ba94044f9d1c201ed742365dc29aedf2a3176598c46",
       "credentials": [
         "GITHUB_TOKEN",
@@ -4866,7 +4866,7 @@
     },
     ".github/workflows/hf-org-card-autopublish.yml": {
       "intent_id": "hf-org-card-central-single-writer-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:4f45ce0abcedcf8413b7c47ebadb1a0887707e55fe13ab0c99d0baf85e3bfb28",
       "credentials": [
         "GITHUB_TOKEN",
@@ -5112,7 +5112,7 @@
     },
     ".github/workflows/hf-org-card-deploy.yml": {
       "intent_id": "hf-org-card-retired-no-provider-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:3faf141543c120041e7be5522cd9c070b9ebf84cee115b1a98b51ad9e8f9aa44",
       "credentials": [],
       "resources": [
@@ -5284,7 +5284,7 @@
     },
     ".github/workflows/hf-org-card-embed-check.yml": {
       "intent_id": "hf-org-card-embed-validation-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:895762864605832e7256ca401c9c94db98673149386bd78eca8dc043c5494712",
       "credentials": [],
       "resources": [
@@ -5428,7 +5428,7 @@
     },
     ".github/workflows/hf-public-smoke-contract.yml": {
       "intent_id": "offline-public-smoke-py311-py312-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:11fa3d9602876be0115c2c0a789718711830054a09e459555ff66c78ec4b1c72",
       "credentials": [],
       "resources": [
@@ -5669,7 +5669,7 @@
     },
     ".github/workflows/hf-release-finalization-pr.yml": {
       "intent_id": "hf-release-finalization-pr-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:6b1a13fc7438fd9bcd17f5ed97ebc20ad3c26e3bb7819ef0a91c14623d4ec37e",
       "credentials": [],
       "resources": [
@@ -5886,7 +5886,7 @@
     },
     ".github/workflows/hf-release-finalization.yml": {
       "intent_id": "hf-release-finalization-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf",
       "credentials": [
         "GITHUB_TOKEN",
@@ -6203,7 +6203,7 @@
     },
     ".github/workflows/hf-release-readiness-terminal-pr.yml": {
       "intent_id": "hf-release-readiness-terminal-pr-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:1aeccac6d4f0ffc9e13285fc1577510521a7611d1ae7c2732f35c38c817deb40",
       "credentials": [],
       "resources": [
@@ -6366,7 +6366,7 @@
     },
     ".github/workflows/hf-space-lifecycle-reconcile.yml": {
       "intent_id": "hf-space-lifecycle-exact-target-reconcile-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:a87d162bb2aa66150e5f10accc414aaf0dba4d57dad31dc16728e4ac1d9ecb03",
       "credentials": [
         "GITHUB_TOKEN",
@@ -6768,7 +6768,7 @@
     },
     ".github/workflows/lean-numbers.yml": {
       "intent_id": "lean-numbers-recount-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:80446fb8637b0d94abed2d7a3d3dc847f725aeda1eaab40fc8aa414856e13689",
       "credentials": [],
       "resources": [
@@ -6853,7 +6853,7 @@
     },
     ".github/workflows/merge-queue-enqueue.yml": {
       "intent_id": "forge9-queue-exact-generation-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:e9d4e5e9ae506da68b666d17045a55f7af780e696ba9758c45eb1ac96ff8c975",
       "credentials": [
         "GITHUB_TOKEN",
@@ -7456,7 +7456,7 @@
     },
     ".github/workflows/org-code-scanning-baseline-contract.yml": {
       "intent_id": "org-code-scanning-baseline-contract-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:a14c42ec3143564d6c9df95573ac07cc7047233244f95683c7935dc030ca2f59",
       "credentials": [],
       "resources": [
@@ -7594,7 +7594,7 @@
     },
     ".github/workflows/public-estate-convergence.yml": {
       "intent_id": "public-estate-convergence-static-boundary-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:5dc6df75b2db594306316fd676c67bc04375f2ce07ac0927c4f8d1cd90b25998",
       "credentials": [
         "GITHUB_TOKEN",
@@ -7815,7 +7815,7 @@
     },
     ".github/workflows/public-experience-v3.yml": {
       "intent_id": "public-experience-v3-live-browser-audit-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:b90dff56902f4bc9c9b0d7be0b4f669ff7eaa8e89a08d1bf90fbc4618bf4b987",
       "credentials": [],
       "resources": [
@@ -7990,7 +7990,7 @@
     },
     ".github/workflows/publish-nexus-space.yml": {
       "intent_id": "nexus-central-publisher-source-bound-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:031409cfa1b2a9d1651a6f9c8833260a08c1b7f3e13011c6ac2f4cf25dac635d",
       "credentials": [
         "GITHUB_TOKEN",
@@ -8490,7 +8490,7 @@
     },
     ".github/workflows/recover-nexus-target.yml": {
       "intent_id": "nexus-exact-public-target-owner-recovery-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:dbddfaf1dd1a3e6d4ba272baaa69ddfaef06b86599cf04c288ecb2cc80a65279",
       "credentials": [
         "HF_ORG_TOKEN",
@@ -8672,7 +8672,7 @@
     },
     ".github/workflows/repository-verification.yml": {
       "intent_id": "repository-verification-contract-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:471d656f4dc1f6f36acbb24501db338354ed60733fb74d34e7a3bdc0e60d9846",
       "credentials": [],
       "resources": [
@@ -8744,7 +8744,7 @@
     },
     ".github/workflows/responsive-estate-v3.yml": {
       "intent_id": "responsive-estate-observed-report-v31",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
       "credentials": [],
       "resources": [
@@ -8894,7 +8894,7 @@
     },
     ".github/workflows/restore-llm-router-flagship-v2.yml": {
       "intent_id": "llm-router-restore-v2-retired-no-authority-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:78f253efbe13140c1d7cbf279fe7a6c06a7036d975c6df136e8ba550d6f3fcca",
       "credentials": [],
       "resources": [
@@ -8921,7 +8921,7 @@
     },
     ".github/workflows/restore-llm-router-flagship.yml": {
       "intent_id": "llm-router-restore-retired-no-authority-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:f5e5679b61b1bde40af48b0f36d7b1523eb0ec2ed18d1ede3f7ea099c38ab591",
       "credentials": [],
       "resources": [
@@ -8948,7 +8948,7 @@
     },
     ".github/workflows/reusable-hf-deploy-seismic-source-witness.yml": {
       "intent_id": "readonly-seismic-publisher-source-witness-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:90865f00ff2d5385abd449be0e6f8e1e5f0d0ad6717bcc447b5a8b2638d4d5db",
       "credentials": [
         "GITHUB_TOKEN"
@@ -8997,7 +8997,7 @@
     },
     ".github/workflows/reusable-hf-deploy-seismic.yml": {
       "intent_id": "canonical-seismic-ubuntu24-publisher-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:3d17fbae56bb593c23b0bbac548ce879d6c61d57fe24b71875e72a00ba96e44b",
       "credentials": [
         "GITHUB_TOKEN",
@@ -9383,7 +9383,7 @@
     },
     ".github/workflows/reusable-hf-deploy-source-witness.yml": {
       "intent_id": "readonly-canonical-publisher-source-witness-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:9e39165a2197e44cb6a5b4386c48383babf68704b4fa3caa8b15730d38948b2d",
       "credentials": [
         "GITHUB_TOKEN"
@@ -9431,7 +9431,7 @@
     },
     ".github/workflows/reusable-hf-deploy-the-grid-source-witness.yml": {
       "intent_id": "readonly-the-grid-publisher-source-witness-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0",
       "credentials": [
         "GITHUB_TOKEN"
@@ -9480,7 +9480,7 @@
     },
     ".github/workflows/reusable-hf-deploy-the-grid.yml": {
       "intent_id": "canonical-the-grid-ubuntu24-publisher-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:5efedd22489d63367b063e7fd393dac171e180719b83510d727ffb769bbf5dfd",
       "credentials": [
         "GITHUB_TOKEN",
@@ -9808,7 +9808,7 @@
     },
     ".github/workflows/reusable-hf-deploy.yml": {
       "intent_id": "canonical-a11oy-authenticated-source-publisher-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:2899b117b744c09854337c2c46adb5e8acf2503810358349acfed1c9534b04c6",
       "credentials": [
         "GITHUB_TOKEN",
@@ -10436,7 +10436,7 @@
     },
     ".github/workflows/reusable-workflow-lint.yml": {
       "intent_id": "reusable-workflow-lint-read-only-scan-scoped-sarif-upload-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:e365e1ba02de8177bc8c3d8d48243543de04e0fd31fe6fe4af331a20d83313c4",
       "credentials": [
         "GITHUB_TOKEN"
@@ -10604,7 +10604,7 @@
     },
     ".github/workflows/router-flagship-alignment.yml": {
       "intent_id": "router-flagship-alignment-source-binding-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:dd952c6778ce72cee44116a1ee265ad26cc0c8d9d7291fbd7a31ada4daa48cf1",
       "credentials": [
         "HF_TOKEN"
@@ -10891,7 +10891,7 @@
     },
     ".github/workflows/sbom.yml": {
       "intent_id": "sbom-verified-syft-cyclonedx-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:a1c3555fe4c001f4528483b5381ee4ca433d2f7e467903afed6fb457a28216cc",
       "credentials": [],
       "resources": [
@@ -11035,7 +11035,7 @@
     },
     ".github/workflows/solo-builder-provenance.yml": {
       "intent_id": "solo-builder-organization-head-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:26d2e490a35378f77c205998f314f50b0f877c72154ec739914c100b851e6719",
       "credentials": [
         "GITHUB_TOKEN"
@@ -11216,7 +11216,7 @@
     },
     ".github/workflows/test-hf-publisher-credential-selector.yml": {
       "intent_id": "nexus-publisher-credential-contracts-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:05ff8576148663bdee8dbf618c501877fb87b48e974c2b778700e37ce7692db2",
       "credentials": [],
       "resources": [
@@ -11331,7 +11331,7 @@
     },
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:2667624abb5b42ed91d37243f16de9b42c6f3b2c42f2a8a45c9471c04191957c",
       "credentials": [],
       "resources": [
@@ -11821,7 +11821,7 @@
     },
     ".github/workflows/zz-fix-finalizer-guard-once.yml": {
       "intent_id": "hf-adaptive-theatre-guard-audit-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:7576d43b99f460a16189df8dbc4df55c126145beec8b1b65de1c7e479aae74be",
       "credentials": [],
       "resources": [
@@ -11884,7 +11884,7 @@
     },
     ".github/workflows/anatomy-map-drift.yml": {
       "intent_id": "anatomy_map_drift_v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:8c35e5cd87099f2ff3c9178660151563b3630c2f66de80b48bdf2974988fab1e",
       "credentials": [
         "GITHUB_TOKEN",
@@ -12054,7 +12054,7 @@
     },
     ".github/workflows/anatomy-map-product-drift.yml": {
       "intent_id": "anatomy_map_product_drift_v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:a0bf347425bccaf1207508e197d78d661e17a85bd78b809de10bc58bd0a7b498",
       "credentials": [
         "SLACK_WEBHOOK_URL"
@@ -12219,7 +12219,7 @@
     },
     ".github/workflows/reusable-anatomy-map-drift.yml": {
       "intent_id": "reusable_anatomy_map_drift_v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:217a6b0afcb1cc48b0999b986f1bec72bd2352173b6fcc7a303776e12ed8a933",
       "credentials": [
         "GITHUB_TOKEN"
@@ -12363,7 +12363,7 @@
     },
     ".github/workflows/public-experience-frontier-v4.yml": {
       "intent_id": "public-experience-v4-measured-audit-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:eb5633d87c0fae58d276cbab280fffa622af64c73c78787c19eb35673c8661ea",
       "credentials": [],
       "resources": [
@@ -12540,7 +12540,7 @@
     },
     ".github/workflows/v4-criteria-controller.yml": {
       "intent_id": "v4-criteria-controller-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
       "credentials": [],
       "resources": [
@@ -12610,7 +12610,7 @@
     },
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
-      "valid_until": "2026-11-30",
+      "valid_until": "2027-02-28",
       "source_sha256": "sha256:abc59bd7692c70bdde217bd6da84857c869d2d11b72feacec8d78923c137c78b",
       "credentials": [
         "GITHUB_TOKEN",
