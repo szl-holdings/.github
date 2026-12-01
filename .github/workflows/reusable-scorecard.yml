@@ -18,7 +18,7 @@ on:
         description: 'Publish scorecard results to the public OSSF database'
         required: false
         type: boolean
-        default: true
+        default: false
     secrets:
       repo-token:
         description: 'Optional PAT with contents:read for private repositories (scorecard ListCommits needs a real user token). Falls back to github.token.'
