@@ -11409,7 +11409,7 @@
           ".github/scripts/test_hf_module_drift_check.py": "sha256:fdb716fcb6f8eb2b57ee61db7e05624cf1a057455ec78266a8acd152d52cb66f",
           ".github/scripts/test_license_consistency.py": "sha256:a32c4f929a9004a69454b5be1c84e26fd76552ffaa5aa3cc8ad229a911e6b767",
           ".github/scripts/test_required_check_drift.py": "sha256:dae9f0ffd01aa39e51eb4e2928f58478fb06204d8af9a3df03b851c34d80f7fb",
-          ".github/scripts/test_attestation_queue_precondition.py": "sha256:e51afd489b6230a2aeb6933e3067588936b51958adfefc38c68850c1f854ba49",
+          ".github/scripts/test_attestation_queue_precondition.py": "sha256:2297e04803bad3cb164fcda8376df3d91e822cf6e20f313c3a70936a8ad3d653",
           ".github/scripts/test_hf_candidate_plan.py": "sha256:ff41bc0a106ad8322fadf77250dd508a9367367194900fa26343e3e4de628a6c",
           ".github/scripts/test_hf_card_reconcile.py": "sha256:f3a33ff5f33a59ad6fb342a0ba891942502231cfd1a7e82ceffcefc48307b8c3",
           ".github/scripts/test_lockfile_registry_check.py": "sha256:856e95621872cd27f3237520c10276934e0dcbb46100fe34bd719b0447a5f1c4",

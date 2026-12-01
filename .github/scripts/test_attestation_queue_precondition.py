@@ -199,17 +199,6 @@ class PullRequestMetadataTests(unittest.TestCase):
         ))
         self.assertEqual(metadata.validate(body), [])
 
-    def test_metadata_with_crlf_preserves_the_ticket_boundary(self) -> None:
-        fields = ["Rollback: revert", "Labels: ci", "Risk: B - evidence"]
-        for token, accepted in (("C-1096", True), ("AT-3", True), ("C-1096x", False),
-                                ("C-", False), ("AT-__", False), ("C-9\rjunk", False)):
-            with self.subTest(token=token):
-                lines = [f"Satisfies: {token}", *fields]
-                lf_result = metadata.validate("\n".join(lines))
-                crlf_result = metadata.validate("\r\n".join(lines))
-                self.assertEqual(crlf_result, lf_result)
-                self.assertEqual(not crlf_result, accepted)
-
     def test_each_missing_field_is_reported(self) -> None:
         failures = metadata.validate("Satisfies: AT-__\nRollback:\nLabels:\nRisk: unknown")
         self.assertEqual(failures, [
@@ -399,6 +388,19 @@ class AdmissionVerifierStepExecutionTests(unittest.TestCase):
                 completed, output, _ = self.run_step(kind="pull_request", code=code, result=result)
                 self.assertNotEqual(completed.returncode, 0)
                 self.assertNotIn("fingerprint=", output)
+
+
+class MetadataLineEndingTests(unittest.TestCase):
+    def test_metadata_with_crlf_preserves_the_ticket_boundary(self) -> None:
+        fields = ["Rollback: revert", "Labels: ci", "Risk: B - evidence"]
+        for token, accepted in (("C-1096", True), ("AT-3", True), ("C-1096x", False),
+                                ("C-", False), ("AT-__", False), ("C-9\rjunk", False)):
+            with self.subTest(token=token):
+                lines = [f"Satisfies: {token}", *fields]
+                lf_result = metadata.validate("\n".join(lines))
+                crlf_result = metadata.validate("\r\n".join(lines))
+                self.assertEqual(crlf_result, lf_result)
+                self.assertEqual(not crlf_result, accepted)
 
 
 if __name__ == "__main__":
