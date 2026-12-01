@@ -78,7 +78,7 @@ def fetch_repos() -> list[dict]:
             "name,description,isArchived,isPrivate,url,pushedAt,primaryLanguage",
         ],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
         check=True,
     )
     repos = json.loads(completed.stdout)
