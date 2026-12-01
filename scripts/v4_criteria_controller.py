@@ -10,6 +10,7 @@ import json
 import re
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 
 SURFACES_PATH = "surfaces/v4_surfaces.json"
 RECEIPT_PATH = "receipt_v4_criteria.json"
@@ -42,26 +43,68 @@ def fetch(url):
     )
     try:
         with urllib.request.urlopen(req, timeout=30) as resp:
-            return resp.getcode(), resp.read().decode("utf-8", "replace")
+            return resp.getcode(), resp.read().decode("utf-8", "replace"), resp.geturl(), resp.headers.get_content_type()
     except urllib.error.HTTPError as exc:
         try:
-            return exc.code, exc.read().decode("utf-8", "replace")
+            return exc.code, exc.read().decode("utf-8", "replace"), exc.geturl(), exc.headers.get_content_type()
         except Exception:
-            return exc.code, ""
+            return exc.code, "", url, None
     except Exception as exc:
-        return None, "transport_error: " + str(exc)[:120]
+        return None, "transport_error: " + str(exc)[:120], url, None
+
+
+def resolve_space(space_id):
+    """Resolve a public, running application through the Hub's Space-specific API."""
+    if not isinstance(space_id, str) or not re.fullmatch(r"SZLHOLDINGS/[A-Za-z0-9][A-Za-z0-9._-]*", space_id):
+        return None, {"space_id": space_id, "http_status": None, "reason": "invalid_space_id"}
+    api = "https://huggingface.co/api/spaces/" + space_id
+    status, body, _, _ = fetch(api)
+    info = {"space_id": space_id, "metadata_url": api, "http_status": status}
+    if status != 200:
+        reason = "space_metadata_access_unavailable" if status in (401, 403) else "space_metadata_unavailable"
+        return None, {**info, "reason": reason}
+    try:
+        metadata = json.loads(body)
+    except ValueError:
+        metadata = None
+    if not isinstance(metadata, dict) or metadata.get("id") != space_id:
+        return None, {**info, "reason": "space_identity_unconfirmed"}
+    if metadata.get("private") is not False or metadata.get("gated"):
+        return None, {**info, "reason": "space_access_restricted"}
+    runtime = metadata.get("runtime")
+    stage = runtime.get("stage") if isinstance(runtime, dict) else None
+    info["stage"] = stage
+    if stage != "RUNNING":
+        return None, {**info, "reason": "space_not_running"}
+    host = metadata.get("host")
+    if not isinstance(host, str) or not re.fullmatch(r"https://[a-z0-9-]+(?:[.]static)?[.]hf[.]space/?", host):
+        return None, {**info, "reason": "space_runtime_origin_unconfirmed"}
+    return host.rstrip("/"), info
 
 
 def measure_surface(surface):
-    status, body = fetch(surface["url"])
+    url = surface.get("url")
+    resolution = None
+    reason = None
+    if "space_id" in surface:
+        url, resolution = resolve_space(surface["space_id"])
+        reason = resolution.get("reason")
+    status, body, final_url, mime = (None, "", None, None) if reason else fetch(url)
+    if not reason and status == 200 and surface.get("kind") == "hf_space":
+        if urlsplit(final_url)[:2] != urlsplit(url)[:2]:
+            reason = "off_origin_response"
+        elif mime not in {"text/html", "application/xhtml+xml"}:
+            reason = "non_html_response"
     row = {
         "name": surface["name"],
-        "url": surface["url"],
+        "url": url,
         "kind": surface.get("kind", "unknown"),
         "priority": surface.get("priority"),
-        "http_reachable": {"value": status is not None, "status": status},
+        "http_reachable": {"value": None if reason else status is not None, "status": status},
     }
-    if status == 200 and body:
+    if resolution is not None:
+        row["space_resolution"] = resolution
+    if status == 200 and body and not reason:
         title = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
         row["title"] = {"value": title.group(1).strip()[:120] if title else None}
         row["viewport_meta"] = {
@@ -77,13 +120,14 @@ def measure_surface(surface):
             "value": body.count("huggingface.co") + body.count("hf.space")
         }
     else:
-        if status is None:
-            reason = "transport_error"
-        elif status in (401, 403):
-            reason = "auth_required"
-        else:
-            reason = "non_200_status"
-        row["http_reachable"]["evidence"] = body[:200]
+        if reason is None:
+            if status is None:
+                reason = "transport_error"
+            elif status in (401, 403):
+                reason = "auth_required"
+            else:
+                reason = "empty_body" if status == 200 else "non_200_status"
+        row["http_reachable"]["reason"] = reason
         for crit in STATIC_CRITERIA:
             row[crit] = {"value": None, "reason": reason}
     for crit in BROWSER_CRITERIA:
@@ -105,7 +149,7 @@ def main():
     results = [measure_surface(s) for s in surfaces]
     receipt = {
         "controller": "v4-criteria-controller",
-        "version": 1,
+        "version": 2,
         "issue": "szl-holdings/.github#606",
         "measured_at": stamp,
         "note": (
@@ -135,7 +179,7 @@ def main():
         lines.append(
             "| " + " | ".join([
                 row["name"],
-                str(http["value"]),
+                cell(row, "http_reachable"),
                 str(http["status"]),
                 cell(row, "title"),
                 cell(row, "viewport_meta"),

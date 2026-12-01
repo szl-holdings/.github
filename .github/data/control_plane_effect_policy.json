@@ -12595,7 +12595,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/v4-criteria-controller.yml": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
-          "scripts/v4_criteria_controller.py": "sha256:91edef1520646309fc36bed92816c3aa43dd12b57f0a8bde8dd41a6a00639eba"
+          "scripts/v4_criteria_controller.py": "sha256:77bd03ce53c06aa39a1615a711a00c5163698d1550dc3662537690bb3864d134"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/v4-criteria-controller.yml:22",
