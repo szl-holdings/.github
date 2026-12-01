@@ -92,6 +92,7 @@ test("only a first-Tab link that becomes visible and reaches its main landmark e
     ["activation prevented", "", "", false],
     ["missing landmark", "", "", false],
     ["hidden destination", "main{opacity:0}", "", false],
+    ["zero-area landmark", "main{position:absolute;left:20px;top:40px;width:0;height:0;overflow:hidden}", "", false],
   ];
   try {
     for (const [name, css, first, valid] of cases) {

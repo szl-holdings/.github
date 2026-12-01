@@ -276,6 +276,7 @@ export async function measureKeyboardBypass(page, measurement) {
       const target = document.getElementById(targetId);
       const bounds = target?.getBoundingClientRect();
       return location.href === destination && target?.matches("main,[role=main]")
+        && bounds.width > 0 && bounds.height > 0
         && bounds.bottom > 0 && bounds.right > 0 && bounds.top < innerHeight && bounds.left < innerWidth
         && document.activeElement === target && target.getClientRects().length > 0
         && target.checkVisibility({ opacityProperty: true, visibilityProperty: true });
