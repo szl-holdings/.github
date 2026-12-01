@@ -8822,9 +8822,9 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/responsive-estate-v3.yml": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:56ba48c5139d26b02bf31deecaaf8106019a47690123c650c238cc6f0b95bf25",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
           "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
-          "scripts/responsive_audit_policy_v31.mjs": "sha256:021ff1f20ab9d3ff4dfec4b46441c0d70bd46dee7003424cbd2c056b455df91f"
+          "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/responsive-estate-v3.yml:102",
@@ -12452,10 +12452,10 @@
         "files": {
           ".github/workflows/public-experience-frontier-v4.yml": "sha256:7355b5d788f1ba7841de050724b57f48d13a9743ad1b64484c6a5dec0d58e24f",
           "scripts/annotate_public_experience_v4.py": "sha256:67863cdb2ad653784e37ea64b944992ed5df50e16381a08bb584ea40ecb97519",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:56ba48c5139d26b02bf31deecaaf8106019a47690123c650c238cc6f0b95bf25",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
           "scripts/check_public_experience_v4.py": "sha256:7ac09e2be6bd71979a7f8556d3fdf7674e6020f99d7b4a8e0cef954d2e650f66",
           "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
-          "scripts/responsive_audit_policy_v31.mjs": "sha256:021ff1f20ab9d3ff4dfec4b46441c0d70bd46dee7003424cbd2c056b455df91f"
+          "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/public-experience-frontier-v4.yml:101",
