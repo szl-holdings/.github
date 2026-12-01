@@ -133,6 +133,25 @@ class AnnotatorTwoVerdictTests(unittest.TestCase):
         self.assertEqual(report["criteria"]["responsive_viewports"]["status"], "NOT_MEASURED")
         self.assertEqual(report["measuredBrowserStatus"], "NOT_MEASURED")
 
+    def test_boolean_combined_counts_are_invalid(self) -> None:
+        counts = {"surfaceCount": 1, "passCount": 1, "failCount": 0}
+        for field, value in counts.items():
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.build(self.source(**{**counts, field: bool(value)}))
+
+    def test_boolean_domain_counters_do_not_establish_a_measurement(self) -> None:
+        combined = {"surfaceCount": 1, "passCount": 1, "failCount": 0}
+        for prefix in ("availability", "responsive"):
+            counts = {
+                prefix + "PassCount": 1,
+                prefix + "FailCount": 0,
+                prefix + "NotMeasuredCount": 0,
+            }
+            for field, value in counts.items():
+                with self.subTest(field=field):
+                    report = self.build(self.source(**combined, **{**counts, field: bool(value)}))
+                    self.assertEqual(report["verdicts"][prefix]["status"], "NOT_MEASURED")
+
     def test_inconsistent_verdict_counts_are_refused(self) -> None:
         with self.assertRaises(ValueError):
             self.build(self.source(
