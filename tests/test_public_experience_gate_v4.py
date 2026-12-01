@@ -96,6 +96,43 @@ class AnnotatorTwoVerdictTests(unittest.TestCase):
         self.assertEqual(report["verdicts"]["availability"]["status"], "NOT_MEASURED")
         self.assertEqual(report["verdicts"]["responsive"]["status"], "NOT_MEASURED")
 
+    def test_responsive_failures_do_not_change_reachability(self) -> None:
+        report = self.build(self.source(
+            availabilityPassCount=3, availabilityFailCount=0, availabilityNotMeasuredCount=0,
+            responsivePassCount=2, responsiveFailCount=1, responsiveNotMeasuredCount=0,
+        ))
+        self.assertEqual(report["criteria"]["runtime_reachability"]["status"], "PASS")
+        self.assertEqual(report["criteria"]["responsive_viewports"]["status"], "FAIL")
+        self.assertEqual(report["measuredBrowserStatus"], "FAIL")
+
+    def test_unreachable_surface_does_not_change_responsive_verdict(self) -> None:
+        report = self.build(self.source(
+            availabilityPassCount=2, availabilityFailCount=1, availabilityNotMeasuredCount=0,
+            responsivePassCount=3, responsiveFailCount=0, responsiveNotMeasuredCount=0,
+        ))
+        self.assertEqual(report["criteria"]["runtime_reachability"]["status"], "FAIL")
+        self.assertEqual(report["criteria"]["responsive_viewports"]["status"], "PASS")
+        self.assertEqual(report["measuredBrowserStatus"], "FAIL")
+
+    def test_combined_only_failure_continues_to_block(self) -> None:
+        # The normalizer records page runtime errors in the combined outcome.
+        counts = dict(
+            availabilityPassCount=3, availabilityFailCount=0, availabilityNotMeasuredCount=0,
+            responsivePassCount=3, responsiveFailCount=0, responsiveNotMeasuredCount=0,
+        )
+        failed = self.build(self.source(**counts))
+        self.assertEqual(failed["measuredBrowserStatus"], "FAIL")
+        complete = self.build(self.source(passCount=3, failCount=0, **counts))
+        self.assertEqual(complete["measuredBrowserStatus"], "PASS")
+        self.assertEqual(complete["disposition"], "HOLD")
+        self.assertEqual(complete["criteria"]["investor_diligence_clarity"]["status"], "UNAVAILABLE")
+
+    def test_missing_domain_with_zero_combined_failures_stays_unmeasured(self) -> None:
+        report = self.build(self.source(passCount=3, failCount=0))
+        self.assertEqual(report["criteria"]["runtime_reachability"]["status"], "NOT_MEASURED")
+        self.assertEqual(report["criteria"]["responsive_viewports"]["status"], "NOT_MEASURED")
+        self.assertEqual(report["measuredBrowserStatus"], "NOT_MEASURED")
+
     def test_inconsistent_verdict_counts_are_refused(self) -> None:
         with self.assertRaises(ValueError):
             self.build(self.source(
