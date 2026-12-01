@@ -156,7 +156,7 @@ jobs:
             echo "::error::The v4 evidence report is missing."
             exit 1
           fi
-          measured_status=$(python -c 'import json, os; report=json.load(open(os.environ["V4_REPORT"])); keys=("responsive_viewports", "runtime_reachability"); print("PASS" if all(report.get("criteria", {}).get(key, {}).get("status") == "PASS" for key in keys) else "FAIL")')
+          measured_status=$(python -c 'import json, os; report=json.load(open(os.environ["V4_REPORT"])); print(report.get("measuredBrowserStatus", "NOT_MEASURED"))')
           if [ "$measured_status" != "PASS" ]; then
             echo "::error::Measured v4 browser criteria are not green: $measured_status"
             exit 1

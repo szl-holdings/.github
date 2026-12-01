@@ -26,18 +26,38 @@ function issue(code, detail = {}) {
   return { code, ...detail };
 }
 
+export function isNonHtmlDocument(measurement) {
+  // Dual evidence, both legs required: the probe's positive documentKind
+  // classification AND a JSON content type. A forged or partial row cannot
+  // claim the non-HTML scope; every other shape keeps the full fail-closed
+  // geometry contract.
+  return measurement?.documentKind === "non-html"
+    && String(measurement?.contentType ?? "").toLowerCase().includes("json");
+}
+
 export function classifyMeasurement(measurement) {
   const failures = [...(measurement.measurementErrors ?? [])];
   const warnings = [];
+  const nonHtml = isNonHtmlDocument(measurement);
 
   if (measurement.bodyRendered !== true) failures.push(issue("BODY_NOT_RENDERED"));
-  if (measurement.viewportMeta !== true) failures.push(issue("VIEWPORT_META_MISSING"));
+  // A non-HTML root (a JSON API, for example) is out of scope for the
+  // browser geometry contract: geometry measured on the browser's built-in
+  // document viewer would be fabricated evidence. Availability stays fully
+  // measured, and the row can still never pass: NON_HTML_DOCUMENT keeps the
+  // responsive verdict NOT_MEASURED, which never counts as PASS anywhere.
+  if (!nonHtml && measurement.viewportMeta !== true) failures.push(issue("VIEWPORT_META_MISSING"));
   if (!Number.isInteger(measurement.httpStatus) || measurement.httpStatus < 200 || measurement.httpStatus > 599) {
     failures.push(issue("HTTP_STATUS_UNAVAILABLE"));
   } else if (measurement.httpStatus >= 400) {
     failures.push(issue("HTTP_ERROR", { status: measurement.httpStatus }));
   }
-  if (!Number.isFinite(measurement.horizontalOverflow) || measurement.horizontalOverflow < 0) {
+  if (nonHtml) {
+    failures.push(issue("NON_HTML_DOCUMENT", {
+      documentKind: measurement.documentKind,
+      contentType: String(measurement.contentType ?? "unknown").toLowerCase(),
+    }));
+  } else if (!Number.isFinite(measurement.horizontalOverflow) || measurement.horizontalOverflow < 0) {
     failures.push(issue("HORIZONTAL_OVERFLOW_UNAVAILABLE"));
   } else if (measurement.horizontalOverflow > MAX_HORIZONTAL_OVERFLOW_PX) {
     failures.push(issue("DOCUMENT_HORIZONTAL_OVERFLOW", {
@@ -47,7 +67,7 @@ export function classifyMeasurement(measurement) {
   }
   if (measurement.error) failures.push(issue("BROWSER_PROBE_ERROR", { error: measurement.error }));
 
-  const observations = [
+  const observations = nonHtml ? [] : [
     ["undersizedPrimaryTargets", "PRIMARY_TARGET_UNDERSIZED", failures, "target"],
     ["undersizedLinkTargets", "LINK_TARGET_UNDERSIZED", failures, "target"],
     ["advisorySmallLinks", "LINK_BELOW_SZL_TOUCH_IDEAL", warnings, "target"],
@@ -123,7 +143,10 @@ export function surfaceDisposition(viewports, lifecycle = {}, expectedViewports 
 // Two-verdict reporting contract. Availability answers whether a user can
 // reach the surface at all; responsive answers whether the reached surface
 // meets the measured geometry contract. NOT_MEASURED is its own verdict and
-// never counts as PASS anywhere. Runtime errors stay blocking through the
+// never counts as PASS anywhere. A non-HTML document root (dual probe
+// evidence: JSON content type plus a JSON-parsable body) is responsive
+// NOT_MEASURED; its availability stays fully measured. Runtime errors stay
+// blocking through the
 // existing pass/failCount verdicts and the runtime_reachability criterion;
 // they do not flip these domain verdicts. Any failure code not explicitly
 // classified below is fail-closed: both verdicts read NOT_MEASURED.
@@ -146,6 +169,7 @@ export const RESPONSIVE_FAILURE_CODES = Object.freeze(new Set([
   "UNCLASSIFIED_FIXED_CONTENT_OVERSIZE",
 ]));
 export const RESPONSIVE_NOT_MEASURED_CODES = Object.freeze(new Set([
+  "NON_HTML_DOCUMENT",
   "HORIZONTAL_OVERFLOW_UNAVAILABLE",
   "MEASUREMENT_ARRAY_UNAVAILABLE",
   "RAW_MEASUREMENT_ARRAY_UNAVAILABLE",

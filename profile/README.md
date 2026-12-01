@@ -23,17 +23,17 @@ Receipt unsigned; no biological claim.
 
 ## What we build
 
-**A11oy** governs workflows; **[SZL Router](https://github.com/szl-holdings/szl-router)** routes models via [A11oy Code](https://a-11-oy.com/code) ([SZLHOLDINGS/llm-router-live](https://huggingface.co/spaces/SZLHOLDINGS/llm-router-live)). **Killinchu** remains **SIMULATED**; **Forge** supports research.
+[A11oy Code](https://a-11-oy.com/code) uses [SZL Router](https://github.com/szl-holdings/szl-router). [Router status](https://huggingface.co/spaces/SZLHOLDINGS/llm-router-live). **Killinchu** is **SIMULATED**. **Forge** supports research.
 
-
+Filter 200 published detections in [Seismic Review](https://szlholdings-szl-seismic-review.hf.space/). [Release checks](https://github.com/szl-holdings/szl-seismic-review/actions/runs/46532107441).
 
 ## The flagship estate
 
 - **a11oy** — governed runtime, x402 APIs
-- **Living Anatomy** — [Space](https://szlholdings-anatomy.hf.space)
-- **Second Brain** — [Space](https://huggingface.co/spaces/SZLHOLDINGS/szl-second-brain)
-- **hatun-mcp** — production MCP · [repo](https://github.com/szl-holdings/hatun-mcp)
-- **killinchu** — counter-UAS · [killinchu.a-11-oy.com](https://killinchu.a-11-oy.com)
+- [Living Anatomy](https://szlholdings-anatomy.hf.space)
+- [Second Brain](https://huggingface.co/spaces/SZLHOLDINGS/szl-second-brain) retrieves evidence handles. [Khipu availability](https://a-11-oy.com/api/a11oy/v1/ayllu/second-brain).
+- [hatun-mcp](https://github.com/szl-holdings/hatun-mcp): production MCP
+- [killinchu](https://killinchu.a-11-oy.com): counter-UAS
 
 ## Pushing the frontier
 
