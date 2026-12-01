@@ -11,10 +11,10 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 
 | Metric | Count |
 |---|---:|
-| Public repositories total | 175 |
-| Active public repositories | 146 |
-| Archived public repositories (tombstones) | 29 |
-| Tombstones with a resolved successor | 22 |
+| Public repositories total | 166 |
+| Active public repositories | 138 |
+| Archived public repositories (tombstones) | 28 |
+| Tombstones with a resolved successor | 21 |
 | Tombstones terminal by design | 6 |
 | Tombstones with UNKNOWN successor | 1 |
 | Structural defects | 0 |
@@ -24,7 +24,6 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 | Archived repo | Canonical successor | Language | Last push |
 |---|---|---|---|
 | `cosmos` | [`anatomy`](https://github.com/szl-holdings/anatomy) | JavaScript | 2026-11-05 |
-| `counsel` | [`ayllu`](https://github.com/szl-holdings/ayllu) | Python | 2026-08-29 |
 | `developers` | [`a11oy-net`](https://github.com/szl-holdings/a11oy-net) | HTML | 2026-07-29 |
 | `docs-site` | [`a11oy-net`](https://github.com/szl-holdings/a11oy-net) | JavaScript | 2026-10-28 |
 | `energy-attest-holo` | [`szl-energy-attest`](https://github.com/szl-holdings/szl-energy-attest) | Python | 2026-10-28 |
