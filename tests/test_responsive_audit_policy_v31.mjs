@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { classifyMeasurement, surfaceDisposition, VIEWPORTS, CORE_VIEWPORTS } from "../scripts/responsive_audit_policy_v31.mjs";
+import { classifyMeasurement, surfaceDisposition, rowVerdicts, aggregateVerdict, VIEWPORTS, CORE_VIEWPORTS } from "../scripts/responsive_audit_policy_v31.mjs";
 import { normalizeReport } from "../scripts/normalize_responsive_estate_v31.mjs";
 
 function baseline(overrides = {}) {
@@ -360,4 +360,84 @@ test("CLI exits nonzero for invalid evidence and preserves legitimate failures i
   } finally {
     fs.rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test("two-verdict reporting keeps availability and responsive separate", () => {
+  const httpFailure = classifyMeasurement(baseline({ httpStatus: 503 }));
+  assert.equal(rowVerdicts(httpFailure.failures).availability, "FAIL");
+  assert.equal(rowVerdicts(httpFailure.failures).responsive, "PASS");
+  const geometryFailure = classifyMeasurement(baseline({
+    actionableOffscreen: [element({ tag: "button" })],
+  }));
+  assert.equal(rowVerdicts(geometryFailure.failures).availability, "PASS");
+  assert.equal(rowVerdicts(geometryFailure.failures).responsive, "FAIL");
+  const clean = classifyMeasurement(baseline());
+  assert.equal(rowVerdicts(clean.failures).availability, "PASS");
+  assert.equal(rowVerdicts(clean.failures).responsive, "PASS");
+});
+
+test("unmeasured evidence is NOT_MEASURED and never PASS", () => {
+  const probeError = classifyMeasurement(baseline({ error: "navigation timed out" }));
+  assert.equal(rowVerdicts(probeError.failures).availability, "NOT_MEASURED");
+  assert.equal(rowVerdicts(probeError.failures).responsive, "NOT_MEASURED");
+  const noStatus = classifyMeasurement(baseline({ httpStatus: undefined }));
+  assert.equal(rowVerdicts(noStatus.failures).availability, "NOT_MEASURED");
+  const brokenGeometry = classifyMeasurement(baseline({ horizontalOverflow: NaN }));
+  assert.equal(rowVerdicts(brokenGeometry.failures).responsive, "NOT_MEASURED");
+  const future = rowVerdicts([{ code: "SOME_FUTURE_FAILURE_CODE" }]);
+  assert.equal(future.availability, "NOT_MEASURED");
+  assert.equal(future.responsive, "NOT_MEASURED");
+  assert.equal(aggregateVerdict([]), "NOT_MEASURED");
+  assert.equal(aggregateVerdict(["PASS", "NOT_MEASURED"]), "NOT_MEASURED");
+  assert.equal(aggregateVerdict(["PASS", "FAIL"]), "FAIL");
+  assert.equal(aggregateVerdict(["PASS", "PASS"]), "PASS");
+});
+
+test("normalized surfaces carry verdicts and report tallies, NOT_MEASURED never passing", () => {
+  const raw = rawReport();
+  raw.surfaces[0].viewports[0].httpStatus = 503;
+  raw.surfaces[0].viewports[0].pass = false;
+  const report = normalizeReport(raw);
+  const surface = report.surfaces[0];
+  assert.equal(surface.pass, false);
+  assert.equal(surface.availabilityVerdict, "FAIL");
+  assert.equal(surface.responsiveVerdict, "PASS");
+  assert.equal(report.availabilityPassCount, 0);
+  assert.equal(report.availabilityFailCount, 1);
+  assert.equal(report.availabilityNotMeasuredCount, 0);
+  assert.equal(report.responsivePassCount, 1);
+  assert.equal(report.responsiveFailCount, 0);
+  const unmeasured = rawReport();
+  unmeasured.surfaces[0].viewports = [];
+  const unmeasuredReport = normalizeReport(unmeasured);
+  assert.equal(unmeasuredReport.surfaces[0].availabilityVerdict, "NOT_MEASURED");
+  assert.equal(unmeasuredReport.surfaces[0].responsiveVerdict, "NOT_MEASURED");
+  assert.equal(unmeasuredReport.availabilityPassCount, 0);
+  assert.equal(unmeasuredReport.availabilityNotMeasuredCount, 1);
+});
+
+test("closed-drawer fixtures: a visible, non-inert fixed drawer stays blocking (LYTE NO WAIVER)", () => {
+  const row = normalizedElement(element({
+    tag: "aside", id: "primary-sidebar", ariaHidden: false,
+    hasInteractiveDescendant: true, text: "",
+  }), "fixedOversize");
+  assert.equal(row.pass, false);
+  assert.ok(codes(row.viewports[0]).includes("ACTIONABLE_FIXED_CONTENT_OVERSIZE"));
+});
+
+test("closed-drawer fixtures: inert plus aria-hidden alone is no blanket exemption", () => {
+  const row = normalizedElement(element({
+    tag: "aside", id: "primary-sidebar", className: null, ariaHidden: true, text: "",
+  }), "fixedOversize");
+  assert.equal(row.pass, false);
+  assert.ok(codes(row.viewports[0]).includes("UNCLASSIFIED_FIXED_CONTENT_OVERSIZE"));
+});
+
+test("CLI entry guard matches on every platform, so the CLI never silently no-ops", () => {
+  const script = fileURLToPath(new URL("../scripts/normalize_responsive_estate_v31.mjs", import.meta.url));
+  const source = fs.readFileSync(script, "utf8");
+  assert.match(source, /process\.argv\[1\] && import\.meta\.url === pathToFileURL\(process\.argv\[1\]\)\.href/);
+  const legacy = "import.meta.url === " + String.fromCharCode(96)
+    + "file://" + String.fromCharCode(36) + "{process.argv[1]}" + String.fromCharCode(96);
+  assert.equal(source.includes(legacy), false);
 });

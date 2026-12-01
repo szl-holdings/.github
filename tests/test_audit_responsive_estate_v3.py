@@ -26,6 +26,14 @@ class SpaceUrlSourceContract(unittest.TestCase):
     def setUp(self) -> None:
         self.source = SCRIPT.read_text(encoding="utf-8")
 
+    def test_two_verdict_source_contract(self) -> None:
+        self.assertIn("export function aggregateVerdict", self.source)
+        self.assertIn("availabilityVerdict", self.source)
+        self.assertIn("responsiveVerdict", self.source)
+        self.assertIn("NOT_MEASURED", self.source)
+        self.assertIn("availabilityNotMeasuredCount", self.source)
+        self.assertIn("responsiveNotMeasuredCount", self.source)
+
     def test_space_url_is_exported_and_sdk_aware(self) -> None:
         self.assertIn("export function spaceUrl", self.source)
         self.assertIn('=== "static"', self.source)
@@ -80,6 +88,40 @@ class SpaceUrlFunctionalContract(unittest.TestCase):
     def test_name_normalization_is_preserved(self) -> None:
         got = self.run_node('norm: spaceUrl("SZLHOLDINGS/some_name v2", null)')
         self.assertEqual(got["norm"], "https://szlholdings-some-name-v2.hf.space/")
+
+
+class AggregateVerdictFunctionalContract(unittest.TestCase):
+    """Functional contract for the exported two-verdict aggregation helper.
+
+    Runs only where Node is available; the source-contract class above still
+    proves the two-verdict tokens everywhere Python runs.
+    """
+
+    @unittest.skipUnless(shutil.which("node"), "node is required for functional verdict tests")
+    def test_aggregate_verdict_never_turns_not_measured_into_pass(self) -> None:
+        expression = (
+            "import { aggregateVerdict } from " + json.dumps(SCRIPT.as_uri()) + "; "
+            "console.log(JSON.stringify(["
+            "aggregateVerdict([]), "
+            "aggregateVerdict(['PASS', 'PASS']), "
+            "aggregateVerdict(['PASS', 'NOT_MEASURED']), "
+            "aggregateVerdict(['PASS', 'FAIL']), "
+            "aggregateVerdict(['NOT_MEASURED', 'NOT_MEASURED'])"
+            "]));"
+        )
+        completed = subprocess.run(
+            ["node", "--input-type=module", "-e", expression],
+            text=True, capture_output=True, check=True, cwd=str(ROOT),
+        )
+        self.assertEqual(json.loads(completed.stdout.strip()), [
+            "NOT_MEASURED", "PASS", "NOT_MEASURED", "FAIL", "NOT_MEASURED",
+        ])
+
+    @unittest.skipUnless(shutil.which("node"), "node is required for functional verdict tests")
+    def test_audit_script_reports_both_verdict_counts(self) -> None:
+        source = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("availabilityPassCount", source)
+        self.assertIn("responsiveNotMeasuredCount", source)
 
 
 if __name__ == "__main__":
