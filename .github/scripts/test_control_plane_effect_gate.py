@@ -331,6 +331,31 @@ class SinkRecognitionTests(unittest.TestCase):
         )
         self.assertEqual(observed["unknowns"], [])
 
+    def test_markdownlint_pin_keeps_narrow_local_lint_effect(self) -> None:
+        source = workflow(
+            extra_step=(
+                "      - uses: DavidAnson/markdownlint-cli2-action@"
+                + "3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7"
+                + "\n"
+                "        with:\n"
+                "          globs: '**/*.md'\n"
+            )
+        )
+        observed = gate.analyze_workflow_source(
+            source.decode("utf-8"), path=WORKFLOW_PATH
+        )
+        self.assertEqual(
+            [
+                (item.sink, item.resource, item.access)
+                for item in observed["effects"]
+                if item.sink == "runner.tool.lint"
+            ],
+            [("runner.tool.lint", "runner:tool:markdownlint", "local-write")],
+        )
+        self.assertNotIn(
+            "UNCLASSIFIED_EXTERNAL_ACTION",
+            {item.code for item in observed["unknowns"]},
+        )
     def test_unknown_and_local_actions_fail_closed(self) -> None:
         source = workflow(
             extra_step=(

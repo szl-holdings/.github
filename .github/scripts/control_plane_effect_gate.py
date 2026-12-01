@@ -168,6 +168,14 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "github:repository:szl-holdings/.github:code-scanning",
         "external-write",
     ),
+    # v25.1.0. Classified only as a local markdown lint over the checked-out
+    # work tree driven by a literal glob input; a token, annotation API or
+    # other inputs change the effect surface and stay unclassified.
+    "DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7": (
+        "runner.tool.lint",
+        "runner:tool:markdownlint",
+        "local-write",
+    ),
 }
 DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c"
 UPLOAD_SARIF_ACTION = "github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2"

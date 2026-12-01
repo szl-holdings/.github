@@ -769,6 +769,59 @@
       },
       "trusted_transitives": {}
     },
+    ".github/workflows/ci.yml": {
+      "intent_id": "repository-markdown-lint-credentialless-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:tool:markdownlint",
+          "access": "local-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.tool.lint",
+          "resource": "runner:tool:markdownlint",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 0,
+      "required_controls": {
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false,
+        "triggers": [
+          "pull_request",
+          "push"
+        ]
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/ci.yml": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci.yml:16"
+        ]
+      }
+    },
     ".github/workflows/clear-personal-notifications.yml": {
       "intent_id": "github-notification-unread-zero-clearance-v1",
       "valid_until": "2027-02-28",
@@ -995,8 +1048,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:e3862bfb056cd5262e64a01c012bd276802de2177cd315545280fdd37571946f",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:2cfd9872bc2324d46ad6e6df28b20b85930254866a544c1e48873c9cd123e37b"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4105,8 +4158,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:e3862bfb056cd5262e64a01c012bd276802de2177cd315545280fdd37571946f",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:2cfd9872bc2324d46ad6e6df28b20b85930254866a544c1e48873c9cd123e37b"
       },
       "reviewed_unknowns": {
         "files": {
