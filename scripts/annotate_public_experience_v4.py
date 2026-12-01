@@ -36,7 +36,7 @@ def verdict_status(source: dict[str, Any], prefix: str, surface_count: int) -> d
     fail_count = source.get(f"{prefix}FailCount")
     not_measured_count = source.get(f"{prefix}NotMeasuredCount")
     counts = (pass_count, fail_count, not_measured_count)
-    if not all(isinstance(value, int) and value >= 0 for value in counts):
+    if not all(type(value) is int and value >= 0 for value in counts):
         return {
             "status": "NOT_MEASURED",
             "evidence": f"{prefix} verdict counts are not present in the normalized report",
@@ -60,7 +60,7 @@ def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
     surface_count = source.get("surfaceCount")
     pass_count = source.get("passCount")
     fail_count = source.get("failCount")
-    if not all(isinstance(value, int) and value >= 0 for value in (surface_count, pass_count, fail_count)):
+    if not all(type(value) is int and value >= 0 for value in (surface_count, pass_count, fail_count)):
         raise ValueError("normalized report counts are invalid")
     if surface_count == 0 or pass_count + fail_count != surface_count:
         raise ValueError("normalized report counts are inconsistent")
