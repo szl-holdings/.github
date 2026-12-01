@@ -135,7 +135,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/release_admission_verifier.py": "sha256:1c97f477bf34707ff7e325a821bd80d73cb2560e74a188545c93bb2117d97165",
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/attest-and-approve.yml": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997"
         },
         "unknowns": [
@@ -3153,7 +3153,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/gates.yml": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7"
         },
         "unknowns": [
