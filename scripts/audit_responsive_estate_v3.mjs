@@ -114,11 +114,14 @@ export async function inspectPage(page) {
       const rect = element.getBoundingClientRect();
       return style.display !== "none" && style.visibility !== "hidden" && Number(style.opacity || 1) > 0 && rect.width > 0 && rect.height > 0;
     };
+    const linkIndices = new Map(Array.from(document.links, (link, index) => [link, index]));
     const rectData = (element) => {
       const rect = element.getBoundingClientRect();
       const style = getComputedStyle(element);
       return {
         tag: element.tagName.toLowerCase(),
+        ...(element instanceof HTMLAnchorElement && element.getAttribute("href")?.startsWith("#")
+          ? { linkIndex: linkIndices.get(element), fragment: element.getAttribute("href") } : {}),
         id: element.id || null,
         className: element.getAttribute("class")?.slice(0, 140) || null,
         text: (element.getAttribute("aria-label") || element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 100),
@@ -229,6 +232,61 @@ export async function inspectPage(page) {
   });
 }
 
+// Called only after the static observations and screenshots, on a disposable page.
+export async function measureKeyboardBypass(page, measurement) {
+  const candidates = measurement.offscreen.filter((item) => Number.isInteger(item.linkIndex)
+    && item.tag === "a" && item.tabIndex === 0 && item.fragment?.length > 1
+    && !item.ariaHidden && !item.primaryControl && !item.role);
+  if (!candidates.length) return;
+  const context = page.context();
+  if (context.serviceWorkers().length) return;
+  const originalUrl = page.url();
+  try {
+    if (!await page.evaluate(() => document.activeElement === document.body)) return;
+    await context.setOffline(true);
+    await context.route("**/*", (route) => route.abort());
+    await page.keyboard.press("Tab");
+    const observed = await page.evaluate(() => {
+      const link = document.activeElement;
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download")
+          || (link.target && link.target !== "_self") || link.closest("[inert],[aria-hidden=true]")
+          || !link.getAttribute("href")?.startsWith("#") || !link.textContent.trim()) return null;
+      const destination = new URL(link.href);
+      if (destination.origin !== location.origin || destination.pathname !== location.pathname
+          || destination.search !== location.search || !destination.hash) return null;
+      const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+      if (!target?.matches("main,[role=main]") || target.closest("[inert],[hidden],[aria-hidden=true]")) return null;
+      const bounds = link.getBoundingClientRect();
+      if (bounds.width <= 1 || bounds.height <= 1 || bounds.left < 0 || bounds.top < 0
+          || bounds.right > innerWidth || bounds.bottom > innerHeight
+          || !link.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return null;
+      const xs = [bounds.left + 1, (bounds.left + bounds.right) / 2, bounds.right - 1];
+      const ys = [bounds.top + 1, (bounds.top + bounds.bottom) / 2, bounds.bottom - 1];
+      // The center and four edge midpoints also exclude occluded or clipped links.
+      if (![[1, 1], [0, 1], [2, 1], [1, 0], [1, 2]].every(([x, y]) =>
+        link.contains(document.elementFromPoint(xs[x], ys[y])))) return null;
+      return { linkIndex: Array.from(document.links).indexOf(link), fragment: link.getAttribute("href"),
+        targetId: target.id, destination: destination.href, focusedBounds: bounds.toJSON() };
+    });
+    if (!observed || page.url() !== originalUrl) return;
+    const candidate = candidates.find((item) => item.linkIndex === observed.linkIndex && item.fragment === observed.fragment);
+    if (!candidate) return;
+    await page.keyboard.press("Enter");
+    const reached = await page.evaluate(({ targetId, destination }) => {
+      const target = document.getElementById(targetId);
+      const bounds = target?.getBoundingClientRect();
+      return location.href === destination && target?.matches("main,[role=main]")
+        && bounds.width > 0 && bounds.height > 0
+        && bounds.bottom > 0 && bounds.right > 0 && bounds.top < innerHeight && bounds.left < innerWidth
+        && document.activeElement === target && target.getClientRects().length > 0
+        && target.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+    }, observed);
+    if (reached) measurement.keyboardBypass = { ...observed, firstTabStop: true, reachedMain: true };
+  } catch {
+    // Missing evidence leaves the original offscreen finding in force.
+  }
+}
+
 async function auditSurface(browser, surface) {
   const rows = [];
   const errors = [];
@@ -244,9 +302,14 @@ async function auditSurface(browser, surface) {
       locale: "en-US",
     });
     const page = await context.newPage();
-    page.on("pageerror", (error) => pageErrors.push({ viewport: viewport.name, message: String(error.message || error).slice(0, 500) }));
+    let openedSocket = false;
+    page.on("websocket", () => { openedSocket = true; });
+    let collectingBaseline = true;
+    page.on("pageerror", (error) => {
+      if (collectingBaseline) pageErrors.push({ viewport: viewport.name, message: String(error.message || error).slice(0, 500) });
+    });
     page.on("console", (message) => {
-      if (message.type() === "error") consoleErrors.push({ viewport: viewport.name, message: message.text().slice(0, 500) });
+      if (collectingBaseline && message.type() === "error") consoleErrors.push({ viewport: viewport.name, message: message.text().slice(0, 500) });
     });
     let response = null;
     try {
@@ -306,6 +369,8 @@ async function auditSurface(browser, surface) {
         await fs.mkdir(path.dirname(target), { recursive: true });
         await page.screenshot({ path: target, fullPage: true });
       }
+      collectingBaseline = false;
+      if (!openedSocket) await measureKeyboardBypass(page, result);
     } catch (error) {
       errors.push({ viewport: viewport.name, message: String(error?.message || error).slice(0, 1000) });
       rows.push({ ...viewport, httpStatus: response?.status() ?? null, finalUrl: page.url(), pass: false, availabilityVerdict: "NOT_MEASURED", responsiveVerdict: "NOT_MEASURED", error: String(error?.message || error).slice(0, 1000) });

@@ -8822,8 +8822,8 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/responsive-estate-v3.yml": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
-          "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
+          "scripts/normalize_responsive_estate_v31.mjs": "sha256:217548a293e46024dc56f8bc11200c3f5aa4cd9d7436393427e0c9fd8fb290aa",
           "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
@@ -12452,9 +12452,9 @@
         "files": {
           ".github/workflows/public-experience-frontier-v4.yml": "sha256:7355b5d788f1ba7841de050724b57f48d13a9743ad1b64484c6a5dec0d58e24f",
           "scripts/annotate_public_experience_v4.py": "sha256:5abcc626f8aa9967ed77ae96f2d32cf7c7528b385792b8e265a1ae8870eff7b6",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
           "scripts/check_public_experience_v4.py": "sha256:7ac09e2be6bd71979a7f8556d3fdf7674e6020f99d7b4a8e0cef954d2e650f66",
-          "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
+          "scripts/normalize_responsive_estate_v31.mjs": "sha256:217548a293e46024dc56f8bc11200c3f5aa4cd9d7436393427e0c9fd8fb290aa",
           "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
