@@ -30,6 +30,32 @@ def criterion(status: str, evidence: str) -> dict[str, str]:
     return {"status": status, "evidence": evidence}
 
 
+def verdict_status(source: dict[str, Any], prefix: str, surface_count: int) -> dict[str, Any]:
+    """Project one two-verdict domain. NOT_MEASURED never becomes PASS."""
+    pass_count = source.get(f"{prefix}PassCount")
+    fail_count = source.get(f"{prefix}FailCount")
+    not_measured_count = source.get(f"{prefix}NotMeasuredCount")
+    counts = (pass_count, fail_count, not_measured_count)
+    if not all(isinstance(value, int) and value >= 0 for value in counts):
+        return {
+            "status": "NOT_MEASURED",
+            "evidence": f"{prefix} verdict counts are not present in the normalized report",
+        }
+    if sum(counts) != surface_count:
+        raise ValueError(f"{prefix} verdict counts are inconsistent")
+    detail = {
+        "passCount": pass_count,
+        "failCount": fail_count,
+        "notMeasuredCount": not_measured_count,
+        "evidence": "normalized v3.1 two-verdict measurement",
+    }
+    if pass_count == surface_count:
+        return {"status": "PASS", **detail}
+    if fail_count:
+        return {"status": "FAIL", **detail}
+    return {"status": "NOT_MEASURED", **detail}
+
+
 def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
     surface_count = source.get("surfaceCount")
     pass_count = source.get("passCount")
@@ -39,15 +65,26 @@ def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
     if surface_count == 0 or pass_count + fail_count != surface_count:
         raise ValueError("normalized report counts are inconsistent")
 
-    geometry_status = "PASS" if fail_count == 0 else "FAIL"
+    verdicts = {
+        "availability": verdict_status(source, "availability", surface_count),
+        "responsive": verdict_status(source, "responsive", surface_count),
+    }
     criteria = {
-        "responsive_viewports": criterion(geometry_status, "normalized v3.1 browser measurements"),
-        "runtime_reachability": criterion(geometry_status, "normalized v3.1 browser and page-error measurements"),
+        "responsive_viewports": criterion(verdicts["responsive"]["status"], "normalized responsive viewport verdicts"),
+        "runtime_reachability": criterion(verdicts["availability"]["status"], "normalized HTTP and rendered-body verdicts"),
         "accessibility_semantics": criterion("UNAVAILABLE", "no v4 semantic/accessibility probe is wired"),
         "first_time_user_clarity": criterion("UNAVAILABLE", "no v4 content probe is wired"),
         "developer_experience": criterion("UNAVAILABLE", "no v4 source/version-link probe is wired"),
         "investor_diligence_clarity": criterion("UNAVAILABLE", "no v4 claim-evidence probe is wired"),
     }
+    # The combined verdict additionally includes browser errors and incomplete observations.
+    domain_states = {verdict["status"] for verdict in verdicts.values()}
+    if fail_count or "FAIL" in domain_states:
+        measured_status = "FAIL"
+    elif domain_states == {"PASS"}:
+        measured_status = "PASS"
+    else:
+        measured_status = "NOT_MEASURED"
     return {
         "schema": V4_SCHEMA,
         "measurementBasis": "v3.1 browser geometry and runtime probe projected onto the v4 release checklist",
@@ -57,7 +94,9 @@ def build_report(source: dict[str, Any], source_sha256: str) -> dict[str, Any]:
         "passCount": pass_count,
         "failCount": fail_count,
         "criteria": criteria,
-        "status": "FAIL" if fail_count else "INCOMPLETE",
+        "verdicts": verdicts,
+        "measuredBrowserStatus": measured_status,
+        "status": "FAIL" if measured_status == "FAIL" else "INCOMPLETE",
         "disposition": "HOLD",
         "sourceReportSha256": source_sha256,
         "authority": {
