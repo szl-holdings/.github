@@ -995,7 +995,7 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:20e83bbf4f7ee260dedb2a2a495e98822e56a4f8ba2281e6e8eab1ec339cc3c6",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
       },
       "reviewed_unknowns": {
@@ -4105,7 +4105,7 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:20e83bbf4f7ee260dedb2a2a495e98822e56a4f8ba2281e6e8eab1ec339cc3c6",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
       },
       "reviewed_unknowns": {
@@ -12712,6 +12712,59 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:75",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:80",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
+        ]
+      }
+    },
+    ".github/workflows/ci.yml": {
+      "intent_id": "ci-markdown-lint-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:lint:markdownlint-cli2",
+          "access": "local-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.lint.markdown",
+          "resource": "runner:lint:markdownlint-cli2",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 0,
+      "required_controls": {
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/ci.yml": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci.yml:16"
         ]
       }
     }
