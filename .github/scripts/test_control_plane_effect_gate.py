@@ -1521,6 +1521,84 @@ class SarifUploadScopeTests(unittest.TestCase):
         self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", bound["reason_codes"])
 
 
+class ScorecardReusablePublishScopeTests(unittest.TestCase):
+    """id-token:write is admitted on reusable Scorecard analysis for publish_results OIDC."""
+
+    ID_TOKEN_LINE = (
+        "      id-token: write  # GitHub OIDC for publish_results; do not move to the SARIF job\n"
+    )
+
+    def live_source(self) -> str:
+        return Path(__file__).resolve().parents[1].joinpath(
+            "workflows", "reusable-scorecard.yml"
+        ).read_text(encoding="utf-8")
+
+    def test_live_workflow_admits_oidc_and_sarif_writes(self) -> None:
+        source = self.live_source()
+        document, _ = gate.parse_workflow_yaml(source)
+        self.assertTrue(gate.scorecard_reusable_publish_scope(document))
+        self.assertEqual(
+            sorted(gate.scoped_write_permissions(document, path=gate.SCORECARD_REUSABLE)),
+            ["id-token:write", "security-events:write"],
+        )
+        parsed = gate.analyze_workflow_source(source, path=gate.SCORECARD_REUSABLE)
+        self.assertEqual(
+            sorted(parsed["scoped_write_permissions"]),
+            ["id-token:write", "security-events:write"],
+        )
+        policy = gate.load_policy_bytes(
+            Path(__file__).resolve().parents[1].joinpath(
+                "data", "control_plane_effect_policy.json"
+            ).read_bytes(),
+            as_of=AS_OF,
+        )
+        declaration = policy["workflow_declarations"][gate.SCORECARD_REUSABLE]
+        bound = gate.bind_declaration(
+            gate.SCORECARD_REUSABLE, source.encode(), parsed, declaration, {}
+        )
+        self.assertEqual(bound["verdict"], "ALLOW", bound.get("reason_codes"))
+        self.assertEqual(
+            sorted(bound["scoped_write_permissions"]),
+            ["id-token:write", "security-events:write"],
+        )
+
+    def test_other_paths_do_not_inherit_the_exemption(self) -> None:
+        source = self.live_source()
+        document, _ = gate.parse_workflow_yaml(source)
+        self.assertEqual(gate.scoped_write_permissions(document, path="other.yml"), [])
+
+    def test_adversarial_variants_are_not_the_publish_scope(self) -> None:
+        source = self.live_source()
+        variants = {
+            "drop-id-token": source.replace(self.ID_TOKEN_LINE, ""),
+            "publish-hard-false": source.replace(
+                "publish_results: ${{ inputs.publish-results }}",
+                "publish_results: false",
+            ),
+            "id-token-on-uploader": source.replace(self.ID_TOKEN_LINE, "").replace(
+                "      security-events: write\n",
+                "      security-events: write\n      id-token: write\n",
+            ),
+            "foreign-token": source.replace(
+                "${{ secrets.repo-token || github.token }}",
+                "${{ secrets.OTHER_TOKEN }}",
+            ),
+        }
+        for name, variant in variants.items():
+            with self.subTest(name):
+                document, _ = gate.parse_workflow_yaml(variant)
+                self.assertFalse(gate.scorecard_reusable_publish_scope(document), name)
+                # Two-writer or misplaced id-token shapes must not fall through
+                # to a silent exemption except the historical single-writer
+                # SARIF uploader (drop-id-token), which remains the pre-fix shape.
+                scoped = gate.scoped_write_permissions(document, path=gate.SCORECARD_REUSABLE)
+                if name == "drop-id-token":
+                    self.assertEqual(scoped, ["security-events:write"], name)
+                else:
+                    self.assertEqual(scoped, [], name)
+
+
+
 class Forge9ControllerScopeTests(unittest.TestCase):
     """FORGE-9 authority is admitted only for the exact default-branch shapes."""
 
