@@ -1201,7 +1201,7 @@ def scoped_write_permissions(
     if len(writers) != 1:
         return []
     job = writers[0]
-    if job.get("permissions") != {"actions": "read", "contents": "read", "security-events": "write"}:
+    if job.get("permissions") != {"contents": "read", "security-events": "write"}:
         return []
     if set(job) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return []
@@ -3233,5 +3233,6 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
 
