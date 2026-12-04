@@ -1053,7 +1053,7 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
 
     Top-level permissions stay contents:read. Exactly two jobs may hold a
     write grant: analysis (contents+actions+id-token) and the existing SARIF
-    uploader (contents+security-events). Only analysis may hold id-token:write.
+    uploader (actions+contents+security-events). Only analysis may hold id-token:write.
     The analysis job may use the existing repo_token input; no other secret
     or token expressions are admitted on either job or the workflow env.
     """
@@ -1166,7 +1166,7 @@ def scoped_write_permissions(
 
     ``security-events: write`` is exempt from GITHUB_WRITE_PERMISSION_PRESENT
     only when it is the workflow's single write grant, held by one job whose
-    permissions are exactly ``contents: read`` plus ``security-events: write``,
+    permissions are exactly ``actions: read`` plus ``contents: read`` plus ``security-events: write``,
     whose steps are exactly the pinned same-run download-artifact read and then
     the pinned upload-sarif write with literal inputs, whose ``needs`` job
     uploads that artifact name, and where neither that job nor the workflow
@@ -1201,7 +1201,7 @@ def scoped_write_permissions(
     if len(writers) != 1:
         return []
     job = writers[0]
-    if job.get("permissions") != {"contents": "read", "security-events": "write"}:
+    if job.get("permissions") != {"actions": "read", "contents": "read", "security-events": "write"}:
         return []
     if set(job) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return []
@@ -3233,4 +3233,5 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
 
