@@ -42,6 +42,15 @@ Filter 200 published detections in [Seismic Review](https://szlholdings-szl-seis
 - **PyPI estate:** [szl-khipu 0.2.0](https://pypi.org/project/szl-khipu/0.2.0/) · [szl-receipt-dsse 0.3.4](https://pypi.org/project/szl-receipt-dsse/0.3.4/).
 - **Ouroboros:** [ring observations](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/mesh/ring/ouro) · SERVE/LEARN remain NOT_RUN where recorded.
 
+### Certified frontier components (2026-12)
+
+Two propose-only rungs in [szl-verified-frontier](https://github.com/szl-holdings/szl-verified-frontier). The owner merges; each PR body carries the receipts for what is actually established.
+
+- **LIP slot-write, ideal form** ([PR #55](https://github.com/szl-holdings/szl-verified-frontier/pull/55)): Lean 4 + Mathlib idealization of the AI-Mindmeld `interp_v1` write rule (axiom-clean: `propext, Classical.choice, Quot.sound`, no `sorryAx`), Rust reference/fused/f32 mirrors differentially tested 41/41 against the Python oracle, and an independent Salad container verification lane with published campaign receipts.
+- **Certified unique-solution puzzles** ([PR #56](https://github.com/szl-holdings/szl-verified-frontier/pull/56)): a fail-closed acceptance harness for certified unique-solution puzzle generation, absorbing the "Fair but hard" protocol into the governed estate.
+
+Honesty note: the f32 mirror deviates from the f64 oracle by a measured ≤ 1.7e-07 (disclosed, not hidden). Upstream claims that fail under scrutiny are recorded, not repeated.
+
 ### Measured live gateway
 
 **Observed 2026-11-17T19:29Z**:
