@@ -135,7 +135,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/release_admission_verifier.py": "sha256:1c97f477bf34707ff7e325a821bd80d73cb2560e74a188545c93bb2117d97165",
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/attest-and-approve.yml": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997"
         },
         "unknowns": [
@@ -995,8 +995,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:bbae7dd46b64c39fceb8ff65a9651512a5b5a14f54cbbb4b81ce6a92ecf5d8fc",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
       },
       "reviewed_unknowns": {
         "files": {
@@ -3153,7 +3153,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:addb107ed7073cb372d65b34530503f7c2ce62d1fdfcab3ab5e8e31058e56f7d",
+          ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
           ".github/workflows/gates.yml": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7"
         },
         "unknowns": [
@@ -4105,8 +4105,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fee1cdd112c454d3434eb4b4a3674e0ce8ce360295338eb5e49f78b8983540e5",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:52aaabc7832a2655e9f1134db9a9ab3c6d9a82a1a75ed17b41ae3fde8334883d"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:bbae7dd46b64c39fceb8ff65a9651512a5b5a14f54cbbb4b81ce6a92ecf5d8fc",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
       },
       "reviewed_unknowns": {
         "files": {
@@ -8822,8 +8822,8 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/responsive-estate-v3.yml": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
-          "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
+          "scripts/normalize_responsive_estate_v31.mjs": "sha256:217548a293e46024dc56f8bc11200c3f5aa4cd9d7436393427e0c9fd8fb290aa",
           "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
@@ -11409,7 +11409,7 @@
           ".github/scripts/test_hf_module_drift_check.py": "sha256:fdb716fcb6f8eb2b57ee61db7e05624cf1a057455ec78266a8acd152d52cb66f",
           ".github/scripts/test_license_consistency.py": "sha256:a32c4f929a9004a69454b5be1c84e26fd76552ffaa5aa3cc8ad229a911e6b767",
           ".github/scripts/test_required_check_drift.py": "sha256:dae9f0ffd01aa39e51eb4e2928f58478fb06204d8af9a3df03b851c34d80f7fb",
-          ".github/scripts/test_attestation_queue_precondition.py": "sha256:e51afd489b6230a2aeb6933e3067588936b51958adfefc38c68850c1f854ba49",
+          ".github/scripts/test_attestation_queue_precondition.py": "sha256:2297e04803bad3cb164fcda8376df3d91e822cf6e20f313c3a70936a8ad3d653",
           ".github/scripts/test_hf_candidate_plan.py": "sha256:ff41bc0a106ad8322fadf77250dd508a9367367194900fa26343e3e4de628a6c",
           ".github/scripts/test_hf_card_reconcile.py": "sha256:f3a33ff5f33a59ad6fb342a0ba891942502231cfd1a7e82ceffcefc48307b8c3",
           ".github/scripts/test_lockfile_registry_check.py": "sha256:856e95621872cd27f3237520c10276934e0dcbb46100fe34bd719b0447a5f1c4",
@@ -12452,9 +12452,9 @@
         "files": {
           ".github/workflows/public-experience-frontier-v4.yml": "sha256:7355b5d788f1ba7841de050724b57f48d13a9743ad1b64484c6a5dec0d58e24f",
           "scripts/annotate_public_experience_v4.py": "sha256:5abcc626f8aa9967ed77ae96f2d32cf7c7528b385792b8e265a1ae8870eff7b6",
-          "scripts/audit_responsive_estate_v3.mjs": "sha256:75b7d86f9f6ff03bdf6d38d5d64bcc522c1e214e7fd9dc7e50375fe6a3342df1",
+          "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
           "scripts/check_public_experience_v4.py": "sha256:7ac09e2be6bd71979a7f8556d3fdf7674e6020f99d7b4a8e0cef954d2e650f66",
-          "scripts/normalize_responsive_estate_v31.mjs": "sha256:113f9b0060556c9b516e01c988dd3b3b788e1e360efb700ac17ef5f56790ce8a",
+          "scripts/normalize_responsive_estate_v31.mjs": "sha256:217548a293e46024dc56f8bc11200c3f5aa4cd9d7436393427e0c9fd8fb290aa",
           "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
         },
         "unknowns": [
@@ -12595,7 +12595,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/v4-criteria-controller.yml": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
-          "scripts/v4_criteria_controller.py": "sha256:91edef1520646309fc36bed92816c3aa43dd12b57f0a8bde8dd41a6a00639eba"
+          "scripts/v4_criteria_controller.py": "sha256:b124f22a829d7c135f278049b0b769ef307f52d9c2f852694b599bd7d16edb2c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/v4-criteria-controller.yml:22",
@@ -12611,7 +12611,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:abc59bd7692c70bdde217bd6da84857c869d2d11b72feacec8d78923c137c78b",
+      "source_sha256": "sha256:f882422bab970c8f5000b59f4ba00c94a965a12114667d6b1b116946fc4891d3",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
@@ -12702,16 +12702,69 @@
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:abc59bd7692c70bdde217bd6da84857c869d2d11b72feacec8d78923c137c78b"
+          ".github/workflows/reusable-scorecard.yml": "sha256:f882422bab970c8f5000b59f4ba00c94a965a12114667d6b1b116946fc4891d3"
         },
         "unknowns": [
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:42",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:47",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:52",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:60",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:75",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:80",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:44",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:49",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:54",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:62",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:77",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:82",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
+        ]
+      }
+    },
+    ".github/workflows/ci.yml": {
+      "intent_id": "ci-markdown-lint-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:lint:markdownlint-cli2",
+          "access": "local-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.lint.markdown",
+          "resource": "runner:lint:markdownlint-cli2",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 0,
+      "required_controls": {
+        "triggers": [
+          "pull_request",
+          "push"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/ci.yml": "sha256:46bff19e48b4b7b927bdbd91283f8ccd7460f44d0a7c05fab3ef6c880afd5017"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci.yml:16"
         ]
       }
     }

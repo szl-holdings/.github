@@ -390,5 +390,18 @@ class AdmissionVerifierStepExecutionTests(unittest.TestCase):
                 self.assertNotIn("fingerprint=", output)
 
 
+class MetadataLineEndingTests(unittest.TestCase):
+    def test_metadata_with_crlf_preserves_the_ticket_boundary(self) -> None:
+        fields = ["Rollback: revert", "Labels: ci", "Risk: B - evidence"]
+        for token, accepted in (("C-1096", True), ("AT-3", True), ("C-1096x", False),
+                                ("C-", False), ("AT-__", False), ("C-9\rjunk", False)):
+            with self.subTest(token=token):
+                lines = [f"Satisfies: {token}", *fields]
+                lf_result = metadata.validate("\n".join(lines))
+                crlf_result = metadata.validate("\r\n".join(lines))
+                self.assertEqual(crlf_result, lf_result)
+                self.assertEqual(not crlf_result, accepted)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -37,21 +37,25 @@ Filter 200 published detections in [Seismic Review](https://szlholdings-szl-seis
 
 ## Pushing the frontier
 
-[Ring-0 receipts](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs) · [x402-metered inference](https://inference.a-11-oy.com) · [Estate math: lutar-lean, CI-ratcheted sorry count](https://github.com/szl-holdings/lutar-lean).
+[Ring-0 receipts](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs) · [x402-metered inference](https://inference.a-11-oy.com) · [lutar-lean math](https://github.com/szl-holdings/lutar-lean).
 - **khipu-x1:** [PyPI 0.1.2](https://pypi.org/project/khipu-x1/0.1.2/) · [Python source](https://github.com/szl-holdings/khipu-x1)
 - **PyPI estate:** [szl-khipu 0.2.0](https://pypi.org/project/szl-khipu/0.2.0/) · [szl-receipt-dsse 0.3.4](https://pypi.org/project/szl-receipt-dsse/0.3.4/).
 - **Ouroboros:** [ring observations](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/mesh/ring/ouro) · SERVE/LEARN remain NOT_RUN where recorded.
+
+### Certified frontier
+
+[Certified frontier showcase](certified-frontier-2026-12.md) (szl-verified-frontier #55, #56); f32 deviation disclosed.
 
 ### Measured live gateway
 
 **Observed 2026-11-17T19:29Z**:
 
 - [Health](https://inference.a-11-oy.com/health) → **HTTP 200**, status `ok`
-- [Model registry](https://inference.a-11-oy.com/v1/models) → **HTTP 200**, model `ternary-bonsai-2-27b-pq2_0`
+- [Model registry](https://inference.a-11-oy.com/v1/models) → **HTTP 200**
 - [Web UI](https://inference.a-11-oy.com/) → **HTTP 200**
 - Unpaid `POST /v1/chat/completions` → **HTTP 402**, x402 v2 challenge, Base/USDC $0.02
 
-Scope: reachability and gateway posture only; no quality, SLA, paid latency, or paid receipt claim.
+Scope: reachability and posture only; no quality, SLA, or paid claims.
 
 ## Measured: the confabulation floor
 
@@ -70,8 +74,8 @@ The source-bound public inventory records **33 public Spaces, 150 model reposito
 
 ## Live estate observability
 
-- **[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console)** - receipts-native console. Source: [frontier-console](https://github.com/szl-holdings/frontier-console).
-- **[khipu-scholar-v1](https://huggingface.co/SZLHOLDINGS/salad-khipu-scholar-v1)** released with a DSSE-signed completion receipt; [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom) live.
+- **[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console)** - receipts-native console.
+- **[khipu-scholar-v1](https://huggingface.co/SZLHOLDINGS/salad-khipu-scholar-v1)** with a DSSE-signed completion receipt; [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom) live.
 
 <!-- szl:estate-cards:v1 generated 2026-11-20T03:48:04Z -->
 
