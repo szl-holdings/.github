@@ -1166,7 +1166,7 @@ def scoped_write_permissions(
 
     ``security-events: write`` is exempt from GITHUB_WRITE_PERMISSION_PRESENT
     only when it is the workflow's single write grant, held by one job whose
-    permissions are exactly ``actions: read`` plus ``contents: read`` plus ``security-events: write``,
+    permissions are exactly ``contents: read`` plus ``security-events: write``,
     whose steps are exactly the pinned same-run download-artifact read and then
     the pinned upload-sarif write with literal inputs, whose ``needs`` job
     uploads that artifact name, and where neither that job nor the workflow
@@ -1201,7 +1201,20 @@ def scoped_write_permissions(
     if len(writers) != 1:
         return []
     job = writers[0]
-    if job.get("permissions") != {"contents": "read", "security-events": "write"}:
+    # The historical Scorecard SARIF-only shape had no OIDC grant on
+    # analysis but already carried actions:read for the uploader. Keep that
+    # exemption narrowly scoped to this reusable workflow.
+    legacy_scorecard_uploader = (
+        path == SCORECARD_REUSABLE
+        and isinstance(jobs.get("analysis"), dict)
+        and jobs["analysis"].get("permissions")
+        == {"contents": "read", "actions": "read"}
+    )
+    if job.get("permissions") != {"contents": "read", "security-events": "write"} and not (
+        legacy_scorecard_uploader
+        and job.get("permissions")
+        == {"actions": "read", "contents": "read", "security-events": "write"}
+    ):
         return []
     if set(job) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return []
@@ -3233,6 +3246,3 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
-
-
