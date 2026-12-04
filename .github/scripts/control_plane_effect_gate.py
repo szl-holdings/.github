@@ -1074,7 +1074,11 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         "id-token": "write",
     }:
         return False
-    if uploader.get("permissions") != {"contents": "read", "security-events": "write"}:
+    if uploader.get("permissions") != {
+        "actions": "read",
+        "contents": "read",
+        "security-events": "write",
+    }:
         return False
     if set(analysis) - {"name", "runs-on", "permissions", "timeout-minutes", "steps"}:
         return False
