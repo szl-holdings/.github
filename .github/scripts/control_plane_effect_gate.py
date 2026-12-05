@@ -1053,7 +1053,7 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
 
     Top-level permissions stay contents:read. Exactly two jobs may hold a
     write grant: analysis (contents+actions+id-token) and the existing SARIF
-    uploader (contents+security-events). Only analysis may hold id-token:write.
+    uploader (actions+contents+security-events). Only analysis may hold id-token:write.
     The analysis job may use the existing repo_token input; no other secret
     or token expressions are admitted on either job or the workflow env.
     """
@@ -1074,7 +1074,11 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         "id-token": "write",
     }:
         return False
-    if uploader.get("permissions") != {"contents": "read", "security-events": "write"}:
+    if uploader.get("permissions") != {
+        "actions": "read",
+        "contents": "read",
+        "security-events": "write",
+    }:
         return False
     if set(analysis) - {"name", "runs-on", "permissions", "timeout-minutes", "steps"}:
         return False
@@ -1197,7 +1201,20 @@ def scoped_write_permissions(
     if len(writers) != 1:
         return []
     job = writers[0]
-    if job.get("permissions") != {"contents": "read", "security-events": "write"}:
+    # The historical Scorecard SARIF-only shape had no OIDC grant on
+    # analysis but already carried actions:read for the uploader. Keep that
+    # exemption narrowly scoped to this reusable workflow.
+    legacy_scorecard_uploader = (
+        path == SCORECARD_REUSABLE
+        and isinstance(jobs.get("analysis"), dict)
+        and jobs["analysis"].get("permissions")
+        == {"contents": "read", "actions": "read"}
+    )
+    if job.get("permissions") != {"contents": "read", "security-events": "write"} and not (
+        legacy_scorecard_uploader
+        and job.get("permissions")
+        == {"actions": "read", "contents": "read", "security-events": "write"}
+    ):
         return []
     if set(job) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return []

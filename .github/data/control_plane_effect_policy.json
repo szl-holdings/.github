@@ -995,7 +995,7 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:bbae7dd46b64c39fceb8ff65a9651512a5b5a14f54cbbb4b81ce6a92ecf5d8fc",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:097edf88e619ea894f0a8bd8dc584d6be9db4c9ea1a82eb8b80b4203c11733ea",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
       },
       "reviewed_unknowns": {
@@ -4105,7 +4105,7 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:bbae7dd46b64c39fceb8ff65a9651512a5b5a14f54cbbb4b81ce6a92ecf5d8fc",
+        ".github/scripts/control_plane_effect_gate.py": "sha256:097edf88e619ea894f0a8bd8dc584d6be9db4c9ea1a82eb8b80b4203c11733ea",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
       },
       "reviewed_unknowns": {
@@ -12611,7 +12611,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:f882422bab970c8f5000b59f4ba00c94a965a12114667d6b1b116946fc4891d3",
+      "source_sha256": "sha256:598f9dd4fb659166ba41d4adc296f643f077dd94607175a4c3510721ff33f7c2",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
@@ -12702,15 +12702,15 @@
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:f882422bab970c8f5000b59f4ba00c94a965a12114667d6b1b116946fc4891d3"
+          ".github/workflows/reusable-scorecard.yml": "sha256:598f9dd4fb659166ba41d4adc296f643f077dd94607175a4c3510721ff33f7c2"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:44",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:49",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:54",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:62",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:77",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:82",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:78",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:83",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
         ]
       }
