@@ -67,6 +67,7 @@ jobs:
     name: Upload SARIF to code scanning
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: read
       security-events: write
     needs: analysis
