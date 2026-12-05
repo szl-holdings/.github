@@ -41,6 +41,7 @@ Filter 200 published detections in [Seismic Review](https://szlholdings-szl-seis
 - **khipu-x1:** [PyPI 0.1.2](https://pypi.org/project/khipu-x1/0.1.2/) · [Python source](https://github.com/szl-holdings/khipu-x1)
 - **PyPI estate:** [szl-khipu 0.2.0](https://pypi.org/project/szl-khipu/0.2.0/) · [szl-receipt-dsse 0.3.4](https://pypi.org/project/szl-receipt-dsse/0.3.4/).
 - **Ouroboros:** [ring observations](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/mesh/ring/ouro) · SERVE/LEARN remain NOT_RUN where recorded.
+- **2026-12-04 receipts:** [certified-puzzle eval harness](https://github.com/szl-holdings/szl-verified-frontier/pull/56) — strict + disclosed-tolerant scoring over the Behnamian certified unique-solution benchmark; 16/16 stdlib tests green before push; open, propose-only. [LIP write-rule absorb](https://github.com/szl-holdings/szl-verified-frontier/pull/55) — Lean `LipWrite` axiom-clean (no sorryAx), Rust differential 41/41, f32 gap measured 1.61e-07; open, propose-only. Two-channel evidence doctrine (discovery vs certificate channels) merged in [szl-verified-frontier#27](https://github.com/szl-holdings/szl-verified-frontier/pull/27).
 
 ### Certified frontier
 
