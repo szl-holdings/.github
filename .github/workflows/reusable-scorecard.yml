@@ -1,11 +1,10 @@
 name: Reusable — OSSF Scorecard
 
 # Runs the OpenSSF Scorecard against the caller repo and hands the SARIF to
-# the estate-canonical two-job code-scanning upload shape. The analysis job
-# holds id-token:write so publish_results can use GitHub OIDC (ossf/scorecard-action
-# v2); without it the action hangs on Sigstore device-code auth until timeout.
-# The writer job holds contents:read + security-events:write and only performs
-# the pinned download-artifact read and the pinned upload-sarif write.
+# the estate-canonical two-job code-scanning upload shape: the analysis job
+# is read-only and ends at a same-run artifact; a single scoped writer job
+# holds exactly contents:read + security-events:write and performs only the
+# pinned download-artifact read and the pinned upload-sarif write.
 #
 # NOTE: We deliberately do NOT include `branch_protection_rule` as a trigger
 # in caller workflows because that event runs without a checked-out commit
@@ -36,7 +35,6 @@ jobs:
     permissions:
       contents: read
       actions: read
-      id-token: write  # GitHub OIDC for publish_results; do not move to the SARIF job
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
@@ -63,48 +61,22 @@ jobs:
           path: results.sarif
           retention-days: 7
 
-  publish:
-    name: Publish signed Scorecard to OpenSSF
-    # The official action signs a fresh measurement of this commit. Keep its
-    # GitHub identity token out of artifact production and SARIF ingestion.
-    if: >-
-      inputs.publish-results &&
-      github.repository_owner == 'szl-holdings' &&
-      github.event.repository.visibility == 'public' &&
-      toJSON(github.event.repository.fork) == 'false' &&
-      github.ref_protected &&
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name)
+  public-results:
+    name: Public OpenSSF results
+    if: inputs.publish-results && github.event.repository.visibility == 'public'
     needs: analysis
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     permissions:
-      contents: read
       actions: read
+      contents: read
       id-token: write
-    steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
-        with:
-          egress-policy: audit
-
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Publish Scorecard
-        uses: ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc # v2.4.4
-        with:
-          results_file: results.sarif
-          results_format: sarif
-          publish_results: true
+    uses: ./.github/workflows/reusable-scorecard-publication.yml
+    with:
+      publish-results: ${{ inputs.publish-results }}
 
   code-scanning:
     name: Upload SARIF to code scanning
     runs-on: ubuntu-latest
     permissions:
-      actions: read
       contents: read
       security-events: write
     needs: analysis
@@ -117,5 +89,5 @@ jobs:
       - name: Upload to code-scanning
         uses: github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2 # v4.38.2
         with:
-          sarif_file: results.sarif
+          sarif_file: scorecard-results/results.sarif
           category: scorecard
