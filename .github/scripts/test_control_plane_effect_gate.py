@@ -1522,7 +1522,7 @@ class SarifUploadScopeTests(unittest.TestCase):
 
 
 class ScorecardReusablePublishScopeTests(unittest.TestCase):
-    """id-token:write is admitted on reusable Scorecard analysis for publish_results OIDC."""
+    """id-token:write is admitted on the reusable Scorecard analysis and publish jobs."""
 
     ID_TOKEN_LINE = (
         "      id-token: write  # GitHub OIDC for publish_results; do not move to the SARIF job\n"
@@ -1569,12 +1569,23 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
 
     def test_adversarial_variants_are_not_the_publish_scope(self) -> None:
         source = self.live_source()
+        lines = source.splitlines(keepends=True)
+        publish_start = next(
+            index for index, line in enumerate(lines) if line == "  publish:\n"
+        )
+        uploader_start = next(
+            index for index, line in enumerate(lines) if line == "  code-scanning:\n"
+        )
+        without_publish_job = "".join(
+            lines[:publish_start] + lines[uploader_start:]
+        )
         variants = {
             "drop-id-token": source.replace(self.ID_TOKEN_LINE, ""),
             "publish-hard-false": source.replace(
-                "publish_results: ${{ inputs.publish-results }}",
-                "publish_results: false",
+                "          publish_results: true\n",
+                "          publish_results: false\n",
             ),
+            "drop-publish-job": without_publish_job,
             "id-token-on-uploader": source.replace(self.ID_TOKEN_LINE, "").replace(
                 "      security-events: write\n",
                 "      security-events: write\n      id-token: write\n",
@@ -1584,19 +1595,40 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
                 "${{ secrets.OTHER_TOKEN }}",
             ),
         }
+        publish_if_start = next(
+            index for index in range(publish_start, uploader_start)
+            if lines[index] == "    if: >-\n"
+        )
+        guard_end = next(
+            index for index in range(publish_if_start, uploader_start)
+            if "github.event_name)" in lines[index]
+        ) + 1
+        guard_block = "".join(lines[publish_if_start:guard_end])
+        variants.update({
+            "publish-if-missing": source.replace(guard_block, ""),
+            "publish-if-true": source.replace(guard_block, "    if: true\n"),
+            "publish-if-unprotected-ref": source.replace(
+                "      github.ref_protected &&\n", "", 1
+            ),
+            "publish-if-foreign-owner": source.replace(
+                "github.repository_owner == 'szl-holdings'",
+                "github.repository_owner == 'not-szl'",
+                1,
+            ),
+            "uploader-if-added": source.replace(
+                "  code-scanning:\n", "  code-scanning:\n    if: true\n", 1
+            ),
+        })
         for name, variant in variants.items():
             with self.subTest(name):
                 document, _ = gate.parse_workflow_yaml(variant)
                 self.assertFalse(gate.scorecard_reusable_publish_scope(document), name)
-                # Two-writer or misplaced id-token shapes must not fall through
-                # to a silent exemption except the historical single-writer
-                # SARIF uploader (drop-id-token), which remains the pre-fix shape.
-                scoped = gate.scoped_write_permissions(document, path=gate.SCORECARD_REUSABLE)
-                if name == "drop-id-token":
-                    self.assertEqual(scoped, ["security-events:write"], name)
-                else:
-                    self.assertEqual(scoped, [], name)
-
+                # No exemption survives any adversarial mutation of the
+                # reviewed three-job shape; every variant fails closed.
+                scoped = gate.scoped_write_permissions(
+                    document, path=gate.SCORECARD_REUSABLE
+                )
+                self.assertEqual(scoped, [], name)
 
 
 class Forge9ControllerScopeTests(unittest.TestCase):
