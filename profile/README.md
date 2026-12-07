@@ -4,7 +4,7 @@
 
 Source-linked AI software, models, research.
 
-[**Explore A11oy →**](https://huggingface.co/spaces/SZLHOLDINGS/a11oy)
+[**Explore A11oy**](https://huggingface.co/spaces/SZLHOLDINGS/a11oy) · [**Source**](https://github.com/szl-holdings)
 
 ## Repeat a public calculation
 
@@ -40,12 +40,8 @@ Filter 200 published detections in [Seismic Review](https://szlholdings-szl-seis
 [Ring-0 receipts](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs) · [x402-metered inference](https://inference.a-11-oy.com) · [lutar-lean math](https://github.com/szl-holdings/lutar-lean).
 - **khipu-x1:** [PyPI 0.1.2](https://pypi.org/project/khipu-x1/0.1.2/) · [source](https://github.com/szl-holdings/khipu-x1)
 - **PyPI estate:** [szl-khipu 0.2.0](https://pypi.org/project/szl-khipu/0.2.0/) · [szl-receipt-dsse 0.3.4](https://pypi.org/project/szl-receipt-dsse/0.3.4/).
-- **Ouroboros:** [ring observations](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/mesh/ring/ouro) · SERVE/LEARN remain NOT_RUN where recorded.
+- **Ouroboros:** [ring observations](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs/tree/main/mesh/ring/ouro) · SERV/LEARN NOT_RUN where recorded.
 - **2026-12-04 receipts:** [certified-puzzle eval harness](https://github.com/szl-holdings/szl-verified-frontier/pull/56) — strict + disclosed-tolerant scoring, Behnamian unique-solution benchmark, 16/16 stdlib tests; propose-only. [LIP write-rule absorb](https://github.com/szl-holdings/szl-verified-frontier/pull/55) — Lean `LipWrite` axiom-clean, Rust differential 41/41, f32 gap 1.61e-07; propose-only. Two-channel evidence doctrine merged in [#27](https://github.com/szl-holdings/szl-verified-frontier/pull/27).
-
-### Certified frontier
-
-[Certified frontier showcase](certified-frontier-2026-12.md); f32 deviation disclosed.
 
 ### Measured live gateway
 
@@ -61,12 +57,12 @@ Receipts: [battery](https://huggingface.co/datasets/SZLHOLDINGS/model-eval-recei
 ## Current state
 
 <!-- szl:public-inventory:start -->
-Hub listing read from the Hugging Face API on **2026-12-03 (~8 PM ET)**: **90 model repositories, 75 Spaces, 168 datasets, 14 kernels, 21 collections** (14 of the model repositories are kernel/software mirrors). These are registry counts, not counts of trained models.
+Hub listing read from the Hugging Face API on **2026-12-03 (~8 PM ET)**: **90 model repositories, 75 Spaces, 168 datasets, 14 kernels, 21 collections**. Of the 90 model repositories, 14 are kernel/software mirrors that also appear in the kernels namespace. These are registry counts, not counts of trained models. The earlier line below is kept as a dated observation.
 
-Earlier: **33 public Spaces, 150 model repositories, 14 native kernels, 99 datasets** at **2026-11-18T05:28:05Z** under `hf-public-author-membership/v2`. [Inventory binding](https://github.com/szl-holdings/.github/blob/main/profile/public-inventory.json) · [Current Hub listing](https://huggingface.co/SZLHOLDINGS). Hub inventory is registry evidence, not availability, operational readiness, or publication policy. It does not establish model quality.
+Earlier observation: **33 public Spaces, 150 model repositories, 14 native kernels, 99 datasets** at **2026-11-18T05:28:05Z** under `hf-public-author-membership/v2`. [Inventory binding](https://github.com/szl-holdings/.github/blob/main/profile/public-inventory.json) · [Current Hub listing](https://huggingface.co/SZLHOLDINGS). Hub inventory is registry evidence, not availability, operational readiness, or publication policy. It does not establish model quality.
 <!-- szl:public-inventory:end -->
 
-**HISTORICAL:** Three commercial flagships; one inference flagship; Six internal engines; Five public domain bodies: Terra, PRISM Counsel, PURIQ Finance, LYTE. 16 portfolio Spaces, 1 inventory-only Space; 45 models, 34 datasets; historical, not readiness.
+**HISTORICAL:** Three commercial flagships; Six internal engines; Five public domain bodies: Terra, PRISM Counsel, PURIQ Finance, LYTE. 16 portfolio Spaces, 1 inventory-only Space; 45 models, 34 datasets.
 
 ## Talk with us
 
@@ -74,7 +70,7 @@ Earlier: **33 public Spaces, 150 model repositories, 14 native kernels, 99 datas
 
 ## Live estate observability
 
-[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console) · [khipu-scholar-v1](https://huggingface.co/SZLHOLDINGS/salad-khipu-scholar-v1) (DSSE-signed receipt) · [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom).
+[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console) · [khipu-scholar-v1](https://huggingface.co/SZLHOLDINGS/salad-khipu-scholar-v1) · [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom).
 
 <!-- szl:estate-cards:v1 generated 2026-11-20T03:48:04Z -->
 
@@ -83,3 +79,4 @@ Earlier: **33 public Spaces, 150 model repositories, 14 native kernels, 99 datas
 [Census and limitations](ESTATE_AT_A_GLANCE.md).
 
 <!-- /szl:estate-cards:v1 -->
+
