@@ -22,7 +22,7 @@ Source-linked AI software, models, research.
 
 ## What we build
 
-[A11oy Code](https://a-11-oy.com/code) uses [SZL Router](https://github.com/szl-holdings/szl-router). [Router status](https://huggingface.co/spaces/SZLHOLDINGS/llm-router-live). **Killinchu** is **SIMULATED**. [Seismic Review](https://szlholdings-szl-seismic-review.hf.space/) filters 200 published detections.
+[A11oy Code](https://a-11-oy.com/code) uses [SZL Router](https://github.com/szl-holdings/szl-router). [Router status](https://huggingface.co/spaces/SZLHOLDINGS/llm-router-live). **Killinchu** is **SIMULATED**. **Forge** supports research. [Seismic Review](https://szlholdings-szl-seismic-review.hf.space/) filters 200 published detections.
 
 ## The flagship estate
 
@@ -57,9 +57,7 @@ Receipts: [battery](https://huggingface.co/datasets/SZLHOLDINGS/model-eval-recei
 ## Current state
 
 <!-- szl:public-inventory:start -->
-Hub listing read from the Hugging Face API on **2026-12-03 (~8 PM ET)**: **90 model repositories, 75 Spaces, 168 datasets, 14 kernels, 21 collections**. Of the 90 model repositories, 14 are kernel/software mirrors that also appear in the kernels namespace. These are registry counts, not counts of trained models. The earlier line below is kept as a dated observation.
-
-Earlier observation: **33 public Spaces, 150 model repositories, 14 native kernels, 99 datasets** at **2026-11-18T05:28:05Z** under `hf-public-author-membership/v2`. [Inventory binding](https://github.com/szl-holdings/.github/blob/main/profile/public-inventory.json) · [Current Hub listing](https://huggingface.co/SZLHOLDINGS). Hub inventory is registry evidence, not availability, operational readiness, or publication policy. It does not establish model quality.
+The source-bound public inventory records **33 public Spaces, 150 model repositories, 14 native kernels, 99 datasets** at **2026-11-18T05:28:05Z** under `hf-public-author-membership/v2`. This is a dated observation, not a live count. Native kernel IDs may also appear in the model namespace; these figures do not count unique projects or trained language models. [Inventory binding](https://github.com/szl-holdings/.github/blob/main/profile/public-inventory.json) · [Exact source](https://github.com/szl-holdings/a11oy/blob/02fe78903c859aa7ef570b96bcb36724b5d59bb4/docs/huggingface-ecosystem-manifest.json) · [Current Hub listing](https://huggingface.co/SZLHOLDINGS). Hub inventory is registry evidence, not availability, operational readiness, or publication policy. It does not establish model quality.
 <!-- szl:public-inventory:end -->
 
 **HISTORICAL:** Three commercial flagships; one inference flagship; six internal engines; five public domain bodies: Terra, PRISM Counsel, PURIQ Finance, LYTE. 16 portfolio Spaces, 1 inventory-only Space; 45 models, 34 datasets; historical, not readiness.
