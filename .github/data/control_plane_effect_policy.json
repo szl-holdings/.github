@@ -12609,14 +12609,14 @@
       }
     },
     ".github/workflows/reusable-scorecard.yml": {
-      "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
+      "intent_id": "ossf-scorecard-reusable-sarif-publisher-v2",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:598f9dd4fb659166ba41d4adc296f643f077dd94607175a4c3510721ff33f7c2",
+      "source_sha256": "sha256:94216c942dcd2369d7b755557dbfd7a4b45a59fa74749fc988855edaca1fe5a9",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
       ],
-      "max_external_writes": 3,
+      "max_external_writes": 4,
       "required_controls": {
         "triggers": [
           "workflow_call"
@@ -12679,38 +12679,41 @@
           "sink": "github.contents.checkout",
           "resource": "github:repository:szl-holdings/.github:contents",
           "access": "read",
-          "max_calls": 1
+          "max_calls": 2
         },
         {
           "sink": "github.security.scorecard_scan",
           "resource": "github:repository:szl-holdings/.github:contents",
           "access": "read",
-          "max_calls": 1
+          "max_calls": 2
         },
         {
           "sink": "runner.guard.configure",
           "resource": "runner:guard:egress",
           "access": "local-write",
-          "max_calls": 1
+          "max_calls": 2
         },
         {
           "sink": "runner.guard.telemetry",
           "resource": "stepsecurity:monitor:szl-holdings/.github",
           "access": "external-write",
-          "max_calls": 1
+          "max_calls": 2
         }
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:598f9dd4fb659166ba41d4adc296f643f077dd94607175a4c3510721ff33f7c2"
+          ".github/workflows/reusable-scorecard.yml": "sha256:94216c942dcd2369d7b755557dbfd7a4b45a59fa74749fc988855edaca1fe5a9"
         },
         "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:115",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:121",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:44",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:49",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:54",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:62",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:78",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:83",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:89",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:94",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:99",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
         ]
       }

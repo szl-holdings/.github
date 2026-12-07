@@ -1393,6 +1393,28 @@ class SarifUploadScopeTests(unittest.TestCase):
         self.assertNotIn("scoped_write_permissions", bound)
         self.assertEqual(bound["verdict"], "ALLOW")
 
+    def test_literal_download_path_keeps_same_run_read_resource(self) -> None:
+        base = sarif_split_workflow()
+        old = "          name: scan-sarif\n      - name: Upload SARIF\n"
+        new = (
+            "          name: scan-sarif\n"
+            "          path: downloaded\n"
+            "      - name: Upload SARIF\n"
+        )
+        source = base.replace(old, new, 1).encode()
+        parsed, bound = bind_source(source, candidate=sarif_split_policy(source))
+        self.assertEqual(bound["verdict"], "ALLOW", bound["reason_codes"])
+        self.assertFalse(any(
+            item.code in gate.NON_REVIEWABLE_UNKNOWN_CODES for item in parsed["unknowns"]
+        ))
+        self.assertIn(
+            ("github.artifact.download", SARIF_ARTIFACT_READ_RESOURCE, "read"),
+            sorted(
+                (effect.sink, effect.resource, effect.access)
+                for effect in parsed["effects"]
+            ),
+        )
+
     def test_adversarial_variants_deny_the_write_grant(self) -> None:
         base = sarif_split_workflow()
         download = (
@@ -1469,8 +1491,8 @@ class SarifUploadScopeTests(unittest.TestCase):
             ("pattern download", "          name: scan-sarif\n      - name: Upload SARIF\n",
              "          pattern: '*'\n      - name: Upload SARIF\n",
              ("UNREVIEWABLE_EFFECT_BOUNDARY",)),
-            ("download path override", "          name: scan-sarif\n      - name: Upload SARIF\n",
-             "          name: scan-sarif\n          path: elsewhere\n      - name: Upload SARIF\n",
+            ("download dynamic path", "          name: scan-sarif\n      - name: Upload SARIF\n",
+             "          name: scan-sarif\n          path: ${{ runner.temp }}/elsewhere\n      - name: Upload SARIF\n",
              ("UNREVIEWABLE_EFFECT_BOUNDARY",)),
             ("dynamic artifact name", "          name: scan-sarif\n      - name: Upload SARIF\n",
              "          name: scan-sarif-${{ github.run_id }}\n      - name: Upload SARIF\n",
@@ -1569,11 +1591,25 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
 
     def test_adversarial_variants_are_not_the_publish_scope(self) -> None:
         source = self.live_source()
+        for span in (
+            self.ID_TOKEN_LINE,
+            "          publish_results: false\n",
+            "          publish_results: true\n",
+            "      security-events: write\n",
+            "${{ secrets.repo-token || github.token }}",
+        ):
+            self.assertIn(span, source)
         variants = {
             "drop-id-token": source.replace(self.ID_TOKEN_LINE, ""),
-            "publish-hard-false": source.replace(
-                "publish_results: ${{ inputs.publish-results }}",
-                "publish_results: false",
+            "publish-in-analysis": source.replace(
+                "          publish_results: false\n",
+                "          publish_results: true\n",
+                1,
+            ),
+            "no-external-publish": source.replace(
+                "          publish_results: true\n",
+                "          publish_results: false\n",
+                1,
             ),
             "id-token-on-uploader": source.replace(self.ID_TOKEN_LINE, "").replace(
                 "      security-events: write\n",
@@ -1583,19 +1619,23 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
                 "${{ secrets.repo-token || github.token }}",
                 "${{ secrets.OTHER_TOKEN }}",
             ),
+            "publish-token-grab": source.replace(
+                "          publish_results: true\n",
+                "          publish_results: true\n"
+                "          repo_token: ${{ secrets.repo-token || github.token }}\n",
+                1,
+            ),
         }
         for name, variant in variants.items():
             with self.subTest(name):
                 document, _ = gate.parse_workflow_yaml(variant)
                 self.assertFalse(gate.scorecard_reusable_publish_scope(document), name)
-                # Two-writer or misplaced id-token shapes must not fall through
-                # to a silent exemption except the historical single-writer
-                # SARIF uploader (drop-id-token), which remains the pre-fix shape.
+                # Tampered three-job shapes must not fall through to the
+                # publish-scope admission, and none of them can reach the
+                # historical single-writer SARIF uploader exemption either,
+                # because the publish job still holds id-token:write.
                 scoped = gate.scoped_write_permissions(document, path=gate.SCORECARD_REUSABLE)
-                if name == "drop-id-token":
-                    self.assertEqual(scoped, ["security-events:write"], name)
-                else:
-                    self.assertEqual(scoped, [], name)
+                self.assertEqual(scoped, [], name)
 
 
 

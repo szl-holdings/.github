@@ -830,10 +830,25 @@ def lowered_inputs(value: Any) -> dict[str, Any] | None:
 
 
 def download_artifact_resource(inputs: Mapping[str, Any]) -> str | None:
-    """The artifact read by the exact pin: same run, literal name, no selector."""
+    """The artifact read by the exact pin: same run, literal name, no selector.
+
+    An optional literal path (reviewed in #1100 for the reusable Scorecard
+    download) is the runner-local unpack directory for the same artifact; it
+    cannot select another artifact or repository resource. Dynamic paths and
+    any other selector stay unsupported.
+    """
     name = inputs.get("name")
-    if set(inputs) != {"name"} or not isinstance(name, str) or not LITERAL_ARTIFACT_NAME.fullmatch(name):
+    path = inputs.get("path")
+    allowed = {"name"} if path is None else {"name", "path"}
+    if set(inputs) != allowed or not isinstance(name, str) or not LITERAL_ARTIFACT_NAME.fullmatch(name):
         return None
+    if path is not None:
+        if not isinstance(path, str) or not path or "${{" in path:
+            return None
+        try:
+            safe_repo_path(path)
+        except GateError:
+            return None
     # A policy resource key carries one access mode, so the read of an artifact
     # this run uploaded is its own key; ':' cannot occur in a literal name.
     return f"github:actions:artifact:{name}:same-run-read"
@@ -1042,33 +1057,61 @@ def hf_card_reconcile_oidc_scope(document: Mapping[str, Any]) -> bool:
 
 
 
+def _lowered_step_inputs(steps: Any, expected_uses: tuple) -> list | None:
+    """Lowered with-inputs for an exact pinned step sequence, else None."""
+    if not isinstance(steps, list) or len(steps) != len(expected_uses):
+        return None
+    collected = []
+    for step, uses in zip(steps, expected_uses):
+        if (
+            not isinstance(step, dict)
+            or set(step) - {"name", "uses", "with", "if"}
+            or step.get("uses") != uses
+        ):
+            return None
+        inputs = lowered_inputs(step.get("with"))
+        if inputs is None:
+            return None
+        if references_credentials({k: v for k, v in step.items() if k != "with"}):
+            return None
+        collected.append(inputs)
+    return collected
+
+
 def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
-    """Admit id-token:write on the reusable Scorecard analysis job.
+    """Admit the reviewed three-job reusable Scorecard shape.
 
-    ossf/scorecard-action v2 requires id-token:write on the job that runs
-    the action with publish_results enabled, so GitHub OIDC can sign results
-    for api.scorecard.dev. Without it the action falls back to Sigstore
-    device-code auth and hangs until the job timeout (measured on callers
-    pinned to a9c3fac).
-
-    Top-level permissions stay contents:read. Exactly two jobs may hold a
-    write grant: analysis (contents+actions+id-token) and the existing SARIF
-    uploader (actions+contents+security-events). Only analysis may hold id-token:write.
-    The analysis job may use the existing repo_token input; no other secret
-    or token expressions are admitted on either job or the workflow env.
+    #1083 split signed public publication out of the analysis job: analysis
+    always measures with publish_results false and uploads the SARIF
+    artifact; a separate publish job re-runs the pinned upstream measurement
+    with publish_results true under GitHub OIDC, gated to SZL public non-fork
+    repositories on a protected default branch for push, schedule and
+    workflow_dispatch events; the code-scanning job performs the pinned
+    download-artifact read and the pinned upload-sarif write. Exactly three
+    jobs. Analysis and publish may hold id-token:write; only the code-scanning
+    job holds security-events:write. Analysis may use the existing repo_token
+    input; the publish job holds no token or secret expression at all.
+    Anything else returns no admission.
     """
     if document.get("permissions") != {"contents": "read"}:
         return False
     if references_credentials(document.get("env", {})):
         return False
     jobs = document.get("jobs")
-    if not isinstance(jobs, dict) or set(jobs) != {"analysis", "code-scanning"}:
+    if not isinstance(jobs, dict) or set(jobs) != {"analysis", "publish", "code-scanning"}:
         return False
     analysis = jobs["analysis"]
+    publish = jobs["publish"]
     uploader = jobs["code-scanning"]
-    if not isinstance(analysis, dict) or not isinstance(uploader, dict):
+    if not isinstance(analysis, dict) or not isinstance(publish, dict) or not isinstance(uploader, dict):
         return False
     if analysis.get("permissions") != {
+        "contents": "read",
+        "actions": "read",
+        "id-token": "write",
+    }:
+        return False
+    if publish.get("permissions") != {
         "contents": "read",
         "actions": "read",
         "id-token": "write",
@@ -1082,81 +1125,99 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         return False
     if set(analysis) - {"name", "runs-on", "permissions", "timeout-minutes", "steps"}:
         return False
+    if set(publish) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
+        return False
     if set(uploader) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return False
-    if analysis.get("runs-on") != "ubuntu-latest" or uploader.get("runs-on") != "ubuntu-latest":
+    if analysis.get("runs-on") != "ubuntu-latest" or publish.get("runs-on") != "ubuntu-latest" or uploader.get("runs-on") != "ubuntu-latest":
         return False
-    # The only permitted credential expression is the existing repo_token input.
+    publish_needs = publish.get("needs")
+    publish_needs = [publish_needs] if isinstance(publish_needs, str) else publish_needs
+    if publish_needs != ["analysis"]:
+        return False
+    condition = publish.get("if")
+    if not isinstance(condition, str) or not all(
+        token in condition
+        for token in (
+            "inputs.publish-results",
+            "github.repository_owner == 'szl-holdings'",
+            "github.event.repository.visibility == 'public'",
+            "toJSON(github.event.repository.fork) == 'false'",
+            "github.ref_protected",
+            "github.event.repository.default_branch",
+            chr(34) + "push" + chr(34),
+            chr(34) + "schedule" + chr(34),
+            chr(34) + "workflow_dispatch" + chr(34),
+        )
+    ):
+        return False
+    # The only permitted credential expression is the analysis repo_token
+    # input; the publish and code-scanning jobs hold none at all.
     if references_credentials({k: v for k, v in analysis.items() if k != "steps"}):
+        return False
+    if references_credentials(publish):
         return False
     if references_credentials(uploader):
         return False
-    steps = analysis.get("steps")
-    expected_uses = (
-        "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
-        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
-        "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+    analysis_inputs = _lowered_step_inputs(
+        analysis.get("steps"),
+        (
+            "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+            "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+            "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+        ),
     )
-    if not isinstance(steps, list) or len(steps) != 4:
+    publish_inputs = _lowered_step_inputs(
+        publish.get("steps"),
+        (
+            "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+            "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+        ),
+    )
+    uploader_inputs = _lowered_step_inputs(
+        uploader.get("steps"),
+        (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTION),
+    )
+    if analysis_inputs is None or publish_inputs is None or uploader_inputs is None:
         return False
-    scorecard_inputs = None
-    artifact_inputs = None
-    for step, uses in zip(steps, expected_uses):
-        if (
-            not isinstance(step, dict)
-            or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != uses
-        ):
+    harden_a, checkout_a, scorecard_a, artifact_a = analysis_inputs
+    _harden_p, _checkout_p, scorecard_p = publish_inputs
+    download_u, upload_u = uploader_inputs
+    if scorecard_a.get("publish_results") != "false":
+        return False
+    if scorecard_a.get("results_format") != "sarif" or scorecard_a.get("results_file") != "results.sarif":
+        return False
+    if scorecard_a.get("repo_token") not in (None, "${{ secrets.repo-token || github.token }}"):
+        return False
+    if set(scorecard_a) - {"results_file", "results_format", "publish_results", "repo_token", "file_mode"}:
+        return False
+    screened = dict(scorecard_a)
+    screened.pop("repo_token", None)
+    if references_credentials(screened):
+        return False
+    for inputs in (harden_a, checkout_a, artifact_a, scorecard_p, download_u, upload_u):
+        if references_credentials(inputs):
             return False
-        inputs = lowered_inputs(step.get("with"))
-        if inputs is None:
-            return False
-        # Reject secret/token expressions on every analysis input except repo_token.
-        screened = dict(inputs)
-        if uses.startswith("ossf/scorecard-action@"):
-            scorecard_inputs = inputs
-            screened.pop("repo_token", None)
-        if uses in UPLOAD_ARTIFACT_ACTIONS:
-            artifact_inputs = inputs
-        if references_credentials(screened) or references_credentials(
-            {k: v for k, v in step.items() if k != "with"}
-        ):
-            return False
-    if not scorecard_inputs or scorecard_inputs.get("publish_results") != "${{ inputs.publish-results }}":
+    if artifact_a.get("name") != "scorecard-results":
         return False
-    if scorecard_inputs.get("results_format") != "sarif" or scorecard_inputs.get("results_file") != "results.sarif":
+    if set(artifact_a) - {"name", "path", "retention-days"}:
         return False
-    if scorecard_inputs.get("repo_token") not in (None, "${{ secrets.repo-token || github.token }}"):
+    # The publish job re-runs the pinned measurement; no token input is admitted.
+    if scorecard_p.get("publish_results") != "true":
         return False
-    if set(scorecard_inputs) - {"results_file", "results_format", "publish_results", "repo_token", "file_mode"}:
+    if scorecard_p.get("results_format") != "sarif" or scorecard_p.get("results_file") != "results.sarif":
         return False
-    if artifact_inputs is None or artifact_inputs.get("name") != "scorecard-results":
+    if set(scorecard_p) - {"results_file", "results_format", "publish_results"}:
         return False
-    # Reuse the exact SARIF-uploader exemption shape.
-    upload_steps = uploader.get("steps")
-    if not isinstance(upload_steps, list) or len(upload_steps) != 2:
+    if download_artifact_resource(download_u) is None or sarif_upload_resource(upload_u) is None:
         return False
-    step_inputs = []
-    for step, action in zip(upload_steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTION)):
-        if (
-            not isinstance(step, dict)
-            or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != action
-        ):
-            return False
-        inputs = lowered_inputs(step.get("with"))
-        if inputs is None:
-            return False
-        step_inputs.append(inputs)
-    download_inputs, upload_inputs = step_inputs
-    if download_artifact_resource(download_inputs) is None or sarif_upload_resource(upload_inputs) is None:
+    if download_u.get("name") != "scorecard-results":
         return False
-    if download_inputs.get("name") != "scorecard-results":
-        return False
-    needs = uploader.get("needs")
-    needs = [needs] if isinstance(needs, str) else needs
-    return needs == ["analysis"]
+    uploader_needs = uploader.get("needs")
+    uploader_needs = [uploader_needs] if isinstance(uploader_needs, str) else uploader_needs
+    return uploader_needs == ["analysis"]
 
 
 def scoped_write_permissions(
