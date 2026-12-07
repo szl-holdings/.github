@@ -1595,6 +1595,30 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
                 "${{ secrets.OTHER_TOKEN }}",
             ),
         }
+        publish_if_start = next(
+            index for index in range(publish_start, uploader_start)
+            if lines[index] == "    if: >-\n"
+        )
+        guard_end = next(
+            index for index in range(publish_if_start, uploader_start)
+            if "github.event_name)" in lines[index]
+        ) + 1
+        guard_block = "".join(lines[publish_if_start:guard_end])
+        variants.update({
+            "publish-if-missing": source.replace(guard_block, ""),
+            "publish-if-true": source.replace(guard_block, "    if: true\n"),
+            "publish-if-unprotected-ref": source.replace(
+                "      github.ref_protected &&\n", "", 1
+            ),
+            "publish-if-foreign-owner": source.replace(
+                "github.repository_owner == 'szl-holdings'",
+                "github.repository_owner == 'not-szl'",
+                1,
+            ),
+            "uploader-if-added": source.replace(
+                "  code-scanning:\n", "  code-scanning:\n    if: true\n", 1
+            ),
+        })
         for name, variant in variants.items():
             with self.subTest(name):
                 document, _ = gate.parse_workflow_yaml(variant)

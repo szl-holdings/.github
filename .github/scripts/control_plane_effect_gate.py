@@ -1042,6 +1042,17 @@ def hf_card_reconcile_oidc_scope(document: Mapping[str, Any]) -> bool:
 
 
 
+SCORECARD_PUBLISH_GUARD = (
+    "inputs.publish-results && "
+    "github.repository_owner == 'szl-holdings' && "
+    "github.event.repository.visibility == 'public' && "
+    "toJSON(github.event.repository.fork) == 'false' && "
+    "github.ref_protected && "
+    "github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && "
+    "contains(fromJSON('[\"push\", \"schedule\", \"workflow_dispatch\"]'), github.event_name)"
+)
+
+
 def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     """Admit id-token:write on the reusable Scorecard analysis and publish jobs.
 
@@ -1061,6 +1072,9 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     (actions+contents+security-events). Only analysis and publish may hold
     id-token:write. The analysis job may use the existing repo_token input;
     the publish job admits no secret or token expression at all.
+    The publish job must also run behind the exact reviewed
+    default-branch public-repository guard (``SCORECARD_PUBLISH_GUARD``); a
+    missing or mutated condition fails closed.
     """
     if document.get("permissions") != {"contents": "read"}:
         return False
@@ -1083,6 +1097,12 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         return False
     if publish.get("permissions") != id_token_grant:
         return False
+    # The publish job runs only behind the reviewed default-branch public-
+    # repository guard. A missing or mutated condition would hand the scoped
+    # OIDC exemption to untrusted contexts, so the guard is pinned exactly
+    # as parsed (YAML-folded to one line).
+    if publish.get("if") != SCORECARD_PUBLISH_GUARD:
+        return False
     if uploader.get("permissions") != {
         "actions": "read",
         "contents": "read",
@@ -1101,7 +1121,8 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         "steps",
     }:
         return False
-    if set(uploader) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
+    # The reviewed uploader shape has no job-level condition.
+    if set(uploader) - {"name", "runs-on", "permissions", "needs", "timeout-minutes", "steps"}:
         return False
     for job in (analysis, publish, uploader):
         if job.get("runs-on") != "ubuntu-latest":
