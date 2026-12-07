@@ -109,6 +109,14 @@
             "items": {
               "type": "string"
             }
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "runtime_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
           }
         }
       }

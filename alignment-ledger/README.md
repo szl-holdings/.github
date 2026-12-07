@@ -32,18 +32,34 @@ examples can be loaded by YAML tooling without a second serialization format.
 A green CI check is evidence about that checkout only. It cannot upgrade an
 external asset from `DECLARED`, `UNKNOWN`, or `BLOCKED` to `OBSERVED`.
 
-## Review and promotion
+## Offline validation
 
-A future validator should:
+Run in an isolated Python environment with the repository-approved
+`jsonschema` 4.x dependency:
 
-- reject missing `unknowns` and missing evidence;
-- reject a `PROMOTED` or `OWNER_APPROVED` state when any provider remains
-  `UNKNOWN`, `DECLARED`, or `BLOCKED`;
-- require exact source revisions, immutable Hub revisions, PyPI file hashes,
-  and Cloudflare deployment/version identifiers for any production claim;
-- emit a receipt containing the validator version and ledger-entry digest;
-- never mutate GitHub, Hugging Face, PyPI, Cloudflare, payment, or model state.
+```sh
+python -B validate_ledger.py examples/szl-router.json
+python -B -m unittest -v test_validate_ledger
+```
 
-This proposal adds only schema and an illustrative entry. It does not create a
-repository, publish packages, deploy a Space or Worker, change DNS, or alter
-branch protection.
+The validator checks JSON Schema, duplicate JSON fields, exact source identity,
+timestamped provider observations, immutable identifiers and explicit unresolved
+reasons. A Space may record its Hub revision, runtime revision and reported
+source revision separately. A runtime self-report is not an independent byte
+witness. The validator emits hashes of the input, schema and validator.
+It performs no provider reads, no writes, and no authentication of evidence
+links. A VALID_READ_ONLY receipt means the data shape is valid, not that its
+claims are true or that deployment is approved.
+
+This draft deliberately refuses OWNER_APPROVED and aggregate OBSERVED when
+provider/source bindings cannot be established. PyPI registry metadata and
+Cloudflare deployment IDs alone do not establish source parity. A separate
+admission protocol with authenticated evidence and explicit authority is
+required before production promotion.
+
+The refreshed router example records publicly observed HF and PyPI revisions,
+an independently successful edge probe, and the remaining source/runtime
+mismatches. It excludes authenticated-only Cloudflare configuration details.
+
+This proposal changes no workflow, DNS, package, billing, access policy or
+deployment. It remains a draft for review.
