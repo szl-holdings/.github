@@ -1,0 +1,64 @@
+{
+  "schema_version": "szl.alignment-ledger/v1",
+  "artifact_id": "szl-holdings/szl-router",
+  "authority": "PROPOSE_ONLY",
+  "status": "BLOCKED",
+  "github": {
+    "repository": "szl-holdings/szl-router",
+    "commit_sha": "d3e4adb21b797c6fe2d7cbe75b6c3989b953a817",
+    "ref": "main"
+  },
+  "huggingface": [
+    {
+      "id": "SZLHOLDINGS/llm-router-live",
+      "kind": "space",
+      "status": "DECLARED",
+      "relation": "DECLARED_BY_WORKFLOW",
+      "evidence": [
+        "https://github.com/szl-holdings/szl-router/blob/d3e4adb21b797c6fe2d7cbe75b6c3989b953a817/.github/workflows/hf-space-deploy.yml"
+      ]
+    }
+  ],
+  "pypi": [
+    {
+      "package": "szl-router",
+      "status": "UNKNOWN",
+      "evidence": [
+        "https://pypi.org/project/szl-router/"
+      ]
+    }
+  ],
+  "cloudflare": [
+    {
+      "surface": "inference edge",
+      "zone": "a-11-oy.com",
+      "hostname": "inference.a-11-oy.com",
+      "worker": "szl-inference-guard",
+      "status": "UNKNOWN",
+      "evidence": [
+        "https://inference.a-11-oy.com/v1/models",
+        "https://inference.a-11-oy.com/health"
+      ]
+    }
+  ],
+  "unknowns": [
+    "HF Space runtime and revision were not independently read back in this entry.",
+    "PyPI package version and immutable file digests require a fresh JSON API read.",
+    "Cloudflare Worker deployment/source binding and the origin /health parity are unqualified.",
+    "External provider state must not be inferred from source CI."
+  ],
+  "evidence": [
+    {
+      "kind": "github",
+      "url": "https://github.com/szl-holdings/szl-router/commit/d3e4adb21b797c6fe2d7cbe75b6c3989b953a817",
+      "observed_at": "2026-12-07T04:11:15Z",
+      "notes": "Protected-main source after the public /health compatibility merge."
+    },
+    {
+      "kind": "issue",
+      "url": "https://github.com/szl-holdings/.github/issues/1119",
+      "observed_at": "2026-12-07T03:42:55Z",
+      "notes": "Alignment-ledger proposal; this example remains propose-only."
+    }
+  ]
+}
