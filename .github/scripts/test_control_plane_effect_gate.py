@@ -1470,7 +1470,7 @@ class SarifUploadScopeTests(unittest.TestCase):
              "          pattern: '*'\n      - name: Upload SARIF\n",
              ("UNREVIEWABLE_EFFECT_BOUNDARY",)),
             ("download path override", "          name: scan-sarif\n      - name: Upload SARIF\n",
-             "          name: scan-sarif\n          path: elsewhere\n      - name: Upload SARIF\n",
+             "          name: scan-sarif\n          path: ../elsewhere\n      - name: Upload SARIF\n",
              ("UNREVIEWABLE_EFFECT_BOUNDARY",)),
             ("dynamic artifact name", "          name: scan-sarif\n      - name: Upload SARIF\n",
              "          name: scan-sarif-${{ github.run_id }}\n      - name: Upload SARIF\n",
@@ -1571,9 +1571,9 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
         source = self.live_source()
         variants = {
             "drop-id-token": source.replace(self.ID_TOKEN_LINE, ""),
-            "publish-hard-false": source.replace(
-                "publish_results: ${{ inputs.publish-results }}",
+            "analysis-publishes": source.replace(
                 "publish_results: false",
+                "publish_results: ${{ inputs.publish-results }}",
             ),
             "id-token-on-uploader": source.replace(self.ID_TOKEN_LINE, "").replace(
                 "      security-events: write\n",
@@ -1583,19 +1583,21 @@ class ScorecardReusablePublishScopeTests(unittest.TestCase):
                 "${{ secrets.repo-token || github.token }}",
                 "${{ secrets.OTHER_TOKEN }}",
             ),
+            "publish-token-creep": source.replace(
+                "          publish_results: true\n",
+                "          publish_results: true\n          repo_token: ${{ secrets.OTHER_TOKEN }}\n",
+            ),
         }
         for name, variant in variants.items():
             with self.subTest(name):
                 document, _ = gate.parse_workflow_yaml(variant)
                 self.assertFalse(gate.scorecard_reusable_publish_scope(document), name)
-                # Two-writer or misplaced id-token shapes must not fall through
-                # to a silent exemption except the historical single-writer
-                # SARIF uploader (drop-id-token), which remains the pre-fix shape.
+                # No mutated shape may fall through to a silent exemption: with
+                # the signed publish job present, a dropped analysis id-token
+                # still leaves a second writer, so every variant must yield
+                # no scoped writes at all.
                 scoped = gate.scoped_write_permissions(document, path=gate.SCORECARD_REUSABLE)
-                if name == "drop-id-token":
-                    self.assertEqual(scoped, ["security-events:write"], name)
-                else:
-                    self.assertEqual(scoped, [], name)
+                self.assertEqual(scoped, [], name)
 
 
 

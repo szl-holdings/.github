@@ -830,10 +830,27 @@ def lowered_inputs(value: Any) -> dict[str, Any] | None:
 
 
 def download_artifact_resource(inputs: Mapping[str, Any]) -> str | None:
-    """The artifact read by the exact pin: same run, literal name, no selector."""
+    """The artifact read by the exact pin: same run, literal name, no selector.
+
+    The pinned download action resolves a named single artifact into the
+    workspace by default; an optional literal ``path`` only redirects that
+    extraction inside the workspace and adds no new effect.
+    """
     name = inputs.get("name")
-    if set(inputs) != {"name"} or not isinstance(name, str) or not LITERAL_ARTIFACT_NAME.fullmatch(name):
+    if (
+        set(inputs) not in ({"name"}, {"name", "path"})
+        or not isinstance(name, str)
+        or not LITERAL_ARTIFACT_NAME.fullmatch(name)
+    ):
         return None
+    if "path" in inputs:
+        path = inputs.get("path")
+        if not isinstance(path, str) or not path:
+            return None
+        try:
+            safe_repo_path(path)
+        except GateError:
+            return None
     # A policy resource key carries one access mode, so the read of an artifact
     # this run uploaded is its own key; ':' cannot occur in a literal name.
     return f"github:actions:artifact:{name}:same-run-read"
@@ -1062,11 +1079,16 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     if references_credentials(document.get("env", {})):
         return False
     jobs = document.get("jobs")
-    if not isinstance(jobs, dict) or set(jobs) != {"analysis", "code-scanning"}:
+    if not isinstance(jobs, dict) or set(jobs) != {"analysis", "publish", "code-scanning"}:
         return False
     analysis = jobs["analysis"]
+    publisher = jobs["publish"]
     uploader = jobs["code-scanning"]
-    if not isinstance(analysis, dict) or not isinstance(uploader, dict):
+    if (
+        not isinstance(analysis, dict)
+        or not isinstance(uploader, dict)
+        or not isinstance(publisher, dict)
+    ):
         return False
     if analysis.get("permissions") != {
         "contents": "read",
@@ -1082,12 +1104,26 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         return False
     if set(analysis) - {"name", "runs-on", "permissions", "timeout-minutes", "steps"}:
         return False
+    if publisher.get("permissions") != {
+        "contents": "read",
+        "actions": "read",
+        "id-token": "write",
+    }:
+        return False
+    if set(publisher) - {"name", "if", "needs", "permissions", "runs-on", "timeout-minutes", "steps"}:
+        return False
     if set(uploader) - {"name", "runs-on", "permissions", "needs", "if", "timeout-minutes", "steps"}:
         return False
-    if analysis.get("runs-on") != "ubuntu-latest" or uploader.get("runs-on") != "ubuntu-latest":
+    if (
+        analysis.get("runs-on") != "ubuntu-latest"
+        or uploader.get("runs-on") != "ubuntu-latest"
+        or publisher.get("runs-on") != "ubuntu-latest"
+    ):
         return False
     # The only permitted credential expression is the existing repo_token input.
     if references_credentials({k: v for k, v in analysis.items() if k != "steps"}):
+        return False
+    if references_credentials({k: v for k, v in publisher.items() if k != "steps"}):
         return False
     if references_credentials(uploader):
         return False
@@ -1123,7 +1159,7 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
             {k: v for k, v in step.items() if k != "with"}
         ):
             return False
-    if not scorecard_inputs or scorecard_inputs.get("publish_results") != "${{ inputs.publish-results }}":
+    if not scorecard_inputs or scorecard_inputs.get("publish_results") != "false":
         return False
     if scorecard_inputs.get("results_format") != "sarif" or scorecard_inputs.get("results_file") != "results.sarif":
         return False
@@ -1132,6 +1168,53 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     if set(scorecard_inputs) - {"results_file", "results_format", "publish_results", "repo_token", "file_mode"}:
         return False
     if artifact_inputs is None or artifact_inputs.get("name") != "scorecard-results":
+        return False
+    # The signed publication job re-runs the pinned Scorecard action with
+    # publish_results literal true, guarded so only protected default-branch
+    # runs of this owner's public non-fork repository can reach it, and it
+    # carries no token expression anywhere on the job.
+    publish_if = publisher.get("if")
+    if (
+        not isinstance(publish_if, str)
+        or "inputs.publish-results" not in publish_if
+        or "github.ref_protected" not in publish_if
+    ):
+        return False
+    if publisher.get("needs") != "analysis":
+        return False
+    publish_steps = publisher.get("steps")
+    expected_publish_uses = (
+        "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+    )
+    if not isinstance(publish_steps, list) or len(publish_steps) != 3:
+        return False
+    publish_scorecard_inputs = None
+    for step, uses in zip(publish_steps, expected_publish_uses):
+        if (
+            not isinstance(step, dict)
+            or set(step) - {"name", "uses", "with", "if"}
+            or step.get("uses") != uses
+        ):
+            return False
+        inputs = lowered_inputs(step.get("with"))
+        if inputs is None:
+            return False
+        if uses.startswith("ossf/scorecard-action@"):
+            publish_scorecard_inputs = inputs
+        if references_credentials(inputs) or references_credentials(
+            {k: v for k, v in step.items() if k != "with"}
+        ):
+            return False
+    if not publish_scorecard_inputs or publish_scorecard_inputs.get("publish_results") != "true":
+        return False
+    if (
+        publish_scorecard_inputs.get("results_format") != "sarif"
+        or publish_scorecard_inputs.get("results_file") != "results.sarif"
+    ):
+        return False
+    if set(publish_scorecard_inputs) - {"results_file", "results_format", "publish_results"}:
         return False
     # Reuse the exact SARIF-uploader exemption shape.
     upload_steps = uploader.get("steps")
