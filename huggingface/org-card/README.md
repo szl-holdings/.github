@@ -40,6 +40,28 @@ Control first, evidence after.
 - [**Diagrams**](https://a11oy.net/diagrams/) — provenance topology.
 - [**Router source**](https://github.com/szl-holdings/szl-router) — OpenAI-compatible gateway.
 
+## 🧮 Lean formalizations
+
+Formal Lean 4 + Mathlib proofs from [lutar-lean](https://github.com/szl-holdings/lutar-lean), mirrored on the Hub at [SZLHOLDINGS/lutar-lean](https://huggingface.co/datasets/SZLHOLDINGS/lutar-lean); open any `.lean` file to see the Hub Statements view (KaTeX docstrings, foldable proofs, unfinished proofs shown in red).
+*749 declarations; 163 tracked sorries shown honestly; Λ uniqueness is Conjecture 1 — an open statement, not a closed theorem.*
+
+## 🗂️ Collections
+
+Curated galleries of the estate:
+
+- [Start Here](https://huggingface.co/collections/SZLHOLDINGS/start-here-6afc79e0839b8ee5c6951aeb)
+- [Trained Models & Weights](https://huggingface.co/collections/SZLHOLDINGS/trained-models-and-weights-6afc79e082d075ee267841e0)
+- [Code & Spec Mirrors](https://huggingface.co/collections/SZLHOLDINGS/code-and-spec-mirrors-not-models-6aedae6f969e7752c8c6d1c2)
+- [Lean formalizations](https://huggingface.co/collections/SZLHOLDINGS/lean-formalizations-6b183136bca671937784bdc2)
+
+## 📊 Hub stats
+
+Estate hub-stats dataset and heatmap surface — **PLANNED** (pattern: hub-stats + release heatmap).
+
+## 🌱 Tiny and browser-side
+
+Small browser-runnable demos — **PLANNED** (a11oy receipt inspector, evidence verifier, Lean statement explorer).
+
 ## Repeat a public calculation
 
 [Input and hash](https://github.com/szl-holdings/governed-receipt-spec/tree/320983d22e76fc9b26af0b2cd20799c5000543fc/examples/public-single-cell#public-data-and-attribution) [Executed code](https://github.com/szl-holdings/governed-receipt-spec/blob/160e39b1383a0e249399b6dfb72983b67aef7fe8/examples/public-single-cell/run_example.py) [Limits](https://github.com/szl-holdings/governed-receipt-spec/tree/320983d22e76fc9b26af0b2cd20799c5000543fc/examples/public-single-cell#outputs-and-verification-boundary)
