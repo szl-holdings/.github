@@ -17,7 +17,7 @@ EXPECTED_PERMISSIONS = {
 SCALAR = re.compile(r"^  ([a-z][a-z0-9-]*): (read|write|none)$")
 CHECKOUT_ACTION = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 EXPECTED_WORKFLOW_SHA256 = (
-    "00de3bf8ba49e80000f90d922159d3bdb224df1286de5ce3161be8be2e66f7d6"
+    "d9481d283f17eff3e543155d3d52a239a4c034db78ff2805aa651ca76ecc9692"
 )
 EXPECTED_STEP_NAMES = (
     "Harden runner",
