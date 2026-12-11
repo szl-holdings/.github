@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import unittest
 
-from validate_ledger import receipt, validate
+from validate_ledger import receipt, strict_json, validate
 
 NOW = dt.datetime(2026, 12, 8, tzinfo=dt.timezone.utc)
 ROOT = Path(__file__).resolve().parent
@@ -101,6 +101,16 @@ class LedgerTest(unittest.TestCase):
         result = receipt(b'{"status":"OBSERVED","status":"BLOCKED"}', now=NOW)
         self.assertEqual(result["verdict"], "INVALID")
         self.assertEqual(result["production_admission"], "NOT_GRANTED")
+
+    def test_nonfinite_float_overflow(self):
+        for token in (b"1e999", b"-1e999", b"NaN", b"Infinity", b"-Infinity"):
+            with self.subTest(token=token):
+                with self.assertRaises(ValueError):
+                    strict_json(b'{"nested":[' + token + b']}')
+
+    def test_finite_float_preserved(self):
+        self.assertEqual(strict_json(b'{"x":[1.25,-2e3,0.0]}'),
+                         {"x": [1.25, -2000.0, 0.0]})
 
     def test_existing_router_example(self):
         result = receipt((ROOT / "examples" / "szl-router.json").read_bytes(), now=NOW)
