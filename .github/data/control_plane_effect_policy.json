@@ -9,7 +9,7 @@
     ".github/workflows/attest-and-approve.yml": {
       "intent_id": "forge9-attestor-exact-generation-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997",
+      "source_sha256": "sha256:c3dcd86260a497cdbffdd6529e360fd5f3d6f8bc240ea76800489bf799643110",
       "credentials": [
         "GITHUB_TOKEN",
         "QILLQAQ_PRIVATE_KEY"
@@ -136,7 +136,7 @@
         "files": {
           ".github/scripts/release_admission_verifier.py": "sha256:1c97f477bf34707ff7e325a821bd80d73cb2560e74a188545c93bb2117d97165",
           ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
-          ".github/workflows/attest-and-approve.yml": "sha256:db95904edfc6e96df3c19440165adb14935f5587208aafd94ede4d9ab4017997"
+          ".github/workflows/attest-and-approve.yml": "sha256:c3dcd86260a497cdbffdd6529e360fd5f3d6f8bc240ea76800489bf799643110"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/attest-and-approve.yml:32",
@@ -772,7 +772,7 @@
     ".github/workflows/clear-personal-notifications.yml": {
       "intent_id": "github-notification-unread-zero-clearance-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:c2111bc35effe7d61271901e909c148cb25dbd6586ec168497d4fd41e99d186e",
+      "source_sha256": "sha256:c6d9426d4b9aa3ef6e0f81eab192bd066521aca26d4e0f2f145f452bdca92e76",
       "credentials": [
         "GH_NOTIFICATIONS_TOKEN",
         "SZL_GITHUB_TOKEN"
@@ -829,7 +829,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/clear-personal-notifications.yml": "sha256:c2111bc35effe7d61271901e909c148cb25dbd6586ec168497d4fd41e99d186e",
+          ".github/workflows/clear-personal-notifications.yml": "sha256:c6d9426d4b9aa3ef6e0f81eab192bd066521aca26d4e0f2f145f452bdca92e76",
           ".github/scripts/clear_personal_notifications.py": "sha256:a453d1d56cccc56f14834ea6a2a363b952c2714d82a56ec4abd64191a458dd6d",
           ".github/scripts/test_clear_personal_notifications.py": "sha256:84b2527f1b07a9b70fd0170a51641365890a37349c4b598d370865b5d6416766"
         },
@@ -923,7 +923,7 @@
     ".github/workflows/control-plane-effect-gate.yml": {
       "intent_id": "cp-ebom-static-boundary-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:af8b9775fbe248fb2b80f3af77cf66d807206f6fe5e28aa8ed4930494085c3ef",
+      "source_sha256": "sha256:1a8b136d8462dcd5ce58891a5f9c94fd0be379ea3c8a8c578ca6cfbacb5f0fef",
       "credentials": [],
       "resources": [
         {
@@ -995,12 +995,12 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:097edf88e619ea894f0a8bd8dc584d6be9db4c9ea1a82eb8b80b4203c11733ea",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
       },
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/control-plane-effect-gate.yml": "sha256:af8b9775fbe248fb2b80f3af77cf66d807206f6fe5e28aa8ed4930494085c3ef"
+          ".github/workflows/control-plane-effect-gate.yml": "sha256:1a8b136d8462dcd5ce58891a5f9c94fd0be379ea3c8a8c578ca6cfbacb5f0fef"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/control-plane-effect-gate.yml:164",
@@ -1107,7 +1107,7 @@
     ".github/workflows/enforce-llm-router-flagship-card.yml": {
       "intent_id": "llm-router-flagship-anonymous-scheduled-observation-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:fe439b44f1e1b8ccd1fedd389647951fba3ef633fac5508887dce66497a96c4f",
+      "source_sha256": "sha256:a560aee88023d70f7dcf8554edeb6bba1e3de9a6916c90dd0ce687d6d75f69a8",
       "credentials": [],
       "resources": [
         {
@@ -1153,7 +1153,7 @@
         "files": {
           ".github/scripts/router_flagship_observation.py": "sha256:bd3dea2d268abb707ebdc5fdd138f27a31ba96813c5e063ae22386000c161d32",
           ".github/scripts/test_router_flagship_observation.py": "sha256:0aa366823dc50bfb25982312dc102d4f8e57326be10f6a7733a74bc545117152",
-          ".github/workflows/enforce-llm-router-flagship-card.yml": "sha256:fe439b44f1e1b8ccd1fedd389647951fba3ef633fac5508887dce66497a96c4f"
+          ".github/workflows/enforce-llm-router-flagship-card.yml": "sha256:a560aee88023d70f7dcf8554edeb6bba1e3de9a6916c90dd0ce687d6d75f69a8"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/enforce-llm-router-flagship-card.yml:47",
@@ -1182,7 +1182,7 @@
     ".github/workflows/estate-deadman-contract.yml": {
       "intent_id": "estate-deadman-contract-offline-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:71af0893dd77e0a9e8a86cffab90f538a0be2ef95a4689b2b4411d65f6ceb7e2",
+      "source_sha256": "sha256:6f3ff48a1fb4551ce0450f0dc1300ab4704ff59bffb4e88de12722f14fa7a0ce",
       "credentials": [],
       "resources": [
         {
@@ -1256,10 +1256,10 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/estate-deadman-contract.yml": "sha256:71af0893dd77e0a9e8a86cffab90f538a0be2ef95a4689b2b4411d65f6ceb7e2",
+          ".github/workflows/estate-deadman-contract.yml": "sha256:6f3ff48a1fb4551ce0450f0dc1300ab4704ff59bffb4e88de12722f14fa7a0ce",
           ".github/scripts/estate_deadman.py": "sha256:0e6dc38dec602bd95a58dc7dca3782c9f5089064873d713f27ad79d6d1d0b471",
-          ".github/scripts/validate_estate_deadman_workflow.py": "sha256:62f0e811cfab50faa9ce30119aefe7616a3a65361d8482ef7204b4965a6b424c",
-          ".github/workflows/estate-deadman.yml": "sha256:00de3bf8ba49e80000f90d922159d3bdb224df1286de5ce3161be8be2e66f7d6"
+          ".github/scripts/validate_estate_deadman_workflow.py": "sha256:fed826561ee5f68f5b2be4dff561c55558555c0b2e9abf42a2fb41f740b8d323",
+          ".github/workflows/estate-deadman.yml": "sha256:d9481d283f17eff3e543155d3d52a239a4c034db78ff2805aa651ca76ecc9692"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-deadman-contract.yml:42",
@@ -1308,7 +1308,7 @@
     ".github/workflows/estate-deadman.yml": {
       "intent_id": "estate-deadman-supervisor-external-soft-exit-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:00de3bf8ba49e80000f90d922159d3bdb224df1286de5ce3161be8be2e66f7d6",
+      "source_sha256": "sha256:d9481d283f17eff3e543155d3d52a239a4c034db78ff2805aa651ca76ecc9692",
       "credentials": [
         "GITHUB_TOKEN",
         "QILLQAQ_PRIVATE_KEY"
@@ -1393,9 +1393,9 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/estate-deadman.yml": "sha256:00de3bf8ba49e80000f90d922159d3bdb224df1286de5ce3161be8be2e66f7d6",
+          ".github/workflows/estate-deadman.yml": "sha256:d9481d283f17eff3e543155d3d52a239a4c034db78ff2805aa651ca76ecc9692",
           ".github/scripts/estate_deadman.py": "sha256:0e6dc38dec602bd95a58dc7dca3782c9f5089064873d713f27ad79d6d1d0b471",
-          ".github/scripts/validate_estate_deadman_workflow.py": "sha256:62f0e811cfab50faa9ce30119aefe7616a3a65361d8482ef7204b4965a6b424c"
+          ".github/scripts/validate_estate_deadman_workflow.py": "sha256:fed826561ee5f68f5b2be4dff561c55558555c0b2e9abf42a2fb41f740b8d323"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-deadman.yml:138",
@@ -1519,7 +1519,7 @@
     ".github/workflows/estate-governance-scorecard.yml": {
       "intent_id": "estate-governance-scorecard-measurement-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:78872bed672899a9592b5ac786fd3f7879432c2777f5a916828e5bb82d030ca0",
+      "source_sha256": "sha256:fd473bb5711ed91a8268e35de267ba5d102a2d3d861519c516f26ef2c2f5ca03",
       "credentials": [
         "GH_PAT",
         "GITHUB_TOKEN",
@@ -1603,7 +1603,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/estate-governance-scorecard.yml": "sha256:78872bed672899a9592b5ac786fd3f7879432c2777f5a916828e5bb82d030ca0",
+          ".github/workflows/estate-governance-scorecard.yml": "sha256:fd473bb5711ed91a8268e35de267ba5d102a2d3d861519c516f26ef2c2f5ca03",
           ".github/scripts/governance_scorecard.py": "sha256:6d487eb768072604e5577238cec80daf77fc533eaa62fb7f002f6241028012a5",
           ".github/scripts/hf_space_prober.py": "sha256:75201034877a6f8c9191b75b7637723db600aafb0375c0415f4e072e933291a1",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:09f6576a24d40a9852091b4a25b8dcd3894be0653751317219460c5957c5f8ca"
@@ -1693,7 +1693,7 @@
     ".github/workflows/estate-one-fabric-alignment.yml": {
       "intent_id": "estate-one-fabric-alignment-readback-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:14d3677b544d38ad0cd40e209bfdf00523a4fb56df28562674077fe14fd7d55e",
+      "source_sha256": "sha256:1f4837f1477fdf2c39aae9dc3bcfc750cdc8b8b0fb15e570dce4b7a41c78ab19",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -1796,7 +1796,7 @@
           ".github/scripts/test_estate_alignment_contract.py": "sha256:dec3f81cf64095483a885651b9bd5a9642f02be2b9ce2a325e0d43e42cae68c9",
           ".github/scripts/test_estate_alignment_identity.py": "sha256:663bd924115227421ba45658ba84490c9be1858f9bc54f0135edb51dd97dee12",
           ".github/scripts/test_estate_alignment_org_card.py": "sha256:f1ff1c72403efb0fc58ff9b153423b02bf1be0190698a04acd4d6f3f50e9ba03",
-          ".github/workflows/estate-one-fabric-alignment.yml": "sha256:14d3677b544d38ad0cd40e209bfdf00523a4fb56df28562674077fe14fd7d55e"
+          ".github/workflows/estate-one-fabric-alignment.yml": "sha256:1f4837f1477fdf2c39aae9dc3bcfc750cdc8b8b0fb15e570dce4b7a41c78ab19"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-one-fabric-alignment.yml:105",
@@ -1964,7 +1964,7 @@
     ".github/workflows/estate-operational-inventory.yml": {
       "intent_id": "estate-operational-inventory-contracts-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:6a051e5f58918d140a72caadac6938c4167c872c67bc58fd56291b1e369b4402",
+      "source_sha256": "sha256:bea37adba3ae0cffc8ede44248e93e9b66d202ae95c7425be60c79928c015685",
       "credentials": [],
       "resources": [
         {
@@ -2010,7 +2010,7 @@
           ".github/scripts/estate_operational_inventory.py": "sha256:e0a7870da14e2ebe1cf71a3edabd10ff01c3e93b6d22c1cd39596e5830de2874",
           ".github/scripts/router_flagship_contract.py": "sha256:b191e2fcad51426867d4272ba7064cadc15489073047aeb2a682443e774c9265",
           ".github/scripts/test_estate_operational_inventory.py": "sha256:548bc88fecab7e98d751ae4a281b1f583c41cb5d7c379d4feba0cbddb338f8f2",
-          ".github/workflows/estate-operational-inventory.yml": "sha256:6a051e5f58918d140a72caadac6938c4167c872c67bc58fd56291b1e369b4402"
+          ".github/workflows/estate-operational-inventory.yml": "sha256:bea37adba3ae0cffc8ede44248e93e9b66d202ae95c7425be60c79928c015685"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:28",
@@ -2058,7 +2058,7 @@
     ".github/workflows/estate-snapshot-admission.yml": {
       "intent_id": "estate-snapshot-admission-contract-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:70d8cb695974248d71ef478d4fef3771709f236c90d757d086b241b6298e3a0f",
+      "source_sha256": "sha256:6fb1b023688718ecb1c3697a513a2c0f0c28fa12baba8a4886f36d51a55b9996",
       "credentials": [],
       "resources": [
         {
@@ -2103,7 +2103,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/test_estate_snapshot_admission.py": "sha256:7e594ea3e6c0cdd0819a068c7f92a2cc404909d60013c66d51fb3609967b19ab",
-          ".github/workflows/estate-snapshot-admission.yml": "sha256:70d8cb695974248d71ef478d4fef3771709f236c90d757d086b241b6298e3a0f",
+          ".github/workflows/estate-snapshot-admission.yml": "sha256:6fb1b023688718ecb1c3697a513a2c0f0c28fa12baba8a4886f36d51a55b9996",
           "scripts/estate_snapshot_admission.py": "sha256:f255a7aacb904bf81c5c8004e0c43f0da4e243fc549971d148a5a1d9fadd8562"
         },
         "unknowns": [
@@ -2127,7 +2127,7 @@
     ".github/workflows/estate-spaces-watchdog.yml": {
       "intent_id": "estate-spaces-watchdog-keepawake-repair-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:5bcdcb52eafe61dbef42da5a0580d32eb906c6020904cac3e202c4a881b77138",
+      "source_sha256": "sha256:ec99560f651f8d2b4c386c41bd9263fb1c251adcb438c89cd6f891ccbf2d8b13",
       "credentials": [
         "HF_ORG_TOKEN",
         "HF_ORG_TOKEN1",
@@ -2216,7 +2216,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/estate_spaces_watchdog.py": "sha256:899563b6cd7af0170d4b45eb025ccb5e50750d85a42163b45de00576502394d3",
-          ".github/workflows/estate-spaces-watchdog.yml": "sha256:5bcdcb52eafe61dbef42da5a0580d32eb906c6020904cac3e202c4a881b77138"
+          ".github/workflows/estate-spaces-watchdog.yml": "sha256:ec99560f651f8d2b4c386c41bd9263fb1c251adcb438c89cd6f891ccbf2d8b13"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-spaces-watchdog.yml:31",
@@ -2247,7 +2247,7 @@
     ".github/workflows/final-estate-reconciliation-v5-pr.yml": {
       "intent_id": "final-estate-reconciliation-v5-pr-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:97a9d5e1cb2074b23f4d1d631149e3a720a0b72e866eb0c024aeca08127dbf37",
+      "source_sha256": "sha256:3c5a2f9092b5c3c2bcd5580d44837c30eabd4f2c936bad9a0aa6104fd15265e4",
       "credentials": [],
       "resources": [
         {
@@ -2310,8 +2310,8 @@
           ".github/scripts/test_final_estate_v5_inventory.py": "sha256:fb02d77822468f399e9240e0b920dc110374a2f2b7fb6866be80fc872dc44795",
           ".github/scripts/test_final_estate_v5_probes.py": "sha256:b698ca534e618f25d4a63afa58e396977bfe698b791b160e641aa1cdcaf4bd7e",
           ".github/scripts/test_final_estate_v5_upstream.py": "sha256:c127238a701eaea5e43db8c67383bb54aaa4c38af734e0557108dcc0d3bb37f6",
-          ".github/workflows/final-estate-reconciliation-v5-pr.yml": "sha256:97a9d5e1cb2074b23f4d1d631149e3a720a0b72e866eb0c024aeca08127dbf37",
-          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4"
+          ".github/workflows/final-estate-reconciliation-v5-pr.yml": "sha256:3c5a2f9092b5c3c2bcd5580d44837c30eabd4f2c936bad9a0aa6104fd15265e4",
+          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:c16ceb75ed8b80941917777871093a2c3a69a6068f5430731515514dfba62341"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/final-estate-reconciliation-v5-pr.yml:105",
@@ -2468,7 +2468,7 @@
     ".github/workflows/final-estate-reconciliation-v5.yml": {
       "intent_id": "final-estate-reconciliation-v5-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4",
+      "source_sha256": "sha256:c16ceb75ed8b80941917777871093a2c3a69a6068f5430731515514dfba62341",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -2535,8 +2535,8 @@
           ".github/scripts/test_final_estate_v5_inventory.py": "sha256:fb02d77822468f399e9240e0b920dc110374a2f2b7fb6866be80fc872dc44795",
           ".github/scripts/test_final_estate_v5_probes.py": "sha256:b698ca534e618f25d4a63afa58e396977bfe698b791b160e641aa1cdcaf4bd7e",
           ".github/scripts/test_final_estate_v5_upstream.py": "sha256:c127238a701eaea5e43db8c67383bb54aaa4c38af734e0557108dcc0d3bb37f6",
-          ".github/workflows/final-estate-reconciliation-v5-pr.yml": "sha256:97a9d5e1cb2074b23f4d1d631149e3a720a0b72e866eb0c024aeca08127dbf37",
-          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4"
+          ".github/workflows/final-estate-reconciliation-v5-pr.yml": "sha256:3c5a2f9092b5c3c2bcd5580d44837c30eabd4f2c936bad9a0aa6104fd15265e4",
+          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:c16ceb75ed8b80941917777871093a2c3a69a6068f5430731515514dfba62341"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/final-estate-reconciliation-v5.yml:101",
@@ -2731,7 +2731,7 @@
     ".github/workflows/finalize-hf-adaptive-theatre-v3.yml": {
       "intent_id": "hf-adaptive-theatre-manual-finalizer-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:ce9d0b14d5c09c3995e2554922b1b2b1ef105b67f8137fb82a8e4c0d83713285",
+      "source_sha256": "sha256:db648f69682bc6408518ea552bed647deb7bd14ccc5c47d5329387d313fb82ba",
       "credentials": [
         "GH_ORG_TOKEN",
         "GITHUB_PAT",
@@ -2793,7 +2793,7 @@
           ".github/scripts/finalize_hf_adaptive_theatre_v3.py": "sha256:c8dafbc8dcc52070664659c817f8bbda0a3f7c33b4a7622969869db45398d4fc",
           ".github/tests/test_finalize_hf_adaptive_theatre_v3.py": "sha256:4fdfb4f405951755dbce48d18bf6e337be4ecd6d8022d48514eca7a85fbf1359",
           ".github/tests/test_theatre_finalizer_events.py": "sha256:ac6370874140f7b4f6d2b4694bf8a6c9e2a18e31480ee6ef153b08d8f43d7ac0",
-          ".github/workflows/finalize-hf-adaptive-theatre-v3.yml": "sha256:ce9d0b14d5c09c3995e2554922b1b2b1ef105b67f8137fb82a8e4c0d83713285"
+          ".github/workflows/finalize-hf-adaptive-theatre-v3.yml": "sha256:db648f69682bc6408518ea552bed647deb7bd14ccc5c47d5329387d313fb82ba"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/finalize-hf-adaptive-theatre-v3.yml:103",
@@ -2885,7 +2885,7 @@
     ".github/workflows/frontier-payload-convergence.yml": {
       "intent_id": "frontier-bounded-anonymous-readonly-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:2293b4c109ff0cd65294b93fe6bc8028ceb6c3aa1ac04dc4fe598f0aa2685b24",
+      "source_sha256": "sha256:0d2649e605e7d6147e4e338d0d3446c1b525984ac8aa2dc53a673d317ad63e8f",
       "credentials": [],
       "resources": [
         {
@@ -3032,21 +3032,20 @@
           ".github/scripts/frontier_payload/config.py": "sha256:400678615d359a0a109af8de2904eba68a11461efc3e32b32a04d379daf16919",
           ".github/scripts/frontier_payload_readonly.py": "sha256:8df91601dda5b95348952f23dfb03cd4fba5043915968ba9151ce8e970e43467",
           ".github/scripts/test_frontier_payload_readonly.py": "sha256:d900e9c44da29116ab6037a37ce324edd06d1d941daf849e2f4c7de9ae72836d",
-          ".github/workflows/frontier-payload-convergence.yml": "sha256:2293b4c109ff0cd65294b93fe6bc8028ceb6c3aa1ac04dc4fe598f0aa2685b24"
+          ".github/workflows/frontier-payload-convergence.yml": "sha256:0d2649e605e7d6147e4e338d0d3446c1b525984ac8aa2dc53a673d317ad63e8f"
         },
         "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:116",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:123",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:152",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:58",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:63",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:70",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:99",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:116",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:123",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:152",
           "HTTP_TARGET_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:133",
           "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_frontier_payload_readonly.py:65",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload/config.py:2",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload/config.py:4",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:9",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:11",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:12",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:15",
@@ -3054,18 +3053,13 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:19",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:20",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:21",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_frontier_payload_readonly.py:5",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/frontier_payload_readonly.py:9",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_frontier_payload_readonly.py:12",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_frontier_payload_readonly.py:5",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/frontier_payload/config.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/frontier_payload_readonly.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_frontier_payload_readonly.py:1",
           "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:1",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:76",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:77",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:78",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:79",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:80",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:81",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:108",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:109",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:110",
@@ -3085,9 +3079,12 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:168",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:169",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:170",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:76",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:77",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:78",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:76",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:77",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:78",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:79",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:80",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/frontier-payload-convergence.yml:81",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:108",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:129",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:130",
@@ -3100,17 +3097,20 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:166",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:167",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:169",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:44",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:94",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:76",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:77",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/frontier-payload-convergence.yml:78",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:104",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:163"
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:163",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:44",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/frontier-payload-convergence.yml:94"
         ]
       }
     },
     ".github/workflows/gates.yml": {
       "intent_id": "forge9-gates-exact-generation-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7",
+      "source_sha256": "sha256:7134221053110c920dfcf43cd6dc93b7fd7e9115222951b7b8e7b21f9cb63b38",
       "credentials": [],
       "resources": [
         {
@@ -3154,7 +3154,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/validate_forge9_pr_metadata.py": "sha256:31cf1ccaffd33e25b8f512969f38f63ddab17946133cdc05843588ebb211b974",
-          ".github/workflows/gates.yml": "sha256:972938c5067362d798f2729c9111f140a02cf2eba8cfa5aa855e94e74c59a9a7"
+          ".github/workflows/gates.yml": "sha256:7134221053110c920dfcf43cd6dc93b7fd7e9115222951b7b8e7b21f9cb63b38"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/gates.yml:20",
@@ -3184,7 +3184,7 @@
     ".github/workflows/hf-card-reconcile.yml": {
       "intent_id": "hf-card-reconcile-plan-apply-oidc-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:86eee162e42392dc3ae978336502d4d805081a59b21508f2139323cbbfe08aff",
+      "source_sha256": "sha256:aa31b9260a7690f2496b2317b848c9c3f378630f318bd99be897b1d6a05ba8b9",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_CARD_WRITE_TOKEN",
@@ -3267,7 +3267,7 @@
           ".github/config/hf_card_expectations.json": "sha256:ad17ea98058a27b1e6a70fd452379aaf95aa179238b22072f0f6b0a0dd4c8b72",
           ".github/scripts/hf_card_reconcile.py": "sha256:553c124ec79e391fa6dc2dc5e21e4cf7d7b1c58795589290b1195f40350fc1d5",
           ".github/scripts/test_hf_card_reconcile.py": "sha256:f3a33ff5f33a59ad6fb342a0ba891942502231cfd1a7e82ceffcefc48307b8c3",
-          ".github/workflows/hf-card-reconcile.yml": "sha256:86eee162e42392dc3ae978336502d4d805081a59b21508f2139323cbbfe08aff"
+          ".github/workflows/hf-card-reconcile.yml": "sha256:aa31b9260a7690f2496b2317b848c9c3f378630f318bd99be897b1d6a05ba8b9"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-card-reconcile.yml:164",
@@ -3588,7 +3588,7 @@
     ".github/workflows/hf-daily-activity.yml": {
       "intent_id": "hf-daily-activity-signed-receipt-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:966f9b1a966d4c381e3e3a670aeffd0803272e1b1f35dc2a2caf2fe22f9a3ef6",
+      "source_sha256": "sha256:26af17939cc9372296c904db2ca77abf9b6d4e6dc620754f8b404f8bd08e9512",
       "credentials": [
         "HF_TOKEN"
       ],
@@ -3634,7 +3634,7 @@
         "files": {
           ".github/scripts/hf_daily_activity_counts.py": "sha256:b92e03be5039cfb07368add3e791095fa219af98a5585dd9693c0f1f29a92014",
           ".github/scripts/test_hf_daily_activity_counts.py": "sha256:b6cc3a32f92adacaea86713118fa84cf3821c2fedaf839708af431afa5e5cd8a",
-          ".github/workflows/hf-daily-activity.yml": "sha256:966f9b1a966d4c381e3e3a670aeffd0803272e1b1f35dc2a2caf2fe22f9a3ef6"
+          ".github/workflows/hf-daily-activity.yml": "sha256:26af17939cc9372296c904db2ca77abf9b6d4e6dc620754f8b404f8bd08e9512"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-daily-activity.yml:92",
@@ -3811,7 +3811,7 @@
     ".github/workflows/hf-dataset-badge-refresh.yml": {
       "intent_id": "hf-dataset-badge-source-ownership-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:fc8558bb8a21771b33b7d87d8f8bcb6a48f9e394e256ea15ac5ef1fadac1ae1e",
+      "source_sha256": "sha256:f5099fe019966b99f3d00d24ab767f442775040f41d0ed3546c508dcafd1bf90",
       "credentials": [
         "HF_ORG_TOKEN"
       ],
@@ -3879,7 +3879,7 @@
         "files": {
           ".github/scripts/hf_dataset_badge_refresh.mjs": "sha256:71a9dbcfc7bacc9d870b6f1fa8d0516cdd10575402c631b47a0070fc6a841447",
           ".github/scripts/test_hf_dataset_badge_refresh.mjs": "sha256:d8ad00c8b05636b9bc6082dd97509457aac96aad7a36dd952e4686e8ed642809",
-          ".github/workflows/hf-dataset-badge-refresh.yml": "sha256:fc8558bb8a21771b33b7d87d8f8bcb6a48f9e394e256ea15ac5ef1fadac1ae1e"
+          ".github/workflows/hf-dataset-badge-refresh.yml": "sha256:f5099fe019966b99f3d00d24ab767f442775040f41d0ed3546c508dcafd1bf90"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-dataset-badge-refresh.yml:57",
@@ -3901,7 +3901,7 @@
     ".github/workflows/hf-dataset-card-admission.yml": {
       "intent_id": "hf-dataset-card-offline-admission-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:7f8fb1523abe6f7469caab7be008c42c13ab858e77f4f90fb4e9b661fb647cf8",
+      "source_sha256": "sha256:35ab350d3540ffc24b7b6b63e9fb353d1209bfc56a0e541dad10b2f8aea097db",
       "credentials": [],
       "resources": [
         {
@@ -3945,7 +3945,7 @@
         "files": {
           ".github/scripts/hf_dataset_card_admission.py": "sha256:132136b859ce0b09f0f79c742e8fa4db58084e5d735dd0ab04396d42d8e7c187",
           ".github/scripts/test_hf_dataset_card_admission.py": "sha256:da6b6d1f9dbda043fbc35b36ade5a6a8fc42404a9e155d1a646ecca76ac42eaf",
-          ".github/workflows/hf-dataset-card-admission.yml": "sha256:7f8fb1523abe6f7469caab7be008c42c13ab858e77f4f90fb4e9b661fb647cf8"
+          ".github/workflows/hf-dataset-card-admission.yml": "sha256:35ab350d3540ffc24b7b6b63e9fb353d1209bfc56a0e541dad10b2f8aea097db"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-dataset-card-admission.yml:20",
@@ -3970,7 +3970,7 @@
     ".github/workflows/hf-dataset-register-consistency.yml": {
       "intent_id": "hf-dataset-register-offline-consistency-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:86ebcf8498405a862004f5b90a19d67fa05c754e06a0794b356b5400054ad090",
+      "source_sha256": "sha256:e069fa2090932457db5218318b55771a8fe54e0d99bd2866fce5f0e20fa66a96",
       "credentials": [],
       "resources": [
         {
@@ -4014,7 +4014,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/hf-dataset-register-consistency.yml": "sha256:86ebcf8498405a862004f5b90a19d67fa05c754e06a0794b356b5400054ad090",
+          ".github/workflows/hf-dataset-register-consistency.yml": "sha256:e069fa2090932457db5218318b55771a8fe54e0d99bd2866fce5f0e20fa66a96",
           ".github/scripts/hf_dataset_register_consistency.py": "sha256:cfa59278dbd11ae3f5bd204773c1e970dc5b32dbe82c2cf505befc7cfba15a1d",
           ".github/scripts/test_hf_dataset_register_consistency.py": "sha256:f12bfc133b8d54463a191b0e0e4825f11ae0fda115a9c8ba5f52aae08e7dfe47"
         },
@@ -4022,11 +4022,10 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-dataset-register-consistency.yml:26",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-dataset-register-consistency.yml:30",
           "PYTHON_CLIENT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:194",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_dataset_register_consistency.py:9",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_dataset_register_consistency.py:11",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_dataset_register_consistency.py:12",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_dataset_register_consistency.py:14",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:9",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_dataset_register_consistency.py:9",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:11",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:12",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:13",
@@ -4034,6 +4033,7 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:16",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:20",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:26",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_dataset_register_consistency.py:9",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_dataset_register_consistency.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_dataset_register_consistency.py:1",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-dataset-register-consistency.yml:32",
@@ -4044,7 +4044,7 @@
     ".github/workflows/hf-inventory-contract.yml": {
       "intent_id": "hf-inventory-offline-candidate-contract-v2",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:b897543a63213442cc08cf7b2f454246f1f3114e9da367521ee799212b0ef55c",
+      "source_sha256": "sha256:bab685e613629ce395f7fa19b5dd802864a0640c17959d6278ecd7a9afa5b59b",
       "credentials": [],
       "resources": [
         {
@@ -4105,8 +4105,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:097edf88e619ea894f0a8bd8dc584d6be9db4c9ea1a82eb8b80b4203c11733ea",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b7d92296b645be2345b1db795750777585c12556137e913226690c9f27c08cb3"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4121,8 +4121,8 @@
           ".github/scripts/test_hf_official_estate_inventory.py": "sha256:e81c50831a773155242a8d19d299fa721bfe825f6f572f4c5665ea296be3e9a3",
           ".github/scripts/test_hf_official_estate_inventory_compat.py": "sha256:bf4776f81fb07179824edb4331e0163fe82661f7083fdc078c6251a65ed97011",
           ".github/scripts/verify_hf_inventory_source.py": "sha256:f1bc484929be3b5a549bbdb7a5dee0524b40af428277280e12a7ffadfbfa4650",
-          ".github/workflows/hf-inventory-contract.yml": "sha256:b897543a63213442cc08cf7b2f454246f1f3114e9da367521ee799212b0ef55c",
-          ".github/workflows/hf-official-estate-inventory.yml": "sha256:42223b42e4c86841eb588ba94044f9d1c201ed742365dc29aedf2a3176598c46"
+          ".github/workflows/hf-inventory-contract.yml": "sha256:bab685e613629ce395f7fa19b5dd802864a0640c17959d6278ecd7a9afa5b59b",
+          ".github/workflows/hf-official-estate-inventory.yml": "sha256:bed62cb2ef90740aedf584651bb64a708f8918435ed06a84d67f6452c9a86c6c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-inventory-contract.yml:30",
@@ -4280,7 +4280,7 @@
     ".github/workflows/hf-living-constellation-operator.yml": {
       "intent_id": "hf-living-constellation-runtime-probe-v2",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:5f71d4458a2e465d2d472c625a3e92eabdd8407b6145225cc35000abdad67672",
+      "source_sha256": "sha256:43d743b813aacfb856f6c896283480f01ebc3f0adddbc2af2ecc1eda91ac9396",
       "credentials": [
         "HF_ORG_TOKEN",
         "HF_ORG_TOKEN1",
@@ -4371,7 +4371,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/hf_living_constellation_operator.py": "sha256:f4baf8a3f15c3a299cefac4a676b8248ec31f56ed09c4b06f3808d5744e8fa88",
-          ".github/workflows/hf-living-constellation-operator.yml": "sha256:5f71d4458a2e465d2d472c625a3e92eabdd8407b6145225cc35000abdad67672"
+          ".github/workflows/hf-living-constellation-operator.yml": "sha256:43d743b813aacfb856f6c896283480f01ebc3f0adddbc2af2ecc1eda91ac9396"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-living-constellation-operator.yml:138",
@@ -4506,7 +4506,7 @@
     ".github/workflows/hf-model-evidence-audit.yml": {
       "intent_id": "hf-model-evidence-public-census-v2",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:108aed86c2136737299993de2491e8142f0f8c3b8096f8afe46400ab0af55e44",
+      "source_sha256": "sha256:702f3147ecb85527bfb477d2c56ad750a049b31a01b52f4ded77ed0948cbf46e",
       "credentials": [],
       "resources": [
         {
@@ -4564,7 +4564,7 @@
         "files": {
           ".github/scripts/hf_model_evidence_audit.py": "sha256:7026bc0dfddb746ff928deb665c157c8ca82357059bc8c9b8cb4af7d3626e495",
           ".github/scripts/test_hf_model_evidence_audit.py": "sha256:d059055fb311922db211826da3373802b29ba9683c76557ae73d9a58a6512e23",
-          ".github/workflows/hf-model-evidence-audit.yml": "sha256:108aed86c2136737299993de2491e8142f0f8c3b8096f8afe46400ab0af55e44"
+          ".github/workflows/hf-model-evidence-audit.yml": "sha256:702f3147ecb85527bfb477d2c56ad750a049b31a01b52f4ded77ed0948cbf46e"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:39",
@@ -4574,19 +4574,25 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:91",
           "DYNAMIC_EXECUTION@.github/workflows/hf-model-evidence-audit.yml:82",
           "HTTP_TARGET_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:55",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:8",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:10",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:14",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:19",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:20",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:21",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:23",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_model_evidence_audit.py:8",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_model_evidence_audit.py:3",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_model_evidence_audit.py:5",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_model_evidence_audit.py:6",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_model_evidence_audit.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_model_evidence_audit.py:1",
           "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:102",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:103",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:104",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:105",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:106",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:107",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:45",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:46",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:50",
@@ -4601,12 +4607,9 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:84",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:85",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:86",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:102",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:103",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:104",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:105",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:106",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/hf-model-evidence-audit.yml:107",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:102",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:103",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:105",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:45",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:73",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:80",
@@ -4614,18 +4617,15 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:82",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:83",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:85",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:102",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:103",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/hf-model-evidence-audit.yml:105",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:62",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:100"
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:100",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/hf-model-evidence-audit.yml:62"
         ]
       }
     },
     ".github/workflows/hf-official-estate-inventory.yml": {
       "intent_id": "hf-inventory-protected-private-cas-readback-v3",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:42223b42e4c86841eb588ba94044f9d1c201ed742365dc29aedf2a3176598c46",
+      "source_sha256": "sha256:bed62cb2ef90740aedf584651bb64a708f8918435ed06a84d67f6452c9a86c6c",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_ORG_TOKEN",
@@ -4705,8 +4705,8 @@
           ".github/scripts/test_hf_official_estate_inventory.py": "sha256:e81c50831a773155242a8d19d299fa721bfe825f6f572f4c5665ea296be3e9a3",
           ".github/scripts/test_hf_official_estate_inventory_compat.py": "sha256:bf4776f81fb07179824edb4331e0163fe82661f7083fdc078c6251a65ed97011",
           ".github/scripts/verify_hf_inventory_source.py": "sha256:f1bc484929be3b5a549bbdb7a5dee0524b40af428277280e12a7ffadfbfa4650",
-          ".github/workflows/hf-inventory-contract.yml": "sha256:b897543a63213442cc08cf7b2f454246f1f3114e9da367521ee799212b0ef55c",
-          ".github/workflows/hf-official-estate-inventory.yml": "sha256:42223b42e4c86841eb588ba94044f9d1c201ed742365dc29aedf2a3176598c46"
+          ".github/workflows/hf-inventory-contract.yml": "sha256:bab685e613629ce395f7fa19b5dd802864a0640c17959d6278ecd7a9afa5b59b",
+          ".github/workflows/hf-official-estate-inventory.yml": "sha256:bed62cb2ef90740aedf584651bb64a708f8918435ed06a84d67f6452c9a86c6c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-official-estate-inventory.yml:130",
@@ -4867,7 +4867,7 @@
     ".github/workflows/hf-org-card-autopublish.yml": {
       "intent_id": "hf-org-card-central-single-writer-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:4f45ce0abcedcf8413b7c47ebadb1a0887707e55fe13ab0c99d0baf85e3bfb28",
+      "source_sha256": "sha256:f3cb809f4bddfa27a18cf66eec6a0976202c405a50c105581e3b19020786f21e",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_ORG_TOKEN",
@@ -4976,7 +4976,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/hf-org-card-autopublish.yml": "sha256:4f45ce0abcedcf8413b7c47ebadb1a0887707e55fe13ab0c99d0baf85e3bfb28",
+          ".github/workflows/hf-org-card-autopublish.yml": "sha256:f3cb809f4bddfa27a18cf66eec6a0976202c405a50c105581e3b19020786f21e",
           ".github/scripts/hf_org_card_autopublish.py": "sha256:9639607089280ccf8a112882b57bffcd88fb0893cae5ee9a1c4273ae3371f015",
           ".github/scripts/hf_org_card_publish_cleanup.py": "sha256:ddf1cf8b8597384c071a7f920806b9c5ea5b71aad40106943612627738af86e8",
           ".github/scripts/hf_space_visibility.py": "sha256:6f9d05d30323230bc8569147e24d95a2a08107fef27112c4ef994086a0834394",
@@ -4985,7 +4985,7 @@
           ".github/scripts/test_hf_org_card_publish_cleanup.py": "sha256:bfab19e1fe176400081f288b96d40e572ee5b632acaeaea0dbff6eda2366198a",
           ".github/scripts/test_hf_space_visibility.py": "sha256:08eb3de2ae3f53f07b85209a675d47d3b07f1fa8e901dfec69d6414203ab36d3",
           ".github/scripts/test_hf_static_space_deploy.py": "sha256:56e836393b9770143c5c7a831d8d4f340bbf94eebc1542b84674295c9b68dfdc",
-          ".github/workflows/hf-org-card-deploy.yml": "sha256:3faf141543c120041e7be5522cd9c070b9ebf84cee115b1a98b51ad9e8f9aa44"
+          ".github/workflows/hf-org-card-deploy.yml": "sha256:4705ec85ed180a5033183ccb56d90c386e34a42db830797e0d65a1f9eefbb748"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-org-card-autopublish.yml:100",
@@ -5113,7 +5113,7 @@
     ".github/workflows/hf-org-card-deploy.yml": {
       "intent_id": "hf-org-card-retired-no-provider-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:3faf141543c120041e7be5522cd9c070b9ebf84cee115b1a98b51ad9e8f9aa44",
+      "source_sha256": "sha256:4705ec85ed180a5033183ccb56d90c386e34a42db830797e0d65a1f9eefbb748",
       "credentials": [],
       "resources": [
         {
@@ -5192,7 +5192,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/hf-org-card-deploy.yml": "sha256:3faf141543c120041e7be5522cd9c070b9ebf84cee115b1a98b51ad9e8f9aa44",
+          ".github/workflows/hf-org-card-deploy.yml": "sha256:4705ec85ed180a5033183ccb56d90c386e34a42db830797e0d65a1f9eefbb748",
           ".github/scripts/hf_org_card_embed_check.py": "sha256:cbad680620761246393ee7ef261366fbc5224527bfc31a69ff9988ef86e25008",
           ".github/scripts/hf_space_visibility.py": "sha256:6f9d05d30323230bc8569147e24d95a2a08107fef27112c4ef994086a0834394",
           ".github/scripts/hf_static_space_deploy.py": "sha256:93b280bc64fa9e308d7d9cd540f2888d04f668804b6431403dc00a397a9d3663",
@@ -5202,7 +5202,7 @@
           ".github/scripts/test_hf_static_space_deploy.py": "sha256:56e836393b9770143c5c7a831d8d4f340bbf94eebc1542b84674295c9b68dfdc",
           ".github/scripts/test_profile_inventory_contract.py": "sha256:3c9c79e14cce631e2d422bd7668420a50af9f1aefb459a4a54b582940097fb25",
           ".github/scripts/test_public_front_door_check.py": "sha256:d093ac68f3af4fdf79b88490d40f3e0ad158ff17551b994b5f085de908fdd86c",
-          ".github/workflows/hf-org-card-embed-check.yml": "sha256:895762864605832e7256ca401c9c94db98673149386bd78eca8dc043c5494712"
+          ".github/workflows/hf-org-card-embed-check.yml": "sha256:09995193d41fed94241f695f856b5be74bfd333d4f737f541ef867ef7422a61c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-org-card-deploy.yml:45",
@@ -5285,7 +5285,7 @@
     ".github/workflows/hf-org-card-embed-check.yml": {
       "intent_id": "hf-org-card-embed-validation-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:895762864605832e7256ca401c9c94db98673149386bd78eca8dc043c5494712",
+      "source_sha256": "sha256:09995193d41fed94241f695f856b5be74bfd333d4f737f541ef867ef7422a61c",
       "credentials": [],
       "resources": [
         {
@@ -5359,7 +5359,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/hf-org-card-embed-check.yml": "sha256:895762864605832e7256ca401c9c94db98673149386bd78eca8dc043c5494712",
+          ".github/workflows/hf-org-card-embed-check.yml": "sha256:09995193d41fed94241f695f856b5be74bfd333d4f737f541ef867ef7422a61c",
           ".github/scripts/hf_org_card_embed_check.py": "sha256:cbad680620761246393ee7ef261366fbc5224527bfc31a69ff9988ef86e25008",
           ".github/scripts/prepare_org_card_preview.py": "sha256:4d00ce1860ad4ce1d8e369a11765643836585593bbde89fd0fa86029b15b0018",
           ".github/scripts/public_front_door_check.py": "sha256:27557fe242ae4376d9771c8101ab8ca916f8e2e3edbdd564d0b543a6dafedb2d",
@@ -5429,7 +5429,7 @@
     ".github/workflows/hf-public-smoke-contract.yml": {
       "intent_id": "offline-public-smoke-py311-py312-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:11fa3d9602876be0115c2c0a789718711830054a09e459555ff66c78ec4b1c72",
+      "source_sha256": "sha256:0b52c878dd79ba29cccfd499780c81c5d219c813ec074153f40966285a1e3dc1",
       "credentials": [],
       "resources": [
         {
@@ -5509,7 +5509,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/hf-public-smoke-contract.yml": "sha256:11fa3d9602876be0115c2c0a789718711830054a09e459555ff66c78ec4b1c72",
+          ".github/workflows/hf-public-smoke-contract.yml": "sha256:0b52c878dd79ba29cccfd499780c81c5d219c813ec074153f40966285a1e3dc1",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/test_hf_deploy_from_dockerfile.py": "sha256:c3212c20a049f6fd3cee32defe0fda8df20963eb4b9a52955d14d550c4e36c9d",
           ".github/scripts/test_hf_http_boundaries.py": "sha256:47662d76950b69a40081027258dc6a1db357d7a94dc5d307ceb4ff6718d3b757",
@@ -5670,7 +5670,7 @@
     ".github/workflows/hf-release-finalization-pr.yml": {
       "intent_id": "hf-release-finalization-pr-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:6b1a13fc7438fd9bcd17f5ed97ebc20ad3c26e3bb7819ef0a91c14623d4ec37e",
+      "source_sha256": "sha256:56b881229f3d42ea237a044ac790fa0817be40c82fac81c16b5a0e83ef29aa12",
       "credentials": [],
       "resources": [
         {
@@ -5742,8 +5742,8 @@
           ".github/scripts/test_hf_release_finalization_git.py": "sha256:48ace759d9ff135e2c2c6ce8d0fbac2ef6a937de73bcc905a8f0c22b6d8ab623",
           ".github/scripts/test_hf_release_sources.py": "sha256:6cdc23fb0f2cb0aa9a9faa895e85edcfb3d6d3791c236d102e598800e8707d3a",
           ".github/scripts/test_kernel_hub_git.py": "sha256:a9e5828c13f5b29f05a177119480cae6c41d2fde6549db219b804e35c165c79b",
-          ".github/workflows/hf-release-finalization-pr.yml": "sha256:6b1a13fc7438fd9bcd17f5ed97ebc20ad3c26e3bb7819ef0a91c14623d4ec37e",
-          ".github/workflows/hf-release-finalization.yml": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf"
+          ".github/workflows/hf-release-finalization-pr.yml": "sha256:56b881229f3d42ea237a044ac790fa0817be40c82fac81c16b5a0e83ef29aa12",
+          ".github/workflows/hf-release-finalization.yml": "sha256:7580286f995c39146b46f96f3c8ca53eb7e824537a7844b7c48f3ed2b11ad175"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-release-finalization-pr.yml:116",
@@ -5887,7 +5887,7 @@
     ".github/workflows/hf-release-finalization.yml": {
       "intent_id": "hf-release-finalization-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf",
+      "source_sha256": "sha256:7580286f995c39146b46f96f3c8ca53eb7e824537a7844b7c48f3ed2b11ad175",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_ORG_TOKEN",
@@ -5987,9 +5987,9 @@
           ".github/scripts/test_hf_release_readiness_terminal.py": "sha256:bc560d882991f74d46fbe174f612cf707fc9381352e8dad936aa7d7205c2e038",
           ".github/scripts/test_hf_release_sources.py": "sha256:6cdc23fb0f2cb0aa9a9faa895e85edcfb3d6d3791c236d102e598800e8707d3a",
           ".github/scripts/test_kernel_hub_git.py": "sha256:a9e5828c13f5b29f05a177119480cae6c41d2fde6549db219b804e35c165c79b",
-          ".github/workflows/hf-release-finalization.yml": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf",
-          ".github/workflows/hf-release-readiness-terminal-pr.yml": "sha256:1aeccac6d4f0ffc9e13285fc1577510521a7611d1ae7c2732f35c38c817deb40",
-          ".github/workflows/hf-release-readiness-terminal.yml": "sha256:4f05cc8d1101ad61594a1e4359f56883df6e1c08389e67bf2cfd359da945a40c"
+          ".github/workflows/hf-release-finalization.yml": "sha256:7580286f995c39146b46f96f3c8ca53eb7e824537a7844b7c48f3ed2b11ad175",
+          ".github/workflows/hf-release-readiness-terminal-pr.yml": "sha256:550cc1a35015bec275247af1a4fade1f64c03c6f2a137d1f1e6be2f3cb43b54d",
+          ".github/workflows/hf-release-readiness-terminal.yml": "sha256:4ef6ac583664b94c8f79a8c7e3f1bdd24ad7a91cf2d72d257d9d1d6717442e8c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-release-finalization.yml:147",
@@ -6204,7 +6204,7 @@
     ".github/workflows/hf-release-readiness-terminal-pr.yml": {
       "intent_id": "hf-release-readiness-terminal-pr-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:1aeccac6d4f0ffc9e13285fc1577510521a7611d1ae7c2732f35c38c817deb40",
+      "source_sha256": "sha256:550cc1a35015bec275247af1a4fade1f64c03c6f2a137d1f1e6be2f3cb43b54d",
       "credentials": [],
       "resources": [
         {
@@ -6270,11 +6270,11 @@
           ".github/scripts/kernel_hub_git.py": "sha256:a50537905281a116b7347d438d268f1140fd7f1c40872f9a2b1a6570bf66c74b",
           ".github/scripts/run_hf_terminal_source_tests.py": "sha256:70ceb5ce756bf6965df6b3c42cb85dd6abf7b676ce3a6d150fd74d3609d1710b",
           ".github/scripts/test_hf_release_readiness_terminal.py": "sha256:bc560d882991f74d46fbe174f612cf707fc9381352e8dad936aa7d7205c2e038",
-          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:11417f2f69b21b0f5a79d951218436d49df1e50d75d07872de19b63538d8aab4",
-          ".github/workflows/hf-kernel-card-publish-v2.yml": "sha256:2f8e3d527531462c5616d7cb64ae1d8128e6d6b3ad049cc8b0634e6e89ac62d1",
-          ".github/workflows/hf-release-finalization.yml": "sha256:2f3adccb18aaef78c802de745222d3f2d49ffd2adaf477d8dafe9dd043117baf",
-          ".github/workflows/hf-release-readiness-terminal-pr.yml": "sha256:1aeccac6d4f0ffc9e13285fc1577510521a7611d1ae7c2732f35c38c817deb40",
-          ".github/workflows/hf-release-readiness-terminal.yml": "sha256:4f05cc8d1101ad61594a1e4359f56883df6e1c08389e67bf2cfd359da945a40c"
+          ".github/workflows/final-estate-reconciliation-v5.yml": "sha256:c16ceb75ed8b80941917777871093a2c3a69a6068f5430731515514dfba62341",
+          ".github/workflows/hf-kernel-card-publish-v2.yml": "sha256:68b6fb9dd1a8014be2c195e3e55603aeab8d42610da55a402cb5ae107688a6b6",
+          ".github/workflows/hf-release-finalization.yml": "sha256:7580286f995c39146b46f96f3c8ca53eb7e824537a7844b7c48f3ed2b11ad175",
+          ".github/workflows/hf-release-readiness-terminal-pr.yml": "sha256:550cc1a35015bec275247af1a4fade1f64c03c6f2a137d1f1e6be2f3cb43b54d",
+          ".github/workflows/hf-release-readiness-terminal.yml": "sha256:4ef6ac583664b94c8f79a8c7e3f1bdd24ad7a91cf2d72d257d9d1d6717442e8c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/hf-release-readiness-terminal-pr.yml:36",
@@ -6367,7 +6367,7 @@
     ".github/workflows/hf-space-lifecycle-reconcile.yml": {
       "intent_id": "hf-space-lifecycle-exact-target-reconcile-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a87d162bb2aa66150e5f10accc414aaf0dba4d57dad31dc16728e4ac1d9ecb03",
+      "source_sha256": "sha256:86e8baa4bd334b932a142601b6211e27205619ab66bbd4c3596a59c64d401d41",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_ORG_TOKEN"
@@ -6677,7 +6677,7 @@
           ".github/data/hf-space-lifecycle-policy.json": "sha256:8e6a2b64b3b7c86a2fc17a5c0c13e862d82717e14c0cc183cfa03ba2ec369176",
           ".github/scripts/hf_space_lifecycle_reconcile.py": "sha256:fda7f22d5f3d63f13c51145386752125903c9f0ae0c5628972ebd8cf6f22641d",
           ".github/scripts/test_hf_space_lifecycle_reconcile.py": "sha256:ba82032048bf4d2a07b72a8afec6f092b793003456000da61e8bfe29793a9c14",
-          ".github/workflows/hf-space-lifecycle-reconcile.yml": "sha256:a87d162bb2aa66150e5f10accc414aaf0dba4d57dad31dc16728e4ac1d9ecb03",
+          ".github/workflows/hf-space-lifecycle-reconcile.yml": "sha256:86e8baa4bd334b932a142601b6211e27205619ab66bbd4c3596a59c64d401d41",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
         },
         "unknowns": [
@@ -6769,7 +6769,7 @@
     ".github/workflows/lean-numbers.yml": {
       "intent_id": "lean-numbers-recount-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:80446fb8637b0d94abed2d7a3d3dc847f725aeda1eaab40fc8aa414856e13689",
+      "source_sha256": "sha256:39213457966cf9c23ae0e290214543c65274a264ff9de80833e443960beb089f",
       "credentials": [],
       "resources": [
         {
@@ -6813,7 +6813,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/lean_numbers.py": "sha256:9cbfe8acc1292ba23f1cbc0dc1ce60c56a1d164ba4caf823f60ad86f2795efa3",
-          ".github/workflows/lean-numbers.yml": "sha256:80446fb8637b0d94abed2d7a3d3dc847f725aeda1eaab40fc8aa414856e13689"
+          ".github/workflows/lean-numbers.yml": "sha256:39213457966cf9c23ae0e290214543c65274a264ff9de80833e443960beb089f"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/lean-numbers.yml:41",
@@ -6854,7 +6854,7 @@
     ".github/workflows/merge-queue-enqueue.yml": {
       "intent_id": "forge9-queue-exact-generation-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:e9d4e5e9ae506da68b666d17045a55f7af780e696ba9758c45eb1ac96ff8c975",
+      "source_sha256": "sha256:bfefeec54e64c09d45067ce7e910b475c963216f1b9cc14bf0838dfcf5a0bb57",
       "credentials": [
         "GITHUB_TOKEN",
         "SZL_GITHUB_TOKEN"
@@ -6922,7 +6922,7 @@
           ".github/scripts/release_admission_verifier.py": "sha256:1c97f477bf34707ff7e325a821bd80d73cb2560e74a188545c93bb2117d97165",
           ".github/scripts/test_merge_queue_enqueue.py": "sha256:4974c092e2af6c70fd821e7907038509d3e9a9dcbf63e258a67b4f2804b166fb",
           ".github/scripts/test_release_admission_verifier.py": "sha256:ba615744a51ea4cbd35808bdf4bfa0991c711290145b93c8733b082d4bbe8121",
-          ".github/workflows/merge-queue-enqueue.yml": "sha256:e9d4e5e9ae506da68b666d17045a55f7af780e696ba9758c45eb1ac96ff8c975"
+          ".github/workflows/merge-queue-enqueue.yml": "sha256:bfefeec54e64c09d45067ce7e910b475c963216f1b9cc14bf0838dfcf5a0bb57"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/merge-queue-enqueue.yml:380",
@@ -7457,7 +7457,7 @@
     ".github/workflows/org-code-scanning-baseline-contract.yml": {
       "intent_id": "org-code-scanning-baseline-contract-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a14c42ec3143564d6c9df95573ac07cc7047233244f95683c7935dc030ca2f59",
+      "source_sha256": "sha256:2bd8af277755d1212ae4e4f1e03ba3343f60897bc2baffb24a67b4a941c2ccb7",
       "credentials": [],
       "resources": [
         {
@@ -7520,9 +7520,9 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/org-code-scanning-baseline-contract.yml": "sha256:a14c42ec3143564d6c9df95573ac07cc7047233244f95683c7935dc030ca2f59",
+          ".github/workflows/org-code-scanning-baseline-contract.yml": "sha256:2bd8af277755d1212ae4e4f1e03ba3343f60897bc2baffb24a67b4a941c2ccb7",
           ".github/scripts/org_code_scanning_baseline_v2.py": "sha256:726e539aae6a25ea449d3ec18264a11925d68d4b111aa481de5a404285cd8efd",
-          ".github/workflows/org-code-scanning-baseline.yml": "sha256:437ab52e1d9f8b7e08e1378227ed7f3dae159bb5482aee3733a3802133f3738c"
+          ".github/workflows/org-code-scanning-baseline.yml": "sha256:93b255768ef3909d0af8d4affc07c76bffbf46b6366dbf31c139654685f86431"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/org-code-scanning-baseline-contract.yml:35",
@@ -7595,7 +7595,7 @@
     ".github/workflows/public-estate-convergence.yml": {
       "intent_id": "public-estate-convergence-static-boundary-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:5dc6df75b2db594306316fd676c67bc04375f2ce07ac0927c4f8d1cd90b25998",
+      "source_sha256": "sha256:aefcbc4ec60484b0625a619041cf33d15a8ae5fe1b1729accc622f35f3582cae",
       "credentials": [
         "GITHUB_TOKEN",
         "SZL_GITHUB_TOKEN"
@@ -7674,7 +7674,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/public_estate_convergence.py": "sha256:bc5d8e4059863b93ba404f5dc4affbb853bde53a873a921f8e5e47737932abe4",
-          ".github/workflows/public-estate-convergence.yml": "sha256:5dc6df75b2db594306316fd676c67bc04375f2ce07ac0927c4f8d1cd90b25998"
+          ".github/workflows/public-estate-convergence.yml": "sha256:aefcbc4ec60484b0625a619041cf33d15a8ae5fe1b1729accc622f35f3582cae"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:106",
@@ -7816,7 +7816,7 @@
     ".github/workflows/public-experience-v3.yml": {
       "intent_id": "public-experience-v3-live-browser-audit-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:b90dff56902f4bc9c9b0d7be0b4f669ff7eaa8e89a08d1bf90fbc4618bf4b987",
+      "source_sha256": "sha256:3988dfa5053aebe2a88a7444cac1c4b82057f633ba037acb562826776a01bae8",
       "credentials": [],
       "resources": [
         {
@@ -7872,7 +7872,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/public-experience-v3.yml": "sha256:b90dff56902f4bc9c9b0d7be0b4f669ff7eaa8e89a08d1bf90fbc4618bf4b987",
+          ".github/workflows/public-experience-v3.yml": "sha256:3988dfa5053aebe2a88a7444cac1c4b82057f633ba037acb562826776a01bae8",
           ".github/scripts/audit_public_experience_v3.py": "sha256:6c8f3746e9fdb837e11396c6e160af74c57792c3e2b624549508fac01eea0018",
           ".github/scripts/holographic_target_contract.py": "sha256:d6ccfc2dad5f056fda540e05d2abdc823f778917e38dee5e49880788f07f9872",
           ".github/scripts/responsive_space_contract.py": "sha256:17db624a036a40a90b2d6d8b81a5ab8298e93de65dc85920277ee9930f6920ee",
@@ -7881,7 +7881,7 @@
           ".github/tests/test_public_experience_v3.py": "sha256:f97000c34888884599062686b49bd146c0cb7910d21b3a3a82c6ffa7d101a637",
           ".github/tests/test_responsive_host_idempotence.py": "sha256:992d13c5bdebe89bc6a90bbdb555544fcc9bb413e0df4c371a467f1d334ce0b8",
           ".github/tests/test_responsive_space_contract.py": "sha256:3744e43da8d7e5d59d2a18fa2ccebcce58798e0039ecabb35c1c066c73ff71cd",
-          ".github/workflows/rollout-holographic-space-fabric-v2.yml": "sha256:2df4ffeffbf4a3ab493c39b636d62705c68c32244784cb739fbe18015a31bd57"
+          ".github/workflows/rollout-holographic-space-fabric-v2.yml": "sha256:d99b5e89562919e009527cc8e1d86323fb6155660e4e9f0ee008547892a088b4"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/public-experience-v3.yml:117",
@@ -7991,7 +7991,7 @@
     ".github/workflows/publish-nexus-space.yml": {
       "intent_id": "nexus-central-publisher-source-bound-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:031409cfa1b2a9d1651a6f9c8833260a08c1b7f3e13011c6ac2f4cf25dac635d",
+      "source_sha256": "sha256:06ae6925adc8e71e7c15f823400e3de911644b09df5309ae87820da54b13269a",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_ORG_TOKEN",
@@ -8088,7 +8088,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/publish-nexus-space.yml": "sha256:031409cfa1b2a9d1651a6f9c8833260a08c1b7f3e13011c6ac2f4cf25dac635d",
+          ".github/workflows/publish-nexus-space.yml": "sha256:06ae6925adc8e71e7c15f823400e3de911644b09df5309ae87820da54b13269a",
           ".github/scripts/acquire_hf_publisher_token.py": "sha256:6c7fb1966a35dbfa63870a00c8557500c990a09b8ff5d050e976d83d02f54016",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/test_acquire_hf_publisher_token.py": "sha256:a4545b51f3ed5831e96ac2247e11838c7b4febe585adcf464e2028cbbc21d8d7",
@@ -8491,12 +8491,12 @@
     ".github/workflows/recover-nexus-target.yml": {
       "intent_id": "nexus-exact-public-target-owner-recovery-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:dbddfaf1dd1a3e6d4ba272baaa69ddfaef06b86599cf04c288ecb2cc80a65279",
+      "source_sha256": "sha256:cc8267b4b15b9020df67602d2737de162441f089d85475775a5dc16b1fd58640",
       "credentials": [
         "HF_ORG_TOKEN",
         "HF_ORG_TOKEN1",
-        "HF_WRITE_TOKEN",
-        "HF_TOKEN"
+        "HF_TOKEN",
+        "HF_WRITE_TOKEN"
       ],
       "resources": [
         {
@@ -8583,7 +8583,7 @@
           ".github/data/nexus-target-bootstrap-authorization.json": "sha256:a63fd8209dc961d3987ce80a8eb09440ffaf328fd1cc3b02993daa6a59a573c4",
           ".github/scripts/recover_nexus_target.py": "sha256:e65599ecd8392d282c4c52a159fd5cdc111ffc9de0e3f002c4c26b232a8a5872",
           ".github/scripts/test_recover_nexus_target.py": "sha256:c0d8a26784d4c634df3b8b914fa8ae06ab4bfc81f916d679e0a5c9143974e342",
-          ".github/workflows/recover-nexus-target.yml": "sha256:dbddfaf1dd1a3e6d4ba272baaa69ddfaef06b86599cf04c288ecb2cc80a65279"
+          ".github/workflows/recover-nexus-target.yml": "sha256:cc8267b4b15b9020df67602d2737de162441f089d85475775a5dc16b1fd58640"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/recover-nexus-target.yml:128",
@@ -8673,7 +8673,7 @@
     ".github/workflows/repository-verification.yml": {
       "intent_id": "repository-verification-contract-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:471d656f4dc1f6f36acbb24501db338354ed60733fb74d34e7a3bdc0e60d9846",
+      "source_sha256": "sha256:25da72ffbe8211df5d06971eb188e1feac584378cd58abf5b7a4c9971c63de81",
       "credentials": [],
       "resources": [
         {
@@ -8720,7 +8720,7 @@
         "files": {
           ".github/scripts/test_verify_repository_contract.py": "sha256:36e9a24ae01867c00d7c06abd829f198d3c9d949e4651dbe1e1a23dc64c12cdc",
           ".github/scripts/verify_repository_contract.py": "sha256:9f01ad5425f24ba241ad9b3992ef409b1f228e2d0132212c693c30e6bf9125fd",
-          ".github/workflows/repository-verification.yml": "sha256:471d656f4dc1f6f36acbb24501db338354ed60733fb74d34e7a3bdc0e60d9846"
+          ".github/workflows/repository-verification.yml": "sha256:25da72ffbe8211df5d06971eb188e1feac584378cd58abf5b7a4c9971c63de81"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/repository-verification.yml:52",
@@ -8745,7 +8745,7 @@
     ".github/workflows/responsive-estate-v3.yml": {
       "intent_id": "responsive-estate-observed-report-v31",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
+      "source_sha256": "sha256:80a57c478a6764ffd3ebe25a3323f315216a356be80224923f82ce82952b8628",
       "credentials": [],
       "resources": [
         {
@@ -8821,7 +8821,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/responsive-estate-v3.yml": "sha256:8dd355219f6b90c2eabc56effed9d1dc8fa55ce311ebfc0a3d4f7203f7341680",
+          ".github/workflows/responsive-estate-v3.yml": "sha256:80a57c478a6764ffd3ebe25a3323f315216a356be80224923f82ce82952b8628",
           "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
           "scripts/normalize_responsive_estate_v31.mjs": "sha256:217548a293e46024dc56f8bc11200c3f5aa4cd9d7436393427e0c9fd8fb290aa",
           "scripts/responsive_audit_policy_v31.mjs": "sha256:2452526fb43d8535970b82f832e300a83557343c0e8aa8778c4b719ea7ecdfc2"
@@ -8985,7 +8985,7 @@
         "files": {
           ".github/scripts/hf_seismic_publish_contract.py": "sha256:171561401429289c4be789240586914b9ba76c7efc80e5452f6de640b5c3a586",
           ".github/workflows/reusable-hf-deploy-seismic-source-witness.yml": "sha256:90865f00ff2d5385abd449be0e6f8e1e5f0d0ad6717bcc447b5a8b2638d4d5db",
-          ".github/workflows/reusable-hf-deploy-seismic.yml": "sha256:3d17fbae56bb593c23b0bbac548ce879d6c61d57fe24b71875e72a00ba96e44b"
+          ".github/workflows/reusable-hf-deploy-seismic.yml": "sha256:85bb11376d4d36bc0f34970a7043b8bc65f2a7138aa5d76dbff6b064392e907a"
         },
         "unknowns": [
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_seismic_publish_contract.py:4",
@@ -8998,7 +8998,7 @@
     ".github/workflows/reusable-hf-deploy-seismic.yml": {
       "intent_id": "canonical-seismic-ubuntu24-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:3d17fbae56bb593c23b0bbac548ce879d6c61d57fe24b71875e72a00ba96e44b",
+      "source_sha256": "sha256:85bb11376d4d36bc0f34970a7043b8bc65f2a7138aa5d76dbff6b064392e907a",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_TOKEN"
@@ -9112,7 +9112,7 @@
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_seismic_publish_contract.py": "sha256:171561401429289c4be789240586914b9ba76c7efc80e5452f6de640b5c3a586",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
-          ".github/workflows/reusable-hf-deploy-seismic.yml": "sha256:3d17fbae56bb593c23b0bbac548ce879d6c61d57fe24b71875e72a00ba96e44b",
+          ".github/workflows/reusable-hf-deploy-seismic.yml": "sha256:85bb11376d4d36bc0f34970a7043b8bc65f2a7138aa5d76dbff6b064392e907a",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
         },
         "unknowns": [
@@ -9420,7 +9420,7 @@
         "files": {
           ".github/workflows/reusable-hf-deploy-source-witness.yml": "sha256:9e39165a2197e44cb6a5b4386c48383babf68704b4fa3caa8b15730d38948b2d",
           ".github/scripts/hf_runtime_publish_contract.py": "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa",
-          ".github/workflows/reusable-hf-deploy.yml": "sha256:2899b117b744c09854337c2c46adb5e8acf2503810358349acfed1c9534b04c6"
+          ".github/workflows/reusable-hf-deploy.yml": "sha256:b7aaa6fedd9521fd2f11493719e7e40639ef9c16090147fa0716429bfb98dda0"
         },
         "unknowns": [
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_runtime_publish_contract.py:1",
@@ -9468,7 +9468,7 @@
         "files": {
           ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
           ".github/workflows/reusable-hf-deploy-the-grid-source-witness.yml": "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:5efedd22489d63367b063e7fd393dac171e180719b83510d727ffb769bbf5dfd"
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9"
         },
         "unknowns": [
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_the_grid_publish_contract.py:4",
@@ -9481,7 +9481,7 @@
     ".github/workflows/reusable-hf-deploy-the-grid.yml": {
       "intent_id": "canonical-the-grid-ubuntu24-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:5efedd22489d63367b063e7fd393dac171e180719b83510d727ffb769bbf5dfd",
+      "source_sha256": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_TOKEN"
@@ -9584,7 +9584,7 @@
         "files": {
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:5efedd22489d63367b063e7fd393dac171e180719b83510d727ffb769bbf5dfd",
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
         },
         "unknowns": [
@@ -9809,7 +9809,7 @@
     ".github/workflows/reusable-hf-deploy.yml": {
       "intent_id": "canonical-a11oy-authenticated-source-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:2899b117b744c09854337c2c46adb5e8acf2503810358349acfed1c9534b04c6",
+      "source_sha256": "sha256:b7aaa6fedd9521fd2f11493719e7e40639ef9c16090147fa0716429bfb98dda0",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_TOKEN"
@@ -10030,7 +10030,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-hf-deploy.yml": "sha256:2899b117b744c09854337c2c46adb5e8acf2503810358349acfed1c9534b04c6",
+          ".github/workflows/reusable-hf-deploy.yml": "sha256:b7aaa6fedd9521fd2f11493719e7e40639ef9c16090147fa0716429bfb98dda0",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_runtime_publish_contract.py": "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
@@ -10437,7 +10437,7 @@
     ".github/workflows/reusable-workflow-lint.yml": {
       "intent_id": "reusable-workflow-lint-read-only-scan-scoped-sarif-upload-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:e365e1ba02de8177bc8c3d8d48243543de04e0fd31fe6fe4af331a20d83313c4",
+      "source_sha256": "sha256:17a5db6990abba4be774e8f44eceeede9ae2e0d19fd6b8fb74a37a4ab4c738e9",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -10531,7 +10531,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-workflow-lint.yml": "sha256:e365e1ba02de8177bc8c3d8d48243543de04e0fd31fe6fe4af331a20d83313c4"
+          ".github/workflows/reusable-workflow-lint.yml": "sha256:17a5db6990abba4be774e8f44eceeede9ae2e0d19fd6b8fb74a37a4ab4c738e9"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-workflow-lint.yml:157",
@@ -10605,7 +10605,7 @@
     ".github/workflows/router-flagship-alignment.yml": {
       "intent_id": "router-flagship-alignment-source-binding-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:dd952c6778ce72cee44116a1ee265ad26cc0c8d9d7291fbd7a31ada4daa48cf1",
+      "source_sha256": "sha256:8b4bc430996224a527bd7a088d3630269aa2a1e7e52dee06a56875c30324bba0",
       "credentials": [
         "HF_TOKEN"
       ],
@@ -10704,7 +10704,7 @@
           ".github/scripts/hf_static_space_deploy.py": "sha256:93b280bc64fa9e308d7d9cd540f2888d04f668804b6431403dc00a397a9d3663",
           ".github/scripts/router_flagship_contract.py": "sha256:b191e2fcad51426867d4272ba7064cadc15489073047aeb2a682443e774c9265",
           ".github/tests/test_router_flagship_contract.py": "sha256:ce63f37e6328d70d6985fb3ef5c29a50f29d373dea46abe394b24d2212dc2416",
-          ".github/workflows/router-flagship-alignment.yml": "sha256:dd952c6778ce72cee44116a1ee265ad26cc0c8d9d7291fbd7a31ada4daa48cf1"
+          ".github/workflows/router-flagship-alignment.yml": "sha256:8b4bc430996224a527bd7a088d3630269aa2a1e7e52dee06a56875c30324bba0"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/router-flagship-alignment.yml:110",
@@ -11217,7 +11217,7 @@
     ".github/workflows/test-hf-publisher-credential-selector.yml": {
       "intent_id": "nexus-publisher-credential-contracts-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:05ff8576148663bdee8dbf618c501877fb87b48e974c2b778700e37ce7692db2",
+      "source_sha256": "sha256:c951cd9eff20b1d6fe9ab0c5cbcd1e4f4d09ba8344990ab32a2d7b0cb0fe8269",
       "credentials": [],
       "resources": [
         {
@@ -11279,12 +11279,12 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/test-hf-publisher-credential-selector.yml": "sha256:05ff8576148663bdee8dbf618c501877fb87b48e974c2b778700e37ce7692db2",
+          ".github/workflows/test-hf-publisher-credential-selector.yml": "sha256:c951cd9eff20b1d6fe9ab0c5cbcd1e4f4d09ba8344990ab32a2d7b0cb0fe8269",
           ".github/scripts/acquire_hf_publisher_token.py": "sha256:6c7fb1966a35dbfa63870a00c8557500c990a09b8ff5d050e976d83d02f54016",
           ".github/scripts/test_acquire_hf_publisher_token.py": "sha256:a4545b51f3ed5831e96ac2247e11838c7b4febe585adcf464e2028cbbc21d8d7",
           ".github/scripts/test_validate_nexus_source_binding.py": "sha256:a7c5289f9ae888d2329d3d7f28bc53888853d23dbc2d723166e54a197dd9da4e",
           ".github/scripts/validate_nexus_source_binding.py": "sha256:b1828ffa6a253fd0341b5201b1f376bd6b7bf6a15d1445831ba1bc878a11b730",
-          ".github/workflows/publish-nexus-space.yml": "sha256:031409cfa1b2a9d1651a6f9c8833260a08c1b7f3e13011c6ac2f4cf25dac635d"
+          ".github/workflows/publish-nexus-space.yml": "sha256:06ae6925adc8e71e7c15f823400e3de911644b09df5309ae87820da54b13269a"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/test-hf-publisher-credential-selector.yml:27",
@@ -11332,7 +11332,7 @@
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:2667624abb5b42ed91d37243f16de9b42c6f3b2c42f2a8a45c9471c04191957c",
+      "source_sha256": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
       "credentials": [],
       "resources": [
         {
@@ -11399,7 +11399,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/tests.yml": "sha256:2667624abb5b42ed91d37243f16de9b42c6f3b2c42f2a8a45c9471c04191957c",
+          ".github/workflows/tests.yml": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
@@ -11418,8 +11418,8 @@
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_build_drift_alert.py": "sha256:c2185652af353d2e1efafb1e2d02291a6a39a513a9ddc9d42e65ba95f547272c",
           ".github/scripts/test_bundle_ref_check.py": "sha256:e63582db27bb0ecb0e9b5d5ed425abfcd0a1cba9016dca6dfd7841a503a3221e",
-          ".github/scripts/test_ci_health_digest.py": "sha256:38356d8abe224858f70b53b0c5b88b12057da2c962b0c7b9ee34c9e5ce8ddfce",
-          ".github/scripts/test_code_security_drift.py": "sha256:c8e22a3799c5353fffaba077cc2daf04d50f695af4a1b1e8b97f961c1bbb6871",
+          ".github/scripts/test_ci_health_digest.py": "sha256:cea6b3118facfbc12f8b8e1e26b0dc455a0acf3e497982026198f95e21a7e93f",
+          ".github/scripts/test_code_security_drift.py": "sha256:c42d1cfbcc1e38df4c4ee76b87e02b69fd0378dfcdac22941ab188f27c6e3a61",
           ".github/scripts/test_doctrine_check.py": "sha256:97b0da8a0068c00a3a3d06e0d12ecc7fedc10247a09a50027f3bef514bd0ec1d",
           ".github/scripts/test_energy_provenance_check.py": "sha256:ccd110d4c3e2fb3a089529713b0828da662b62ac93bdf7f821150f4ec28b41fb",
           ".github/scripts/test_hf_deploy_from_dockerfile.py": "sha256:c3212c20a049f6fd3cee32defe0fda8df20963eb4b9a52955d14d550c4e36c9d",
@@ -11885,7 +11885,7 @@
     ".github/workflows/anatomy-map-drift.yml": {
       "intent_id": "anatomy_map_drift_v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:8c35e5cd87099f2ff3c9178660151563b3630c2f66de80b48bdf2974988fab1e",
+      "source_sha256": "sha256:20f1dbac921f92a6fc57f72270a17765e4a5f9cb2d9a2ceffc9233bbf8ca84b6",
       "credentials": [
         "GITHUB_TOKEN",
         "SLACK_WEBHOOK_URL"
@@ -11974,12 +11974,12 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/anatomy-map-drift.yml": "sha256:8c35e5cd87099f2ff3c9178660151563b3630c2f66de80b48bdf2974988fab1e",
+          ".github/workflows/anatomy-map-drift.yml": "sha256:20f1dbac921f92a6fc57f72270a17765e4a5f9cb2d9a2ceffc9233bbf8ca84b6",
           ".github/scripts/anatomy_map_drift.py": "sha256:303ed5b5a689ed81e6fb59206a46407b2e3471c8bf9e31523e2e767946b4ff5d",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3",
-          ".github/workflows/anatomy-map-product-drift.yml": "sha256:a0bf347425bccaf1207508e197d78d661e17a85bd78b809de10bc58bd0a7b498",
-          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:217a6b0afcb1cc48b0999b986f1bec72bd2352173b6fcc7a303776e12ed8a933"
+          ".github/workflows/anatomy-map-product-drift.yml": "sha256:2344397a0d117ae5b2c9b204ba3eaa24f174106a25d15545d13dac8fbd4ee28c",
+          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/anatomy-map-drift.yml:52",
@@ -12055,7 +12055,7 @@
     ".github/workflows/anatomy-map-product-drift.yml": {
       "intent_id": "anatomy_map_product_drift_v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a0bf347425bccaf1207508e197d78d661e17a85bd78b809de10bc58bd0a7b498",
+      "source_sha256": "sha256:2344397a0d117ae5b2c9b204ba3eaa24f174106a25d15545d13dac8fbd4ee28c",
       "credentials": [
         "SLACK_WEBHOOK_URL"
       ],
@@ -12143,7 +12143,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/anatomy-map-product-drift.yml": "sha256:a0bf347425bccaf1207508e197d78d661e17a85bd78b809de10bc58bd0a7b498",
+          ".github/workflows/anatomy-map-product-drift.yml": "sha256:2344397a0d117ae5b2c9b204ba3eaa24f174106a25d15545d13dac8fbd4ee28c",
           ".github/scripts/anatomy_map_drift.py": "sha256:303ed5b5a689ed81e6fb59206a46407b2e3471c8bf9e31523e2e767946b4ff5d",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3"
@@ -12220,7 +12220,7 @@
     ".github/workflows/reusable-anatomy-map-drift.yml": {
       "intent_id": "reusable_anatomy_map_drift_v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:217a6b0afcb1cc48b0999b986f1bec72bd2352173b6fcc7a303776e12ed8a933",
+      "source_sha256": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -12284,7 +12284,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:217a6b0afcb1cc48b0999b986f1bec72bd2352173b6fcc7a303776e12ed8a933",
+          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8",
           ".github/scripts/anatomy_map_drift.py": "sha256:303ed5b5a689ed81e6fb59206a46407b2e3471c8bf9e31523e2e767946b4ff5d",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3"
@@ -12364,7 +12364,7 @@
     ".github/workflows/public-experience-frontier-v4.yml": {
       "intent_id": "public-experience-v4-measured-audit-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:7355b5d788f1ba7841de050724b57f48d13a9743ad1b64484c6a5dec0d58e24f",
+      "source_sha256": "sha256:46d44f602a47a7a4df7f5ea6eeacef81541581903b45ba7515ef7858bdb519a3",
       "credentials": [],
       "resources": [
         {
@@ -12450,7 +12450,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/public-experience-frontier-v4.yml": "sha256:7355b5d788f1ba7841de050724b57f48d13a9743ad1b64484c6a5dec0d58e24f",
+          ".github/workflows/public-experience-frontier-v4.yml": "sha256:46d44f602a47a7a4df7f5ea6eeacef81541581903b45ba7515ef7858bdb519a3",
           "scripts/annotate_public_experience_v4.py": "sha256:5abcc626f8aa9967ed77ae96f2d32cf7c7528b385792b8e265a1ae8870eff7b6",
           "scripts/audit_responsive_estate_v3.mjs": "sha256:567e301478ddd36bf43628ec059e3c39e04a9e9dabfee2a950631e8a8a448d36",
           "scripts/check_public_experience_v4.py": "sha256:7ac09e2be6bd71979a7f8556d3fdf7674e6020f99d7b4a8e0cef954d2e650f66",
@@ -12541,7 +12541,7 @@
     ".github/workflows/v4-criteria-controller.yml": {
       "intent_id": "v4-criteria-controller-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
+      "source_sha256": "sha256:480d147ddf7f21bec76b54055e02457deaa310a9bd04afb41112506d64a9cb60",
       "credentials": [],
       "resources": [
         {
@@ -12594,7 +12594,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/v4-criteria-controller.yml": "sha256:21269d65e105b76a09751f86db7a7174e82bbe7709ce72620384d448b784bb22",
+          ".github/workflows/v4-criteria-controller.yml": "sha256:480d147ddf7f21bec76b54055e02457deaa310a9bd04afb41112506d64a9cb60",
           "scripts/v4_criteria_controller.py": "sha256:b124f22a829d7c135f278049b0b769ef307f52d9c2f852694b599bd7d16edb2c"
         },
         "unknowns": [
@@ -12611,7 +12611,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:62ea49c2be2a4fc579a428a1c5c5e3d8eed9807af9f818e92087db60a8031f18",
+      "source_sha256": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
@@ -12702,9 +12702,11 @@
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:62ea49c2be2a4fc579a428a1c5c5e3d8eed9807af9f818e92087db60a8031f18"
+          ".github/workflows/reusable-scorecard.yml": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e"
         },
         "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:115",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:120",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:44",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:49",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:54",
@@ -12712,8 +12714,6 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:89",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:94",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:99",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:115",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:120",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
         ]
       }

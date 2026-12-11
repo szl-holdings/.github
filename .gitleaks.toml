@@ -9,6 +9,10 @@ useDefault = true
 description = "SZL known false-positives"
 # cosign / sigstore PUBLIC keys are safe to commit (public verification material).
 regexes = [
+  # 2026-12-11: test assertion message (not a credential) flagged by cloudflare-api-key.
+  # Literal from alignment-ledger/test_validate_ledger.py line 80 on the PR-1120
+  # work-in-flight branches; narrow allowlist for that exact false positive only.
+  '''missing_immutable_deployment_and_version''',
   '''-----BEGIN PUBLIC KEY-----[\s\S]*?-----END PUBLIC KEY-----''',
 ]
 paths = [

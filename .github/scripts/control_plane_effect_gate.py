@@ -36,6 +36,7 @@ LIFECYCLE_LOCK = "requirements/hf-publisher.lock"
 LIFECYCLE_WORKFLOW_SHA256S = frozenset({
     "sha256:fe880ab63d55cd0e9d000bfa04b64a658e0a05e427cffce5f88427f697cee6b4",
     "sha256:a87d162bb2aa66150e5f10accc414aaf0dba4d57dad31dc16728e4ac1d9ecb03",
+    "sha256:86e8baa4bd334b932a142601b6211e27205619ab66bbd4c3596a59c64d401d41",
 })
 EXACT_SHA = re.compile(r"[0-9a-f]{40}")
 EXACT_DIGEST = re.compile(r"sha256:[0-9a-f]{64}")
@@ -103,6 +104,11 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "runner:guard:egress",
         "local-write",
     ),
+    "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab": (
+        "runner.guard.configure",
+        "runner:guard:egress",
+        "local-write",
+    ),
     "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c": (
         "runner.guard.configure",
         "runner:guard:egress",
@@ -118,7 +124,17 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "runner:toolchain:python",
         "local-write",
     ),
+    "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0": (
+        "runner.toolchain.install",
+        "runner:toolchain:python",
+        "local-write",
+    ),
     "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1": (
+        "github.app.token.mint",
+        "runner:github-app-token",
+        "local-write",
+    ),
+    "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc": (
         "github.app.token.mint",
         "runner:github-app-token",
         "local-write",
@@ -129,6 +145,11 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "local-write",
     ),
     "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1": (
+        "runner.toolchain.install",
+        "runner:toolchain:node",
+        "local-write",
+    ),
+    "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce": (
         "runner.toolchain.install",
         "runner:toolchain:node",
         "local-write",
@@ -151,6 +172,11 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "github:actions:artifact",
         "read",
     ),
+    "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333": (
+        "github.artifact.download",
+        "github:actions:artifact",
+        "read",
+    ),
     # v4.38.2. Classified only with a literal SARIF path and category; a
     # token, ref, sha, checkout_path, matrix or wait-for-processing input
     # changes where or how it writes and stays unclassified.
@@ -163,7 +189,17 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "github:repository:szl-holdings/.github:contents",
         "read",
     ),
+    "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5": (
+        "github.security.scorecard_scan",
+        "github:repository:szl-holdings/.github:contents",
+        "read",
+    ),
     "github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2": (
+        "github.code_scanning.sarif_upload",
+        "github:repository:szl-holdings/.github:code-scanning",
+        "external-write",
+    ),
+    "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934": (
         "github.code_scanning.sarif_upload",
         "github:repository:szl-holdings/.github:code-scanning",
         "external-write",
@@ -180,8 +216,8 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "local-write",
     ),
 }
-DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c"
-UPLOAD_SARIF_ACTION = "github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2"
+DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
+UPLOAD_SARIF_ACTION = "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934"
 SCORECARD_REUSABLE = ".github/workflows/reusable-scorecard.yml"
 UPLOAD_ARTIFACT_ACTIONS = frozenset({
     "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
@@ -190,10 +226,10 @@ UPLOAD_ARTIFACT_ACTIONS = frozenset({
 FORGE9_ATTESTOR = ".github/workflows/attest-and-approve.yml"
 FORGE9_QUEUE_CONTROLLER = ".github/workflows/merge-queue-enqueue.yml"
 FORGE9_APP_TOKEN_ACTION = (
-    "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1"
+    "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
 )
 FORGE9_COSIGN_INSTALLER_ACTION = (
-    "sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6"
+    "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab"
 )
 FORGE9_ATTEST_ARTIFACT = "merge-receipt-${{ github.event.workflow_run.head_sha }}"
 FORGE9_QUEUE_ARTIFACT = "merge-queue-enqueue-${{ github.run_id }}"
@@ -223,7 +259,7 @@ SEISMIC_VALIDATOR = ".github/scripts/hf_seismic_publish_contract.py"
 SEISMIC_EVIDENCE_ARTIFACT = "hf-deploy-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
 # Unlike the A11oy publisher, this is a deliberately separate, fixed seismic
 # interface. Every byte change needs a new trust-root and policy review.
-SEISMIC_PUBLISHER_DIGEST = "sha256:3d17fbae56bb593c23b0bbac548ce879d6c61d57fe24b71875e72a00ba96e44b"
+SEISMIC_PUBLISHER_DIGEST = "sha256:85bb11376d4d36bc0f34970a7043b8bc65f2a7138aa5d76dbff6b064392e907a"
 SEISMIC_WITNESS_DIGEST = "sha256:90865f00ff2d5385abd449be0e6f8e1e5f0d0ad6717bcc447b5a8b2638d4d5db"
 SEISMIC_VALIDATOR_DIGEST = "sha256:171561401429289c4be789240586914b9ba76c7efc80e5452f6de640b5c3a586"
 SEISMIC_TOOLS = frozenset({SEISMIC_VALIDATOR, RUNTIME_LOCK,
@@ -234,7 +270,7 @@ THE_GRID_VALIDATOR = ".github/scripts/hf_the_grid_publish_contract.py"
 THE_GRID_EVIDENCE_ARTIFACT = "hf-deploy-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
 # The-grid has a separate fixed interface. It shares the reviewed publisher
 # helper closure but intentionally has no application source-variable effect.
-THE_GRID_PUBLISHER_DIGEST = "sha256:5efedd22489d63367b063e7fd393dac171e180719b83510d727ffb769bbf5dfd"
+THE_GRID_PUBLISHER_DIGEST = "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9"
 THE_GRID_WITNESS_DIGEST = "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0"
 THE_GRID_VALIDATOR_DIGEST = "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056"
 THE_GRID_TOOLS = frozenset({THE_GRID_VALIDATOR, RUNTIME_LOCK,
@@ -964,7 +1000,7 @@ def forge9_attestor_profile(document: Mapping[str, Any]) -> bool:
         != "cosign sign-blob --yes --bundle merge-receipt.bundle merge-receipt.json"
         or steps[8].get("if") != signing_if
         or steps[8].get("uses")
-        != "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a"
+        != "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
         or steps[8].get("with")
         != {
             "name": FORGE9_ATTEST_ARTIFACT,
@@ -1134,10 +1170,10 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
         return False
     analysis_steps = analysis.get("steps")
     expected_uses = (
-        "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+        "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
-        "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+        "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
+        "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
     )
     if not isinstance(analysis_steps, list) or len(analysis_steps) != 4:
         return False
@@ -1178,9 +1214,9 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     # publish_results enabled and no credential expression at all.
     publish_steps = publish.get("steps")
     expected_publish_uses = (
-        "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+        "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc",
+        "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
     )
     if not isinstance(publish_steps, list) or len(publish_steps) != 3:
         return False
@@ -2184,6 +2220,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                         "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c",
                         "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
                         "step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25",
+                        "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
                     }:
                         # Only the reviewed hosted-runner guard configuration.
                         # Policy-store credentials, self-hosted deployment, and
@@ -2220,6 +2257,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                     if action in {
                         "actions/setup-node@820762786026740c76f36085b0efc47a31fe5020",
                         "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+                        "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
                     }:
                         # v7 enables package-manager caching implicitly. Its
                         # post action can write the shared cache, so the narrow

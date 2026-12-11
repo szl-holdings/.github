@@ -421,7 +421,7 @@ class WorkflowContractTests(unittest.TestCase):
             encoding="utf-8"
         )
         required = (
-            "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
+            "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
             "if: vars.QILLQAQ_CLIENT_ID != ''",
             "permission-actions: read",
             "permission-contents: read",
@@ -439,7 +439,7 @@ class WorkflowContractTests(unittest.TestCase):
             "CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}",
             'ORG_REPOSITORY_FLOOR: "123"',
             "test_ci_health_digest_reader_inventory.py",
-            "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+            "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
             "if-no-files-found: error",
             "Enforce complete authenticated coverage",
         )
