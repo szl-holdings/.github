@@ -44,11 +44,11 @@ Lean 4 proofs: [lutar-lean](https://github.com/szl-holdings/lutar-lean) · [Hub 
 
 Hub-stats heatmap; browser-side demos — **PLANNED**.
 
-## Repeat a public calculation
+## Choose a path
 
-[Input and hash](https://github.com/szl-holdings/governed-receipt-spec/tree/320983d22e76fc9b26af0b2cd20799c5000543fc/examples/public-single-cell#public-data-and-attribution) [Executed code](https://github.com/szl-holdings/governed-receipt-spec/blob/160e39b1383a0e249399b6dfb72983b67aef7fe8/examples/public-single-cell/run_example.py) [Limits](https://github.com/szl-holdings/governed-receipt-spec/tree/320983d22e76fc9b26af0b2cd20799c5000543fc/examples/public-single-cell#outputs-and-verification-boundary)
-
-GEO GSE85241: unsigned receipt; no clinical claim.
+- **Use:** [A11oy](https://a-11-oy.com).
+- **Build:** [models, kernels, datasets and Spaces](https://huggingface.co/SZLHOLDINGS).
+- **Verify:** [records](https://a11oy.net), [diagrams](https://a11oy.net/diagrams/).
 
 ## Inference flagship
 
