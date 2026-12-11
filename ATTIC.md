@@ -11,12 +11,12 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 
 | Metric | Count |
 |---|---:|
-| Public repositories total | 166 |
-| Active public repositories | 138 |
-| Archived public repositories (tombstones) | 28 |
-| Tombstones with a resolved successor | 21 |
+| Public repositories total | 222 |
+| Active public repositories | 188 |
+| Archived public repositories (tombstones) | 34 |
+| Tombstones with a resolved successor | 20 |
 | Tombstones terminal by design | 6 |
-| Tombstones with UNKNOWN successor | 1 |
+| Tombstones with UNKNOWN successor | 8 |
 | Structural defects | 0 |
 
 ## Resolved tombstones
@@ -39,7 +39,6 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 | `szl-cookbook` | [`szl-forge`](https://github.com/szl-holdings/szl-forge) | TypeScript | 2026-08-31 |
 | `szl-experiments` | [`a11oy`](https://github.com/szl-holdings/a11oy) | Python | 2026-08-29 |
 | `szl-formula-ledger` | [`lutar-lean`](https://github.com/szl-holdings/lutar-lean) | Python | 2026-07-22 |
-| `szl-governed-norm` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-08-08 |
 | `szl-kernels-live` | [`szl-kernels`](https://github.com/szl-holdings/szl-kernels) | Python | 2026-10-28 |
 | `szl-organ-integrity` | [`a11oy`](https://github.com/szl-holdings/a11oy) | HTML | 2026-08-29 |
 | `szl-provctl-live` | [`szl-provctl`](https://github.com/szl-holdings/szl-provctl) | Python | 2026-10-28 |
@@ -63,6 +62,13 @@ These archived repositories carry no `Canonical:` pointer and are not declared t
 | Archived repo | Description | Last push |
 |---|---|---|
 | `a-11-oy.github.io` | SZL Holdings — a-11-oy.com front door | 2026-11-17 |
+| `frontier-showcase` | Backing repo for HF Space SZLHOLDINGS/frontier-showcase (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `szl-brand-campaign` | Backing repo for HF Space SZLHOLDINGS/szl-brand-campaign (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `szl-foundation-confirmation` | Backing repo for HF Space SZLHOLDINGS/szl-foundation-confirmation (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `szl-marketing-1-1` | Backing repo for HF Space SZLHOLDINGS/szl-marketing-1-1 (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `szl-router-control` | Backing repo for HF Space SZLHOLDINGS/szl-router-control (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `terra-assurance` | Backing repo for HF Space SZLHOLDINGS/terra-assurance (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
+| `truth-router` | Backing repo for HF Space SZLHOLDINGS/truth-router (szl-holdings estate alignment, LAP133 fire) | 2026-12-07 |
 
 ---
 
