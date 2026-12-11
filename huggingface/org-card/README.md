@@ -73,6 +73,6 @@ The source-bound public inventory records **33 public Spaces, 150 model reposito
 
 Reproduce with `python .github/scripts/hf_static_space_deploy.py --manifest huggingface/org-card.manifest.json --materialize preview_dir`; serve with `python -m http.server 8000`.
 
-Roles: three commercial flagships (A11oy, Killinchu, Forge); five public domain bodies (Terra, Killinchu, PRISM Counsel, PURIQ Finance, LYTE); six internal engines (CHAPAQ, Lyte, Killinchu, Finance, Terra, Counsel); one inference flagship (SZL Router).
+Roles: three commercial flagships (A11oy, Killinchu, Forge); five public domain bodies (Terra, Killinchu, PRISM Counsel, PURIQ Finance, LYTE); six internal engines (CHAPAQ, Lyte, Killinchu, Finance, Terra, Counsel); One inference flagship (SZL Router).
 
 </details>
