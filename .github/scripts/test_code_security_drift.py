@@ -244,7 +244,7 @@ class TestProductionWorkflowAuthContract(unittest.TestCase):
 
     def test_prefers_short_lived_app_and_has_governed_migration_fallback(self):
         self.assertIn(
-            "actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1",
+            "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
             self.workflow,
         )
         self.assertIn("continue-on-error: true", self.workflow)
@@ -298,7 +298,7 @@ class TestProductionWorkflowAuthContract(unittest.TestCase):
 
     def test_report_is_immutable_artifact_not_direct_main_push(self):
         self.assertIn(
-            "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+            "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
             self.workflow,
         )
         self.assertIn("if-no-files-found: error", self.workflow)
@@ -409,8 +409,8 @@ class TestProductionWorkflowAuthContract(unittest.TestCase):
                 "jobs:\n  verify:\n    steps: [*mint]\n"
             ),
             (
-                "name: &mínt reviewed\n"
-                "jobs:\n  verify:\n    steps:\n      - uses: *mínt\n"
+                "name: &mÃ­nt reviewed\n"
+                "jobs:\n  verify:\n    steps:\n      - uses: *mÃ­nt\n"
             ),
         )
         for workflow in cases:

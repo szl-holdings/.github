@@ -1138,15 +1138,15 @@ class YamlBoundaryRegressionTests(unittest.TestCase):
 
     def test_latest_action_pins_retain_prior_input_and_effect_boundaries(self) -> None:
         revisions = (
-            ("step-security/harden-runner", "e14015d583714f6e62063499dc959a02595150a1",
-             "ccd8616d44fd3846e67624a50d5aad6d37bf2d25", (
+            ("step-security/harden-runner", "ccd8616d44fd3846e67624a50d5aad6d37bf2d25",
+             "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab", (
                  {"egress-policy": "audit"}, {"egress-policy": "block"},
                  {"egress-policy": "audit", "use-policy-store": "true"},
                  {"egress-policy": "audit", "api-key": "literal-credential"},
                  {"egress-policy": "audit", "deploy-on-self-hosted-vm": "true"},
              )),
-            ("actions/setup-node", "820762786026740c76f36085b0efc47a31fe5020",
-             "949feb2413d6458794dcd2491c4babbbce0c15c1", (
+            ("actions/setup-node", "949feb2413d6458794dcd2491c4babbbce0c15c1",
+             "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce", (
                  {"node-version": "22", "package-manager-cache": "false"},
                  {"node-version": "22"}, {"package-manager-cache": "true"},
                  {"package-manager-cache": "false", "registry-url": "https://registry.example.invalid"},
@@ -1293,8 +1293,8 @@ class YamlBoundaryRegressionTests(unittest.TestCase):
                 self.assertFalse(bound["reviewed_unknowns_applied"])
 
 
-SARIF_DOWNLOAD_ACTION = "actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c"
-SARIF_UPLOAD_ACTION = "github/codeql-action/upload-sarif@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2"
+SARIF_DOWNLOAD_ACTION = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
+SARIF_UPLOAD_ACTION = "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934"
 SARIF_ARTIFACT_RESOURCE = "github:actions:artifact:scan-sarif"
 SARIF_ARTIFACT_READ_RESOURCE = "github:actions:artifact:scan-sarif:same-run-read"
 SARIF_CODE_SCANNING_RESOURCE = "github:repository:szl-holdings/.github:code-scanning:scan"
