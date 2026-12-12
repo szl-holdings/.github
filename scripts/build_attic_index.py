@@ -35,6 +35,7 @@ CANONICAL_RE = re.compile(
     r"Canonical:\s*https://github\.com/[A-Za-z0-9_.-]+/"
     r"([A-Za-z0-9_.-]*[A-Za-z0-9_-])(?=$|[\s),.;:])"
 )
+SPACE_RE = re.compile(r"HF Space\s+SZLHOLDINGS/([A-Za-z0-9_.-]+)")
 
 TERMINAL_BY_DESIGN = {
     "evidence-typed-formula-governance": (
@@ -75,7 +76,7 @@ def fetch_repos() -> list[dict]:
             "--limit",
             "500",
             "--json",
-            "name,description,isArchived,isPrivate,url,pushedAt,primaryLanguage",
+            "name,description,isArchived,isPrivate,url,pushedAt,primaryLanguage,diskUsage",
         ],
         capture_output=True,
         encoding="utf-8",
@@ -93,6 +94,7 @@ def analyse(repos: list[dict]) -> dict:
     terminal: list[tuple[str, str, dict]] = []
     unknown: list[tuple[str, dict]] = []
     defects: list[tuple[str, str, str]] = []
+    reservations: list[tuple[str, str, dict]] = []
 
     for repo in sorted(
         (item for item in repos if item["isArchived"]),
@@ -114,6 +116,13 @@ def analyse(repos: list[dict]) -> dict:
                 mapped.append((name, target, repo))
         elif name in TERMINAL_BY_DESIGN:
             terminal.append((name, TERMINAL_BY_DESIGN[name], repo))
+        elif (repo.get("diskUsage") or 0) == 0:
+            # A zero-byte archived repository cannot carry a Canonical pointer,
+            # because archived repositories are read-only. Empty by design is a
+            # measured fact (diskUsage == 0), never an assumption, so it becomes
+            # its own class instead of an UNKNOWN that no owner can resolve.
+            space = SPACE_RE.search(description)
+            reservations.append((name, space.group(1) if space else "", repo))
         else:
             unknown.append((name, repo))
 
@@ -123,6 +132,7 @@ def analyse(repos: list[dict]) -> dict:
         "active": len(repos) - len(archived_names),
         "mapped": mapped,
         "terminal": terminal,
+        "reservations": reservations,
         "unknown": unknown,
         "defects": defects,
     }
@@ -160,6 +170,10 @@ def render(analysis: dict) -> str:
     )
     lines.append(f"| Tombstones terminal by design | {len(analysis['terminal'])} |")
     lines.append(
+        f"| Tombstones empty by design (name reservations) | "
+        f"{len(analysis['reservations'])} |"
+    )
+    lines.append(
         f"| Tombstones with UNKNOWN successor | {len(analysis['unknown'])} |"
     )
     lines.append(f"| Structural defects | {len(analysis['defects'])} |")
@@ -194,6 +208,33 @@ def render(analysis: dict) -> str:
         lines.append("|---|---|")
         for name, reason, _repo in analysis["terminal"]:
             lines.append(f"| `{name}` | {reason} |")
+        lines.append("")
+
+    if analysis["reservations"]:
+        bt = chr(96)
+        lines.append("## Empty by design (name reservations, no successor)")
+        lines.append("")
+        lines.append(
+            "Archived repositories holding zero bytes. They are name reservations "
+            "for a surface that lives elsewhere, normally a Hugging Face Space of "
+            "the same name. **Measured, not assumed:** the class keys on archived "
+            "status plus zero disk usage, so a reservation that later gains source "
+            "leaves this table on its own. Archived repositories are read-only, so "
+            "no Canonical pointer can be added to them; the reason is recorded "
+            "here instead of guessed."
+        )
+        lines.append("")
+        lines.append("| Reserved name | Surface | Last push |")
+        lines.append("|---|---|---|")
+        for name, space, repo in analysis["reservations"]:
+            surface = (
+                f"[HF Space {bt}{space}{bt}]"
+                f"(https://huggingface.co/spaces/SZLHOLDINGS/{space})"
+                if space
+                else "undeclared"
+            )
+            pushed_at = (repo.get("pushedAt") or "")[:10] or "-"
+            lines.append(f"| {bt}{name}{bt} | {surface} | {pushed_at} |")
         lines.append("")
 
     if analysis["unknown"]:
