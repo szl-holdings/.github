@@ -335,6 +335,14 @@ jobs:
                 fi
                 ;;
             esac
+            # OPS receipts (schema szl.ops-receipt/v1) are operational evidence
+            # summaries, not DSSE receipts. Recognized by exact top-level schema,
+            # mirroring the decision_receipt.json shape recognition above;
+            # explicitly named DSSE files remain strict.
+            if jq -e '.schema == "szl.ops-receipt/v1"' "$f" >/dev/null 2>&1; then
+              echo "  $f ops receipt (szl.ops-receipt/v1; DSSE invariant not applicable)"
+              continue
+            fi
             D=$(jq -e '.doctrine' "$f" 2>/dev/null | grep -v '"v11"' || true)
             if [ -n "$D" ]; then
               echo "  $f doctrine=$D"
