@@ -11332,7 +11332,7 @@
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
+      "source_sha256": "sha256:a9a913d23de008d36a6717f3827de0aee170ee4ed1bf81e74852d40d7a8cc928",
       "credentials": [],
       "resources": [
         {
@@ -11399,7 +11399,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/tests.yml": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
+          ".github/workflows/tests.yml": "sha256:a9a913d23de008d36a6717f3827de0aee170ee4ed1bf81e74852d40d7a8cc928",
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
