@@ -425,6 +425,8 @@ def load_policy_bytes(raw: bytes, *, as_of: date) -> dict[str, Any]:
     policy = strict_json(raw)
     if not isinstance(policy, dict):
         raise GateError("POLICY_SCHEMA_INVALID", "effect policy root must be an object")
+    # shared_resources is optional: an absent key preserves the previous policy exactly.
+    shared_declared = policy.pop("shared_resources", {})
     strict_keys(
         policy,
         {
@@ -435,7 +437,6 @@ def load_policy_bytes(raw: bytes, *, as_of: date) -> dict[str, Any]:
             "unknown_effect",
             "wildcard_resources",
             "workflow_declarations",
-            "shared_resources",
         },
         "policy",
     )
@@ -709,7 +710,7 @@ def load_policy_bytes(raw: bytes, *, as_of: date) -> dict[str, Any]:
             "trusted_transitives": dict(sorted(normalized_trusted.items())),
             "reviewed_unknowns": normalized_reviewed,
         }
-    shared = policy.get("shared_resources", {})
+    shared = shared_declared
     if not isinstance(shared, dict):
         raise GateError("POLICY_SCHEMA_INVALID", "shared_resources must be an object")
     normalized_shared: dict[str, list[str]] = {}
