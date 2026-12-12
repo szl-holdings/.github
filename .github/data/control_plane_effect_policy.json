@@ -5,6 +5,57 @@
   "default_decision": "deny",
   "unknown_effect": "deny",
   "wildcard_resources": "deny",
+  "shared_resources": {
+    "http:slack:webhook": [
+      ".github/workflows/anatomy-map-drift.yml",
+      ".github/workflows/anatomy-map-product-drift.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/README": [
+      ".github/workflows/estate-one-fabric-alignment.yml",
+      ".github/workflows/hf-org-card-autopublish.yml",
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/router-flagship-alignment.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/a11oy": [
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/reusable-hf-deploy.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/nexus": [
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/publish-nexus-space.yml",
+      ".github/workflows/recover-nexus-target.yml"
+    ],
+    "stepsecurity:monitor:szl-holdings/.github": [
+      ".github/workflows/anatomy-map-drift.yml",
+      ".github/workflows/anatomy-map-product-drift.yml",
+      ".github/workflows/control-plane-effect-gate.yml",
+      ".github/workflows/estate-deadman-contract.yml",
+      ".github/workflows/estate-deadman.yml",
+      ".github/workflows/estate-governance-scorecard.yml",
+      ".github/workflows/estate-one-fabric-alignment.yml",
+      ".github/workflows/estate-spaces-watchdog.yml",
+      ".github/workflows/frontier-payload-convergence.yml",
+      ".github/workflows/hf-card-reconcile.yml",
+      ".github/workflows/hf-dataset-badge-refresh.yml",
+      ".github/workflows/hf-living-constellation-operator.yml",
+      ".github/workflows/hf-org-card-autopublish.yml",
+      ".github/workflows/hf-org-card-deploy.yml",
+      ".github/workflows/hf-org-card-embed-check.yml",
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/merge-queue-enqueue.yml",
+      ".github/workflows/org-code-scanning-baseline-contract.yml",
+      ".github/workflows/public-estate-convergence.yml",
+      ".github/workflows/public-experience-frontier-v4.yml",
+      ".github/workflows/publish-nexus-space.yml",
+      ".github/workflows/recover-nexus-target.yml",
+      ".github/workflows/responsive-estate-v3.yml",
+      ".github/workflows/reusable-anatomy-map-drift.yml",
+      ".github/workflows/reusable-scorecard.yml",
+      ".github/workflows/reusable-workflow-lint.yml",
+      ".github/workflows/router-flagship-alignment.yml",
+      ".github/workflows/test-hf-publisher-credential-selector.yml"
+    ]
+  },
   "workflow_declarations": {
     ".github/workflows/attest-and-approve.yml": {
       "intent_id": "forge9-attestor-exact-generation-v1",
