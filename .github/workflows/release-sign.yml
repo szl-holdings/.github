@@ -25,7 +25,7 @@ jobs:
           case "$GITHUB_REF" in
             refs/tags/v*)
               ;;
-            *)
+            (*)
               printf '%s\n' 'Run from a version tag ref; branch dispatches are not valid for signing.' >&2
               exit 1
               ;;
@@ -167,7 +167,7 @@ PY
               fi
               rm -rf "$download_dir"
               ;;
-            *)
+            (*)
               printf '%s\n' 'Partial signing assets detected; regenerating the complete asset set.'
               printf '%s\n' 'SIGN_UPLOAD_MODE=replace' >> "$GITHUB_ENV"
               ;;
@@ -214,7 +214,7 @@ PY
             complete)
               printf '%s\n' 'All three assets already exist; leaving them unchanged.'
               ;;
-            *)
+            (*)
               printf '%s\n' 'Unexpected signing upload mode.' >&2
               exit 1
               ;;
