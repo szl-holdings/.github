@@ -29,11 +29,14 @@ jobs:
       # this second checkout only supplies the script binary. persist-credentials
       # is disabled — we only need the tree, no token stays on disk.
       - name: Fetch org doctrine checker
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: szl-holdings/.github
-          path: _szl_doctrine
-          persist-credentials: false
+        # actions/checkout with a path: input is a non-reviewable construct
+        # under the control-plane effect gate (ACTION_EXTRA_EFFECT_UNSUPPORTED),
+        # so this fetch uses a plain shallow clone of the public org repo instead:
+        # same source repo, same destination directory, reviewable shell step,
+        # and no credentials exist in the runner at all.
+        run: |
+          set -eu
+          git clone --depth 1 https://github.com/szl-holdings/.github _szl_doctrine
 
       # ---------------------------------------------------------------------
       # AUTHORITATIVE, LINE-WRAP-TOLERANT honesty invariants (Inv 1/2/3/5/6).
