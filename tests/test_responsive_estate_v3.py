@@ -6,6 +6,7 @@ import ast
 import importlib.util
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
 
@@ -100,6 +101,7 @@ class ResponsiveEstateV3Contract(unittest.TestCase):
         self.assertIsNotNone(spec)
         self.assertIsNotNone(spec.loader)
         module = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = module
         spec.loader.exec_module(module)
 
         plan = module.RepoPlan(repo="demo", head_sha="a" * 40, pr_number=1)
