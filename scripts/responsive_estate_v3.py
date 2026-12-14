@@ -438,12 +438,19 @@ def check_state(http: Http, plan: RepoPlan) -> tuple[str, str]:
         return "PENDING", ", ".join(str(row.get("name")) for row in pending)
 
     statuses = http.json("GET", f"{GITHUB_API}/repos/{ORG}/{plan.repo}/commits/{plan.head_sha}/status")
+    entries = statuses.get("statuses") if isinstance(statuses, dict) else None
+    if not isinstance(entries, list):
+        return "PENDING", "legacy status inventory unavailable"
     state = str((statuses or {}).get("state") or "pending")
     if state == "failure" or state == "error":
         return "FAILED", f"combined commit status={state}"
-    if state == "pending" and rows:
-        return "PENDING", "combined commit status pending"
-    return "GREEN", f"{len(rows)} completed check run(s), combined status={state}"
+    waiting = [row for row in entries if str(row.get("state")) != "success"]
+    if waiting:
+        return "PENDING", "legacy status not green: " + ", ".join(
+            f"{row.get('context')}={row.get('state')}" for row in waiting)
+    if not rows and not entries:
+        return "PENDING", "no check-runs and no legacy statuses; refusing to infer green"
+    return "GREEN", f"{len(rows)} completed check run(s), {len(entries)} legacy status(es)"
 
 
 def merge_pr(http: Http, plan: RepoPlan) -> None:
