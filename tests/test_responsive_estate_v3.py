@@ -95,6 +95,50 @@ class ResponsiveEstateV3Contract(unittest.TestCase):
         self.assertIn("CHECKS_PENDING", self.script)
         self.assertIn('"merge_method":"squash"', self.script.replace(" ", ""))
 
+    def test_check_state_combined_status_regression(self) -> None:
+        spec = importlib.util.spec_from_file_location("responsive_estate_v3", SCRIPT)
+        self.assertIsNotNone(spec)
+        self.assertIsNotNone(spec.loader)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        plan = module.RepoPlan(repo="demo", head_sha="a" * 40, pr_number=1)
+
+        def state(check_runs, statuses):
+            class StubHttp:
+                def __init__(self):
+                    self.responses = iter([
+                        {"merged": False, "mergeable": True},
+                        {"check_runs": check_runs},
+                        statuses,
+                    ])
+
+                def json(self, _method, _url):
+                    return next(self.responses)
+
+            return module.check_state(StubHttp(), plan)
+
+        success = {"name": "tests", "status": "completed", "conclusion": "success"}
+        failed = {"name": "tests", "status": "completed", "conclusion": "failure"}
+        pending = {"name": "tests", "status": "pending", "conclusion": None}
+
+        self.assertEqual(
+            state([success], {"state": "pending", "statuses": []})[0],
+            "GREEN",
+        )
+        self.assertEqual(
+            state([success], {"state": "pending", "statuses": [
+                {"context": "legacy", "state": "pending"},
+            ]})[0],
+            "PENDING",
+        )
+        self.assertEqual(
+            state([], {"state": "pending", "statuses": []})[0],
+            "PENDING",
+        )
+        self.assertEqual(state([pending], {"state": "pending", "statuses": []})[0], "PENDING")
+        self.assertEqual(state([failed], {"state": "success", "statuses": []})[0], "FAILED")
+
 
 if __name__ == "__main__":
     unittest.main()
