@@ -200,15 +200,49 @@ def audit_org(api: Api, org: str, board: Board) -> None:
                   "Disallow GITHUB_TOKEN approving pull requests.")
 
 
-def active_ruleset_rules(api: Api, org: str, repo: str) -> tuple[set[str], bool]:
-    """Collect rule types enforced by *active* branch rulesets on a repository.
+def ref_pattern_covers(pattern: str, branch: str) -> bool:
+    """Return True when one ruleset ref pattern applies to ``branch``."""
+    candidate = "refs/heads/" + branch
+    text = str(pattern).strip()
+    if not text:
+        return False
+    if text in ("~ALL", "~DEFAULT_BRANCH"):
+        return True
+    expression = re.escape(text).replace(r"\*", ".*")
+    return re.fullmatch(expression, candidate) is not None
+
+
+def ruleset_covers_branch(conditions, branch: str) -> bool:
+    """Return True only when a ruleset's ref conditions include the given branch.
+
+    A ruleset scoped to another branch (``release/*``, a feature branch, or a tag)
+    must never be read as protection for the default branch. Absent ref conditions
+    mean the ruleset is unconstrained, which is how the API reports an all-refs
+    ruleset.
+    """
+    ref = (conditions or {}).get("ref_name") if isinstance(conditions, dict) else None
+    if not isinstance(ref, dict):
+        return True
+    include = [value for value in (ref.get("include") or []) if isinstance(value, str)]
+    exclude = [value for value in (ref.get("exclude") or []) if isinstance(value, str)]
+    if not include:
+        return True
+    if not any(ref_pattern_covers(value, branch) for value in include):
+        return False
+    return not any(ref_pattern_covers(value, branch) for value in exclude)
+
+
+def active_ruleset_rules(api: Api, org: str, repo: str, branch: str) -> tuple[set[str], bool]:
+    """Collect rule types enforced by *active* branch rulesets covering ``branch``.
 
     Repositories on plans without legacy branch protection (private repositories on
     Free) return 404 from the protection endpoint and are governed entirely by
     rulesets. Repositories that *do* expose legacy protection can also carry
     rulesets, so reading protection alone silently reports enforced controls as
-    missing. The second element is False when any ruleset could not be read, which
-    keeps the caller honest instead of guessing.
+    missing. Only rulesets whose ref conditions cover the audited branch count, so
+    a ruleset pinned to another branch cannot launder drift into a pass. The second
+    element is False when any ruleset could not be read, which keeps the caller
+    honest instead of guessing.
     """
     listed, status = api.get(f"/repos/{org}/{repo}/rulesets")
     if status != 200 or not isinstance(listed, list):
@@ -223,6 +257,8 @@ def active_ruleset_rules(api: Api, org: str, repo: str) -> tuple[set[str], bool]
             read_ok = False
             continue
         if detail.get("enforcement") != "active":
+            continue
+        if not ruleset_covers_branch(detail.get("conditions"), branch):
             continue
         for rule in detail.get("rules") or []:
             if isinstance(rule, dict) and rule.get("type"):
@@ -268,7 +304,7 @@ def audit_repos(api: Api, org: str, board: Board, repo_cap: int, pin_cap: int) -
             unreadable.append(f"{r['name']} (HTTP {status})")
             continue
         has_legacy = status == 200 and isinstance(prot, dict)
-        rule_types, ruleset_ok = active_ruleset_rules(api, org, r["name"])
+        rule_types, ruleset_ok = active_ruleset_rules(api, org, r["name"], branch)
         if not has_legacy and not ruleset_ok:
             unreadable.append(f"{r['name']} (protection HTTP {status}, rulesets unreadable)")
             continue

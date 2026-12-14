@@ -45,7 +45,7 @@ def make_repo(name, private=False):
     }
 
 
-def branch_findings(protection, rulesets, details):
+def branch_findings(protection, rulesets, details, branch_ref="~DEFAULT_BRANCH"):
     name = "probe-repo"
     repos = [make_repo(name, private=True)]
     responses = {
@@ -53,6 +53,10 @@ def branch_findings(protection, rulesets, details):
         f"/repos/{ORG}/{name}/rulesets": rulesets,
     }
     for ruleset_id, detail in details.items():
+        if isinstance(detail, tuple) and len(detail) == 2 and isinstance(detail[0], dict):
+            body = dict(detail[0])
+            body.setdefault("conditions", {"ref_name": {"include": [branch_ref], "exclude": []}})
+            detail = (body, detail[1])
         responses[f"/repos/{ORG}/{name}/rulesets/{ruleset_id}"] = detail
     board = scorecard.Board()
     scorecard.audit_repos(FakeApi(repos, responses), ORG, board, 300, 40)
@@ -94,6 +98,35 @@ class RulesetAuthorityTest(unittest.TestCase):
         self.assertEqual(found["branch.signed_commits_required"]["state"], "FAIL")
         self.assertEqual(found["branch.required_checks_present"]["state"], "FAIL")
         self.assertIn("probe-repo", found["branch.signed_commits_required"]["detail"])
+
+    def test_ruleset_scoped_to_another_branch_does_not_clear_drift(self):
+        found = branch_findings(
+            (None, 404),
+            ([{"id": 21, "target": "branch"}], 200),
+            {21: ({"id": 21, "enforcement": "active", "rules": [SIGNED, CHECKS]}, 200)},
+            branch_ref="refs/heads/release/*",
+        )
+        self.assertEqual(found["branch.signed_commits_required"]["state"], "FAIL")
+        self.assertEqual(found["branch.required_checks_present"]["state"], "FAIL")
+
+    def test_ruleset_excluding_default_branch_does_not_clear_drift(self):
+        found = branch_findings(
+            (None, 404),
+            ([{"id": 22, "target": "branch"}], 200),
+            {22: ({"id": 22, "enforcement": "active", "rules": [SIGNED, CHECKS],
+                   "conditions": {"ref_name": {"include": ["~ALL"],
+                                               "exclude": ["~DEFAULT_BRANCH"]}}}, 200)},
+        )
+        self.assertEqual(found["branch.signed_commits_required"]["state"], "FAIL")
+
+    def test_ruleset_naming_the_default_ref_clears_drift(self):
+        found = branch_findings(
+            (None, 404),
+            ([{"id": 23, "target": "branch"}], 200),
+            {23: ({"id": 23, "enforcement": "active", "rules": [SIGNED, CHECKS],
+                   "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}}}, 200)},
+        )
+        self.assertEqual(found["branch.signed_commits_required"]["state"], "PASS")
 
     def test_unreadable_protection_is_unresolved_not_drift(self):
         found = branch_findings((None, 403), ([], 200), {})
