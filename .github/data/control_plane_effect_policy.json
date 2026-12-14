@@ -995,6 +995,7 @@
         "readback": true
       },
       "trusted_transitives": {
+        ".github/scripts/responsive_estate_v3.py": "sha256:b7bdec9a1068cf735bd220a3fa4c3d76bb30fe635bc2b3a38aa99b4d1bb06886",
         ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
       },
