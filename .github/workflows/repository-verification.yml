@@ -9,6 +9,7 @@ on:
     - .github/tests/**
     - .github/workflows/**
     - tests/**
+    - scripts/responsive_estate_v3.py
     - config/repository-verification.json
     - requirements/**
     - coordination/anatomy_alive/requirements.txt
@@ -23,6 +24,7 @@ on:
     - .github/tests/**
     - .github/workflows/**
     - tests/**
+    - scripts/responsive_estate_v3.py
     - config/repository-verification.json
     - requirements/**
     - coordination/anatomy_alive/requirements.txt
@@ -62,5 +64,4 @@ jobs:
           python3 -I -P tests/test_frontier_payload_convergence.py
           python3 -I -P tests/test_hf_org_card_touch_targets.py
           python3 -I -P tests/test_inventory_scope_declaration.py
-          test -f scripts/responsive_estate_v3.py
           python3 -I -P tests/test_responsive_estate_v3.py
