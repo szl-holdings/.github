@@ -1,22 +1,29 @@
-name: CodeQL
 
+name: CodeQL
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  merge_group:
   schedule:
     - cron: '30 1 * * 0'
   workflow_dispatch:
-
 permissions:
-  security-events: write
   contents: read
-
+# Token boundary: the Analyze job (the required status context) holds a
+# read-only token. It writes its SARIF to a run artifact and never uploads to
+# code scanning itself. Only the sarif-upload job holds security-events: write,
+# and its only steps are the pinned same-run artifact download and the pinned
+# code-scanning upload. merge_group runs analyse the queued merge commit so the
+# required Analyze context exists there; they do not upload results because a
+# queue ref is not a code-scanning ref.
 jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
+    outputs:
+      analyzed: ${{ steps.check-code.outputs.js_files != '0' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check for analyzable code
@@ -37,6 +44,36 @@ jobs:
       - name: Perform CodeQL Analysis
         if: steps.check-code.outputs.js_files != '0'
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          upload: never
+          output: sarif-results
+      - name: Upload SARIF report artifact
+        if: steps.check-code.outputs.js_files != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: codeql-sarif
+          path: sarif-results/javascript.sarif
+          if-no-files-found: error
+          retention-days: 1
       - name: CodeQL skipped (no analyzable code)
         if: steps.check-code.outputs.js_files == '0'
         run: echo "No JavaScript/TypeScript files found — CodeQL analysis not applicable for this repo type."
+  sarif-upload:
+    name: CodeQL SARIF upload
+    needs: analyze
+    if: ${{ !cancelled() && github.event_name != 'merge_group' && needs.analyze.result == 'success' && needs.analyze.outputs.analyzed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Download SARIF report artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: codeql-sarif
+      - name: Upload SARIF to code-scanning
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: javascript.sarif
+          category: codeql-javascript-typescript
