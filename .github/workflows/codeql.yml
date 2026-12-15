@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  merge_group:
   schedule:
     - cron: '30 1 * * 0'
   workflow_dispatch:
@@ -39,4 +40,4 @@ jobs:
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       - name: CodeQL skipped (no analyzable code)
         if: steps.check-code.outputs.js_files == '0'
-        run: echo "No JavaScript/TypeScript files found — CodeQL analysis not applicable for this repo type."
+        run: echo "No JavaScript/TypeScript files found ΓÇö CodeQL analysis not applicable for this repo type."
