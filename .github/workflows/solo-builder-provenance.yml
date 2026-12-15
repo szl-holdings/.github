@@ -131,7 +131,28 @@ jobs:
           test "$GITHUB_REF" = "$EXPECTED_HEAD_REF"
 
           live_base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
-          test "$live_base_sha" = "$EXPECTED_BASE_SHA"
+          if [ "$live_base_sha" != "$EXPECTED_BASE_SHA" ]; then
+            # A queue entry stacked behind an earlier entry is based on that
+            # entry's queue commit, not on main. Accept it only when the base is
+            # the live tip of another protected queue ref and descends linearly
+            # from the live main tip with no divergence.
+            stacked_ref="$(
+              gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/gh-readonly-queue/main/" \
+                | jq -r --arg sha "$EXPECTED_BASE_SHA" '.[] | select(.object.sha == $sha) | .ref'
+            )"
+            test "$(wc -l <<<"$stacked_ref")" = "1"
+            [[ "$stacked_ref" =~ ^refs/heads/gh-readonly-queue/main/pr-[1-9][0-9]*-[0-9a-f]{40}$ ]]
+            test "$stacked_ref" != "$EXPECTED_HEAD_REF"
+            stack="$(gh api "repos/$GITHUB_REPOSITORY/compare/$live_base_sha...$EXPECTED_BASE_SHA")"
+            jq -e --arg main "$live_base_sha" '
+                .status == "ahead"
+                and .ahead_by >= 1
+                and .ahead_by <= 20
+                and .behind_by == 0
+                and .base_commit.sha == $main
+                and .merge_base_commit.sha == $main
+              ' <<<"$stack" >/dev/null
+          fi
           queue_ref="${EXPECTED_HEAD_REF#refs/}"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$queue_ref" --jq '.object.sha')" = "$EXPECTED_HEAD_SHA"
 

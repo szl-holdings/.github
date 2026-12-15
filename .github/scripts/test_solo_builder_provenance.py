@@ -37,6 +37,17 @@ class SoloBuilderProvenanceTests(unittest.TestCase):
         ):
             self.assertIn(marker, self.text)
 
+    def test_stacked_queue_entries_must_chain_from_live_main(self) -> None:
+        for marker in (
+            'if [ "$live_base_sha" != "$EXPECTED_BASE_SHA" ]; then',
+            "git/matching-refs/heads/gh-readonly-queue/main/",
+            'test "$stacked_ref" != "$EXPECTED_HEAD_REF"',
+            "compare/$live_base_sha...$EXPECTED_BASE_SHA",
+            ".ahead_by <= 20",
+            ".merge_base_commit.sha == $main",
+        ):
+            self.assertIn(marker, self.text)
+
     def test_candidate_code_and_credentials_are_never_consumed(self) -> None:
         self.assertNotRegex(self.text, r"(?m)^\s*(?:-\s*)?uses:\s")
         for forbidden in (
