@@ -9,6 +9,7 @@ on:
     - .github/tests/**
     - .github/workflows/**
     - tests/**
+    - scripts/responsive_estate_v3.py
     - config/repository-verification.json
     - requirements/**
     - coordination/anatomy_alive/requirements.txt
@@ -23,6 +24,7 @@ on:
     - .github/tests/**
     - .github/workflows/**
     - tests/**
+    - scripts/responsive_estate_v3.py
     - config/repository-verification.json
     - requirements/**
     - coordination/anatomy_alive/requirements.txt
