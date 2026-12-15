@@ -7,9 +7,11 @@ This directory publishes a **public** SZL Holdings organization cosign key.
 It is **not** the key the a11oy Space reported for signing when checked on
 2026-09-26, and it is **not** the repository-root key. Read
 [Key status](#key-status) before you verify anything against it. The a11oy
-runtime receipt key (`9926bf69`) is published separately as
+runtime receipt key is published separately as
 [`a11oy-runtime-receipts.pub`](./a11oy-runtime-receipts.pub); choosing a single
-canonical org key is still an owner key ceremony.
+canonical org key is still an owner key ceremony. **This runtime receipt key
+rotated on 2026-12-14**: keyid `9926bf69` is retired and the active keyid is
+`ebba987b` (see [Runtime receipt key rotation](#runtime-receipt-key-rotation)).
 
 > **PUBLIC KEY ONLY.** This directory holds public keys only. A public-git scan
 > recorded at 2026-08-29T18:00Z found no committed private key
@@ -38,7 +40,32 @@ canonical org key is still an owner key ceremony.
 | File | Contents |
 |---|---|
 | [`cosign.pub`](./cosign.pub) | Org cosign **public** key `421a1422` (ECDSA P-256, SubjectPublicKeyInfo PEM). Last changed 2026-06-09 (`320d55f`). |
-| [`a11oy-runtime-receipts.pub`](./a11oy-runtime-receipts.pub) | a11oy runtime receipt **public** key `9926bf69` (ECDSA P-256, SPKI DER SHA-256 `8e2d106c…`). Byte-identical to `https://a-11-oy.com/cosign.pub` and `https://szlholdings-a11oy.hf.space/cosign.pub` when added on 2026-09-27. Use it to verify a11oy decision receipts; it is not a release-signing key. |
+| [`a11oy-runtime-receipts.pub`](./a11oy-runtime-receipts.pub) | **Active** a11oy runtime receipt **public** key `ebba987b` (ECDSA P-256, SubjectPublicKeyInfo PEM). Byte-identical to `https://a-11-oy.com/cosign.pub` when re-measured 2026-12-14T21:22Z. Use it to verify a11oy decision receipts signed on or after 2026-12-14T21:15Z; it is not a release-signing key. |
+| [`a11oy-runtime-receipts-2026-09-26.pub`](./a11oy-runtime-receipts-2026-09-26.pub) | **Retired** a11oy runtime receipt **public** key `9926bf69` (ECDSA P-256). Retained unchanged so receipts signed before the 2026-12-14 rotation still verify. The runtime no longer loads this key. |
+
+## Runtime receipt key rotation
+
+Measured 2026-12-14T21:15Z-21:22Z (UTC) on `a-11-oy.com` and
+`szlholdings-a11oy.hf.space` (one runtime, one `runtime_boot_id`):
+
+| Observation | Value |
+|---|---|
+| Keyid before rotation | `9926bf69b799ea663fc5cf5a8c5d8f594d99d7b323700d6a20b803bd4c9f4e15` |
+| Keyid after rotation | `ebba987b7b7809b73441d6a162066866fc4f83b926f01d4179ac0258c8b64e59` |
+| `signing_state.key_agreement` | `MATCH` |
+| `signing_state.signing_ready` | `true`, `blockers: []` |
+| `signing_state.observed_capability` | `MEASURED`, sign+verify self-test `verified: true` |
+| `runtime_boot_id` after restart | `boot_18909bd592bb464db2cc337c4c1781d7` |
+| `https://a-11-oy.com/cosign.pub` | serves `ebba987b` |
+
+The active private half is held in the Space secret `SZL_COSIGN_PRIVATE_PEM`
+and in the Space persistent key store (`key_source:
+persistent:env:SZL_COSIGN_PRIVATE_PEM`), so a rebuild re-seeds from the secret.
+A device key scan on 2026-12-14 found only the active private key and no copy of
+the retired one; where the retired private half was held remains **NOT
+MEASURED**, so receipts signed under `9926bf69` cannot be re-issued. They stay
+verifiable with the retired public key. Non-repudiation for the active key is
+`UNKNOWN` and is not claimed.
 
 This file does **not** mirror the repository-root [`/cosign.pub`](../cosign.pub).
 The root key was rotated on 2026-06-14 (`e942dc4`) and again on 2026-06-27
