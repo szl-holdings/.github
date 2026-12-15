@@ -1711,7 +1711,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/estate-governance-scorecard.yml": "sha256:fd473bb5711ed91a8268e35de267ba5d102a2d3d861519c516f26ef2c2f5ca03",
-          ".github/scripts/governance_scorecard.py": "sha256:6d487eb768072604e5577238cec80daf77fc533eaa62fb7f002f6241028012a5",
+          ".github/scripts/governance_scorecard.py": "sha256:99e0a13f221bf5a0c0d725acd7c0b2ad7e06a312f840ab0eb4ddd40f1c3de883",
           ".github/scripts/hf_space_prober.py": "sha256:75201034877a6f8c9191b75b7637723db600aafb0375c0415f4e072e933291a1",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:09f6576a24d40a9852091b4a25b8dcd3894be0653751317219460c5957c5f8ca"
         },
@@ -11453,7 +11453,7 @@
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
+      "source_sha256": "sha256:f74423d3e41db6e77ebfe3d8209b71e4ff7a221bae6ef46274a8c1f0d340d035",
       "credentials": [],
       "resources": [
         {
@@ -11520,7 +11520,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/tests.yml": "sha256:a091016ddce26ad833a9b1198508d18a4483ea88ea14778f1e530b0b00387b3a",
+          ".github/workflows/tests.yml": "sha256:f74423d3e41db6e77ebfe3d8209b71e4ff7a221bae6ef46274a8c1f0d340d035",
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
@@ -11911,6 +11911,7 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:319",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:32",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:328",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:336",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:34",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:36",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:38",
