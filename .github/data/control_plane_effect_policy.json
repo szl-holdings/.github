@@ -5,6 +5,57 @@
   "default_decision": "deny",
   "unknown_effect": "deny",
   "wildcard_resources": "deny",
+  "shared_resources": {
+    "http:slack:webhook": [
+      ".github/workflows/anatomy-map-drift.yml",
+      ".github/workflows/anatomy-map-product-drift.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/README": [
+      ".github/workflows/estate-one-fabric-alignment.yml",
+      ".github/workflows/hf-org-card-autopublish.yml",
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/router-flagship-alignment.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/a11oy": [
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/reusable-hf-deploy.yml"
+    ],
+    "huggingface:space:SZLHOLDINGS/nexus": [
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/publish-nexus-space.yml",
+      ".github/workflows/recover-nexus-target.yml"
+    ],
+    "stepsecurity:monitor:szl-holdings/.github": [
+      ".github/workflows/anatomy-map-drift.yml",
+      ".github/workflows/anatomy-map-product-drift.yml",
+      ".github/workflows/control-plane-effect-gate.yml",
+      ".github/workflows/estate-deadman-contract.yml",
+      ".github/workflows/estate-deadman.yml",
+      ".github/workflows/estate-governance-scorecard.yml",
+      ".github/workflows/estate-one-fabric-alignment.yml",
+      ".github/workflows/estate-spaces-watchdog.yml",
+      ".github/workflows/frontier-payload-convergence.yml",
+      ".github/workflows/hf-card-reconcile.yml",
+      ".github/workflows/hf-dataset-badge-refresh.yml",
+      ".github/workflows/hf-living-constellation-operator.yml",
+      ".github/workflows/hf-org-card-autopublish.yml",
+      ".github/workflows/hf-org-card-deploy.yml",
+      ".github/workflows/hf-org-card-embed-check.yml",
+      ".github/workflows/hf-space-lifecycle-reconcile.yml",
+      ".github/workflows/merge-queue-enqueue.yml",
+      ".github/workflows/org-code-scanning-baseline-contract.yml",
+      ".github/workflows/public-estate-convergence.yml",
+      ".github/workflows/public-experience-frontier-v4.yml",
+      ".github/workflows/publish-nexus-space.yml",
+      ".github/workflows/recover-nexus-target.yml",
+      ".github/workflows/responsive-estate-v3.yml",
+      ".github/workflows/reusable-anatomy-map-drift.yml",
+      ".github/workflows/reusable-scorecard.yml",
+      ".github/workflows/reusable-workflow-lint.yml",
+      ".github/workflows/router-flagship-alignment.yml",
+      ".github/workflows/test-hf-publisher-credential-selector.yml"
+    ]
+  },
   "workflow_declarations": {
     ".github/workflows/attest-and-approve.yml": {
       "intent_id": "forge9-attestor-exact-generation-v1",
@@ -995,8 +1046,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:f4d0ee721ab6bec2d075c73aa5c473158cb0b56b685428d6d0d7be7695cd5573",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:59c3877dd7c9df6b94a9d83a398c250a1c6d223470a6533809f1f5b9fae6fecd"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4105,8 +4156,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:f4d0ee721ab6bec2d075c73aa5c473158cb0b56b685428d6d0d7be7695cd5573",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:59c3877dd7c9df6b94a9d83a398c250a1c6d223470a6533809f1f5b9fae6fecd"
       },
       "reviewed_unknowns": {
         "files": {
