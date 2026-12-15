@@ -1,16 +1,16 @@
 # SZL estate wiring map: GitHub, Hugging Face, Cloudflare, PyPI
 
-Generated Dec 14, 2026 by DC IN (claim L2281) from a read-only census (L2274). Source data: `CENSUS.csv` in the census run. **Point-in-time snapshot, not a live status page.** Private repositories are omitted from this table on purpose; the full census lives with the estate ops records.
+Generated Dec 14, 2026 by DC IN (claim L2281) from a read-only census (L2274). Source data: `CENSUS.csv` in the census run. **Point-in-time snapshot, not a live status page.** Private repositories are omitted from this table on purpose. The repo map below is a 97-row public subset of the 231-repository census. The other 134 public repositories are not represented in this rendered table; consult the full census in the estate ops records before treating absence as an orphan.
 
 How to read it: *HF*, *Cloudflare* and *PyPI* name the matching public resource; *sync / deploy / publish wf* says whether the repo has a workflow that appears to do that job (found by content search of `.github/workflows`, so a "yes" can be an audit rather than a true sync). *Main CI* is the state of checks on the default-branch head: "green (Dependabot only red)" means only the Dependabot Updates check fails.
 
-## Totals (public repos only: 231)
+## Totals (97 mapped public repos; full census: 231)
 
 | Link | Matched resource | With workflow | Both |
 |---|---|---|---|
-| Hugging Face (SZLHOLDINGS) | 39 | 40 | 13 |
-| Cloudflare (Worker / Pages) | 8 | 8 | 4 |
-| PyPI (package exists / publish workflow) | 54 | 61 | 52 |
+| Hugging Face (SZLHOLDINGS) | 39 | 27 | 13 |
+| Cloudflare (Worker / Pages) | 8 | 5 | 4 |
+| PyPI (package exists / publish workflow) | 70 | 61 | 61 |
 
 ## Repo map
 
