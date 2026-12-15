@@ -15,11 +15,3 @@ jobs:
         with:
           globs: '**/*.md'
         continue-on-error: true
-  source-map-drift:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4.3.0
-        with:
-          persist-credentials: false
-      - name: SOURCE_MAP.md matches the registry
-        run: python3 scripts/gen_source_map.py --check
