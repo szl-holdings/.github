@@ -130,16 +130,63 @@ jobs:
           test "$GITHUB_SHA" = "$EXPECTED_HEAD_SHA"
           test "$GITHUB_REF" = "$EXPECTED_HEAD_REF"
 
-          live_base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
-          test "$live_base_sha" = "$EXPECTED_BASE_SHA"
           queue_ref="${EXPECTED_HEAD_REF#refs/}"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$queue_ref" --jq '.object.sha')" = "$EXPECTED_HEAD_SHA"
 
-          comparison="$(gh api "repos/$GITHUB_REPOSITORY/compare/$EXPECTED_BASE_SHA...$EXPECTED_HEAD_SHA")"
-          jq -e --arg base "$EXPECTED_BASE_SHA" '
-              .status == "ahead"
-              and .ahead_by >= 1
-              and .behind_by == 0
-              and .base_commit.sha == $base
-              and .merge_base_commit.sha == $base
-            ' <<<"$comparison" >/dev/null
+          # A link is admitted only when child is a strict linear descendant
+          # of parent: ahead, never behind, and parent is the merge base.
+          verify_link() {
+            local parent="$1" child="$2" comparison
+            comparison="$(gh api "repos/$GITHUB_REPOSITORY/compare/$parent...$child")"
+            jq -e --arg base "$parent" '
+                .status == "ahead"
+                and .ahead_by >= 1
+                and .behind_by == 0
+                and .base_commit.sha == $base
+                and .merge_base_commit.sha == $base
+              ' <<<"$comparison" >/dev/null
+          }
+          verify_link "$EXPECTED_BASE_SHA" "$EXPECTED_HEAD_SHA"
+
+          # The queue builds entries on top of each other. A stacked group's
+          # base is the head of the queue entry ahead of it, not main, so walk
+          # the gh-readonly-queue ancestry and prove every link until the chain
+          # reaches the live protected main. Entries ahead can merge while this
+          # runs, so main is re-read at every step and is accepted only when it
+          # equals a commit already proven to be on this chain.
+          max_stack_depth=10
+          chain=("$EXPECTED_BASE_SHA")
+          cursor="$EXPECTED_BASE_SHA"
+          depth=0
+          while :; do
+            live_base_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+            [[ "$live_base_sha" =~ ^[0-9a-f]{40}$ ]]
+            for proven in "${chain[@]}"; do
+              if [ "$live_base_sha" = "$proven" ]; then
+                echo "Merge group descends from protected main $live_base_sha through $depth stacked queue entries"
+                exit 0
+              fi
+            done
+            if [ "$depth" -ge "$max_stack_depth" ]; then
+              echo "::error::Queue ancestry exceeds $max_stack_depth entries without reaching protected main" >&2
+              exit 1
+            fi
+            ahead_refs="$(
+              gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/gh-readonly-queue/main/" \
+                | jq -s -c --arg sha "$cursor" '[.[][] | select(.object.sha == $sha) | .ref]'
+            )"
+            if ! jq -e 'length == 1' <<<"$ahead_refs" >/dev/null; then
+              echo "::error::Base $cursor is neither protected main $live_base_sha nor exactly one queue entry head" >&2
+              exit 1
+            fi
+            ahead_ref="$(jq -r '.[0]' <<<"$ahead_refs")"
+            if [[ ! "$ahead_ref" =~ ^refs/heads/gh-readonly-queue/main/pr-([1-9][0-9]*)-([0-9a-f]{40})$ ]]; then
+              echo "::error::Queue entry ref $ahead_ref is not a protected main queue ref" >&2
+              exit 1
+            fi
+            parent="${BASH_REMATCH[2]}"
+            verify_link "$parent" "$cursor"
+            chain+=("$parent")
+            cursor="$parent"
+            depth=$((depth + 1))
+          done
