@@ -68,7 +68,7 @@ The source-bound public inventory records **33 public Spaces, 150 model reposito
 
 ## Live estate observability
 
-[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console) · [khipu-scholar-v1](https://huggingface.co/SZLHOLDINGS/salad-khipu-scholar-v1) · [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom).
+[Frontier Console](https://huggingface.co/spaces/SZLHOLDINGS/frontier-console) · khipu-scholar-v1 (repo removed 2026-11-25) · [Proof Loom](https://huggingface.co/spaces/SZLHOLDINGS/khipu-proof-loom).
 
 <!-- szl:estate-cards:v1 generated 2026-11-20T03:48:04Z -->
 
