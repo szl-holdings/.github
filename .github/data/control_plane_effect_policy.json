@@ -920,6 +920,113 @@
         ]
       }
     },
+    ".github/workflows/codeql.yml": {
+      "intent_id": "codeql-read-only-analysis-scoped-sarif-upload-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:619389e646fbb3ba8de7649b0670ccee006718bf4fae84e04f51c8b8883515cc",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:actions:artifact:codeql-sarif",
+          "access": "external-write"
+        },
+        {
+          "key": "github:actions:artifact:codeql-sarif:same-run-read",
+          "access": "read"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:code-scanning:codeql-javascript-typescript",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:codeql:database",
+          "access": "local-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.download",
+          "resource": "github:actions:artifact:codeql-sarif:same-run-read",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:actions:artifact:codeql-sarif",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.code_scanning.sarif_upload",
+          "resource": "github:repository:szl-holdings/.github:code-scanning:codeql-javascript-typescript",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.codeql.analyze",
+          "resource": "runner:codeql:database",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.codeql.autobuild",
+          "resource": "runner:codeql:database",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.codeql.init",
+          "resource": "runner:codeql:database",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 2,
+      "required_controls": {
+        "triggers": [
+          "merge_group",
+          "pull_request",
+          "push"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/codeql.yml": "sha256:619389e646fbb3ba8de7649b0670ccee006718bf4fae84e04f51c8b8883515cc"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:40",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:48",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:54",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:74",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:78",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/codeql.yml:33",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/codeql.yml:34",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/codeql.yml:35",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/codeql.yml:60",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/codeql.yml:33",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/codeql.yml:34",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/codeql.yml:35"
+        ]
+      }
+    },
     ".github/workflows/control-plane-effect-gate.yml": {
       "intent_id": "cp-ebom-static-boundary-v1",
       "valid_until": "2027-02-28",
@@ -995,8 +1102,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4105,8 +4212,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:0c719ab3aade1de6c1e4b76b3f089add93b487e4388bae2029b530620f783cb7",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:057579214ecc556176ba83eed2ed523c1c5f218d7cc4129568979f6eafd7fc66"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
       },
       "reviewed_unknowns": {
         "files": {
