@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SZL Hugging Face Space registry",
-  "description": "Source and public liveness map. HTTP health is transport evidence only; production readiness remains a separately signed gate.",
+  "description": "Source and public liveness map. spaces is the public liveness probe list for .github/workflows/public-space-smoke.yml. excluded_from_public_liveness records Spaces that are not public; their unauthenticated *.hf.space URLs are not probed. HTTP health is transport evidence only; production readiness remains a separately signed gate.",
   "version": 1,
-  "observed_at": "2026-12-07",
+  "observed_at": "2026-12-16",
   "spaces": [
     {
       "space": "SZLHOLDINGS/a11oy",
@@ -97,15 +97,6 @@
       "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
     },
     {
-      "space": "SZLHOLDINGS/david-leads",
-      "canonical_source_repo": "szl-holdings/david-leads",
-      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
-      "public_base_url": "https://szlholdings-david-leads.hf.space",
-      "health_path": "/healthz",
-      "health_semantics": "PROCESS_LIVENESS_ONLY",
-      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
-    },
-    {
       "space": "SZLHOLDINGS/szl-frontier",
       "canonical_source_repo": "szl-holdings/szl-frontier",
       "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
@@ -122,6 +113,20 @@
       "health_path": "/healthz",
       "health_semantics": "PROCESS_LIVENESS_ONLY",
       "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    }
+  ],
+  "excluded_from_public_liveness": [
+    {
+      "space": "SZLHOLDINGS/david-leads",
+      "canonical_source_repo": "szl-holdings/david-leads",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-david-leads.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE",
+      "visibility": "private",
+      "public_liveness": false,
+      "exclusion_reason": "Private Hugging Face Space. An unauthenticated request to its *.hf.space URL returns HTTP 404 by design, so that response is not a public liveness failure. Visibility is left unchanged."
     }
   ]
 }
