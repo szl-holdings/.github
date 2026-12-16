@@ -97,15 +97,6 @@
       "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
     },
     {
-      "space": "SZLHOLDINGS/david-leads",
-      "canonical_source_repo": "szl-holdings/david-leads",
-      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
-      "public_base_url": "https://szlholdings-david-leads.hf.space",
-      "health_path": "/healthz",
-      "health_semantics": "PROCESS_LIVENESS_ONLY",
-      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
-    },
-    {
       "space": "SZLHOLDINGS/szl-frontier",
       "canonical_source_repo": "szl-holdings/szl-frontier",
       "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
@@ -122,6 +113,15 @@
       "health_path": "/healthz",
       "health_semantics": "PROCESS_LIVENESS_ONLY",
       "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    }
+  ],
+  "excluded_private_spaces": [
+    {
+      "space": "SZLHOLDINGS/david-leads",
+      "canonical_source_repo": "szl-holdings/david-leads",
+      "visibility": "PRIVATE_BY_OWNER_DECISION",
+      "reason": "Private Space; anonymous requests to https://szlholdings-david-leads.hf.space return HTTP 404, so it cannot be probed by this public, unauthenticated liveness smoke. Its liveness needs an authenticated HF runtime check.",
+      "excluded_on": "2026-12-15"
     }
   ]
 }
