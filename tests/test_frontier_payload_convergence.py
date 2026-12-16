@@ -58,12 +58,11 @@ def test_private_spaces_are_never_authorized() -> None:
 
 
 def test_metadata_boundary_is_exact() -> None:
-    assert set(operator.REPOSITORY_METADATA) == {
-        "szl-holdings/david-leads", "szl-holdings/szl-atelier",
-    }
-    assert set(operator.REPOSITORY_METADATA["szl-holdings/david-leads"]) == {
-        "description"
-    }
+    assert set(operator.REPOSITORY_METADATA) == {"szl-holdings/szl-atelier"}
+    # Owner-private repositories must never be in the public metadata set,
+    # because the apply path would rewrite their description.
+    assert "szl-holdings/david-leads" not in operator.REPOSITORY_METADATA
+    assert "david-leads" in operator.PRIVATE_SPACES
     assert set(operator.REPOSITORY_METADATA["szl-holdings/szl-atelier"]) == {
         "description", "archived",
     }
