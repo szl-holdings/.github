@@ -34,6 +34,36 @@ LEGACY_PATHS = (
     "SPACE_PROVENANCE_FRONTIER.json",
     "seven-spaces.yaml",
 )
+# These paths were observed in the target Space during the failed-closed
+# publication attempt. They are retired by this migration before the exact
+# source manifest is published. The canonical manifest remains deletion-closed.
+ADDITIONAL_LEGACY_PATHS = (
+    "ROUTE_REBUILD_TICK.txt",
+    "assets/card-inline-1.svg",
+    "assets/card-inline-2.svg",
+    "assets/card-inline-3.svg",
+    "assets/holo_stats_3d.svg",
+    "assets/org-mark-v2.svg",
+    "assets/szl-card/mesh-receipts.svg",
+    "assets/szl-card/org-context.svg",
+    "holo/app.js",
+    "holo/banner.svg",
+    "holo/chain.svg",
+    "holo/collect.py",
+    "holo/collect_github.py",
+    "holo/data.json",
+    "holo/holo-manifest-v1-1.json",
+    "holo/holo-manifest-v1-1.json.sig",
+    "holo/index.html",
+    "holo/metrics.svg",
+    "holo/preview.png",
+    "holo/pypi_org_seed.json",
+    "holo/receipt-chain-3d-v1-1.svg",
+    "holo/refresh.sh",
+    "holo/render_counts.py",
+    "holo/style.css",
+)
+CLEANUP_PATHS = LEGACY_PATHS + ADDITIONAL_LEGACY_PATHS
 
 
 class CleanupError(RuntimeError):
@@ -121,8 +151,8 @@ def cleanup_legacy_paths(
         raise CleanupError("Hugging Face returned an invalid pre-cleanup head")
 
     remote_files = set(api.list_repo_files(repo_id=TARGET_REPOSITORY, repo_type="space"))
-    present = tuple(path for path in LEGACY_PATHS if path in remote_files)
-    missing = tuple(path for path in LEGACY_PATHS if path not in remote_files)
+    present = tuple(path for path in CLEANUP_PATHS if path in remote_files)
+    missing = tuple(path for path in CLEANUP_PATHS if path not in remote_files)
     if not present:
         return CleanupReport(
             schema=SCHEMA,
@@ -163,7 +193,7 @@ def cleanup_legacy_paths(
                 revision=commit_oid,
             )
         )
-        if last_head == commit_oid and not (set(LEGACY_PATHS) & last_files):
+        if last_head == commit_oid and not (set(CLEANUP_PATHS) & last_files):
             return CleanupReport(
                 schema=SCHEMA,
                 state="VERIFIED",
@@ -176,7 +206,7 @@ def cleanup_legacy_paths(
             )
         sleeper(3)
 
-    remaining = sorted(set(LEGACY_PATHS) & last_files)
+    remaining = sorted(set(CLEANUP_PATHS) & last_files)
     raise CleanupError(
         "cleanup readback did not converge "
         f"(head_matches={last_head == commit_oid}, remaining={remaining})"
