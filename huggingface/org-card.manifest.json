@@ -179,32 +179,7 @@
     }
   },
   "prune": true,
-  "allowed_deletions": [
-    "ROUTE_REBUILD_TICK.txt",
-    "assets/card-inline-1.svg",
-    "assets/card-inline-2.svg",
-    "assets/card-inline-3.svg",
-    "assets/holo_stats_3d.svg",
-    "assets/org-mark-v2.svg",
-    "assets/szl-card/mesh-receipts.svg",
-    "assets/szl-card/org-context.svg",
-    "holo/app.js",
-    "holo/banner.svg",
-    "holo/chain.svg",
-    "holo/collect.py",
-    "holo/collect_github.py",
-    "holo/data.json",
-    "holo/holo-manifest-v1-1.json",
-    "holo/holo-manifest-v1-1.json.sig",
-    "holo/index.html",
-    "holo/metrics.svg",
-    "holo/preview.png",
-    "holo/pypi_org_seed.json",
-    "holo/receipt-chain-3d-v1-1.svg",
-    "holo/refresh.sh",
-    "holo/render_counts.py",
-    "holo/style.css"
-  ],
+  "allowed_deletions": [],
   "smoke": {
     "path": "/",
     "required_marker": "data-szl-surface=\"company-front-door\""
