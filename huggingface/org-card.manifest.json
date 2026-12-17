@@ -172,14 +172,39 @@
         "SPACE_CREATOR_USER_ID": "69ec7d565e5561c3b16baba8"
       },
       "expected_bootstrap_sha256": "7792f93053b55830155c4f95b656b36323482e646e55aea2979d228c7f290c0c",
-      "og_title": "SZL \u2014 Governed AI Command Fabric",
+      "og_title": "SZL — Governed AI Command Fabric",
       "og_description": "Trace governed AI artifacts to source and evidence.",
       "og_image": "https://huggingface.co/spaces/SZLHOLDINGS/README/resolve/main/assets/evidence-lattice-v2.webp",
       "expected_social_meta_sha256": "6a3593c61c1b73f4db7f2f8f8ea07d54277168163b54aae2dd225ffc67b3597e"
     }
   },
   "prune": true,
-  "allowed_deletions": [],
+  "allowed_deletions": [
+    "ROUTE_REBUILD_TICK.txt",
+    "assets/card-inline-1.svg",
+    "assets/card-inline-2.svg",
+    "assets/card-inline-3.svg",
+    "assets/holo_stats_3d.svg",
+    "assets/org-mark-v2.svg",
+    "assets/szl-card/mesh-receipts.svg",
+    "assets/szl-card/org-context.svg",
+    "holo/app.js",
+    "holo/banner.svg",
+    "holo/chain.svg",
+    "holo/collect.py",
+    "holo/collect_github.py",
+    "holo/data.json",
+    "holo/holo-manifest-v1-1.json",
+    "holo/holo-manifest-v1-1.json.sig",
+    "holo/index.html",
+    "holo/metrics.svg",
+    "holo/preview.png",
+    "holo/pypi_org_seed.json",
+    "holo/receipt-chain-3d-v1-1.svg",
+    "holo/refresh.sh",
+    "holo/render_counts.py",
+    "holo/style.css"
+  ],
   "smoke": {
     "path": "/",
     "required_marker": "data-szl-surface=\"company-front-door\""
