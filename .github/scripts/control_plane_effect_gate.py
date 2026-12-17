@@ -86,6 +86,7 @@ TRUST_ROOT_PATHS = frozenset(
         ".github/scripts/test_control_plane_effect_gate.py",
         ".github/workflows/control-plane-effect-gate.yml",
         "docs/CONTROL_PLANE_EFFECTS.md",
+        "scripts/responsive_estate_v3.py",
     }
 )
 SAFE_REPO_PATH = re.compile(r"[A-Za-z0-9._/-]+")
