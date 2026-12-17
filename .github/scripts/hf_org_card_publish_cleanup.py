@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Remove the exact legacy files blocking the SZL Hugging Face org-card publish.
 
-This is intentionally a separate, one-purpose migration rather than relaxing
+This is deliberately a separate, one-purpose migration rather than relaxing
 the canonical publisher's deletion-closed manifest. The files remain in the
 Hugging Face Git history; only their current-branch entries are removed.
 """
