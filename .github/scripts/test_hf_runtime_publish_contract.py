@@ -47,6 +47,16 @@ RELEASE = {
     "RELEASE_MODEL_IDENTITY_ARGS": "A11OY_ALLOY_GGUF_REPO@A11OY_ALLOY_GGUF_REV",
 }
 
+SOLO_GREEN_MERGE_RUN = {
+    "EVENT_WORKFLOW_NAME": "Solo Green Merge",
+    "EVENT_WORKFLOW_PATH": ".github/workflows/solo-green-merge.yml",
+    "EVENT_WORKFLOW_REPOSITORY": "szl-holdings/a11oy",
+    "EVENT_WORKFLOW_EVENT": "pull_request",
+    "EVENT_WORKFLOW_CONCLUSION": "success",
+    # A squash merge can change the main SHA after the upstream PR head.
+    "EVENT_WORKFLOW_HEAD_SHA": "3" * 40,
+}
+
 
 class RuntimePublishContractTests(unittest.TestCase):
     def test_canonical_publication_without_release_manifest(self) -> None:
@@ -56,10 +66,33 @@ class RuntimePublishContractTests(unittest.TestCase):
         self.assertEqual(CONTRACT.validate(publication(**RELEASE)), "CANONICAL_A11OY_PUBLICATION")
 
     def test_workflow_run_publication_is_allowed(self) -> None:
-        self.assertEqual(
-            CONTRACT.validate(publication(EVENT_NAME="workflow_run")),
-            "CANONICAL_A11OY_PUBLICATION",
+        for event in ("pull_request", "push", "workflow_dispatch"):
+            with self.subTest(event=event):
+                self.assertEqual(
+                    CONTRACT.validate(publication(
+                        EVENT_NAME="workflow_run",
+                        **{**SOLO_GREEN_MERGE_RUN, "EVENT_WORKFLOW_EVENT": event},
+                    )),
+                    "CANONICAL_A11OY_PUBLICATION",
+                )
+
+    def test_workflow_run_requires_solo_green_merge_provenance(self) -> None:
+        with self.assertRaises(ValueError):
+            CONTRACT.validate(publication(EVENT_NAME="workflow_run"))
+        bad_values = (
+            ("EVENT_WORKFLOW_NAME", "Another Workflow"),
+            ("EVENT_WORKFLOW_PATH", ".github/workflows/other.yml"),
+            ("EVENT_WORKFLOW_REPOSITORY", "szl-holdings/other"),
+            ("EVENT_WORKFLOW_EVENT", "schedule"),
+            ("EVENT_WORKFLOW_CONCLUSION", "failure"),
+            ("EVENT_WORKFLOW_HEAD_SHA", "not-a-sha"),
         )
+        for key, value in bad_values:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                CONTRACT.validate(publication(
+                    EVENT_NAME="workflow_run",
+                    **{**SOLO_GREEN_MERGE_RUN, key: value},
+                ))
 
     def test_other_event_names_are_rejected(self) -> None:
         with self.assertRaises(ValueError):

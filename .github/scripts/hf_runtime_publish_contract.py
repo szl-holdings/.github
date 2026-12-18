@@ -20,7 +20,15 @@ def validate(env):
         return "READ_ONLY_EXACT_SOURCE_CONTRACT"
     need(env.get("CALLER_REPOSITORY") == "szl-holdings/a11oy")
     need(env.get("EVENT_REF") == "refs/heads/main")
-    need(env.get("EVENT_NAME") in {"push", "workflow_dispatch", "workflow_run"})
+    event_name = env.get("EVENT_NAME")
+    need(event_name in {"push", "workflow_dispatch", "workflow_run"})
+    if event_name == "workflow_run":
+        need(env.get("EVENT_WORKFLOW_NAME") == "Solo Green Merge")
+        need(env.get("EVENT_WORKFLOW_PATH") == ".github/workflows/solo-green-merge.yml")
+        need(env.get("EVENT_WORKFLOW_REPOSITORY") == "szl-holdings/a11oy")
+        need(env.get("EVENT_WORKFLOW_EVENT") in {"pull_request", "push", "workflow_dispatch"})
+        need(env.get("EVENT_WORKFLOW_CONCLUSION") == "success")
+        need(bool(re.fullmatch(r"[0-9a-f]{40}", env.get("EVENT_WORKFLOW_HEAD_SHA", ""))))
     need(env.get("DEPLOY_REF") == env["EVENT_SHA"])
     need(env.get("HF_REPO") == "SZLHOLDINGS/a11oy")
     need(env.get("RUNTIME_IDENTITY") == env.get("REQUIRE_TIP") == "true")
