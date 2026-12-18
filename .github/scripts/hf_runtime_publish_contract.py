@@ -20,7 +20,7 @@ def validate(env):
         return "READ_ONLY_EXACT_SOURCE_CONTRACT"
     need(env.get("CALLER_REPOSITORY") == "szl-holdings/a11oy")
     need(env.get("EVENT_REF") == "refs/heads/main")
-    need(env.get("EVENT_NAME") in {"push", "workflow_dispatch"})
+    need(env.get("EVENT_NAME") in {"push", "workflow_dispatch", "workflow_run"})
     need(env.get("DEPLOY_REF") == env["EVENT_SHA"])
     need(env.get("HF_REPO") == "SZLHOLDINGS/a11oy")
     need(env.get("RUNTIME_IDENTITY") == env.get("REQUIRE_TIP") == "true")

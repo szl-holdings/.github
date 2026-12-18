@@ -55,6 +55,16 @@ class RuntimePublishContractTests(unittest.TestCase):
     def test_canonical_publication_with_release_manifest(self) -> None:
         self.assertEqual(CONTRACT.validate(publication(**RELEASE)), "CANONICAL_A11OY_PUBLICATION")
 
+    def test_workflow_run_publication_is_allowed(self) -> None:
+        self.assertEqual(
+            CONTRACT.validate(publication(EVENT_NAME="workflow_run")),
+            "CANONICAL_A11OY_PUBLICATION",
+        )
+
+    def test_other_event_names_are_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            CONTRACT.validate(publication(EVENT_NAME="pull_request"))
+
     def test_release_inputs_require_the_manifest_file(self) -> None:
         for name in ("RELEASE_SERVED_ARTIFACT", "RELEASE_API_CONTRACT", "RELEASE_MODEL_IDENTITY_ARGS"):
             with self.subTest(name=name), self.assertRaises(ValueError):
