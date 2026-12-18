@@ -9540,7 +9540,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/reusable-hf-deploy-source-witness.yml": "sha256:9e39165a2197e44cb6a5b4386c48383babf68704b4fa3caa8b15730d38948b2d",
-          ".github/scripts/hf_runtime_publish_contract.py": "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa",
+          ".github/scripts/hf_runtime_publish_contract.py": "sha256:8bb476c7be70c1dc4971109b8090e1cb7e81bf783a54ec3a8276ac719e9f03b4",
           ".github/workflows/reusable-hf-deploy.yml": "sha256:b7aaa6fedd9521fd2f11493719e7e40639ef9c16090147fa0716429bfb98dda0"
         },
         "unknowns": [
@@ -10153,7 +10153,7 @@
         "files": {
           ".github/workflows/reusable-hf-deploy.yml": "sha256:b7aaa6fedd9521fd2f11493719e7e40639ef9c16090147fa0716429bfb98dda0",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
-          ".github/scripts/hf_runtime_publish_contract.py": "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa",
+          ".github/scripts/hf_runtime_publish_contract.py": "sha256:8bb476c7be70c1dc4971109b8090e1cb7e81bf783a54ec3a8276ac719e9f03b4",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0",
           ".github/scripts/hf_release_variables.py": "sha256:3730902bf302350cadbb7c101e0af00611d53d541cfe66a2e4d66bcbd1c3a63e"
@@ -11621,7 +11621,7 @@
           ".github/scripts/test_szl_codename_gate.py": "sha256:bcfcbbf52dd4cfe7761372fa4acd08b98aec327cb4f7f7dc2c1bc86029fd5b0f",
           ".github/scripts/test_solo_builder_provenance.py": "sha256:50e4971a384b56706831a8c85644da55923bba3d69dee20b49290bc82cc07fc9",
           ".github/scripts/test_hf_release_variables.py": "sha256:07f250642106f0257656385967e22b5946fdf1e412c348bbb8679dcfb6805ebe",
-          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:a8ff730f5d185daa72ab614714879307812972b03b2e6cfc35e421be37b5a091"
+          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:ff7d8a200916b5635735cf4924228f5dddd555384ca08c3397cb6f676fe20e95"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/tests.yml:29",
