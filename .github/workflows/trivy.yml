@@ -60,6 +60,7 @@ jobs:
         if: always()
         with:
           sarif_file: trivy-results.sarif
+          category: trivy
 
       - name: Trivy fail gate (CRITICAL+HIGH)
         if: always()
