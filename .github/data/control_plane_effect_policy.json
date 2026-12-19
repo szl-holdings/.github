@@ -12953,6 +12953,78 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci.yml:16"
         ]
       }
+    },
+    ".github/workflows/trivy.yml": {
+      "intent_id": "trivy-filesystem-sarif-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:2f1dd9de3890d7665ba832938f60fc21fbd68a3288db751bc0aca44318e760a6",
+      "credentials": [
+        "GITHUB_TOKEN"
+      ],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:code-scanning:trivy",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.code_scanning.sarif_upload",
+          "resource": "github:repository:szl-holdings/.github:code-scanning:trivy",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.security.trivy_scan",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 2
+        }
+      ],
+      "max_external_writes": 1,
+      "required_controls": {
+        "triggers": [
+          "pull_request",
+          "push",
+          "schedule",
+          "workflow_dispatch"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/trivy.yml": "sha256:2f1dd9de3890d7665ba832938f60fc21fbd68a3288db751bc0aca44318e760a6"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:41",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:61",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:70",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/trivy.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:54",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:55",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:56",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:18",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:39",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:68"
+        ]
+      }
     }
   }
 }
