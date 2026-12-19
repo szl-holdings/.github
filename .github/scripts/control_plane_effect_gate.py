@@ -271,9 +271,11 @@ CODEQL_ANALYZE_ACTION = "github/codeql-action/analyze@915412ff23e8b7659517e60748
 CODEQL_INIT_ACTION_V4396 = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3"
 CODEQL_AUTOBUILD_ACTION_V4396 = "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
 CODEQL_ANALYZE_ACTION_V4396 = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
+CODEQL_INIT_ACTIONS = frozenset({CODEQL_INIT_ACTION, CODEQL_INIT_ACTION_V4396})
+CODEQL_AUTOBUILD_ACTIONS = frozenset({CODEQL_AUTOBUILD_ACTION, CODEQL_AUTOBUILD_ACTION_V4396})
+CODEQL_ANALYZE_ACTIONS = frozenset({CODEQL_ANALYZE_ACTION, CODEQL_ANALYZE_ACTION_V4396})
 CODEQL_ANALYSIS_ACTIONS = frozenset({
-    CODEQL_INIT_ACTION, CODEQL_AUTOBUILD_ACTION, CODEQL_ANALYZE_ACTION,
-    CODEQL_INIT_ACTION_V4396, CODEQL_AUTOBUILD_ACTION_V4396, CODEQL_ANALYZE_ACTION_V4396,
+    *CODEQL_INIT_ACTIONS, *CODEQL_AUTOBUILD_ACTIONS, *CODEQL_ANALYZE_ACTIONS,
 })
 CODEQL_LANGUAGES_LITERAL = re.compile(r"[a-z][a-z0-9-]*(?:,[a-z][a-z0-9-]*)*")
 CODEQL_OUTPUT_LITERAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -289,13 +291,13 @@ def codeql_inputs_reviewed(action: str, inputs: dict[str, Any]) -> bool:
     """
     if any(not isinstance(value, str) for value in inputs.values()):
         return False
-    if action == CODEQL_INIT_ACTION:
+    if action in CODEQL_INIT_ACTIONS:
         return set(inputs) == {"languages"} and bool(
             CODEQL_LANGUAGES_LITERAL.fullmatch(inputs["languages"])
         )
-    if action == CODEQL_AUTOBUILD_ACTION:
+    if action in CODEQL_AUTOBUILD_ACTIONS:
         return not inputs
-    if action == CODEQL_ANALYZE_ACTION:
+    if action in CODEQL_ANALYZE_ACTIONS:
         return (
             set(inputs) == {"upload", "output"}
             and inputs["upload"] == "never"
