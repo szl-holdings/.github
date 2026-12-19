@@ -204,6 +204,11 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "github:repository:szl-holdings/.github:code-scanning",
         "external-write",
     ),
+    "github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3": (
+        "github.code_scanning.sarif_upload",
+        "github:repository:szl-holdings/.github:code-scanning",
+        "external-write",
+    ),
     # v25.1.0, supersedes dependabot #1081. Reviewed at the pinned SHA:
     # dist/index.mjs (2,864,826 bytes) is fully bundled with no registry
     # fetch at run time; no @actions/github, octokit, or token use, and no
@@ -238,14 +243,39 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "runner:codeql:database",
         "local-write",
     ),
+    "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3": (
+        "runner.codeql.init",
+        "runner:codeql:database",
+        "local-write",
+    ),
+    "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3": (
+        "runner.codeql.autobuild",
+        "runner:codeql:database",
+        "local-write",
+    ),
+    "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3": (
+        "runner.codeql.analyze",
+        "runner:codeql:database",
+        "local-write",
+    ),
 }
 DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
 UPLOAD_SARIF_ACTION = "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934"
+UPLOAD_SARIF_ACTIONS = frozenset({
+    UPLOAD_SARIF_ACTION,
+    "github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3",
+})
 CODEQL_INIT_ACTION = "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934"
 CODEQL_AUTOBUILD_ACTION = "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
 CODEQL_ANALYZE_ACTION = "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_INIT_ACTION_V4396 = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3"
+CODEQL_AUTOBUILD_ACTION_V4396 = "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3"
+CODEQL_ANALYZE_ACTION_V4396 = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
+CODEQL_INIT_ACTIONS = frozenset({CODEQL_INIT_ACTION, CODEQL_INIT_ACTION_V4396})
+CODEQL_AUTOBUILD_ACTIONS = frozenset({CODEQL_AUTOBUILD_ACTION, CODEQL_AUTOBUILD_ACTION_V4396})
+CODEQL_ANALYZE_ACTIONS = frozenset({CODEQL_ANALYZE_ACTION, CODEQL_ANALYZE_ACTION_V4396})
 CODEQL_ANALYSIS_ACTIONS = frozenset({
-    CODEQL_INIT_ACTION, CODEQL_AUTOBUILD_ACTION, CODEQL_ANALYZE_ACTION,
+    *CODEQL_INIT_ACTIONS, *CODEQL_AUTOBUILD_ACTIONS, *CODEQL_ANALYZE_ACTIONS,
 })
 CODEQL_LANGUAGES_LITERAL = re.compile(r"[a-z][a-z0-9-]*(?:,[a-z][a-z0-9-]*)*")
 CODEQL_OUTPUT_LITERAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
@@ -261,13 +291,13 @@ def codeql_inputs_reviewed(action: str, inputs: dict[str, Any]) -> bool:
     """
     if any(not isinstance(value, str) for value in inputs.values()):
         return False
-    if action == CODEQL_INIT_ACTION:
+    if action in CODEQL_INIT_ACTIONS:
         return set(inputs) == {"languages"} and bool(
             CODEQL_LANGUAGES_LITERAL.fullmatch(inputs["languages"])
         )
-    if action == CODEQL_AUTOBUILD_ACTION:
+    if action in CODEQL_AUTOBUILD_ACTIONS:
         return not inputs
-    if action == CODEQL_ANALYZE_ACTION:
+    if action in CODEQL_ANALYZE_ACTIONS:
         return (
             set(inputs) == {"upload", "output"}
             and inputs["upload"] == "never"
@@ -1308,11 +1338,11 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     if not isinstance(upload_steps, list) or len(upload_steps) != 2:
         return False
     step_inputs = []
-    for step, action in zip(upload_steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTION)):
+    for step, action in zip(upload_steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTIONS)):
         if (
             not isinstance(step, dict)
             or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != action
+            or (step.get("uses") != action if isinstance(action, str) else step.get("uses") not in action)
         ):
             return False
         inputs = lowered_inputs(step.get("with"))
@@ -1394,11 +1424,11 @@ def scoped_write_permissions(
     if not isinstance(steps, list) or len(steps) != 2:
         return []
     step_inputs = []
-    for step, action in zip(steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTION)):
+    for step, action in zip(steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTIONS)):
         if (
             not isinstance(step, dict)
             or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != action
+            or (step.get("uses") != action if isinstance(action, str) else step.get("uses") not in action)
         ):
             return []
         inputs = lowered_inputs(step.get("with"))

@@ -923,7 +923,7 @@
     ".github/workflows/codeql.yml": {
       "intent_id": "codeql-read-only-analysis-scoped-sarif-upload-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:619389e646fbb3ba8de7649b0670ccee006718bf4fae84e04f51c8b8883515cc",
+      "source_sha256": "sha256:0b7ed59b301a7d77c99fa60593e8cb5429b89680c1665f19d6e615d7c3c71ef3",
       "credentials": [],
       "resources": [
         {
@@ -1009,7 +1009,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/codeql.yml": "sha256:619389e646fbb3ba8de7649b0670ccee006718bf4fae84e04f51c8b8883515cc"
+          ".github/workflows/codeql.yml": "sha256:0b7ed59b301a7d77c99fa60593e8cb5429b89680c1665f19d6e615d7c3c71ef3"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/codeql.yml:40",
@@ -1102,8 +1102,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:b8247e7cbc91f07a14c88888430c3bef64673a46518745a2cd0e5d5c2395c47e",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b9a60da57e8d4daaa13b1fc066a767bb3be07d1db5e2b9ab427f0b9fe9f4d1b6"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4212,8 +4212,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:b8247e7cbc91f07a14c88888430c3bef64673a46518745a2cd0e5d5c2395c47e",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b9a60da57e8d4daaa13b1fc066a767bb3be07d1db5e2b9ab427f0b9fe9f4d1b6"
       },
       "reviewed_unknowns": {
         "files": {
@@ -10558,7 +10558,7 @@
     ".github/workflows/reusable-workflow-lint.yml": {
       "intent_id": "reusable-workflow-lint-read-only-scan-scoped-sarif-upload-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:17a5db6990abba4be774e8f44eceeede9ae2e0d19fd6b8fb74a37a4ab4c738e9",
+      "source_sha256": "sha256:8c5d63a95b1adc8a33a635d8562684c01d0d8736afd97ef598c0833cc5b40da1",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -10652,7 +10652,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-workflow-lint.yml": "sha256:17a5db6990abba4be774e8f44eceeede9ae2e0d19fd6b8fb74a37a4ab4c738e9"
+          ".github/workflows/reusable-workflow-lint.yml": "sha256:8c5d63a95b1adc8a33a635d8562684c01d0d8736afd97ef598c0833cc5b40da1"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-workflow-lint.yml:157",
@@ -12794,7 +12794,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e",
+      "source_sha256": "sha256:a82be423040a410c02265aeb107b00111bf5c016e0b9e59547ab5dff50f9b9fe",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
@@ -12885,7 +12885,7 @@
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e"
+          ".github/workflows/reusable-scorecard.yml": "sha256:a82be423040a410c02265aeb107b00111bf5c016e0b9e59547ab5dff50f9b9fe"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:115",
