@@ -13013,16 +13013,17 @@
           ".github/workflows/trivy.yml": "sha256:2f1dd9de3890d7665ba832938f60fc21fbd68a3288db751bc0aca44318e760a6"
         },
         "unknowns": [
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:41",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:61",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:70",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:42",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:62",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/trivy.yml:71",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/trivy.yml:1",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:54",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:55",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/trivy.yml:56",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:18",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:39",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:68"
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/trivy.yml:55",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:24",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:40",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/trivy.yml:69"
         ]
       }
     }
