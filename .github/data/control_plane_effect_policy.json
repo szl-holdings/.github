@@ -12852,10 +12852,6 @@
         {
           "key": "runner:lint:markdownlint-cli2",
           "access": "local-write"
-        },
-        {
-          "key": "runner:toolchain:python",
-          "access": "local-write"
         }
       ],
       "effects": [
@@ -12868,12 +12864,6 @@
         {
           "sink": "runner.lint.markdown",
           "resource": "runner:lint:markdownlint-cli2",
-          "access": "local-write",
-          "max_calls": 1
-        },
-        {
-          "sink": "runner.toolchain.install",
-          "resource": "runner:toolchain:python",
           "access": "local-write",
           "max_calls": 1
         }
