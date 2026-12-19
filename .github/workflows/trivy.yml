@@ -1,9 +1,11 @@
 name: trivy
 
-# Trivy filesystem vulnerability scan. PR + weekly cron. SARIF -> Code Scanning.
+# Trivy filesystem vulnerability scan. Main + PR + weekly cron. SARIF -> Code Scanning.
 # Fails on CRITICAL+HIGH. ADDITIVE. Doctrine v11 LOCKED 749/14/163 locked_at c7c0ba17
 
 on:
+  push:
+    branches: [main]
   pull_request:
   schedule:
     - cron: '41 3 * * 1'   # weekly Monday 03:41 UTC
@@ -58,6 +60,7 @@ jobs:
         if: always()
         with:
           sarif_file: trivy-results.sarif
+          category: trivy
 
       - name: Trivy fail gate (CRITICAL+HIGH)
         if: always()
