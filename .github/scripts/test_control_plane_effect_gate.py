@@ -2461,7 +2461,17 @@ class CodeqlAnalysisActionTests(unittest.TestCase):
             action for action in gate.KNOWN_ACTION_EFFECTS
             if action.startswith("github/codeql-action/") and "/upload-sarif@" not in action
         }
-        self.assertEqual(known, {CODEQL_INIT, CODEQL_AUTOBUILD, CODEQL_ANALYZE})
+        self.assertEqual(
+            known,
+            {
+                CODEQL_INIT,
+                CODEQL_AUTOBUILD,
+                CODEQL_ANALYZE,
+                "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3",
+                "github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3",
+                "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3",
+            },
+        )
         self.assertEqual(gate.UPLOAD_SARIF_ACTION, f"github/codeql-action/upload-sarif@{CODEQL_PIN}")
 
     def test_unpinned_or_other_revisions_stay_unclassified(self) -> None:
