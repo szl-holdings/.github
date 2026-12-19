@@ -27,7 +27,7 @@ ACTIONLINT_NEXT_STEP_MARKER = "      - name: Run actionlint\n"
 ACTIONLINT_SHA256 = "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
 ZIZMOR_WHEEL_SHA256 = "73083efc7a65e5a58f4439dd781cdcb0394b05a3750e664c7f7e414589dc49b1"
 DOWNLOAD_ARTIFACT = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
-UPLOAD_SARIF = "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934"
+UPLOAD_SARIF = "github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3"
 
 # zizmor 1.24.1 exit statuses, observed with the released binary: 0 clean,
 # 11-14 highest finding severity (11 informational, 12 low, 13 medium, 14
