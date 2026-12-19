@@ -29,6 +29,8 @@ from typing import Any, Mapping, Sequence
 POLICY_SCHEMA = "szl.control-plane-effect-policy/v1"
 RECEIPT_SCHEMA = "szl.control-plane-effect-delta/v1"
 DEFAULT_POLICY_PATH = ".github/data/control_plane_effect_policy.json"
+TRIVY_WORKFLOW = ".github/workflows/trivy.yml"
+TRIVY_ACTION = "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25"
 LIFECYCLE_WORKFLOW = ".github/workflows/hf-space-lifecycle-reconcile.yml"
 LIFECYCLE_POLICY = ".github/data/hf-space-lifecycle-policy.json"
 LIFECYCLE_CONTROLLER = ".github/scripts/hf_space_lifecycle_reconcile.py"
@@ -191,6 +193,15 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
     ),
     "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5": (
         "github.security.scorecard_scan",
+        "github:repository:szl-holdings/.github:contents",
+        "read",
+    ),
+    # v0.36.0. Exact pinned filesystem scan; reads the checked-out workspace
+    # and writes only runner-local scan output. GitHub token use is reviewed
+    # at the workflow declaration, while the code-scanning upload remains a
+    # separate effect.
+    TRIVY_ACTION: (
+        "github.security.trivy_scan",
         "github:repository:szl-holdings/.github:contents",
         "read",
     ),
@@ -1329,6 +1340,57 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     return needs == ["analysis"]
 
 
+def trivy_security_events_scope(document: Mapping[str, Any]) -> bool:
+    """Admit only the exact Trivy workflow code-scanning write shape."""
+    if document.get("permissions") != {"contents": "read", "security-events": "write"}:
+        return False
+    jobs = document.get("jobs")
+    if not isinstance(jobs, dict) or set(jobs) != {"trivy"}:
+        return False
+    job = jobs["trivy"]
+    if not isinstance(job, dict) or set(job) - {"runs-on", "steps"}:
+        return False
+    if job.get("runs-on") not in {"ubuntu-latest", "ubuntu-24.04", "ubuntu-22.04"}:
+        return False
+    steps = job.get("steps")
+    if not isinstance(steps, list) or len(steps) != 5:
+        return False
+    if (
+        not isinstance(steps[0], dict)
+        or set(steps[0]) != {"uses"}
+        or steps[0].get("uses") != "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+    ):
+        return False
+    if (
+        not isinstance(steps[1], dict)
+        or steps[1].get("uses") != TRIVY_ACTION
+        or set(steps[1]) - {"name", "continue-on-error", "uses", "env", "with"}
+    ):
+        return False
+    if (
+        not isinstance(steps[2], dict)
+        or set(steps[2]) - {"name", "if", "run"}
+        or not isinstance(steps[2].get("run"), str)
+    ):
+        return False
+    if not isinstance(steps[3], dict) or set(steps[3]) - {"name", "uses", "if", "with"}:
+        return False
+    if steps[3].get("uses") != UPLOAD_SARIF_ACTION:
+        return False
+    upload_inputs = lowered_inputs(steps[3].get("with"))
+    if upload_inputs is None or sarif_upload_resource(upload_inputs) != (
+        "github:repository:szl-holdings/.github:code-scanning:trivy"
+    ):
+        return False
+    if (
+        not isinstance(steps[4], dict)
+        or steps[4].get("uses") != TRIVY_ACTION
+        or set(steps[4]) - {"name", "if", "uses", "env", "with"}
+    ):
+        return False
+    return True
+
+
 def scoped_write_permissions(
     document: Mapping[str, Any], *, path: str = ""
 ) -> list[str]:
@@ -1349,6 +1411,8 @@ def scoped_write_permissions(
         return ["id-token:write"]
     if path == SCORECARD_REUSABLE and scorecard_reusable_publish_scope(document):
         return ["id-token:write", "security-events:write"]
+    if path == TRIVY_WORKFLOW and trivy_security_events_scope(document):
+        return ["security-events:write"]
     jobs = document.get("jobs")
     workflow_permissions = document.get("permissions")
     if not isinstance(jobs, dict) or not isinstance(workflow_permissions, dict):
