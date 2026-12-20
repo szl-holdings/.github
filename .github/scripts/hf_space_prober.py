@@ -84,10 +84,21 @@ def front_matter_license(text: str) -> str | None:
     """
     candidate = text
     if not candidate.startswith("---"):
-        marker = candidate.find("\n---")
-        if marker == -1 or marker > 4000:
+        lines = candidate.splitlines()
+        marker_index = next(
+            (index for index, line in enumerate(lines[:64])
+             if line.strip() == "---"),
+            None,
+        )
+        if marker_index is None or marker_index == 0:
             return None
-        candidate = candidate[marker + 1:]
+        banner = [line.strip() for line in lines[:marker_index] if line.strip()]
+        # Only a short blockquote status banner may precede card front matter.
+        # A thematic break in ordinary prose is not license metadata.
+        if len("\n".join(lines[:marker_index])) > 4000 or not all(
+                line.startswith(">") for line in banner):
+            return None
+        candidate = "\n".join(lines[marker_index:])
     if not candidate.startswith("---"):
         return None
     end = candidate.find("\n---", 3)
