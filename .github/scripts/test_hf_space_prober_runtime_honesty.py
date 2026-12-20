@@ -60,6 +60,29 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             "78 public Spaces not confirmed RUNNING (stage breakdown unavailable)",
         )
 
+    def test_front_matter_license_accepts_a_leading_status_banner(self):
+        card = "> status: governed\n\n---\nlicense: apache-2.0\n---\n"
+        self.assertEqual(
+            hf_space_prober.front_matter_license(card),
+            "apache-2.0",
+        )
+
+    def test_thematic_break_is_not_front_matter(self):
+        card = "Intro prose\n---\nlicense: apache-2.0\n---\n"
+        self.assertIsNone(hf_space_prober.front_matter_license(card))
+
+    def test_private_license_absence_is_reported_without_failing_public_hygiene(self):
+        assets = [
+            {"id": "SZLHOLDINGS/private-unlicensed", "private": True},
+            {"id": "SZLHOLDINGS/public-unlicensed", "private": False},
+            {"id": "SZLHOLDINGS/private-licensed", "private": True,
+             "cardData": {"license": "apache-2.0"}},
+        ]
+        with patch.object(hf_space_prober, "list_repos", return_value=(assets, 200)):
+            _, summary = hf_space_prober.probe("models", "SZLHOLDINGS", None, False)
+        self.assertEqual(summary["models_missing_license"], 1)
+        self.assertEqual(summary["models_private_license_unavailable"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
