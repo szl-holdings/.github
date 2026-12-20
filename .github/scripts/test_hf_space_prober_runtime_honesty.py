@@ -67,6 +67,10 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             "apache-2.0",
         )
 
+    def test_thematic_break_is_not_front_matter(self):
+        card = "Intro prose\n---\nlicense: apache-2.0\n---\n"
+        self.assertIsNone(hf_space_prober.front_matter_license(card))
+
     def test_private_license_absence_is_reported_without_failing_public_hygiene(self):
         assets = [
             {"id": "SZLHOLDINGS/private-unlicensed", "private": True},
