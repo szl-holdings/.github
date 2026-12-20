@@ -34,16 +34,15 @@ VESSELS_SPACE = "SZLHOLDINGS/vessels"
 # Anatomy left this hold set only after the source-controlled lifecycle guardian
 # proved public RUNNING/HANDLES_ONLY operation on 2026-09-03.
 PRIVATE_SPACES = (
-    "hatun-mcp", "immune", "szl-model-inference-lab", "yarqa",
+    "david-leads", "hatun-mcp", "immune", "szl-model-inference-lab", "yarqa",
 )
 
+# david-leads left this public metadata set when the owner made both the
+# GitHub repository and the SZLHOLDINGS/david-leads Space private (the repo
+# description now reads "Private Space ... (kept private by owner)"). A private
+# repository cannot be read anonymously, and the apply path must never rewrite
+# its description back to "Public Space". It is held in PRIVATE_SPACES instead.
 REPOSITORY_METADATA = {
-    "szl-holdings/david-leads": {
-        "description": (
-            "David Leads — official-source broker research with evidence receipts. "
-            "Public Space: SZLHOLDINGS/david-leads."
-        ),
-    },
     "szl-holdings/szl-atelier": {
         "description": (
             "SZL Atelier — walk SZLHOLDINGS model cards. Public Space: "
