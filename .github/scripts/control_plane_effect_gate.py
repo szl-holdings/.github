@@ -304,7 +304,7 @@ ATTEST_ACTION = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1e
 # commit. Registry and artifact-metadata storage branches are excluded by the
 # sole admitted subject-path input. See docs/CONTROL_PLANE_EFFECTS.md.
 ATTEST_TRANSITIVE = "actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d"
-RUNTIME_VALIDATOR_DIGEST = "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa"
+RUNTIME_VALIDATOR_DIGEST = "sha256:a0a554a940aa38ae7b202dbef2f95035b84f042f55378a94719c69ab6bb76213"
 RUNTIME_TOOLS = frozenset({RUNTIME_VALIDATOR, RUNTIME_LOCK,
     ".github/scripts/hf_deploy_from_dockerfile.py", ".github/scripts/hf_space_source_binding.py",
     ".github/scripts/hf_release_variables.py"})
@@ -1557,6 +1557,12 @@ def canonical_runtime_profile(document: Mapping[str, Any]) -> bool:
         "WORKFLOW_REPOSITORY": "${{ job.workflow_repository }}", "WORKFLOW_SHA": "${{ job.workflow_sha }}",
         "CALLER_REPOSITORY": "${{ github.repository }}", "EVENT_SHA": "${{ github.sha }}",
         "EVENT_REF": "${{ github.ref }}", "EVENT_NAME": "${{ github.event_name }}",
+        "EVENT_WORKFLOW_NAME": "${{ github.event.workflow_run.name || '' }}",
+        "EVENT_WORKFLOW_PATH": "${{ github.event.workflow_run.path || '' }}",
+        "EVENT_WORKFLOW_REPOSITORY": "${{ github.event.workflow_run.repository.full_name || '' }}",
+        "EVENT_WORKFLOW_EVENT": "${{ github.event.workflow_run.event || '' }}",
+        "EVENT_WORKFLOW_CONCLUSION": "${{ github.event.workflow_run.conclusion || '' }}",
+        "EVENT_WORKFLOW_HEAD_SHA": "${{ github.event.workflow_run.head_sha || '' }}",
         "CONTRACT_ONLY": "${{ inputs.contract-only }}", "RUNTIME_IDENTITY": "${{ inputs.runtime-identity }}",
         "HF_REPO": "${{ inputs.hf-repo }}", "DEPLOY_REF": "${{ inputs.ref }}",
         "REQUIRE_TIP": "${{ inputs.require-default-branch-tip }}", "DOCKERFILE": "${{ inputs.dockerfile-path }}",
