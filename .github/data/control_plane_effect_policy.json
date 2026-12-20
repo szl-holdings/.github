@@ -1153,13 +1153,8 @@
         "readback": true
       },
       "trusted_transitives": {
-<<<<<<< HEAD
-        ".github/scripts/control_plane_effect_gate.py": "sha256:f4d0ee721ab6bec2d075c73aa5c473158cb0b56b685428d6d0d7be7695cd5573",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:59c3877dd7c9df6b94a9d83a398c250a1c6d223470a6533809f1f5b9fae6fecd"
-=======
-        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
->>>>>>> origin/main
+        ".github/scripts/control_plane_effect_gate.py": "sha256:4c9ed3b1c1bff0cbd79a62c391905e5c6e26237b9c3d689168a15e0af7566b64",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:003d649c60eec768f34aa88abb37f4555e4010b010bd574ada19e9be22bc1305"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4268,13 +4263,8 @@
         "readback": false
       },
       "trusted_transitives": {
-<<<<<<< HEAD
-        ".github/scripts/control_plane_effect_gate.py": "sha256:f4d0ee721ab6bec2d075c73aa5c473158cb0b56b685428d6d0d7be7695cd5573",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:59c3877dd7c9df6b94a9d83a398c250a1c6d223470a6533809f1f5b9fae6fecd"
-=======
-        ".github/scripts/control_plane_effect_gate.py": "sha256:6d14e6304f076f722ab985ee1ceb02dcdaf15c875357558b4d0726c367b395da",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:01bcd1f75860b6c92e89ca36b4058652259ddf7a922e46a1096f3929c7ec711f"
->>>>>>> origin/main
+        ".github/scripts/control_plane_effect_gate.py": "sha256:4c9ed3b1c1bff0cbd79a62c391905e5c6e26237b9c3d689168a15e0af7566b64",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:003d649c60eec768f34aa88abb37f4555e4010b010bd574ada19e9be22bc1305"
       },
       "reviewed_unknowns": {
         "files": {
