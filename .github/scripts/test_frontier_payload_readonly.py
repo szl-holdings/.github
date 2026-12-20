@@ -189,7 +189,7 @@ class ReadbackContractTests(unittest.TestCase):
     def test_complete_actual_report_uses_fixed_public_reads_only(self):
         with unittest.mock.patch.object(verify, 'request_public', side_effect=self.fixture_read) as reads:
             report = verify.collect_report(deadline=time.monotonic()+10)
-        self.assertEqual(reads.call_count, 18)
+        self.assertEqual(reads.call_count, 17)  # david-leads metadata read removed (owner-private repo)
         self.assertEqual(report['schema'], 'szl.frontier-payload-readonly/v2')
         self.assertEqual(report['status'], 'READ_ONLY_VERIFIED')
         self.assertEqual(report['operational_effects'], 'HELD')

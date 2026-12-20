@@ -11,11 +11,11 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 
 | Metric | Count |
 |---|---:|
-| Public repositories total | 222 |
-| Active public repositories | 188 |
-| Archived public repositories (tombstones) | 34 |
-| Tombstones with a resolved successor | 20 |
-| Tombstones terminal by design | 6 |
+| Public repositories total | 245 |
+| Active public repositories | 215 |
+| Archived public repositories (tombstones) | 30 |
+| Tombstones with a resolved successor | 18 |
+| Tombstones terminal by design | 4 |
 | Tombstones with UNKNOWN successor | 8 |
 | Structural defects | 0 |
 
@@ -23,25 +23,23 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 
 | Archived repo | Canonical successor | Language | Last push |
 |---|---|---|---|
-| `cosmos` | [`anatomy`](https://github.com/szl-holdings/anatomy) | JavaScript | 2026-11-05 |
-| `developers` | [`a11oy-net`](https://github.com/szl-holdings/a11oy-net) | HTML | 2026-07-29 |
+| `cosmos` | [`anatomy`](https://github.com/szl-holdings/anatomy) | JavaScript | 2026-12-01 |
 | `docs-site` | [`a11oy-net`](https://github.com/szl-holdings/a11oy-net) | JavaScript | 2026-10-28 |
-| `energy-attest-holo` | [`szl-energy-attest`](https://github.com/szl-holdings/szl-energy-attest) | Python | 2026-10-28 |
+| `energy-attest-holo` | [`szl-energy-attest`](https://github.com/szl-holdings/szl-energy-attest) | Python | 2026-12-01 |
 | `governed-inference-meter` | [`szl-energy-attest`](https://github.com/szl-holdings/szl-energy-attest) | Python | 2026-08-30 |
-| `governed-norm-holo` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-08-29 |
-| `immune-lattice` | [`immune`](https://github.com/szl-holdings/immune) | TypeScript | 2026-08-29 |
+| `governed-norm-holo` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-12-01 |
+| `immune-lattice` | [`immune`](https://github.com/szl-holdings/immune) | TypeScript | 2026-12-01 |
 | `khipu-lab` | [`szl-khipu`](https://github.com/szl-holdings/szl-khipu) | TypeScript | 2026-08-29 |
-| `khipu-pages` | [`szl-khipu`](https://github.com/szl-holdings/szl-khipu) | HTML | 2026-08-29 |
-| `lambda-gate-holo` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-08-29 |
-| `lean-kernel` | [`lutar-lean`](https://github.com/szl-holdings/lutar-lean) | Python | 2026-08-28 |
+| `khipu-pages` | [`szl-khipu`](https://github.com/szl-holdings/szl-khipu) | HTML | 2026-12-01 |
+| `lambda-gate-holo` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-12-01 |
 | `ouroboros` | [`platform`](https://github.com/szl-holdings/platform) | TypeScript | 2026-10-28 |
-| `receipt-chain-live` | [`szl-receipt`](https://github.com/szl-holdings/szl-receipt) | Python | 2026-10-28 |
-| `szl-cookbook` | [`szl-forge`](https://github.com/szl-holdings/szl-forge) | TypeScript | 2026-08-31 |
+| `receipt-chain-live` | [`szl-receipt`](https://github.com/szl-holdings/szl-receipt) | Python | 2026-12-01 |
 | `szl-experiments` | [`a11oy`](https://github.com/szl-holdings/a11oy) | Python | 2026-08-29 |
 | `szl-formula-ledger` | [`lutar-lean`](https://github.com/szl-holdings/lutar-lean) | Python | 2026-07-22 |
+| `szl-governed-norm` | [`szl-lambda-gate`](https://github.com/szl-holdings/szl-lambda-gate) | Python | 2026-12-11 |
 | `szl-kernels-live` | [`szl-kernels`](https://github.com/szl-holdings/szl-kernels) | Python | 2026-10-28 |
 | `szl-organ-integrity` | [`a11oy`](https://github.com/szl-holdings/a11oy) | HTML | 2026-08-29 |
-| `szl-provctl-live` | [`szl-provctl`](https://github.com/szl-holdings/szl-provctl) | Python | 2026-10-28 |
+| `szl-provctl-live` | [`szl-provctl`](https://github.com/szl-holdings/szl-provctl) | Python | 2026-12-01 |
 | `szl-telemetry` | [`szl-substrate`](https://github.com/szl-holdings/szl-substrate) | Python | 2026-08-29 |
 
 ## Terminal by design (no successor)
@@ -50,8 +48,6 @@ Every public archived repository in the `szl-holdings` organization, mapped to t
 |---|---|
 | `evidence-typed-formula-governance` | Archival preprint + reproducibility package. Immutable by design — a published record must not be superseded in place. |
 | `fail-closed-governed-ai-services` | Archival preprint + reproducibility package. Immutable by design — a published record must not be superseded in place. |
-| `szl-fleet-overlay` | Frozen WarHacker-2026 UDS fleet-overlay evidence snapshot. Retained for provenance; it has no active software successor. |
-| `szl-otel-mesh` | Published OpenTelemetry/DSSE research artifact with DOI 10.5281/zenodo.20434276. Immutable archival evidence by design. |
 | `szl-uds-deployment` | Frozen WarHacker-2026 UDS deployment evidence snapshot. Retained for reproducibility; it has no active software successor. |
 | `warhacker-demo` | One-off WarHacker-2026 hardware and air-gap dry-run snapshot. The archived demonstration is retained as evidence, not a maintained product. |
 

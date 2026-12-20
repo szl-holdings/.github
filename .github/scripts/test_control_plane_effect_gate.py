@@ -2489,5 +2489,131 @@ class SharedResourceScopeTests(unittest.TestCase):
             gate.load_policy_bytes(policy_bytes(candidate), as_of=AS_OF)
 
 
+CODEQL_PIN = "915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_INIT = f"github/codeql-action/init@{CODEQL_PIN}"
+CODEQL_AUTOBUILD = f"github/codeql-action/autobuild@{CODEQL_PIN}"
+CODEQL_ANALYZE = f"github/codeql-action/analyze@{CODEQL_PIN}"
+CODEQL_RESOURCE = "runner:codeql:database"
+
+
+def codeql_workflow(*, init: str | None = None, autobuild: str | None = None, analyze: str | None = None) -> bytes:
+    steps = (
+        "      - uses: " + (init or CODEQL_INIT) + "\n"
+        "        with:\n"
+        "          languages: javascript-typescript\n"
+        "      - uses: " + (autobuild or CODEQL_AUTOBUILD) + "\n"
+        "      - uses: " + (analyze or CODEQL_ANALYZE) + "\n"
+        "        with:\n"
+        "          upload: never\n"
+        "          output: sarif-results\n"
+    )
+    return workflow(extra_step=steps)
+
+
+class CodeqlAnalysisActionTests(unittest.TestCase):
+    """The three pinned CodeQL analysis actions are classified only in their reviewed shape."""
+
+    def observe(self, source: bytes) -> dict[str, object]:
+        return gate.analyze_workflow_source(source.decode("utf-8"), path=WORKFLOW_PATH)
+
+    def codes(self, source: bytes) -> set[str]:
+        return {item.code for item in self.observe(source)["unknowns"]}
+
+    def test_exact_pinned_shape_has_narrow_local_effects(self) -> None:
+        observed = self.observe(codeql_workflow())
+        self.assertEqual(
+            sorted((item.sink, item.resource, item.access) for item in observed["effects"]),
+            [
+                ("github.contents.checkout", CHECKOUT_RESOURCE, "read"),
+                ("runner.codeql.analyze", CODEQL_RESOURCE, "local-write"),
+                ("runner.codeql.autobuild", CODEQL_RESOURCE, "local-write"),
+                ("runner.codeql.init", CODEQL_RESOURCE, "local-write"),
+            ],
+        )
+        codes = {item.code for item in observed["unknowns"]}
+        self.assertFalse(codes & gate.NON_REVIEWABLE_UNKNOWN_CODES, codes)
+        self.assertEqual(codes, {"ACTION_INPUTS_REVIEW_REQUIRED"})
+        self.assertEqual(observed["credentials"], [])
+
+    def test_only_the_three_pinned_commits_are_known(self) -> None:
+        known = {
+            action for action in gate.KNOWN_ACTION_EFFECTS
+            if action.startswith("github/codeql-action/") and "/upload-sarif@" not in action
+        }
+        self.assertEqual(known, {CODEQL_INIT, CODEQL_AUTOBUILD, CODEQL_ANALYZE})
+        self.assertEqual(gate.UPLOAD_SARIF_ACTION, f"github/codeql-action/upload-sarif@{CODEQL_PIN}")
+
+    def test_unpinned_or_other_revisions_stay_unclassified(self) -> None:
+        for action in ("init", "autobuild", "analyze"):
+            for revision in ("v4", "v4.39.5", "0" * 40, "main"):
+                with self.subTest(action=action, revision=revision):
+                    ref = f"github/codeql-action/{action}@{revision}"
+                    source = codeql_workflow(**{action: ref})
+                    self.assertIn("UNCLASSIFIED_EXTERNAL_ACTION", self.codes(source))
+
+    def test_unreviewed_codeql_inputs_are_nonreviewable(self) -> None:
+        init_extra = {
+            "config-file": "./codeql.yml", "queries": "security-extended", "packs": "x/y",
+            "tools": "https://example.invalid/codeql.tgz", "token": "${{ secrets.X }}",
+            "db-location": "/tmp/db", "source-root": "src", "build-mode": "none",
+        }
+        for key, value in init_extra.items():
+            with self.subTest(action="init", key=key):
+                step = (
+                    f"      - uses: {CODEQL_INIT}\n        with:\n"
+                    f"          languages: javascript-typescript\n          {key}: '{value}'\n"
+                )
+                self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=step)))
+        for languages in ("${{ matrix.language }}", "JavaScript", "javascript, python", ""):
+            with self.subTest(action="init", languages=languages):
+                step = f"      - uses: {CODEQL_INIT}\n        with:\n          languages: '{languages}'\n"
+                self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=step)))
+        step = f"      - uses: {CODEQL_INIT}\n"
+        self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=step)))
+        for key, value in {"working-directory": "src", "token": "${{ github.token }}"}.items():
+            with self.subTest(action="autobuild", key=key):
+                step = f"      - uses: {CODEQL_AUTOBUILD}\n        with:\n          {key}: '{value}'\n"
+                self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=step)))
+        analyze_cases = {
+            "default upload uploads to code scanning": "          output: sarif-results\n",
+            "upload always": "          upload: always\n          output: sarif-results\n",
+            "upload failure-only": "          upload: failure-only\n          output: sarif-results\n",
+            "upload expression": "          upload: '${{ vars.UPLOAD }}'\n          output: sarif-results\n",
+            "output traversal": "          upload: never\n          output: ../outside\n",
+            "output expression": "          upload: never\n          output: '${{ env.OUT }}'\n",
+            "category input": "          upload: never\n          output: sarif-results\n          category: x\n",
+            "token input": "          upload: never\n          output: sarif-results\n          token: '${{ secrets.X }}'\n",
+            "upload-database": "          upload: never\n          output: sarif-results\n          upload-database: 'true'\n",
+            "no output": "          upload: never\n",
+        }
+        for label, inputs in analyze_cases.items():
+            with self.subTest(action="analyze", case=label):
+                step = f"      - uses: {CODEQL_ANALYZE}\n        with:\n{inputs}"
+                self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=step)))
+        self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", self.codes(workflow(extra_step=f"      - uses: {CODEQL_ANALYZE}\n")))
+
+    def test_unrelated_unknown_action_is_still_denied(self) -> None:
+        for extra in (
+            "      - uses: unreviewed/action@" + "a" * 40 + "\n",
+            "      - uses: github/codeql-action/unreviewed@" + CODEQL_PIN + "\n",
+            "      - uses: github/codeql-action/resolve-environment@" + CODEQL_PIN + "\n",
+        ):
+            with self.subTest(extra=extra):
+                source = codeql_workflow() + extra.encode("utf-8")
+                parsed, bound = bind_source(source, candidate=reviewed_policy_for(source))
+                self.assertIn("UNCLASSIFIED_EXTERNAL_ACTION", {item.code for item in parsed["unknowns"]})
+                self.assertEqual(bound["verdict"], "DENY")
+                self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", bound["reason_codes"])
+
+    def test_codeql_actions_do_not_grant_write_permissions(self) -> None:
+        source = codeql_workflow().replace(
+            b"permissions:\n  contents: read\n",
+            b"permissions:\n  contents: read\n  security-events: write\n",
+            1,
+        )
+        parsed, bound = bind_source(source, candidate=reviewed_policy_for(source))
+        self.assertEqual(bound["verdict"], "DENY")
+        self.assertEqual(parsed.get("scoped_write_permissions", []), [])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

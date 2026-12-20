@@ -215,9 +215,65 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
         "runner:lint:markdownlint-cli2",
         "local-write",
     ),
+    # CodeQL analysis trio, v4.39.5, one exact commit shared with the already
+    # reviewed upload-sarif pin. Classified only in the narrow shape the
+    # codeql.yml Analyze job uses (input guard in codeql_inputs_reviewed):
+    # init downloads the CodeQL bundle and builds a database in the runner
+    # temp dir, autobuild runs the repository build for that database, and
+    # analyze with upload: never writes SARIF to a runner-local directory.
+    # None of them writes to code scanning or any other remote resource in this
+    # shape; the SARIF upload stays the separate scoped upload-sarif job.
+    "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934": (
+        "runner.codeql.init",
+        "runner:codeql:database",
+        "local-write",
+    ),
+    "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934": (
+        "runner.codeql.autobuild",
+        "runner:codeql:database",
+        "local-write",
+    ),
+    "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934": (
+        "runner.codeql.analyze",
+        "runner:codeql:database",
+        "local-write",
+    ),
 }
 DOWNLOAD_ARTIFACT_ACTION = "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
 UPLOAD_SARIF_ACTION = "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_INIT_ACTION = "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_AUTOBUILD_ACTION = "github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_ANALYZE_ACTION = "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_ANALYSIS_ACTIONS = frozenset({
+    CODEQL_INIT_ACTION, CODEQL_AUTOBUILD_ACTION, CODEQL_ANALYZE_ACTION,
+})
+CODEQL_LANGUAGES_LITERAL = re.compile(r"[a-z][a-z0-9-]*(?:,[a-z][a-z0-9-]*)*")
+CODEQL_OUTPUT_LITERAL = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
+
+
+def codeql_inputs_reviewed(action: str, inputs: dict[str, Any]) -> bool:
+    """True only for the exact reviewed CodeQL analysis input shapes.
+
+    init: literal languages only (no config file, queries, packs, custom tools,
+    token or database location). autobuild: no inputs. analyze: upload must be
+    the literal never (the default would upload to code scanning) with one
+    literal runner-local output directory name and nothing else.
+    """
+    if any(not isinstance(value, str) for value in inputs.values()):
+        return False
+    if action == CODEQL_INIT_ACTION:
+        return set(inputs) == {"languages"} and bool(
+            CODEQL_LANGUAGES_LITERAL.fullmatch(inputs["languages"])
+        )
+    if action == CODEQL_AUTOBUILD_ACTION:
+        return not inputs
+    if action == CODEQL_ANALYZE_ACTION:
+        return (
+            set(inputs) == {"upload", "output"}
+            and inputs["upload"] == "never"
+            and bool(CODEQL_OUTPUT_LITERAL.fullmatch(inputs["output"]))
+        )
+    return False
 SCORECARD_REUSABLE = ".github/workflows/reusable-scorecard.yml"
 UPLOAD_ARTIFACT_ACTIONS = frozenset({
     "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
@@ -2301,6 +2357,9 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             "check-latest", "token", "package-manager-cache",
                         }:
                             unknown("ACTION_EXTRA_EFFECT_UNSUPPORTED", (*step_location, "with"))
+                    if action in CODEQL_ANALYSIS_ACTIONS and not codeql_inputs_reviewed(action, inputs):
+                        unknown("ACTION_EXTRA_EFFECT_UNSUPPORTED", (*step_location, "with"))
+                        continue
                     if sink in {"github.contents.checkout", "runner.toolchain.install"}:
                         for auth_input in ("token", "ssh-key"):
                             auth_value = inputs.get(auth_input, "")

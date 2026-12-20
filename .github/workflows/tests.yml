@@ -326,3 +326,13 @@ jobs:
       # inert stub that prints a fixed report and exits with a chosen status.
       - name: Reusable workflow-lint scanner-exit self-test
         run: python3 .github/scripts/test_reusable_workflow_lint.py
+
+      # Pins the scorecard's ruleset authority: enforced controls are read from
+      # legacy branch protection *and* active rulesets, while an evaluate-only
+      # ruleset still scores as drift. Without this suite the gate cannot tell
+      # "not protected" from "protected by a ruleset the old code never read".
+      - name: Governance scorecard ruleset-authority self-test
+        run: >-
+          python3 -m unittest discover
+          -s tests
+          -p test_scorecard_ruleset_authority.py
