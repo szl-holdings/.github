@@ -78,14 +78,20 @@ def card_text(kind: str, repo_id: str, token: str | None) -> tuple[str, str]:
 def front_matter_license(text: str) -> str | None:
     """Read `license:` from card YAML front matter.
 
-    The Hub search index does not always carry a `license:` tag even when the
-    card declares one, so an index-only check manufactures false MEASURED
-    failures. The card is authoritative; only the leading block is parsed.
+    Some Hub cards begin with a status banner before the YAML block. The card
+    remains authoritative, so accept a short leading banner and parse only the
+    first front-matter block.
     """
-    if not text.startswith("---"):
+    candidate = text
+    if not candidate.startswith("---"):
+        marker = candidate.find("\n---")
+        if marker == -1 or marker > 4000:
+            return None
+        candidate = candidate[marker + 1:]
+    if not candidate.startswith("---"):
         return None
-    end = text.find("\n---", 3)
-    block = text[3:end] if end != -1 else text[3:4000]
+    end = candidate.find("\n---", 3)
+    block = candidate[3:end] if end != -1 else candidate[3:4000]
     m = FM_LICENSE.search(block)
     return m.group(1) if m else None
 
@@ -168,7 +174,13 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
             1 for x in rows if x.get("card_label") != "MEASURED")
         summary[f"{kind}_license_from_card"] = sum(
             1 for x in rows if x.get("license_source") == "card_front_matter")
-    summary[f"{kind}_missing_license"] = sum(1 for x in rows if not x.get("license"))
+    unlicensed = [x for x in rows if not x.get("license")]
+    # Public-card hygiene is an externally visible control. Private assets may
+    # intentionally omit a license and are reported separately without turning
+    # the public estate red or inventing a legal grant.
+    summary[f"{kind}_missing_license"] = sum(1 for x in unlicensed if not x.get("private"))
+    summary[f"{kind}_private_license_unavailable"] = sum(
+        1 for x in unlicensed if x.get("private"))
     return rows, summary
 
 
@@ -196,6 +208,8 @@ def main() -> int:
 
     summary["missing_stamp"] = sum(v for k, v in summary.items() if k.endswith("_missing_stamp"))
     summary["missing_license"] = sum(v for k, v in summary.items() if k.endswith("_missing_license"))
+    summary["private_license_unavailable"] = sum(
+        v for k, v in summary.items() if k.endswith("_private_license_unavailable"))
     summary["license_from_card"] = sum(v for k, v in summary.items() if k.endswith("_license_from_card"))
     summary["public_not_running"] = summary.get("public_not_running", 0)
     summary["token_present"] = bool(token)
@@ -216,7 +230,7 @@ def main() -> int:
     offenders = [x for x in all_rows
                  if (x["kind"] == "spaces" and not x["private"] and not x.get("running"))
                  or (x.get("card_label") == "MEASURED" and not x.get("has_stamp"))
-                 or not x.get("license")]
+                 or (not x.get("license") and not x.get("private"))]
     if offenders:
         md += ["", "## Assets needing action", "",
                "| repo | kind | private | stage | stamp | license | license source |",
@@ -235,8 +249,9 @@ def main() -> int:
     print(f"hf probe: {summary.get('spaces_total', 0)} spaces, "
           f"{summary.get('public_not_running', 0)} public not running, "
           f"{summary.get('missing_stamp', 0)} missing stamp, "
-          f"{summary.get('missing_license', 0)} missing license "
-          f"({summary.get('license_from_card', 0)} resolved from card)")
+          f"{summary.get('missing_license', 0)} public assets missing license "
+          f"({summary.get('license_from_card', 0)} resolved from card); "
+          f"{summary.get('private_license_unavailable', 0)} private assets unlicensed")
     if args.dry_run:
         return 0
     return 1 if (summary.get("public_not_running", 0) or summary.get("missing_stamp", 0)) else 0
