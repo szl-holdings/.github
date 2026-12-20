@@ -470,8 +470,8 @@ def main() -> int:
                       "Stamp every asset with a literal model-ID backlink.")
             board.add("hf.license_declared", "huggingface",
                       s.get("missing_license", 0) == 0, MEASURED,
-                      f"{s.get('missing_license', 0)} assets without a declared license", 2,
-                      "Declare a license in card metadata.")
+                      f"{s.get('missing_license', 0)} public assets without a declared license", 2,
+                      "Declare a license in public card metadata.")
     else:
         board.add("hf.public_spaces_running", "huggingface", None, UNKNOWN,
                   "HF probe report absent this run", 3, "Run hf_space_prober.py first.")
