@@ -61,7 +61,7 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
         )
 
     def test_front_matter_license_accepts_a_leading_status_banner(self):
-        card = "> status: governed\\n\\n---\\nlicense: apache-2.0\\n---\\n"
+        card = "> status: governed\n\n---\nlicense: apache-2.0\n---\n"
         self.assertEqual(
             hf_space_prober.front_matter_license(card),
             "apache-2.0",
