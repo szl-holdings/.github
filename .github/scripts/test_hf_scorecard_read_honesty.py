@@ -284,7 +284,7 @@ class HubReadHonestyTests(unittest.TestCase):
         with patch.object(prober, "hub_get", side_effect=one_page):
             _, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
         self.assertFalse(coverage["listing_complete"])
-        self.assertEqual(coverage["listing_error"], "malformed Hub pagination metadata")
+        self.assertEqual(coverage["listing_error"], "malformed Hub pagination Link")
 
     def test_governance_keywords_without_backlink_cannot_pass(self):
         with patch.object(prober, "list_repos", return_value=([
