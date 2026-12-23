@@ -336,3 +336,14 @@ jobs:
           python3 -m unittest discover
           -s tests
           -p test_scorecard_ruleset_authority.py
+
+      # Pins the scorecard's Hugging Face availability honesty: an incomplete
+      # organization listing (HTTP 401, absent or malformed probe report) is
+      # reported as UNAVAILABLE/UNKNOWN and never scores as a measured pass
+      # over an empty inventory. Without this suite the scorecard could again
+      # manufacture green HF controls out of a zero-asset probe report.
+      - name: Governance scorecard HF availability self-test
+        run: >-
+          python3 -m unittest discover
+          -s tests
+          -p test_governance_scorecard_hf_availability.py
