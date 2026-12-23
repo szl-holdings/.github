@@ -11513,7 +11513,7 @@
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:f74423d3e41db6e77ebfe3d8209b71e4ff7a221bae6ef46274a8c1f0d340d035",
+      "source_sha256": "sha256:9c9335683602de1d31979e538424729695b3dad99817f5190d8467ae5164246d",
       "credentials": [],
       "resources": [
         {
@@ -11580,7 +11580,7 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/tests.yml": "sha256:f74423d3e41db6e77ebfe3d8209b71e4ff7a221bae6ef46274a8c1f0d340d035",
+          ".github/workflows/tests.yml": "sha256:9c9335683602de1d31979e538424729695b3dad99817f5190d8467ae5164246d",
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
@@ -11687,6 +11687,7 @@
           "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_lockfile_registry_check.py:97",
           "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_reusable_workflow_lint.py:207",
           "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_reusable_workflow_lint.py:276",
+          "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_solo_builder_provenance.py:218",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_collection_navigation_check.py:11",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_collection_navigation_check.py:14",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_collection_navigation_check.py:16",
@@ -11973,6 +11974,7 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:328",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:336",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:34",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:347",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:36",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:38",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:41",
@@ -11997,8 +11999,7 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:297",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:298",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:299",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:300",
-          "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/test_solo_builder_provenance.py:218"
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:300"
         ]
       }
     },
