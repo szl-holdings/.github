@@ -49,10 +49,14 @@ def healthy_report() -> dict:
         "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
         "authentication": {"label": "MEASURED", "verified": True,
                            "http_status": 200, "organization_role": "read"},
+        "organization_inventory": {"label": "MEASURED", "verified": True,
+                                   "totals_reconciled": True,
+                                   "expected_totals": {"spaces": 1, "models": 1, "datasets": 1},
+                                   "observed_totals": {"spaces": 1, "models": 1, "datasets": 1}},
         "public_not_running": 0, "public_runtime_unknown": 0,
         "public_runtime_unavailable": 0, "public_runtime_unproven": 0,
         "public_confirmed_not_running": 0,
-        "missing_stamp": 0, "missing_license": 0,
+        "missing_stamp": 0, "missing_backlink": 0, "missing_license": 0,
         "private_license_unavailable": 0, "license_from_card": 0,
     }
     for kind in ("spaces", "models", "datasets"):
@@ -125,6 +129,7 @@ class HubReadHonestyTests(unittest.TestCase):
                 ({"orgs": []}, 200, False),
                 ({"orgs": [{"name": "szlholdings", "roleInOrg": "read"}]}, 200, True),
                 ({"orgs": [{"name": "SZLHOLDINGS"}]}, 200, False),
+                ({"orgs": [{"name": None, "roleInOrg": "read"}]}, 200, False),
         ):
             with self.subTest(status=status, verified=verified), patch.object(
                     prober, "hub_get", return_value=(body, status)):
@@ -158,6 +163,46 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertFalse(scorecard.audit_hf_report(board, report))
         self.assertEqual(board.score()["measured_checks"], 0)
 
+    def test_malformed_pagination_fails_closed(self):
+        def fake_get(_url, _token, raw=False, headers_out=None):
+            headers_out.update({"Link": '<https://huggingface.co/api/models?cursor=x>; rel="next'})
+            return [{"id": "SZLHOLDINGS/one", "private": False}], 200
+        with patch.object(prober, "hub_get", side_effect=fake_get):
+            rows, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertEqual(len(rows), 1)  # Diagnostic partial rows are retained by the reader.
+        self.assertFalse(coverage["listing_complete"])
+        self.assertIn("malformed", coverage["listing_error"])
+        with patch.object(prober, "list_repos", return_value=(rows, 200, coverage)):
+            probed_rows, summary = prober.probe("models", "SZLHOLDINGS", None, False)
+        self.assertEqual(probed_rows, [])
+        self.assertFalse(summary["listing_complete"])
+
+    def test_duplicate_inventory_and_ambiguous_link_fail_closed(self):
+        duplicate = [{"id": "SZLHOLDINGS/one", "private": False},
+                     {"id": "SZLHOLDINGS/one", "private": False}]
+        with patch.object(prober, "hub_get", return_value=(duplicate, 200)):
+            rows, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertEqual(len(rows), 2)
+        self.assertFalse(coverage["listing_complete"])
+        self.assertIn("duplicate", coverage["listing_error"])
+        valid = '<https://huggingface.co/api/models?cursor=a>; rel="next"'
+        for header in (valid + ", malformed", valid + ", " + valid.replace("cursor=a", "cursor=b")):
+            with self.subTest(header=header):
+                with self.assertRaises(ValueError):
+                    prober.next_link({"Link": header})
+
+    def test_organization_totals_are_validated_and_may_be_public_only(self):
+        body = {"name": "SZLHOLDINGS", "numModels": 0, "numDatasets": 0, "numSpaces": 0}
+        with patch.object(prober, "hub_get", return_value=(body, 200)):
+            totals, evidence = prober.organization_inventory_totals("szlholdings", "test-only")
+        self.assertEqual(totals, {"models": 0, "datasets": 0, "spaces": 0})
+        self.assertTrue(evidence["verified"])
+        for malformed in ({"name": None}, {"name": "SZLHOLDINGS", "numModels": "176"},
+                          {"name": "SZLHOLDINGS", "numModels": 1, "numDatasets": 1}):
+            with self.subTest(malformed=malformed), patch.object(
+                    prober, "hub_get", return_value=(malformed, 200)):
+                self.assertFalse(prober.organization_inventory_totals("SZLHOLDINGS", None)[1]["verified"])
+
     def test_off_origin_redirect_cannot_receive_hub_authorization(self):
         handler = prober.HubRedirectHandler()
         with self.assertRaises(prober.urllib.error.URLError):
@@ -179,6 +224,20 @@ class HubReadHonestyTests(unittest.TestCase):
             self.assertEqual(prober.card_text("models", "SZLHOLDINGS/empty", None)[1], "UNKNOWN")
         with patch.object(prober, "hub_get", return_value=(None, 500)):
             self.assertEqual(prober.card_text("models", "SZLHOLDINGS/error", None)[1], "UNAVAILABLE")
+
+    def test_malformed_license_cannot_be_declared(self):
+        report = healthy_report()
+        report["assets"][1]["license"] = {"name": "not-a-license"}
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        self.assertEqual(board.score()["measured_checks"], 0)
+        with patch.object(prober, "list_repos", return_value=([{
+                "id": "SZLHOLDINGS/bad-license", "private": False,
+                "cardData": {"license": {"name": "not-a-license"}}}], 200, {
+                    "label": "MEASURED", "listing_complete": True,
+                    "listing_pages": 1, "listing_rows": 1})):
+            _, summary = prober.probe("models", "SZLHOLDINGS", None, False)
+        self.assertFalse(summary["listing_complete"])
 
     def test_missing_or_nonboolean_visibility_cannot_be_scored_public(self):
         report = healthy_report()
@@ -218,11 +277,81 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE for row in board.findings))
         self.assertEqual(board.score()["measured_checks"], 0)
 
+    def test_missing_backlink_fails_both_stamp_gate_and_probe_exit(self):
+        report = healthy_report()
+        report["assets"][1]["has_backlink"] = False
+        report["summary"]["models_missing_backlink"] = 1
+        report["summary"]["missing_backlink"] = 1
+        board = scorecard.Board()
+        self.assertTrue(scorecard.audit_hf_report(board, report))
+        self.assertIn("hf.governance_stamp_present", {row["check"] for row in board.drift()})
+        assets = {kind: [{"id": f"SZLHOLDINGS/{kind}-one", "private": False,
+                          "cardData": {"license": "apache-2.0"}}]
+                  for kind in ("spaces", "models", "datasets")}
+        assets["spaces"][0]["runtime"] = {"stage": "RUNNING"}
+
+        def fake_card(kind, _repo_id, _token):
+            return ((f"governance evidence https://huggingface.co/SZLHOLDINGS/{kind}-one"
+                     if kind != "models" else "governance evidence"), "MEASURED")
+
+        with tempfile.TemporaryDirectory() as directory, patch.dict(
+                os.environ, {key: "" for key in ("HF_ORG_TOKEN", "HF_ORG_TOKEN1",
+                                                "HF_TOKEN", "HF_WRITE_TOKEN")}), patch.object(
+                prober, "organization_auth", return_value={
+                    "label": "MEASURED", "verified": True, "organization_role": "read"}), patch.object(
+                prober, "list_repos", side_effect=lambda kind, _org, _token: (
+                    assets[kind], 200, {"label": "MEASURED", "listing_complete": True,
+                                        "listing_pages": 1, "listing_rows": 1})), patch.object(
+                prober, "card_text", side_effect=fake_card), patch.object(
+                prober, "organization_inventory_totals", return_value=(
+                    {"spaces": 1, "models": 1, "datasets": 1},
+                    {"label": "MEASURED", "verified": True})):
+            out = Path(directory) / "hf.json"
+            argv = ["hf_space_prober.py", "--out-json", str(out),
+                    "--out-md", str(Path(directory) / "hf.md")]
+            with patch.object(sys, "argv", argv):
+                self.assertEqual(prober.main(), 1)
+            report = json.loads(out.read_text())
+            self.assertEqual(report["summary"]["missing_backlink"], 1)
+            self.assertEqual(report["summary"]["read_state"], "COMPLETE")
+
+    def test_unrelated_backlink_cannot_satisfy_asset_binding(self):
+        text = "governance https://huggingface.co/SZLHOLDINGS/other"
+        self.assertFalse(prober.has_own_backlink("models", "SZLHOLDINGS/actual", text))
+        self.assertTrue(prober.has_own_backlink(
+            "models", "SZLHOLDINGS/actual", "https://huggingface.co/SZLHOLDINGS/actual"))
+        self.assertTrue(prober.has_own_backlink(
+            "spaces", "SZLHOLDINGS/actual", "https://github.com/szl-holdings/actual"))
+        self.assertFalse(prober.has_own_backlink(
+            "spaces", "OTHERORG/actual", "https://github.com/OTHERORG/actual"))
+        self.assertFalse(prober.has_own_backlink(
+            "spaces", "SZLHOLDINGS/actual", "https://github.com/szl-holdings/actual-extra"))
+
     def test_complete_nonempty_healthy_report_scores(self):
         board = scorecard.Board()
         self.assertTrue(scorecard.audit_hf_report(board, healthy_report()))
         self.assertEqual(board.score()["measured_checks"], 4)
         self.assertFalse(board.drift())
+
+    def test_boolean_inventory_counters_cannot_score(self):
+        report = healthy_report()
+        inventory = report["summary"]["organization_inventory"]
+        for kind in ("spaces", "models", "datasets"):
+            report["summary"]["read_coverage"][kind]["listing_rows"] = True
+            report["summary"][f"{kind}_total"] = True
+            inventory["expected_totals"][kind] = True
+            inventory["observed_totals"][kind] = True
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        self.assertEqual(board.score()["measured_checks"], 0)
+
+    def test_unreconciled_organization_inventory_cannot_score(self):
+        report = healthy_report()
+        report["summary"]["organization_inventory"]["expected_totals"]["models"] = 2
+        report["summary"]["organization_inventory"]["totals_reconciled"] = False
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        self.assertEqual(board.score()["measured_checks"], 0)
 
     def test_contradictory_or_truncated_assets_cannot_score(self):
         truncated = healthy_report()

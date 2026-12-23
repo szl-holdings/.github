@@ -109,6 +109,10 @@ HF_CHECKS = (
 )
 
 
+def exact_count(value) -> bool:
+    return type(value) is int and value >= 0
+
+
 def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
                             kinds: tuple[str, ...], cards_complete: bool) -> str:
     """Reconcile claimed counters with retained rows before awarding measured scores."""
@@ -120,6 +124,9 @@ def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
         return "HF asset evidence contains an unsupported or missing kind"
     for kind in kinds:
         rows = by_kind[kind]
+        if any(not exact_count(value) for value in
+               (coverage[kind]["listing_rows"], summary.get(f"{kind}_total"))):
+            return f"HF {kind} inventory counters are not nonnegative integers"
         identifiers = [row.get("repo_id") for row in rows]
         expected = coverage[kind]["listing_rows"]
         if (expected != len(rows) or summary.get(f"{kind}_total") != len(rows)
@@ -128,6 +135,10 @@ def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
             return f"HF {kind} inventory counters do not reconcile with retained assets"
         if any(not isinstance(row.get("private"), bool) for row in rows):
             return f"HF {kind} visibility evidence is malformed"
+        if any(row.get("license") is not None
+               and (not isinstance(row.get("license"), str) or not row["license"].strip())
+               for row in rows):
+            return f"HF {kind} license evidence is malformed"
         if cards_complete:
             unreadable = sum(row.get("card_label") != "MEASURED" for row in rows)
             if (any(row.get("card_label") not in {"MEASURED", "UNKNOWN", "UNAVAILABLE"}
@@ -163,8 +174,8 @@ def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
                 + runtime_expectations["public_runtime_unavailable"])):
         return "HF Space runtime counters do not reconcile with retained assets"
     if cards_complete:
-        for aggregate in ("missing_stamp", "missing_license", "private_license_unavailable",
-                          "license_from_card"):
+        for aggregate in ("missing_stamp", "missing_backlink", "missing_license",
+                          "private_license_unavailable", "license_from_card"):
             if summary.get(aggregate) != sum(
                     summary[f"{kind}_{aggregate}"] for kind in kinds):
                 return f"HF aggregate {aggregate} does not reconcile with per-kind counters"
@@ -184,11 +195,24 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
     complete = summary.get("listing_complete") is True and isinstance(coverage, dict)
     kinds = ("spaces", "models", "datasets")
     auth = summary.get("authentication")
+    inventory = summary.get("organization_inventory")
     complete = complete and isinstance(auth, dict) and auth.get("verified") is True
+    complete = (complete and isinstance(inventory, dict)
+                and inventory.get("verified") is True
+                and inventory.get("totals_reconciled") is True
+                and isinstance(inventory.get("expected_totals"), dict)
+                and isinstance(inventory.get("observed_totals"), dict)
+                and all(exact_count(inventory["expected_totals"].get(kind))
+                        and exact_count(inventory["observed_totals"].get(kind))
+                        for kind in kinds)
+                and all(inventory["expected_totals"].get(kind) ==
+                        inventory["observed_totals"].get(kind) ==
+                        coverage.get(kind, {}).get("listing_rows")
+                        for kind in kinds))
     complete = complete and all(
         isinstance(coverage.get(kind), dict)
         and coverage[kind].get("listing_complete") is True
-        and isinstance(coverage[kind].get("listing_rows"), int)
+        and exact_count(coverage[kind].get("listing_rows"))
         and coverage[kind]["listing_rows"] > 0
         for kind in kinds)
     if not complete:
@@ -205,7 +229,7 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
     cards_complete = summary.get("cards_checked") is True and all(
         isinstance(value, int) and not isinstance(value, bool) and value >= 0
         for value in card_counts)
-    required = (("public_not_running", "missing_stamp", "missing_license")
+    required = (("public_not_running", "missing_stamp", "missing_backlink", "missing_license")
                 if cards_complete else ("public_not_running",))
     if any(not isinstance(summary.get(key), int) or isinstance(summary.get(key), bool)
            or summary[key] < 0 for key in required):
@@ -250,8 +274,9 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
                       "Restore complete card reads before scoring stamp/license controls.")
         return False
     board.add("hf.governance_stamp_present", "huggingface",
-              summary["missing_stamp"] == 0, MEASURED,
-              f"{summary['missing_stamp']} assets missing a governance stamp backlink", 2,
+              summary["missing_stamp"] == 0 and summary["missing_backlink"] == 0, MEASURED,
+              f"{summary['missing_stamp']} assets missing a governance stamp; "
+              f"{summary['missing_backlink']} missing a literal repository backlink", 2,
               "Stamp every asset with a literal model-ID backlink.")
     board.add("hf.license_declared", "huggingface",
               summary["missing_license"] == 0, MEASURED,

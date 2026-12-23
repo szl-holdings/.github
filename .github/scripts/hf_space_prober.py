@@ -30,7 +30,6 @@ UA = "szl-hf-space-prober/1.1"
 RUNNING = "RUNNING"
 STAMP_HINTS = ("governance", "governed", "measured truth", "provenance")
 FM_LICENSE = re.compile(r"^license:\s*['\"]?([^'\"\s#]+)", re.MULTILINE)
-BACKLINK = re.compile(r"(?:huggingface\.co/(?:spaces/|datasets/)?[\w.-]+/[\w.-]+)|(?:github\.com/szl-holdings/[\w.-]+)", re.I)
 
 
 def hub_url(url: str) -> str:
@@ -104,7 +103,8 @@ def organization_auth(org: str, token: str | None) -> dict:
         return {"label": "UNAVAILABLE", "verified": False, "http_status": status,
                 "detail": "HF identity preflight failed or returned malformed data"}
     memberships = [item for item in body["orgs"]
-                   if isinstance(item, dict) and item.get("name", "").casefold() == org.casefold()]
+                   if isinstance(item, dict) and isinstance(item.get("name"), str)
+                   and item["name"].casefold() == org.casefold()]
     if len(memberships) != 1:
         return {"label": "UNAVAILABLE", "verified": False, "http_status": status,
                 "detail": "credential has no unambiguous requested-organization membership"}
@@ -117,12 +117,18 @@ def organization_auth(org: str, token: str | None) -> dict:
 
 
 def next_link(headers: dict) -> str | None:
-    """Parse RFC-style Link parameters and admit only same-origin Hub cursors."""
+    """Parse RFC-style Link parameters; malformed metadata never ends a listing."""
     header = headers.get("Link") or headers.get("link") or ""
-    for part in re.split(r",(?=\s*<)", header):
-        match = re.fullmatch(r"\s*<([^>]+)>\s*(.*)", part)
-        if not match:
+    if not isinstance(header, str):
+        raise ValueError("malformed Hub Link header")
+    following = None
+    for part in re.split(r",(?=\s*<)", header.strip()):
+        if not part:
             continue
+        match = re.fullmatch(r"\s*<([^<>]+)>\s*((?:;\s*[A-Za-z][A-Za-z0-9_-]*\s*=\s*"
+                             r"(?:\"[^\"]*\"|[^;\"\s]+))*)", part)
+        if not match:
+            raise ValueError("malformed Hub pagination Link")
         parameters = re.findall(
             r";\s*([^=;\s]+)\s*=\s*(?:\"([^\"]*)\"|([^;\s]+))",
             match.group(2),
@@ -134,11 +140,38 @@ def next_link(headers: dict) -> str | None:
         ]
         if not any("next" in relation.split() for relation in relations):
             continue
+        if following is not None:
+            raise ValueError("ambiguous multiple Hub next links")
         try:
-            return hub_url(match.group(1))
+            following = hub_url(match.group(1))
         except ValueError as exc:
             raise ValueError("unsafe Hub pagination origin") from exc
-    return None
+    return following
+
+
+OVERVIEW_COUNTS = {"models": "numModels", "datasets": "numDatasets", "spaces": "numSpaces"}
+
+
+def organization_inventory_totals(org: str, token: str | None) -> tuple[dict, dict]:
+    """Bind read coverage to the Hub's independent organization inventory totals.
+
+    Public-only organizations are valid: positive private coverage is not a
+    substitute for reconciling every returned row with the authoritative count.
+    """
+    body, status = hub_get(f"/api/organizations/{urllib.parse.quote(org, safe='')}/overview", token)
+    if (status != 200 or not isinstance(body, dict) or not isinstance(body.get("name"), str)
+            or body["name"].casefold() != org.casefold()):
+        return {}, {"label": "UNAVAILABLE", "verified": False, "http_status": status,
+                    "detail": "organization inventory overview unavailable or malformed"}
+    totals = {}
+    for kind, field in OVERVIEW_COUNTS.items():
+        value = body.get(field)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            return {}, {"label": "UNAVAILABLE", "verified": False, "http_status": status,
+                        "detail": f"organization inventory total {field} unavailable or malformed"}
+        totals[kind] = value
+    return totals, {"label": "MEASURED", "verified": True, "http_status": status,
+                    "expected_totals": totals}
 
 
 def valid_listing_row(row) -> bool:
@@ -170,6 +203,13 @@ def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]
             }
         pages += 1
         rows.extend(body)
+        identifiers = [row["id"] for row in rows]
+        if len(set(identifiers)) != len(identifiers):
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+                "listing_error": "duplicate repository identifier",
+            }
         try:
             following = next_link(headers)
         except ValueError as exc:
@@ -193,6 +233,18 @@ def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]
         "label": "MEASURED", "listing_complete": True,
         "listing_pages": pages, "listing_rows": len(rows),
     }
+
+
+def has_own_backlink(kind: str, repo_id: str, text: str) -> bool:
+    """Require a link to this asset or its same-named protected source repository."""
+    owner, separator, name = repo_id.partition("/")
+    if not separator or not owner or not name or "/" in name:
+        return False
+    hub = re.compile(r"(?:https?://)?huggingface\.co/(?:spaces/|datasets/)?"
+                     + re.escape(repo_id) + r"(?![\w./-])", re.I)
+    source = re.compile(r"(?:https?://)?github\.com/szl-holdings/"
+                        + re.escape(name) + r"(?![\w./-])", re.I)
+    return bool(hub.search(text) or (kind == "spaces" and source.search(text)))
 
 
 def card_text(kind: str, repo_id: str, token: str | None) -> tuple[str, str]:
@@ -269,6 +321,16 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
                 "listing_complete": False, "listing_pages": coverage["listing_pages"],
                 "listing_rows": len(rows), "listing_error": "malformed nested asset fields",
             }
+        licenses = ((card_data or {}).get("license"),
+                    next((tag.split(":", 1)[1] for tag in (tags or [])
+                          if tag.startswith("license:")), None))
+        if any(value is not None and (not isinstance(value, str) or not value.strip())
+               for value in licenses):
+            return [], {
+                "listing_status": status, "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": coverage["listing_pages"], "listing_rows": len(rows),
+                "listing_error": "malformed license metadata",
+            }
         row = {
             "repo_id": repo_id,
             "kind": kind,
@@ -276,9 +338,7 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
             "gated": r.get("gated", False),
             "likes": r.get("likes", 0),
             "last_modified": r.get("lastModified"),
-            "license": ((card_data or {}).get("license")
-                        or next((tag.split(":", 1)[1] for tag in (tags or [])
-                                 if tag.startswith("license:")), None)),
+            "license": next((value for value in licenses if value), None),
             "label": "MEASURED",
         }
         row["license_source"] = "index" if row["license"] else "UNKNOWN"
@@ -313,7 +373,7 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
             row["card_label"] = label
             row["card_bytes"] = len(text)
             row["has_stamp"] = bool(text) and any(h in low for h in STAMP_HINTS)
-            row["has_backlink"] = bool(BACKLINK.search(text))
+            row["has_backlink"] = has_own_backlink(kind, repo_id, text)
             if not row["license"]:
                 fm = front_matter_license(text)
                 if fm:
@@ -402,12 +462,24 @@ def main() -> int:
     summary["listing_complete"] = bool(kinds) and all(
         item["listing_complete"] is True for item in coverage.values())
     summary["authentication"] = auth
+    expected_totals, inventory = organization_inventory_totals(args.org, token)
+    reconciliation = {
+        kind: summary.get(f"{kind}_total") == expected
+        for kind, expected in expected_totals.items()
+    }
+    inventory["totals_reconciled"] = (
+        inventory["verified"] and set(kinds) == set(OVERVIEW_COUNTS) and all(reconciliation.values())
+    )
+    inventory["observed_totals"] = {kind: summary.get(f"{kind}_total") for kind in kinds}
+    summary["organization_inventory"] = inventory
     summary["read_state"] = ("COMPLETE" if summary["listing_complete"] and auth["verified"]
-                             else "UNAVAILABLE")
+                             and inventory["totals_reconciled"] else "UNAVAILABLE")
     summary["cards_checked"] = not args.skip_cards
     if summary["listing_complete"] and not args.skip_cards:
         summary["missing_stamp"] = sum(
             v for k, v in summary.items() if k.endswith("_missing_stamp"))
+        summary["missing_backlink"] = sum(
+            v for k, v in summary.items() if k.endswith("_missing_backlink"))
         summary["missing_license"] = sum(
             v for k, v in summary.items() if k.endswith("_missing_license"))
         summary["private_license_unavailable"] = sum(
@@ -465,7 +537,7 @@ def main() -> int:
                                           summary.get("public_runtime_unknown", 0))
     return 1 if (unreadable_cards or unknown_public_runtimes or
                  summary.get("public_confirmed_not_running", 0) or
-                 summary.get("missing_stamp", 0)) else 0
+                 summary.get("missing_stamp", 0) or summary.get("missing_backlink", 0)) else 0
 
 
 if __name__ == "__main__":
