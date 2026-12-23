@@ -7,6 +7,7 @@
   "lang": "Python",
   "open_issues": 88,
   "workflows": 264,
+  "desc": "a11oy â€” governed-AI Command Center. Deny by default. Signed receipts. Trust ceiling 0.97. Î› = Conjecture 1.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -20,7 +21,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-quant-witness",
@@ -30,6 +32,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 9,
+  "desc": "Second observer for the szl-quant ledger â€” independent scheduled vantage point that cross-logs signed gossip observations (REPORTED, offline-replayable). Paper-",
   "needs": [],
   "readme": true,
   "license": true,
@@ -40,7 +43,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-trust",
@@ -50,6 +54,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 15,
+  "desc": "SZL Holdings Public Trust Portal â€” Covenant Proof Standard run artifacts, deterministic replay receipts. Doctrine v11 LOCKED (749/14/163)",
   "needs": [
    "CODEOWNERS"
   ],
@@ -62,7 +67,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-typesafe-triage",
@@ -72,6 +78,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
+  "desc": "TypeSafe triage pack â€” deterministic, receipt-bearing typed triage engine. Versioned JSON policies, fixture-gated CI, hash-chained receipts (UNSIGNED_HONEST fal",
   "needs": [
    "CODEOWNERS"
   ],
@@ -83,17 +90,19 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "nexus",
-  "tier": "research/archive",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
   "open_issues": 4,
   "workflows": 13,
+  "desc": "NEXUS MK-II analog-computing workstation with six reference programs. The playable surface is the SZLHOLDINGS/nexus Space. Energy measurement is unavailable. La",
   "needs": [
    "CODEOWNERS",
    "TESTS"
@@ -105,9 +114,11 @@
   "codeowners": false,
   "ci": true,
   "tests": false,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from research/archive: Playable surface is Hugging Face Space"
  },
  {
   "repo": "szl-command-lab",
@@ -117,6 +128,7 @@
   "lang": "TypeScript",
   "open_issues": 3,
   "workflows": 14,
+  "desc": "Holographic command body. Energy MEASURED from RAPL/NVML. GPU train fail-closed. Not flagship.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -126,8 +138,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "curation-atlas",
@@ -137,6 +150,7 @@
   "lang": "TypeScript",
   "open_issues": 3,
   "workflows": 11,
+  "desc": "Public-source, evidence-bounded GitHub curation audit and research dashboard",
   "needs": [],
   "readme": true,
   "license": true,
@@ -147,7 +161,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-factory",
@@ -157,6 +172,7 @@
   "lang": "TypeScript",
   "open_issues": 2,
   "workflows": 18,
+  "desc": "Bind as an a11oy package. Decision Cell Compiler, admitted Lyte cell, frontier N1â€“N8.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -169,8 +185,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-specdecode",
@@ -180,6 +197,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 9,
+  "desc": "Original SZL draft-then-verify speculative decoding silhouette with SHA3 acceptance receipts. Not a rehost of Medusa/EAGLE/vLLM.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -191,8 +209,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "ChaskaLLM",
@@ -202,6 +221,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "ChaskaLLM â€” CPU Soft Shield mouth (source). Weights on HF SZLHOLDINGS/ChaskaLLM. Feature expansion deferred.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -213,8 +233,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-lake",
@@ -224,6 +245,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 23,
+  "desc": "SZL Holdings Lake â€” append-only DSSE receipt store (GitHub origin, HF dataset SZLHOLDINGS/szl-lake mirror). Doctrine v11 LOCKED. Live receipt infrastructure for",
   "needs": [
    "CODEOWNERS"
   ],
@@ -236,7 +258,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-quant",
@@ -246,6 +269,7 @@
   "lang": "JavaScript",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Doctrine-governed quant research engine â€” every advisory signal ships a DSSE-signed receipt. Paper-only. Not financial advice.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -256,7 +280,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-verified-frontier",
@@ -266,6 +291,7 @@
   "lang": "Python",
   "open_issues": 12,
   "workflows": 16,
+  "desc": "Unified verified-computing initiative: Python orchestration, Rust kernels, Lean 4 + mathlib and Coq formal contracts, certificate-carrying material science",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -279,7 +305,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "evidence-studio",
@@ -289,6 +316,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Canonical merge sink for holographic and receipt Spaces. One writer. Bind as an a11oy package.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -302,7 +330,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipt-attn",
@@ -312,6 +341,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 14,
+  "desc": "Original SZL Triton tiled fused attention with UnifiedReceiptChain. FlashAttention silhouette, not a rehost. Doctrine v11, Î›=Conjecture 1, Apache-2.0.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -323,8 +353,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-v14",
@@ -334,6 +365,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "SZL V14: payload builder + estate control plane + live audit bundle (read-only control plane; authorization packets for mutations)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -346,8 +378,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-gpu-bridge",
@@ -357,6 +390,7 @@
   "lang": "Python",
   "open_issues": 34,
   "workflows": 22,
+  "desc": "Doctrine-governed training bridge: DSSE-signed job specs â†’ owner GPU metal â†’ signed receipts back. Fail-closed both directions.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -370,7 +404,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-frontier",
@@ -380,6 +415,7 @@
   "lang": "Python",
   "open_issues": 18,
   "workflows": 16,
+  "desc": "SZL Frontier â€” Memory Covenant + Yachay fold. Deny-by-default governed memory plane. Hugging Face runtime: SZLHOLDINGS/szl-frontier. Doctrine v11. Î› = Conjectur",
   "needs": [
    "CODEOWNERS"
   ],
@@ -392,7 +428,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-brand",
@@ -402,6 +439,7 @@
   "lang": "Python",
   "open_issues": 9,
   "workflows": 13,
+  "desc": "Brand assets, logos, social-preview templates, and visual doctrine for SZL Holdings â€” Sovereign Governed AI. Doctrine v11 LOCKED.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -414,7 +452,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "platform",
@@ -424,6 +463,7 @@
   "lang": "TypeScript",
   "open_issues": 20,
   "workflows": 57,
+  "desc": "SZL Holdings monorepo â€” substrate runtime, agentic loops, MCP server (11 tools), reusable workflows, CI gates. Doctrine v11 LOCKED (749/14/163)",
   "needs": [
    "WORKFLOW_DEDUP"
   ],
@@ -436,16 +476,18 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-abstention-frontier",
-  "tier": "research/archive",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 5,
   "workflows": 7,
+  "desc": "Measured abstention calibration for the SZL Holdings frontier model line - paired A/B eval harness, acceptance gate, operational tooling and receipts",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -456,9 +498,11 @@
   "codeowners": true,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from research/archive: Paired evaluation harness and acceptance gate"
  },
  {
   "repo": "szl-provctl",
@@ -468,6 +512,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 11,
+  "desc": "Canonical GitHub source for the szl-provctl Kernel Hub package (in-toto/SLSA provenance controller). Hub is the publish mirror. Apache-2.0 Â· Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -480,8 +525,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-evidence-mandate",
@@ -491,6 +537,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
+  "desc": "Scientific evidence gate (PASS/FAIL/ABSTAIN/ERROR receipts, mutation testing, fixtures) and read-only audits of the szl-holdings GitHub and Hugging Face estate",
   "needs": [
    "CODEOWNERS"
   ],
@@ -502,8 +549,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-receipt",
@@ -513,6 +561,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 15,
+  "desc": "Shared signed-receipt library â€” DSSE/ECDSA-P256, cosign-compatible, UNSIGNED-honest fallback. The one signing primitive every SZL component shares.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -523,7 +572,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-sovereign-os",
@@ -533,6 +583,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
+  "desc": "SZL Sovereign OS â€” fail-closed operator kernel. Five organs, five verticals, eleven category captures. Take the JOB from the leader, never the code. Î› = Conject",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -545,8 +596,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-holdings.github.io",
@@ -556,6 +608,7 @@
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 11,
+  "desc": "SZL Holdings â€” cryptographic provenance infrastructure. One doctrine, many organs.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -567,8 +620,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-kernels",
@@ -578,6 +632,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 14,
+  "desc": "Canonical source for the SZL governed-kernel suite and receipted MiniEmbed artifact",
   "needs": [
    "CODEOWNERS"
   ],
@@ -590,7 +645,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "killinchu",
@@ -600,6 +656,7 @@
   "lang": "Python",
   "open_issues": 15,
   "workflows": 70,
+  "desc": "Counter-UAS reference at /elite. Tracks, fusion, ROE, BFT, DSSE per interdiction. Public synthetic â€” no public effector. Î› = Conjecture 1.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -613,7 +670,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-papers",
@@ -623,6 +681,7 @@
   "lang": "TeX",
   "open_issues": 0,
   "workflows": 22,
+  "desc": "SZL Holdings academic corpus â€” preprints, thesis lineage, bounty problems, prior-art disclosures. Doctrine v11 LOCKED 749/14/163.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -633,7 +692,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lutar-lean",
@@ -643,6 +703,7 @@
   "lang": "Lean",
   "open_issues": 5,
   "workflows": 37,
+  "desc": "Lean 4 + Mathlib formalization of the Î› aggregator â€” Î› uniqueness as Conjecture 1 (not a closed theorem). 749 declarations Â· 14 axioms Â· 163 tracked sorries. Ba",
   "needs": [],
   "readme": true,
   "license": true,
@@ -653,7 +714,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "commander-bridge",
@@ -663,6 +725,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/commander-bridge (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -677,7 +740,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-forge",
@@ -687,6 +751,7 @@
   "lang": "Python",
   "open_issues": 70,
   "workflows": 78,
+  "desc": "SZL Forge: QLoRA kit that fine-tunes an open base model into SZL-1 on SZL-owned hardware. Dataset, Unsloth training script, Ollama Modelfile, runbook.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -700,7 +765,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-microscopy-pilot",
@@ -710,6 +776,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "Bounded, reproducible microscopy image-quality pilot with BBBC006v1 evidence and human review",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -721,8 +788,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ouroboros",
@@ -732,6 +800,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 13,
+  "desc": "Canonical GitHub source for the szl-ouroboros Kernel Hub package (bounded loop-tax accounting). Hub is the publish mirror. Apache-2.0 Â· Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -743,8 +812,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-mesh",
@@ -754,6 +824,7 @@
   "lang": "Python",
   "open_issues": 10,
   "workflows": 7,
+  "desc": "Deterministic disconnected-state CRDT convergence command. Source authority per archive-portfolio-v2.",
   "needs": [
    "CODEOWNERS",
    "TESTS"
@@ -767,7 +838,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-nedo",
@@ -777,6 +849,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "SZL NeDO - Blackwell-wired lane for the Neural Deformable Optimizer (upstream zhojyu/nedo, Apache-2.0): governed reproduction, simulation receipts, estate exten",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -790,8 +863,10 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "disputed",
+  "needs_review": true,
+  "review_state": "disputed",
+  "review_note": "reviewer proposed research/archive (Governed reproduction experiment with simulation receipts); kept on operational evidence"
  },
  {
   "repo": "memory-covenant-spec",
@@ -801,6 +876,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Memory Covenant v0.4-draft: open spec, reference gateway and conformance suite for governed agent memory (Apache-2.0). Moved from szl-frontier/covenant-spec.",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -813,8 +889,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": ".github",
@@ -824,6 +901,7 @@
   "lang": "HTML",
   "open_issues": 42,
   "workflows": 147,
+  "desc": "SZL Holdings org profile. Product a-11-oy.com Â· Proof a11oy.net. Doctrine, reusable workflows, community health.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -837,7 +915,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "immune",
@@ -847,6 +926,7 @@
   "lang": "TypeScript",
   "open_issues": 9,
   "workflows": 20,
+  "desc": "IMMUNE â€” fail-closed kernel. SENTRA admits, YAWAR seals hashes. NEXUS Lorenz OP is MEASURED software simulation. Product tab a-11-oy.com/immune. Spaces: SZLHOLD",
   "needs": [],
   "readme": true,
   "license": true,
@@ -857,7 +937,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governance-as-code",
@@ -867,6 +948,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "GovernedAction/v1 receipt format, CI gates, and the 12-step governed-action demo. Give away the format; sell the control plane.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -878,8 +960,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-router",
@@ -889,6 +972,7 @@
   "lang": "Python",
   "open_issues": 12,
   "workflows": 16,
+  "desc": "FLAGSHIP: sovereign-first OpenAI-compatible LLM router with verifiable routing receipts; source of truth for SZLHOLDINGS/llm-router-live",
   "needs": [
    "CODEOWNERS"
   ],
@@ -901,7 +985,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-net",
@@ -911,6 +996,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 25,
+  "desc": "a11oy.net â€” public proof origin. RECORD, atlas, ROADMAP, diligence. Static. Not runtime.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -922,8 +1008,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "uds-bundles",
@@ -933,6 +1020,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 27,
+  "desc": "SZL UDS Zarf bundles for the two products (a11oy + killinchu) and their capability services â€” airgap-deployable, cosign-signed, SLSA L1+L2. Doctrine v11 LOCKED ",
   "needs": [],
   "readme": true,
   "license": true,
@@ -943,7 +1031,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-crosscheck",
@@ -953,6 +1042,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Cross-implementation verification: two independent harnesses' receipt chains in, CONSISTENT/DIVERGENT/INCOMPARABLE out, with a dual-signed master receipt. Settl",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -965,17 +1055,19 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "the-grid",
-  "tier": "library/package",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "THE GRID â€” isometric extraction protocol. Convergence ring collapse. Canonical source for HF Space SZLHOLDINGS/the-grid. Demo / vertical exhibit, not a governed",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -987,9 +1079,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from library/package: Canonical source backing Hugging Face Space"
  },
  {
   "repo": "YARQA-ATTN",
@@ -999,6 +1093,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 11,
+  "desc": "KERNEL original SZL attention kernel (YARQA canal/compartment silhouette). Receipt-aware, honesty-labeled. Not a Flash/Sage/Flex clone, not a weight, not an ali",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1011,8 +1106,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "gdw-frontier",
@@ -1022,6 +1118,7 @@
   "lang": "Python",
   "open_issues": 5,
   "workflows": 9,
+  "desc": "MODELED self-defending observability core for the Governed Delta Workspace",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1034,8 +1131,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-seismic-review",
@@ -1045,6 +1143,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 10,
+  "desc": "Evidence-bound seismic catalogue review pilot with blinded human review and calibrated Japan-panel research baseline",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1055,7 +1154,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "vertical-services",
@@ -1065,6 +1165,7 @@
   "lang": "Python",
   "open_issues": 8,
   "workflows": 14,
+  "desc": "Live deployable FastAPI services for the five SZL vertical Spaces â€” sentra (policy gates), lyte (observability), vessels (maritime risk), finance (portfolio ana",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1077,7 +1178,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-formulas",
@@ -1087,6 +1189,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 13,
+  "desc": "Canonical GitHub source for the szl-formulas Kernel Hub package (21 canonical formulas, locked-proven exactly 8). Hub is the publish mirror. Apache-2.0 Â· Doctri",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1099,8 +1202,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "retrieval-bench",
@@ -1110,6 +1214,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Retrieval Benchmark Plane â€” sparse BM25, dense, hybrid RRF, cross-encoder rerank lanes with five-state honesty contract (MEASURED/BLOCKED/INVALID/FAILED/PROMOTE",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1120,7 +1225,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-platform",
@@ -1130,6 +1236,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
+  "desc": "SZL Platform â€” governed-AI engineering monorepo: receipt-first packages, estate audit control plane, KIDS simulator, adversarial harness. Prove, don't assert. D",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1143,7 +1250,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ayllu",
@@ -1153,6 +1261,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 10,
+  "desc": "Ayllu Counsel â€” evidence-bound holographic agent council. 11 Quechua seats, fail-closed Î›-gate, Maskaq vertical search, UNSIGNED-honest receipts. SOFTWARE/LIVE ",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1162,8 +1271,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "lyte-services",
@@ -1173,6 +1283,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 11,
+  "desc": "Lyte cell. Same factory compiler, Lyte window. Bind as an a11oy package.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1184,8 +1295,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "lyte-lattice",
@@ -1195,6 +1307,7 @@
   "lang": "TypeScript",
   "open_issues": 3,
   "workflows": 10,
+  "desc": "BIND hologram for named frontiers N1â€“N25. BIND_AS_A11OY_PACKAGE. Not a flagship. Not a product certificate.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -1206,8 +1319,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-constellation",
@@ -1217,6 +1331,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 11,
+  "desc": "SZL Constellation - the living archive. 49 estates unarchived as a WebGL hologram, 8 verticals wired to their real repos/kernels/models/datasets, FastAPI JSON b",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1230,16 +1345,18 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-atelier",
-  "tier": "product-service",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 13,
+  "desc": "SZL Atelier â€” walk SZLHOLDINGS model cards. Public Space: SZLHOLDINGS/szl-atelier. Sibling of szl-forge, not a discarded hologram.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1251,9 +1368,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from product-service: Model-card walker backing public Hugging Face Space"
  },
  {
   "repo": "szl-khipu",
@@ -1263,6 +1382,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 18,
+  "desc": "SZL KHIPU â€” live Python kernels and tiny trained silhouettes. Knot the run. Hash the proof. Fail closed. Doctrine v11 LOCKED. Apache-2.0.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1273,7 +1393,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-substrate",
@@ -1283,6 +1404,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 13,
+  "desc": "szl-substrate â€” installable shared substrate package for a11oy + killinchu. Eliminates 69-file source duplication. Pure-stdlib where possible; DSSE-signed recei",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1294,8 +1416,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-evidence-litellm",
@@ -1305,6 +1428,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Tamper-evident, hash-chained receipts for every LiteLLM request â€” standalone distribution of szl-receipts + the SZL evidence plugin",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1317,8 +1441,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "agents-studio",
@@ -1328,6 +1453,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 5,
+  "desc": "Local SZL Agents Studio: curl-backed agent sessions, read-only cloud control observation, and explicit recovery boundaries.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -1339,8 +1465,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-serve",
@@ -1350,6 +1477,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 9,
+  "desc": "Canonical SZL governed serve recipe: llama.cpp/Ollama CPU honest path for Khipu GGUF, schema validation outside the weights, energy MEASURED or UNAVAILABLE, GPU",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1360,7 +1488,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "anatomy",
@@ -1370,6 +1499,7 @@
   "lang": "JavaScript",
   "open_issues": 7,
   "workflows": 14,
+  "desc": "SZL Living Anatomy â€” 3D navigable governed-AI organ substrate. Visualizes the 5 organs (reasoning cortex, trust gate, receipt bus, consensus, egress) powering a",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1382,7 +1512,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "puriq-live",
@@ -1392,6 +1523,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "PURIQ Live â€” execute the SZL formula corpus against live public signals. Symmetric vs Egyptian Î›, maxAgg counterexample, fail-closed Yuyay-13. Î› = Conjecture 1.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1404,8 +1536,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-second-brain",
@@ -1415,6 +1548,7 @@
   "lang": "Python",
   "open_issues": 5,
   "workflows": 10,
+  "desc": "Public second-brain retrieval hologram. Handles only. SOFTWARE navigator over 575 chunks. Î› = Conjecture 1.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1424,8 +1558,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "quant-curve",
@@ -1435,6 +1570,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 10,
+  "desc": "Quant Curve â€” quantization quality-vs-resource Pareto frontier and promotion gates. Quality retention vs memory reduction, five-state receipts (MEASURED/BLOCKED",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1447,8 +1583,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-drift",
@@ -1458,6 +1595,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 10,
+  "desc": "Origin-drift receipts: compare a-11-oy.com, a11oy.net, and a Ring 1 preview. Î› = Conjecture 1. Apache-2.0.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1470,8 +1608,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "pitch-collateral",
@@ -1481,6 +1620,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 5,
+  "desc": "SZL Holdings Series-A pitch collateral (PRIVATE, IP-sensitive) â€” one-pager, deck outline, demo scripts, design-partner outreach. Doctrine v11 LOCKED (749/14/163",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1493,8 +1633,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-estate-os",
@@ -1504,6 +1645,7 @@
   "lang": "Python",
   "open_issues": 9,
   "workflows": 12,
+  "desc": "Governed, evidence-aware control plane for the SZL GitHub, Hugging Face, and domain estate.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1516,7 +1658,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-vertical-forge",
@@ -1526,6 +1669,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Vertical forge: audited vertical configs in (verticals.json), killinchu-pattern landing shells out - hero, live data probe with MEASURED/UNAVAILABLE honesty, es",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1538,8 +1682,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "evidence-doctrine",
@@ -1549,6 +1694,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 7,
+  "desc": "Decision-SLSA v1.4 fail-closed maturity model and TypeScript/Python reference evaluators",
   "needs": [
    "CODEOWNERS",
    "TESTS"
@@ -1561,8 +1707,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "scientific-evidence-gate",
@@ -1572,6 +1719,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 7,
+  "desc": "Private scientific evidence gate â€” PASS/FAIL/ABSTAIN/ERROR receipts and fixtures for evidence-bound scientific claims (SZL Holdings).",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1583,8 +1731,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-command-center",
@@ -1594,6 +1743,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 5,
+  "desc": "SZL Command Center â€” governed business observability across the estate",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1607,7 +1757,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-eclipse",
@@ -1617,6 +1768,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Who verifies the verifier: mutation-testing for receipt verifiers. Ten attack classes (metric tamper, reorder, lane/key rename, truncation, type confusion, dupl",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1629,8 +1781,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "khipu-x1",
@@ -1640,6 +1793,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "KHIPU-X1 â€” FPGA-first governed LLM accelerator software reference (SOFTWARE_EMULATED; no hardware claimed). Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1652,8 +1806,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "david-leads",
@@ -1663,6 +1818,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 16,
+  "desc": "David Leads â€” official-source broker research with evidence receipts. Private Space: SZLHOLDINGS/david-leads (kept private by owner).",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1673,7 +1829,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-calibration",
@@ -1683,6 +1840,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Calibration Intelligence Plane â€” exact calibration metrics (ECE/MCE/Brier/NLL/AUROC), UNSIGNED_HONEST hash-chained receipts, fail-closed safetensors weight gate",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1696,7 +1854,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-hf-frontier",
@@ -1706,6 +1865,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 2,
+  "desc": "HF Model + Kernel Frontier Program â€” payload SZL-HF-FRONTIER-2026-08-29. CTO work orders for critical findings and the three public lanes. Read-only auditor. Fa",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1718,8 +1878,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "vsp-otel",
@@ -1729,6 +1890,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 14,
+  "desc": "SZL OTLP collector, signed-span exporter and Helm package. Restored source owner; runtime and forwarding acceptance verified separately.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1738,8 +1900,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-openshell-receipts",
@@ -1749,6 +1912,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 5,
+  "desc": "Governed receipts and an independent reach-delta witness for sandboxed agent runtimes.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1761,8 +1925,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-gov",
@@ -1772,6 +1937,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 12,
+  "desc": "Estate truth layer: signed, offline-verifiable audit of the SZL estate + gates that keep it honest",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1783,8 +1949,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "holographic-unify",
@@ -1794,6 +1961,7 @@
   "lang": "TypeScript",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "HOLOGRAM â€” Wave 2026 estate command desk. Not the flagship. Canonical product is a11oy. Not a-11-oy.com certified.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1805,8 +1973,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-compass",
@@ -1816,6 +1985,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "Read-only nightly observer: claims, Lean reproduction, links, posture (moved from .github#776)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1828,8 +1998,10 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "disputed",
+  "needs_review": true,
+  "review_state": "disputed",
+  "review_note": "reviewer proposed research/archive (Read-only nightly observer and posture report); kept on operational evidence"
  },
  {
   "repo": "szl-runbook-catalog",
@@ -1839,6 +2011,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 4,
+  "desc": "SZL Runbook Catalog - the estate's registry of receipted, hash-committed task specs (bench lanes, kernel fixtures, GPU-bridge jobspecs). SkyPilot-catalog patter",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1851,8 +2024,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-blocked",
@@ -1862,6 +2036,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
+  "desc": "Canonical GitHub source for the szl-blocked Kernel Hub package (honest BLOCKED, fail-closed). Hub is the publish mirror. Apache-2.0 Â· Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1874,8 +2049,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-quant-bench",
@@ -1885,6 +2061,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Honest quantization quality-curve bench: uniform absmax quantization, cosine/KL/top-1 degradation vs bit-width, hash-chained receipts. Real logits in, measured ",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1897,8 +2074,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-wave1-report",
@@ -1908,6 +2086,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Wave 1 capstone: verify harness receipt chains (retrieval, engine, quant, calibration) and emit one consolidated, tamper-evident bakeoff report. Fail-closed on ",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1920,8 +2099,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-bench",
@@ -1931,6 +2111,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
+  "desc": "Frontier Inference Engine Benchmark Harness â€” vendor-neutral OpenAI-compatible benchmarking for vLLM, SGLang, TGI, llama.cpp, MLX, Transformers. Real measured T",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1943,7 +2124,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-real-estate",
@@ -1953,6 +2135,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
+  "desc": "SZL Real Estate â€” public-records underwriting. Not an MLS. Occupancy UNAVAILABLE. PLUTO MEASURED on Kings/Queens. Nassau has no PLUTO. Apache-2.0.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1965,8 +2148,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-nemo",
@@ -1976,6 +2160,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
+  "desc": "SOFTWARE/SURROGATE: doctrine rule_check for recipe conformance. Not Nemotron, not an LLM, not a CUDA kernel. joblib quarantined.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1988,8 +2173,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-govsign",
@@ -1999,6 +2185,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Canonical GitHub source for the szl-govsign Kernel Hub package (DSSE/in-toto governance signatures). Hub is the publish mirror. Apache-2.0 Â· Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2010,8 +2197,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-pin",
@@ -2021,6 +2209,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Estate pinning: one SHA-256 hash commits to every repo head in the frontier. Deterministic, order-independent, offline-verifiable. pin_diff names every moved/ad",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2033,8 +2222,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "ayllu-hf-space",
@@ -2044,6 +2234,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
+  "desc": "HF Space bind target for Ayllu Counsel. Canonical source remains szl-holdings/ayllu.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2057,7 +2248,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-skills",
@@ -2067,6 +2259,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 10,
+  "desc": "Fail-closed evidence and decision skills for Claude (SZL Holdings)",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2078,8 +2271,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ci-witness",
@@ -2089,6 +2283,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
+  "desc": "CI as witness: every workflow run appends a hash-chained receipt (repo, commit, run id, conclusion, test counts) to a verifiable chain. Regressions and fixes ar",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2102,7 +2297,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-block-kv",
@@ -2112,6 +2308,7 @@
   "lang": "Python",
   "open_issues": 5,
   "workflows": 16,
+  "desc": "Original SZL Triton paged KV cache with block-table SHA3 receipts. PagedAttention silhouette, not a rehost. Doctrine v11, Apache-2.0.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2124,7 +2321,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-engine-bench",
@@ -2134,6 +2332,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
+  "desc": "Honest inference-engine benchmark harness: TTFT/throughput percentiles for vLLM, SGLang, llama.cpp, MLX, TGI, Transformers. Fairness gates, hash-chained receipt",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2144,7 +2343,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "sda",
@@ -2154,6 +2354,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
+  "desc": "Investor-facing sovereign domain-awareness surface for khipu-sda-core: anomaly detection, sensor fusion, governed advisory verdicts, and receipt evidence.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2166,8 +2367,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-maskmod",
@@ -2177,6 +2379,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Original SZL Triton score_mod + block-sparse mask attention with receipts. FlexAttention silhouette, not a rehost. Doctrine v11, Apache-2.0.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2189,8 +2392,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-invariants",
@@ -2200,6 +2404,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 12,
+  "desc": "Canonical GitHub source for the szl-invariants Kernel Hub package (8 falsifiable receipt invariants). Hub is the publish mirror. Apache-2.0 Â· Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2211,8 +2416,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-guardrail-receipt",
@@ -2222,6 +2428,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Wrap any LLM guardrail (Llama-Guard / NeMo / guardrails-ai / your callable) and emit a signed, hash-chained DSSE decision receipt â€” aligned with governed-receip",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2234,8 +2441,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-retrieval-bench",
@@ -2245,6 +2453,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 10,
+  "desc": "Honest retrieval benchmark lane: BM25, RRF hybrid fusion, nDCG/Recall/MRR/MAP, fairness gates, hash-chained receipts. Fail closed â€” BLOCKED, never fabricated. A",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2255,16 +2464,18 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "yarqa",
-  "tier": "product-service",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 7,
   "workflows": 16,
+  "desc": "yarqa â€” plug-flow compartmentalization with signed provenance receipts. Converts CFD velocity fields into auditable compartmental networks. Clean-room Apache-2.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2276,9 +2487,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from product-service: Clean-room CFD conversion engine, not deployed service"
  },
  {
   "repo": "szl-energy-attest",
@@ -2288,6 +2501,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 11,
+  "desc": "Attestable energy receipts for governed compute â€” MEASURED-NVML joules (or honest UNAVAILABLE null), cheapest-watt placement, hash-chained signable receipts. Ve",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2300,7 +2514,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-consensus",
@@ -2310,6 +2525,7 @@
   "lang": "Python",
   "open_issues": 5,
   "workflows": 12,
+  "desc": "BFT 3-of-4 multi-party-witnessed agreement â€” each witness signs an action hash with its own ECDSA P-256 cosign key over DSSE. The category SZL builds: multi-par",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2321,8 +2537,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "hatun-mcp",
@@ -2332,6 +2549,7 @@
   "lang": "Python",
   "open_issues": 8,
   "workflows": 13,
+  "desc": "Hatun-MCP â€” doctrine-aware Model Context Protocol server. 16 SZL tools under PURIQ governance (Yuyay-13 gate, Khipu receipts, DSSE-signed). Streamable HTTP + SS",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2344,7 +2562,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lambda-gate",
@@ -2354,6 +2573,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 12,
+  "desc": "Î› (Lambda-Spine) aggregator universal kernel â€” weighted geometric mean over axis scores in [0,1] with an ADVISORY governance gate + A1-A4 axiom self-checks. Î› =",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2366,7 +2586,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-sda-core",
@@ -2376,6 +2597,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 10,
+  "desc": "SZL khipu-sda-core â€” sovereign clean-room anomaly/SDA engine (Domain-Superiority). Signed receipts + Î›-gated honest confidence. Doctrine v11. Clean-room from pe",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2387,8 +2609,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-fleet-overlay",
@@ -2398,6 +2621,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
+  "desc": "ARCHIVED WarHacker-2026 UDS fleet-overlay evidence snapshot. Frozen for provenance; terminal by design with no active software successor. Apache-2.0.",
   "needs": [
    "CODEOWNERS",
    "TESTS"
@@ -2411,7 +2635,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-build-env",
@@ -2421,6 +2646,7 @@
   "lang": "Python",
   "open_issues": 5,
   "workflows": 9,
+  "desc": "SZL development topology and runtime acceptance toolkit: DSSE receipts, route acknowledgements, connected traces and router integration checks.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2434,7 +2660,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-doctrine",
@@ -2444,6 +2671,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 11,
+  "desc": "SZL doctrine + org-wide governance workflows (secret health, etc.)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2457,7 +2685,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cookbook",
@@ -2467,6 +2696,7 @@
   "lang": "TypeScript",
   "open_issues": 2,
   "workflows": 12,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/szl-forge",
   "needs": [
    "TESTS"
   ],
@@ -2479,7 +2709,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lean-kernel",
@@ -2489,6 +2720,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/lutar-lean",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2499,7 +2731,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-receipt-spec",
@@ -2509,6 +2742,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 14,
+  "desc": "Open format for a governed AI inference decision receipt (decision, Î› status, measured-or-null energy, hash chain, DSSE) + a dependency-free offline verifier. R",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2520,8 +2754,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-safe-stack",
@@ -2531,6 +2766,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 4,
+  "desc": "Self-hosted Python evidence APIs, fail-closed policies, audit ledgers, and verified source distribution",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2544,7 +2780,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "wink-observatory",
@@ -2554,6 +2791,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 12,
+  "desc": "WINK Observatory - live 3D instrument for the SZL x Vidal-Gadea Lab evaluation protocol: witness records, receipt trippability audit, fleet telemetry. Honest by",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2565,8 +2803,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-org-health",
@@ -2576,6 +2815,7 @@
   "lang": "Python",
   "open_issues": 24,
   "workflows": 27,
+  "desc": "Live org-health dashboard â€” real GitHub CI/security, Hugging Face Space health, and DNS/email-auth posture. Honest UNKNOWN over fabricated green.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2589,7 +2829,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "dojo-living-anatomy",
@@ -2599,6 +2840,7 @@
   "lang": "JavaScript",
   "open_issues": 2,
   "workflows": 0,
+  "desc": "Private home for the two dojo student models and the Dojo Living Anatomy, aligned with Hugging Face SZLHOLDINGS. No weights.",
   "needs": [
    "LICENSE",
    "SECURITY",
@@ -2614,8 +2856,9 @@
   "ci": false,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-model-inference-lab",
@@ -2625,6 +2868,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-model-inference-lab (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2638,7 +2882,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "nawpaq",
@@ -2648,6 +2893,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 0,
+  "desc": "NAWPAQ, the JEPA world-model organ. Private home aligned with Hugging Face SZLHOLDINGS/wave-logs, Willay, and the Quechua Quartet. No weights.",
   "needs": [
    "LICENSE",
    "SECURITY",
@@ -2664,8 +2910,9 @@
   "ci": false,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "willay",
@@ -2675,6 +2922,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 0,
+  "desc": "WILLAY - the machine learning language that cannot fabricate (the SZL estate ML language: honest types + receipt runtime)",
   "needs": [
    "CODEOWNERS",
    "CI",
@@ -2688,8 +2936,9 @@
   "ci": false,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "terra",
@@ -2699,6 +2948,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/terra (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -2713,7 +2963,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "finance",
@@ -2723,6 +2974,7 @@
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/finance (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -2737,7 +2989,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lyte",
@@ -2747,6 +3000,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/lyte (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -2761,7 +3015,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "sentra",
@@ -2771,6 +3026,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
+  "desc": "Rebuilt SZL organ: bounded health endpoint with W3C trace echo and OTLP export (organ contract v2)",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2782,8 +3038,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "puzzle-frontier",
@@ -2793,6 +3050,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "436 solver-certified logic puzzles beyond the published frontier plus a contamination-free LLM evaluation protocol (MiniSat and OR-Tools CP-SAT certified, MIT).",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2802,8 +3060,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "vessels",
@@ -2813,6 +3072,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/vessels (szl-holdings estate alignment, LAP133 fire pattern; maritime risk vertical). Honest truth labels; no fabricated d",
   "needs": [
    "README",
    "LICENSE",
@@ -2831,7 +3091,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-chief-engineer",
@@ -2841,6 +3102,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-chief-engineer (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -2855,7 +3117,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-dream-architect",
@@ -2865,6 +3128,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-dream-architect (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -2879,7 +3143,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "aifor-science-protocol",
@@ -2889,6 +3154,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "Pre-registered, version-frozen protocol package for AI-for-Science validation experiments. ITT accounting + decision-anchored MRD + named adjudication. The vali",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2899,7 +3165,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "formal-ai-underwriting",
@@ -2909,6 +3176,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 7,
+  "desc": "Formal AI Underwriting (research specification): signed training-data receipts and Lean-checked receipt formulas. No third-party certification is claimed. Î› = C",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2919,7 +3187,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-science-forum-corpus",
@@ -2929,6 +3198,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Rights-gated, provenance-aware science forum insight corpus and research protocol",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2939,7 +3209,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-cards",
@@ -2949,6 +3220,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "Receipt-honest showcase card system for the SZL estate: HF + GitHub repos, deterministic SVG graphs, KANCHAY design",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2960,8 +3232,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-unification",
@@ -2971,6 +3244,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "SZL estate frontier-unification workstream (szl-holdings)",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -2983,8 +3257,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "registry-mirror",
@@ -2994,6 +3269,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Digest-preserving mirror of canonical ghcr.io/szl-holdings images to docker.io/szlholdings. GHCR stays source of truth. SETUP_REQUIRED until repo secrets exist;",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3007,7 +3283,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "acoustic-validation",
@@ -3017,6 +3294,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Acoustic validation framework (software only): Burgers equation, Duffing oscillator and Aero-FF falsifiable tests. No physical claim is validated; this reposito",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3029,7 +3307,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-evidence-core",
@@ -3039,6 +3318,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "The primitives under every SZL receipt, extracted once: canonical JSON, algorithm-declared digests, SHA3-256 receipt chains (byte-compatible with szl-kernels), ",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3051,7 +3331,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szlholdings.com",
@@ -3061,6 +3342,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 7,
+  "desc": "Company domain-of-record page for SZL Holdings, served by GitHub Pages at https://szlholdings.com",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3072,8 +3354,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-portal",
@@ -3083,6 +3366,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Estate front door: honest link index to the SZL Holdings governed-AI estate. Backend, PyPI SDK and Cloudflare mirror are roadmap, not in-repo.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3094,8 +3378,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ops-runbook",
@@ -3105,6 +3390,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 5,
+  "desc": "PRIVATE ops runbook: recovery commands Stephen actually uses (PowerShell 5.1), searchable site, Find-Fix, weekday unblocker board generator. Fixes one search aw",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3117,7 +3403,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ci-witness-action",
@@ -3127,6 +3414,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "GitHub Action: hash-chained, offline-verifiable receipts of CI runs (JUnit-measured). Failures recorded, never hidden. Wraps szl-ci-witness at a pinned commit.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3139,8 +3427,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-research-council",
@@ -3150,6 +3439,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-research-council (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3164,7 +3454,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipts-chain",
@@ -3174,6 +3465,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-receipts-chain (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3188,7 +3480,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "yarqa-argo-receipts",
@@ -3198,6 +3491,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 1,
+  "desc": "Bounded CPU research prototype: provenance + replayable receipts on 5 public Argo profiles (YARQA-ATTN untrained scorer, BM25, NumPy cross-check). Not productio",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3208,7 +3502,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cram-demo",
@@ -3218,6 +3513,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-cram-demo (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3232,7 +3528,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "developers",
@@ -3242,6 +3539,7 @@
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/a11oy-net",
   "needs": [
    "CODEOWNERS",
    "TESTS"
@@ -3255,7 +3553,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-otel-mesh",
@@ -3265,6 +3564,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 12,
+  "desc": "ARCHIVED OpenTelemetry/DSSE research artifact for the SZL mesh. DOI 10.5281/zenodo.20434276. Immutable evidence terminal by design. Apache-2.0.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3275,7 +3575,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lean-rlvr-proving-ground",
@@ -3285,6 +3586,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 7,
+  "desc": "Lean-compile-as-reward RLVR environment: kernel referees proofs, honesty-shaped rewards (ABSTAIN partial on conjecture-class), corpus-v2 admission gate. Self-ge",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3296,8 +3598,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-muhu-frontier",
@@ -3307,6 +3610,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "Source-bound nonclinical synthetic methodology research, pure Python",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3317,7 +3621,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-triage",
@@ -3327,6 +3632,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "test patch",
   "needs": [
    "SECURITY",
    "CONTRIBUTING",
@@ -3343,7 +3649,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipts",
@@ -3353,6 +3660,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-receipts . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3363,7 +3671,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipt-dsse",
@@ -3373,6 +3682,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-receipt-dsse . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3383,7 +3693,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-re",
@@ -3393,6 +3704,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-re . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3403,7 +3715,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-os",
@@ -3413,6 +3726,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-os . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3423,7 +3737,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lyte-enterprise",
@@ -3433,6 +3748,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-lyte-enterprise . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3443,7 +3759,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-khipu-kernels",
@@ -3453,6 +3770,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-khipu-kernels . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3463,7 +3781,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-frontier-control-plane",
@@ -3473,6 +3792,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-frontier-control-plane . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3483,7 +3803,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl",
@@ -3493,6 +3814,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl . Governed-AI estate szl-holdings.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3503,7 +3825,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "puriq-markets",
@@ -3513,6 +3836,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/puriq-markets (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3526,7 +3850,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-energy-hologram",
@@ -3536,6 +3861,7 @@
   "lang": "CSS",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-energy-hologram (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3550,7 +3876,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-hologram",
@@ -3560,6 +3887,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Bootstrap-mirror v1 of HF Space SZLHOLDINGS/khipu-hologram. No original GitHub source repo identified; the HF Space is the source of truth. Skeleton documentati",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -3573,7 +3901,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-holo",
@@ -3583,6 +3912,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/estate-holo (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3596,7 +3926,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-acoustic-research",
@@ -3606,6 +3937,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "Placeholder â€” acoustic research workspace for SZL Holdings. No source yet.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3616,7 +3948,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szlholdings",
@@ -3626,6 +3959,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szlholdings . Governed-AI estate szl-holdings.",
   "needs": [
    "LICENSE"
   ],
@@ -3638,7 +3972,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-recall",
@@ -3648,6 +3983,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-recall . Governed-AI estate szl-holdings.",
   "needs": [
    "LICENSE"
   ],
@@ -3660,7 +3996,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-gui",
@@ -3670,6 +4007,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szl-gui . Governed-AI estate szl-holdings.",
   "needs": [
    "LICENSE"
   ],
@@ -3682,7 +4020,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "SZlabeler",
@@ -3692,6 +4031,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "PyPI package mirror (README-only stub). Source of truth: pypi.org/project/szlabeler . Governed-AI estate szl-holdings.",
   "needs": [
    "LICENSE"
   ],
@@ -3704,7 +4044,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-armor",
@@ -3714,6 +4055,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 7,
+  "desc": "Duplex-safe DNA archive codec: CpG=0, APOBEC3=0, MaxRun<=2 both strands; Golay[23,12,7]; exact-integer walk unranking; 13 zero-RNG proofs.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3727,8 +4069,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-54-runs",
@@ -3738,6 +4081,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "GitHub home of the SZL x Vidal-Gadea (Andres) protocol collaboration evidence: mirror of HF dataset SZLHOLDINGS/frontier-54-runs (collaboration/ + lean/) + spri",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3749,8 +4093,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "abstention-receipt-wall",
@@ -3760,6 +4105,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/abstention-receipt-wall (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3774,7 +4120,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-eval-harness",
@@ -3784,6 +4131,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 3,
+  "desc": "SZL eval/attestation harness - council-gated training-spend proof system",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3795,8 +4143,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-repo-template",
@@ -3806,6 +4155,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 8,
+  "desc": "Repository template: README skeleton with a data boundary, CITATION.cff, Apache-2.0 and a fail-closed hygiene check",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -3819,7 +4169,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-attestation",
@@ -3829,6 +4180,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "Offline, fail-closed Aqta-style attestation verification kernel (shared primitive for szl-robot-governor, szl-receipt-audited-ipfs, capability ledger). v0 per K",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3840,8 +4192,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ledger",
@@ -3851,6 +4204,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "SZL estate ledger: versioned event schema, deterministic JSONL, append/read API, validation CLI",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3863,7 +4217,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-defensive-control-plane",
@@ -3873,6 +4228,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 10,
+  "desc": "Evidence-bound defensive security control plane for signed event ingestion, governed response, and tamper-evident case evidence.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3885,8 +4241,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-billing",
@@ -3896,6 +4253,7 @@
   "lang": "TypeScript",
   "open_issues": 3,
   "workflows": 1,
+  "desc": "Billing services (a11oy estate)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -3909,7 +4267,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-khipu-scholar",
@@ -3919,6 +4278,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "Khipu Scholar - provenance-first khipu corpus, OKR-derived QA dataset, and LoRA adapters trained under DSSE-signed receipts. Python source + receipts API + expl",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3931,7 +4291,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-asset-registry",
@@ -3941,6 +4302,7 @@
   "lang": "Python",
   "open_issues": 4,
   "workflows": 7,
+  "desc": "Dated inventory of SZL Holdings Hugging Face assets with possible GitHub source links and a separate review of evidence about asset producers.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3952,8 +4314,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-inference-gateway",
@@ -3963,6 +4326,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
+  "desc": "Production x402-metered LLM inference gateway on SaladCloud GPUs: the v7 boot recipe (PrismML-Eng llama.cpp fork, model-first), supervision + diagnostic fallbac",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3974,8 +4338,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-showcase",
@@ -3985,6 +4350,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 3,
+  "desc": "SZL Holdings ecosystem showcase â€” AI that signs its work. Static page rendered from a dated audit snapshot; every card links to its canonical source. (private u",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3998,8 +4364,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "rosie",
@@ -4009,6 +4376,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
+  "desc": "Rebuilt SZL organ: bounded health endpoint with W3C trace echo and OTLP export (organ contract v2)",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4020,8 +4388,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-marketing",
@@ -4031,6 +4400,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-marketing (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4044,7 +4414,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "vgl-cold-replay",
@@ -4054,6 +4425,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Fully-Python cold-replay kit for the SZL x Vidal-Gadea protocol: reproduce the sprint evidence from public artifacts alone, anonymously. Stdlib only. Fail-close",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4065,8 +4437,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-forge-lab",
@@ -4076,6 +4449,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-forge-lab (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4089,7 +4463,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-paskay",
@@ -4099,6 +4474,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "PASKAY: the governed key layer (Plato Key, governed) - closed-vocabulary transfer probes, dark-memory verdicts, hash-chain receipts",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4110,8 +4486,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "newton-trust-upgrade",
@@ -4121,6 +4498,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/newton-trust-upgrade (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4134,7 +4512,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "prove-it",
@@ -4144,6 +4523,7 @@
   "lang": "JavaScript",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/prove-it (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4157,7 +4537,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "conformance-corpus",
@@ -4167,6 +4548,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "Private conformance corpus â€” fixtures and expected receipts used to check SZL estate tooling against the doctrine contract.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4178,8 +4560,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-infra-warden",
@@ -4189,6 +4572,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-infra-warden (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4203,7 +4587,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "amaru",
@@ -4213,6 +4598,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Rebuilt SZL organ: bounded health endpoint with W3C trace echo and OTLP export (organ contract v2)",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4224,8 +4610,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-science-gate-studio",
@@ -4235,6 +4622,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-science-gate-studio (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4249,7 +4637,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "living-anatomy",
@@ -4259,6 +4648,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/living-anatomy (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4273,7 +4663,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "eternal-auditor",
@@ -4283,6 +4674,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/eternal-auditor (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4297,7 +4689,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-gardener",
@@ -4307,6 +4700,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/estate-gardener (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4321,7 +4715,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cyber-shield",
@@ -4331,6 +4726,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-cyber-shield (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4345,7 +4741,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "training-ledger-explorer",
@@ -4355,6 +4752,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/training-ledger-explorer (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4368,7 +4766,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lineage-ledger",
@@ -4378,6 +4777,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Verifiable Lineage Ledger: sha256 lineage proofs over HF models anchored to wave-logs (Nemotron capability A)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4390,8 +4790,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-carbon-pnl",
@@ -4401,6 +4802,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Cross-Repo Carbon P&L: kgCO2e per repo from GPU-hour receipts and dependency census, honest measured inputs (Nemotron capability C)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4413,8 +4815,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-adversarial-arena",
@@ -4424,6 +4827,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Adversarial Distillation Arena: governed kimi-vs-nemotron robustness duels with honest ASR measurement (Nemotron capability B)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4436,8 +4840,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "llm-router-live",
@@ -4447,6 +4852,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/llm-router-live (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4460,7 +4866,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-release-heatmap",
@@ -4470,6 +4877,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/estate-release-heatmap (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4484,7 +4892,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-ops-dashboard",
@@ -4494,6 +4903,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/estate-ops-dashboard (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4508,7 +4918,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "leanproof-heatmap",
@@ -4518,6 +4929,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/leanproof-heatmap (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4532,7 +4944,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "trace-receipts",
@@ -4542,6 +4955,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/trace-receipts (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4556,7 +4970,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cosmos-holo",
@@ -4566,6 +4981,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of the SZL Cosmos holographic estate showcase (HF Space SZLHOLDINGS/szl-cosmos-holo): Three.js hologram, champion-retention gauntlet, live signal ",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4580,7 +4996,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-data-core",
@@ -4590,6 +5007,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Sovereign estate data layer: pure-stdlib Python + SQLite WAL entity/receipt core. Fail-closed, receipt-verified, MEASURED != PASS.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4601,8 +5019,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-solvability-margins",
@@ -4612,6 +5031,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Solvability-weighted DPO margins (KCAPO absorb) + TIAR consistency shell + Nemotron rung3 distillation receipts. Canonical source, mirrored to HF SZLHOLDINGS.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4624,8 +5044,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "gate-replay",
@@ -4635,6 +5056,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Source mirror of HF Space SZLHOLDINGS/gate-replay (estate GitHub/HF alignment 2026-12-13)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4649,7 +5071,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-warehouse",
@@ -4659,6 +5082,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "Data and artifact warehouse for the SZL Holdings governed-AI estate: receipts, exports, mesh drops, and long-term storage staging.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4670,8 +5094,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-vertical-portal",
@@ -4681,6 +5106,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "All-verticals estate front door: 78 HF Spaces + 186 repos, measured census, fail-closed CI validator, self-hosted three.js",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -4693,8 +5119,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-tinkuy",
@@ -4704,6 +5131,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 4,
+  "desc": "Tinkuy: original khipu-inspired graph model and non-authorizing multi-model council research",
   "needs": [],
   "readme": true,
   "license": true,
@@ -4714,7 +5142,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-scientific-ml-curriculum",
@@ -4724,6 +5153,7 @@
   "lang": "Jupyter Notebook",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Governed evidence-notebook curriculum: scientific and physics-informed ML methods absorbed under the estate evidence mandate. Deterministic scripts are the audi",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4736,8 +5166,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-redteam",
@@ -4747,6 +5178,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "SZL szl-redteam (private scaffold, frontier-practices 2026-11-27)",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4758,8 +5190,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-receipt-constellation",
@@ -4769,6 +5202,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-receipt-constellation (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4783,7 +5217,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-provenance-pitch",
@@ -4793,6 +5228,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-provenance-pitch (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -4807,7 +5243,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-pref-arena-private",
@@ -4817,6 +5254,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-pref-arena-private (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4830,7 +5268,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-live-eval",
@@ -4840,6 +5279,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "SZL szl-live-eval (private scaffold, frontier-practices 2026-11-27)",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4851,8 +5291,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-kernel-attest",
@@ -4862,6 +5303,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Fail-closed ring-0 workload attestation for the SZL estate: observes a workload from beneath it (kernel scheduler events via bpftrace) so a workload cannot lie ",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4873,8 +5315,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szlholdings-si",
@@ -4884,6 +5327,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "Canonical source of the Holdings SI flagship back-end (szlholdings.si) - fail-closed, receipts-first API. Deployed from this repo to the HF Space.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4896,7 +5340,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-capability-ledger",
@@ -4906,6 +5351,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 2,
+  "desc": "Capability ledger for the SZL Holdings estate: what every repo, model, worker, and lane can do, with measured receipts.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -4917,8 +5363,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-cram",
@@ -4928,6 +5375,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 10,
+  "desc": "CRAM (arXiv:2611.17309) estate reimplementation, deep audit, frontier extensions - pure numpy, receipt-bound",
   "needs": [],
   "readme": true,
   "license": true,
@@ -4937,8 +5385,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "release-gate-fixture",
@@ -4948,6 +5397,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "Offline metadata gate. release_authorized stays false. Not a production authorization service.",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -4961,7 +5411,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-playground",
@@ -4971,6 +5422,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/khipu-playground (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -4984,7 +5436,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-humanitarian-causal-twin",
@@ -4994,6 +5447,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Synthetic-only evidence-bound water-infrastructure research; no real-world control authority",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5004,7 +5458,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-hatun-conformance",
@@ -5014,6 +5469,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "Loopback-only conformance harness for the hatun-v7 MCP-OAuth acceptance contract (Kimi rank-2; Mistral-coded, fail-closed, JUnit+JSON reports).",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5025,8 +5481,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-frontier-deck",
@@ -5036,6 +5493,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-frontier-deck (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5050,7 +5508,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-energy-mcp",
@@ -5060,6 +5519,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 9,
+  "desc": "Energy-metering vertical MCP server - receipt-gated (every result carries its source sha256). Fail-closed, zero deps.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5071,8 +5531,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-energy-ledger",
@@ -5082,6 +5543,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-energy-ledger (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5095,7 +5557,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cosmos",
@@ -5105,6 +5568,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-cosmos (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5118,7 +5582,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-constellation-staging",
@@ -5128,6 +5593,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-constellation-staging (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5141,7 +5607,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-bench-suite",
@@ -5151,6 +5618,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-bench-suite (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5165,7 +5633,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "pentagi",
@@ -5175,6 +5644,7 @@
   "lang": "Go",
   "open_issues": 0,
   "workflows": 7,
+  "desc": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
   "needs": [
    "TESTS"
   ],
@@ -5187,7 +5657,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "qedrank-salad-port",
@@ -5197,6 +5668,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
+  "desc": "Salad harness-port build lane: ProofBench sandbox OCI image from upstream lp-bench/QEDRank pinned c5ab276. Ruling KIMI-CTOPKG-20261205-e47a19",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5210,8 +5682,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "oac-system-health-lab",
@@ -5221,6 +5694,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/oac-system-health-lab (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5234,7 +5708,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "measured-honesty-census",
@@ -5244,6 +5719,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/measured-honesty-census (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5258,7 +5734,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lip-core",
@@ -5268,6 +5745,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 6,
+  "desc": "Reference/interchange crate for the Latent Interconnect Protocol interp_v1 write rule (AI Mindmeld absorption study). Not affiliated with Polymathic AI.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5278,7 +5756,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-yachay",
@@ -5288,6 +5767,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/khipu-yachay (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5302,7 +5782,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-proof-loom",
@@ -5312,6 +5793,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/khipu-proof-loom (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5326,7 +5808,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-receipt-verifier",
@@ -5336,6 +5819,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/governed-receipt-verifier (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5349,7 +5833,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-agent-bench",
@@ -5359,6 +5844,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/governed-agent-bench (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5373,7 +5859,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-console",
@@ -5383,6 +5870,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
+  "desc": "Receipts-native observability console for the SZL governed-AI estate: fleet, receipts mesh, models, proofs, governance on one honest page.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5395,7 +5883,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-55-runs",
@@ -5405,6 +5894,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "GitHub home of the flagship-55 frontier run evidence: protocol-facing public push of the SZLHOLDINGS/frontier-55-runs HF system of record. Fully Python, anonymo",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5416,8 +5906,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "foundation-confirmation-v2",
@@ -5427,6 +5918,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/foundation-confirmation-v2 (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5441,7 +5933,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-receipt-kernel",
@@ -5451,6 +5944,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "Strict, fail-closed receipt verification kernel (estate-dsse-v1 profile, ESTATEv1 hash chain)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5463,8 +5957,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "counsel-assurance",
@@ -5474,6 +5969,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 5,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/counsel-assurance (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -5488,7 +5984,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "counsel",
@@ -5498,6 +5995,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 10,
+  "desc": "Superseded duplicate of szl-holdings/ayllu; read-only hologram copy. Was mislabeled ARCHIVED while live; archive pending owner approval.",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5511,7 +6009,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "alloyscape-sandbox-forge",
@@ -5521,6 +6020,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "AlloyScape builder sandbox archive Â· seat=forge",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5532,8 +6032,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-sandbox-pliny",
@@ -5543,6 +6044,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "AlloyScape builder sandbox archive Â· seat=pliny",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5555,8 +6057,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-estate-backup",
@@ -5566,6 +6069,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "Private AlloyScape backup controller and verified encrypted-snapshot catalog",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5578,8 +6082,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-sandbox-artifex",
@@ -5589,6 +6094,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "AlloyScape builder sandbox archive Â· seat=artifex",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5601,8 +6107,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-skills-ghsa-7gvv-whrr-6q3x",
@@ -5612,6 +6119,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -5625,7 +6133,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "killinchu-ghsa-x4vh-8v6w-fg2m",
@@ -5635,6 +6144,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 67,
+  "desc": "",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -5648,7 +6158,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-ghsa-hch6-g4gg-wvv2",
@@ -5658,6 +6169,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 232,
+  "desc": "",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -5671,7 +6183,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-governed-norm",
@@ -5681,6 +6194,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
+  "desc": "DEPRECATED. Canonical: https://github.com/szl-holdings/szl-lambda-gate. Archived frozen for provenance; HF model SZLHOLDINGS/szl-governed-norm remains available",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5691,7 +6205,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "terra-assurance",
@@ -5701,6 +6216,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/terra-assurance (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5713,7 +6229,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-router-control",
@@ -5723,6 +6240,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-router-control (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5735,7 +6253,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-showcase",
@@ -5745,6 +6264,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/frontier-showcase (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5757,7 +6277,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-brand-campaign",
@@ -5767,6 +6288,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-brand-campaign (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5779,7 +6301,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-marketing-1-1",
@@ -5789,6 +6312,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-marketing-1-1 (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5801,7 +6325,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-foundation-confirmation",
@@ -5811,6 +6336,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/szl-foundation-confirmation (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5823,7 +6349,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "truth-router",
@@ -5833,6 +6360,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Backing repo for HF Space SZLHOLDINGS/truth-router (szl-holdings estate alignment, LAP133 fire)",
   "needs": [
    "LICENSE"
   ],
@@ -5845,7 +6373,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "immune-lattice",
@@ -5855,6 +6384,7 @@
   "lang": "TypeScript",
   "open_issues": 0,
   "workflows": 0,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/immune",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5865,7 +6395,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lambda-gate-holo",
@@ -5875,6 +6406,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-lambda-gate",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5885,7 +6417,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-norm-holo",
@@ -5895,6 +6428,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-lambda-gate",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5905,7 +6439,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "energy-attest-holo",
@@ -5915,6 +6450,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-energy-attest",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5925,7 +6461,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "receipt-chain-live",
@@ -5935,6 +6472,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-receipt",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5945,7 +6483,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-provctl-live",
@@ -5955,6 +6494,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-provctl",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5965,7 +6505,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "cosmos",
@@ -5975,6 +6516,7 @@
   "lang": "JavaScript",
   "open_issues": 0,
   "workflows": 0,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/anatomy",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5985,7 +6527,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-pages",
@@ -5995,6 +6538,7 @@
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-khipu",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6005,7 +6549,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "fail-closed-governed-ai-services",
@@ -6015,6 +6560,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Archival preprint and reproducibility package for fail-closed epistemic boundaries in governed AI services.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6025,7 +6571,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "evidence-typed-formula-governance",
@@ -6035,6 +6582,7 @@
   "lang": null,
   "open_issues": 0,
   "workflows": 0,
+  "desc": "Archival preprint and reproducibility package for evidence-typed governance of a mixed Lean and executable formula corpus.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6045,7 +6593,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a-11-oy.github.io",
@@ -6055,6 +6604,7 @@
   "lang": "JavaScript",
   "open_issues": 0,
   "workflows": 0,
+  "desc": "SZL Holdings â€” a-11-oy.com front door",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6065,7 +6615,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-kernels-live",
@@ -6075,6 +6626,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/szl-kernels",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6085,7 +6637,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ouroboros",
@@ -6095,6 +6648,7 @@
   "lang": "TypeScript",
   "open_issues": 0,
   "workflows": 14,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/platform (agentic loops) + https://github.com/szl-holdings/szl-ouroboros (loop-tax kerne",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6105,7 +6659,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "docs-site",
@@ -6115,6 +6670,7 @@
   "lang": "JavaScript",
   "open_issues": 1,
   "workflows": 15,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/a11oy-net",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6125,7 +6681,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-uds-deployment",
@@ -6135,6 +6692,7 @@
   "lang": "Shell",
   "open_issues": 0,
   "workflows": 100,
+  "desc": "ARCHIVED WarHacker-2026 UDS deployment evidence snapshot (k3d + uds-cli + Pepr DSSE). Frozen for reproducibility; terminal by design. Apache-2.0.",
   "needs": [
    "WORKFLOW_DEDUP"
   ],
@@ -6147,7 +6705,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-inference-meter",
@@ -6157,6 +6716,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 5,
+  "desc": "DEPRECATED. Canonical: https://github.com/szl-holdings/szl-energy-attest. Archived frozen for provenance; HF model SZLHOLDINGS/governed-inference-meter remains ",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6167,7 +6727,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-lab",
@@ -6177,6 +6738,7 @@
   "lang": "TypeScript",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/szl-khipu",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6187,7 +6749,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-experiments",
@@ -6197,6 +6760,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/a11oy",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6207,7 +6771,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-telemetry",
@@ -6217,6 +6782,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/szl-substrate",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6227,7 +6793,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-organ-integrity",
@@ -6237,6 +6804,7 @@
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 2,
+  "desc": "ARCHIVED hologram/duplicate. Canonical: https://github.com/szl-holdings/a11oy",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6247,7 +6815,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-formula-ledger",
@@ -6257,6 +6826,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 1,
+  "desc": "ARCHIVED duplicate/hologram. Canonical: https://github.com/szl-holdings/lutar-lean",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6267,7 +6837,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "warhacker-demo",
@@ -6277,6 +6848,7 @@
   "lang": "Shell",
   "open_issues": 0,
   "workflows": 3,
+  "desc": "ARCHIVED WarHacker-2026 RTX 4060 Ti tower dry-run snapshot: GPU k3d/UDS, air-gap, thermal guard, Khipu kill-move. Terminal evidence artifact. Apache-2.0.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -6287,6 +6859,7 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  }
 ]

@@ -53,7 +53,11 @@ The three `*-ghsa-*` repos hold **304 workflows (10% of the estate)** and mirror
 
 ### Registry status
 
-The draft registry is now **100% tiered — zero `UNKNOWN` rows**: `product-service` 55, `library/package` 69, `research/archive` 88, `space-source` 50, `mirror/stub` 16, `control-plane/quartet` 5. Each row carries `tier_source`, `tier_confidence` and `needs_review`; **111 rows are medium-confidence and marked for owner confirmation**. 17 active repos still ship zero workflows — they need CI before they can be called green.
+The draft registry is **100% tiered — zero `UNKNOWN` rows**: `product-service` 53, `library/package` 70, `research/archive` 86, `space-source` 53, `mirror/stub` 16, `control-plane/quartet` 5.
+
+Every tier was then put to an independent second reviewer (Kimi Pro over the local Ollama host) against repo metadata. It agreed on **104 of 111** rows. Of the 7 disagreements, **5 were reassigned** on the reviewer's evidence (`nexus`, `szl-atelier`, `the-grid` → space-source; `szl-abstention-frontier`, `yarqa` → library/package) and **2 are recorded as disputed** (`frontier-compass`, `szl-nedo`) with both positions in `review_note`.
+
+`needs_review` is therefore down from 111 to **7**: the 5 reassignments and the 2 disputes. Nothing else is presented as confirmed, and 17 active repos still ship zero workflows — they need CI before they can be called green.
 
 ## 3. P0 controls — real vs stale
 
@@ -144,7 +148,7 @@ Two merges and eight archives are the entire dedup surface at repo level; the re
 - **W1 (quartet/control):** retarget #66/#72; land #12 mirror reconciliation; #416 lockfile; #420; enable required checks + 1 review + enforce admins; land runbook/schema on `main`.
 - **W2 (product):** a11oy 214 alerts; WINK readiness; a11oy source binding + `/health`/`/ready`; platform#1176; szl-forge visibility; killinchu identity/restart; vertical health aliases.
 - **W3 (HF):** model cards (base/quant/source/license), 43 salad dedup, 9 source-less assets, 12 GGUF provenance, kernels inventory, Space source map.
-- **W4 (long tail):** tiers are classified — confirm the 111 `needs_review` rows; add CI to the 17 active repos with zero workflows; mirrors exempt; archive only by owner decision; add template files via additive PRs.
+- **W4 (long tail):** tiers are classified and second-reviewed — confirm the 7 disputed/reassigned rows; add CI to the 17 active repos with zero workflows; mirrors exempt; archive only by owner decision; add template files via additive PRs.
 
 ## 9. Owner-only decisions
 
@@ -169,7 +173,7 @@ Two merges and eight archives are the entire dedup surface at repo level; the re
 
 ## 11. Open items / next
 
-- Registry is fully tiered; next gate is owner confirmation of the 111 medium-confidence rows.
+- Registry is fully tiered and second-reviewed; next gate is owner confirmation of the 7 disputed or reassigned rows.
 - Workflow consolidation target: 3,037 files, of which 304 sit in three private `*-ghsa-*` duplicates and 100 in an archived repo.
 - Analytics funnel (docs → demo → receipt verification → trial → paid) is not built; HF download counts are not demand.
 - No signed evidence packet yet; no clean-machine replay; no independent verifier.
