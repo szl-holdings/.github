@@ -66,14 +66,27 @@ def hub_get(path: str, token: str | None, raw: bool = False, headers_out: dict |
 
 
 def next_link(headers: dict) -> str | None:
-    """Return only a same-origin Hub next link, never a credential-bearing off-origin URL."""
-    for part in (headers.get("Link") or headers.get("link") or "").split(","):
-        match = re.fullmatch(r"\s*<([^>]+)>\s*;\s*rel=\"?next\"?\s*", part)
+    """Parse RFC-style Link parameters and admit only same-origin Hub cursors."""
+    header = headers.get("Link") or headers.get("link") or ""
+    for part in re.split(r",(?=\s*<)", header):
+        match = re.fullmatch(r"\s*<([^>]+)>\s*(.*)", part)
         if not match:
+            continue
+        parameters = re.findall(
+            r";\s*([^=;\s]+)\s*=\s*(?:\"([^\"]*)\"|([^;\s]+))",
+            match.group(2),
+        )
+        relations = [
+            (quoted or bare).lower()
+            for name, quoted, bare in parameters
+            if name.lower() == "rel"
+        ]
+        if not any("next" in relation.split() for relation in relations):
             continue
         url = urllib.parse.urljoin(HUB, match.group(1))
         parsed = urllib.parse.urlparse(url)
-        if parsed.scheme != "https" or parsed.netloc != "huggingface.co" or parsed.username:
+        if (parsed.scheme != "https" or parsed.netloc != "huggingface.co"
+                or parsed.username or parsed.password or parsed.fragment):
             raise ValueError("unsafe Hub pagination origin")
         return url
     return None
@@ -209,7 +222,8 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
                 row["runtime_detail_status"] = detail_status
                 if isinstance(detail, dict) and isinstance(detail.get("runtime"), dict):
                     runtime = detail["runtime"]
-            row["stage"] = runtime.get("stage") or "UNKNOWN"
+            row["stage"] = runtime.get("stage") or (
+                "UNAVAILABLE" if row.get("runtime_detail_status") != 200 else "UNKNOWN")
             row["hardware"] = (runtime.get("hardware") or {}).get("current")
             row["sdk"] = r.get("sdk")
             row["running"] = row["stage"] == RUNNING
@@ -244,8 +258,13 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
             1 for x in spaces if not x["private"] and not x.get("running"))
         summary["public_runtime_unknown"] = sum(
             1 for x in spaces if not x["private"] and x.get("stage") == "UNKNOWN")
+        summary["public_runtime_unavailable"] = sum(
+            1 for x in spaces if not x["private"] and x.get("stage") == "UNAVAILABLE")
+        summary["public_runtime_unproven"] = (
+            summary["public_runtime_unknown"] + summary["public_runtime_unavailable"])
         summary["public_confirmed_not_running"] = sum(
-            1 for x in spaces if not x["private"] and x.get("stage") not in ("RUNNING", "UNKNOWN"))
+            1 for x in spaces if not x["private"] and x.get("stage") not in
+            ("RUNNING", "UNKNOWN", "UNAVAILABLE"))
         summary["stages"] = {}
         for x in spaces:
             summary["stages"][x.get("stage", "UNKNOWN")] = summary["stages"].get(x.get("stage", "UNKNOWN"), 0) + 1

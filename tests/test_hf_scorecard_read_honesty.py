@@ -28,6 +28,41 @@ prober = load("hf_space_prober")
 scorecard = load("governance_scorecard")
 
 
+def healthy_asset(kind: str) -> dict:
+    row = {
+        "repo_id": f"SZLHOLDINGS/{kind}-one", "kind": kind, "private": False,
+        "license": "apache-2.0", "license_source": "index", "label": "MEASURED",
+        "card_label": "MEASURED", "card_bytes": 100, "has_stamp": True,
+        "has_backlink": True,
+    }
+    if kind == "spaces":
+        row.update(stage="RUNNING", hardware="cpu-basic", sdk="docker", running=True,
+                   public_and_running=True, runtime_detail_status=200)
+    return row
+
+
+def healthy_report() -> dict:
+    assets = [healthy_asset(kind) for kind in ("spaces", "models", "datasets")]
+    coverage = {kind: {"listing_complete": True, "listing_rows": 1}
+                for kind in ("spaces", "models", "datasets")}
+    summary = {
+        "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
+        "public_not_running": 0, "public_runtime_unknown": 0,
+        "public_runtime_unavailable": 0, "public_runtime_unproven": 0,
+        "public_confirmed_not_running": 0,
+        "missing_stamp": 0, "missing_license": 0,
+        "private_license_unavailable": 0, "license_from_card": 0,
+    }
+    for kind in ("spaces", "models", "datasets"):
+        summary.update({
+            f"{kind}_total": 1, f"{kind}_missing_stamp": 0,
+            f"{kind}_missing_backlink": 0, f"{kind}_card_unreadable": 0,
+            f"{kind}_missing_license": 0, f"{kind}_private_license_unavailable": 0,
+            f"{kind}_license_from_card": 0,
+        })
+    return {"summary": summary, "assets": assets}
+
+
 class HubReadHonestyTests(unittest.TestCase):
     def test_non_200_never_becomes_empty_success(self):
         with patch.object(prober, "list_repos", return_value=([], 401, {
@@ -65,6 +100,23 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertEqual(coverage["listing_pages"], 2)
         self.assertEqual(get.call_args_list[1].args[0], second)
 
+    def test_extended_link_parameters_and_combined_relations_follow_cursor(self):
+        second = "https://huggingface.co/api/models?cursor=opaque"
+        responses = [([{"id": "SZLHOLDINGS/one"}], 200, {
+            "Link": f'<https://huggingface.co/api/models?cursor=old>; rel="prev", '
+                    f'<{second}>; type="application/json"; rel="alternate next"'}),
+                     ([{"id": "SZLHOLDINGS/two"}], 200, {})]
+        def fake_get(_url, _token, raw=False, headers_out=None):
+            body, status, headers = responses.pop(0)
+            if headers_out is not None:
+                headers_out.update(headers)
+            return body, status
+        with patch.object(prober, "hub_get", side_effect=fake_get):
+            rows, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(coverage["listing_complete"])
+        self.assertEqual(coverage["listing_pages"], 2)
+
     def test_off_origin_or_looping_cursor_fails_closed(self):
         def one_page(_url, _token, raw=False, headers_out=None):
             if headers_out is not None:
@@ -92,26 +144,35 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertEqual(board.score()["measured_checks"], 0)
 
     def test_complete_nonempty_healthy_report_scores(self):
-        coverage = {kind: {"listing_complete": True, "listing_rows": 1}
-                    for kind in ("spaces", "models", "datasets")}
-        report = {"summary": {
-            "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
-            "public_not_running": 0, "missing_stamp": 0, "missing_license": 0,
-            "spaces_card_unreadable": 0, "models_card_unreadable": 0,
-            "datasets_card_unreadable": 0}}
         board = scorecard.Board()
-        self.assertTrue(scorecard.audit_hf_report(board, report))
+        self.assertTrue(scorecard.audit_hf_report(board, healthy_report()))
         self.assertEqual(board.score()["measured_checks"], 4)
         self.assertFalse(board.drift())
 
+    def test_contradictory_or_truncated_assets_cannot_score(self):
+        truncated = healthy_report()
+        truncated["assets"] = []
+        stamp_counter = healthy_report()
+        stamp_counter["assets"][1]["has_stamp"] = False
+        stamp_counter["summary"]["models_missing_stamp"] = 1
+        inventory_counter = healthy_report()
+        inventory_counter["summary"]["read_coverage"]["models"]["listing_rows"] = 2
+        runtime_counter = healthy_report()
+        runtime_counter["assets"][0]["stage"] = "PAUSED"
+        for label, report in {"truncated": truncated, "stamp": stamp_counter,
+                              "inventory": inventory_counter, "runtime": runtime_counter}.items():
+            with self.subTest(case=label):
+                board = scorecard.Board()
+                self.assertFalse(scorecard.audit_hf_report(board, report))
+                self.assertEqual(board.score()["measured_checks"], 0)
+                self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE
+                                    for row in board.findings))
+
     def test_unreadable_cards_fail_even_with_zero_legacy_counts(self):
-        coverage = {kind: {"listing_complete": True, "listing_rows": 1}
-                    for kind in ("spaces", "models", "datasets")}
-        report = {"summary": {
-            "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
-            "public_not_running": 0, "missing_stamp": 0, "missing_license": 0,
-            "spaces_card_unreadable": 0, "models_card_unreadable": 1,
-            "datasets_card_unreadable": 0}}
+        report = healthy_report()
+        report["assets"][1].update(card_label="UNAVAILABLE", has_stamp=False, has_backlink=False)
+        report["summary"].update(models_card_unreadable=1, models_missing_stamp=0,
+                                 models_missing_backlink=0)
         board = scorecard.Board()
         scorecard.audit_hf_report(board, report)
         self.assertIn("hf.card_read_coverage", {row["check"] for row in board.drift()})
@@ -121,11 +182,14 @@ class HubReadHonestyTests(unittest.TestCase):
                             for row in card_scores.values()))
 
     def test_skipped_cards_cannot_score_stamp_or_license(self):
-        coverage = {kind: {"listing_complete": True, "listing_rows": 1}
-                    for kind in ("spaces", "models", "datasets")}
-        report = {"summary": {
-            "listing_complete": True, "read_coverage": coverage, "cards_checked": False,
-            "public_not_running": 0}}
+        report = healthy_report()
+        report["summary"]["cards_checked"] = False
+        for key in ("missing_stamp", "missing_license", "private_license_unavailable",
+                    "license_from_card"):
+            report["summary"].pop(key)
+        for row in report["assets"]:
+            for key in ("card_label", "has_stamp", "has_backlink"):
+                row.pop(key)
         board = scorecard.Board()
         self.assertFalse(scorecard.audit_hf_report(board, report))
         card_rows = [row for row in board.findings if row["check"] != "hf.public_spaces_running"]

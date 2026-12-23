@@ -94,11 +94,12 @@ def space_runtime_detail(summary: dict) -> str:
     """
     unproven = summary.get("public_not_running", 0)
     unknown = summary.get("public_runtime_unknown")
+    unavailable = summary.get("public_runtime_unavailable", 0)
     stopped = summary.get("public_confirmed_not_running")
-    if unknown is None or stopped is None:
+    if unknown is None or stopped is None or not isinstance(unavailable, int):
         return f"{unproven} public Spaces not confirmed RUNNING (stage breakdown unavailable)"
     return (f"{unproven} public Spaces not confirmed RUNNING "
-            f"({unknown} UNKNOWN, {stopped} confirmed non-RUNNING)")
+            f"({unknown} UNKNOWN, {unavailable} UNAVAILABLE, {stopped} confirmed non-RUNNING)")
 
 
 HF_CHECKS = (
@@ -106,6 +107,68 @@ HF_CHECKS = (
     ("hf.governance_stamp_present", 2),
     ("hf.license_declared", 2),
 )
+
+
+def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
+                            kinds: tuple[str, ...], cards_complete: bool) -> str:
+    """Reconcile claimed counters with retained rows before awarding measured scores."""
+    assets = report.get("assets")
+    if not isinstance(assets, list) or any(not isinstance(row, dict) for row in assets):
+        return "HF asset evidence is absent or malformed"
+    by_kind = {kind: [row for row in assets if row.get("kind") == kind] for kind in kinds}
+    if sum(map(len, by_kind.values())) != len(assets):
+        return "HF asset evidence contains an unsupported or missing kind"
+    for kind in kinds:
+        rows = by_kind[kind]
+        identifiers = [row.get("repo_id") for row in rows]
+        expected = coverage[kind]["listing_rows"]
+        if (expected != len(rows) or summary.get(f"{kind}_total") != len(rows)
+                or len(set(identifiers)) != len(identifiers)
+                or any(not isinstance(repo_id, str) or not repo_id for repo_id in identifiers)):
+            return f"HF {kind} inventory counters do not reconcile with retained assets"
+        if any(not isinstance(row.get("private"), bool) for row in rows):
+            return f"HF {kind} visibility evidence is malformed"
+        if cards_complete:
+            unreadable = sum(row.get("card_label") != "MEASURED" for row in rows)
+            if (any(row.get("card_label") not in {"MEASURED", "UNKNOWN", "UNAVAILABLE"}
+                    or not isinstance(row.get("has_stamp"), bool)
+                    or not isinstance(row.get("has_backlink"), bool) for row in rows)
+                    or summary.get(f"{kind}_card_unreadable") != unreadable
+                    or summary.get(f"{kind}_missing_stamp") != sum(
+                        row["card_label"] == "MEASURED" and not row["has_stamp"] for row in rows)
+                    or summary.get(f"{kind}_missing_backlink") != sum(
+                        row["card_label"] == "MEASURED" and not row["has_backlink"] for row in rows)
+                    or summary.get(f"{kind}_missing_license") != sum(
+                        not row["private"] and not row.get("license") for row in rows)
+                    or summary.get(f"{kind}_private_license_unavailable") != sum(
+                        row["private"] and not row.get("license") for row in rows)
+                    or summary.get(f"{kind}_license_from_card") != sum(
+                        row.get("license_source") == "card_front_matter" for row in rows)):
+                return f"HF {kind} card counters do not reconcile with retained assets"
+
+    public_spaces = [row for row in by_kind["spaces"] if not row["private"]]
+    runtime_expectations = {
+        "public_not_running": sum(not row.get("running") for row in public_spaces),
+        "public_runtime_unknown": sum(row.get("stage") == "UNKNOWN" for row in public_spaces),
+        "public_runtime_unavailable": sum(row.get("stage") == "UNAVAILABLE" for row in public_spaces),
+        "public_confirmed_not_running": sum(
+            row.get("stage") not in {"RUNNING", "UNKNOWN", "UNAVAILABLE"} for row in public_spaces),
+    }
+    if (any(not isinstance(row.get("running"), bool)
+            or row["running"] != (row.get("stage") == "RUNNING")
+            or row.get("public_and_running") is not row["running"] for row in public_spaces)
+            or any(summary.get(key) != expected for key, expected in runtime_expectations.items())
+            or summary.get("public_runtime_unproven") != (
+                runtime_expectations["public_runtime_unknown"]
+                + runtime_expectations["public_runtime_unavailable"])):
+        return "HF Space runtime counters do not reconcile with retained assets"
+    if cards_complete:
+        for aggregate in ("missing_stamp", "missing_license", "private_license_unavailable",
+                          "license_from_card"):
+            if summary.get(aggregate) != sum(
+                    summary[f"{kind}_{aggregate}"] for kind in kinds):
+                return f"HF aggregate {aggregate} does not reconcile with per-kind counters"
+    return ""
 
 
 def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
@@ -148,6 +211,16 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
             board.add(check, "huggingface", None, UNAVAILABLE,
                       "HF summary is missing valid nonnegative control counts", weight,
                       "Regenerate the report with the current probe schema.")
+        return False
+
+    evidence_error = hf_asset_evidence_error(report, summary, coverage, kinds, cards_complete)
+    if evidence_error:
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE, evidence_error, weight,
+                      "Regenerate a complete report with internally consistent asset evidence.")
+        if not cards_complete:
+            board.add("hf.card_read_coverage", "huggingface", None, UNAVAILABLE,
+                      evidence_error, 2, "Restore complete card and asset coverage before scoring.")
         return False
 
     board.add("hf.public_spaces_running", "huggingface",
