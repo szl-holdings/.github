@@ -12963,10 +12963,6 @@
     {
      "key": "github:repository:szl-holdings/.github:contents",
      "access": "read"
-    },
-    {
-     "key": "runner:toolchain:python",
-     "access": "local-write"
     }
    ],
    "effects": [
@@ -12975,12 +12971,6 @@
      "resource": "github:repository:szl-holdings/.github:contents",
      "access": "read",
      "max_calls": 2
-    },
-    {
-     "sink": "runner.toolchain.install",
-     "resource": "runner:toolchain:python",
-     "access": "local-write",
-     "max_calls": 1
     }
    ],
    "max_external_writes": 0,
