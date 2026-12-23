@@ -2071,7 +2071,7 @@
   ".github/workflows/estate-operational-inventory.yml": {
    "intent_id": "estate-operational-inventory-contracts-v1",
    "valid_until": "2027-02-28",
-   "source_sha256": "sha256:bea37adba3ae0cffc8ede44248e93e9b66d202ae95c7425be60c79928c015685",
+   "source_sha256": "sha256:8cfa9d644c91dedd3acbc19bdcf9c3be8be71835cab4e0b55394fdd85e34f21d",
    "credentials": [],
    "resources": [
     {
@@ -2113,15 +2113,17 @@
    "trusted_transitives": {},
    "reviewed_unknowns": {
     "files": {
+     ".github/workflows/estate-operational-inventory.yml": "sha256:8cfa9d644c91dedd3acbc19bdcf9c3be8be71835cab4e0b55394fdd85e34f21d",
      ".github/scripts/estate_alignment_contract.py": "sha256:029456867ba96973db06f92f476b31eb0c3e6b0528ffa4db2b2cb22e3dda8418",
      ".github/scripts/estate_operational_inventory.py": "sha256:e0a7870da14e2ebe1cf71a3edabd10ff01c3e93b6d22c1cd39596e5830de2874",
+     ".github/scripts/repo_hygiene_check.py": "sha256:d266ad66c54265ec96385a6a5cc5556dcf40a34fbb9aebcf44043485171629b9",
      ".github/scripts/router_flagship_contract.py": "sha256:b191e2fcad51426867d4272ba7064cadc15489073047aeb2a682443e774c9265",
      ".github/scripts/test_estate_operational_inventory.py": "sha256:548bc88fecab7e98d751ae4a281b1f583c41cb5d7c379d4feba0cbddb338f8f2",
-     ".github/workflows/estate-operational-inventory.yml": "sha256:bea37adba3ae0cffc8ede44248e93e9b66d202ae95c7425be60c79928c015685"
+     ".github/scripts/test_repo_hygiene_check.py": "sha256:2415bfd3fe5b757a6428e1849996484be984879bcbfa94bd3bb6ec3eeaedd5a2"
     },
     "unknowns": [
-     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:28",
-     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:33",
+     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:31",
+     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:36",
      "GITHUB_TARGET_UNRESOLVED@.github/scripts/estate_operational_inventory.py:62",
      "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_alignment_contract.py:506",
      "HTTP_TARGET_UNRESOLVED@.github/scripts/estate_alignment_contract.py:910",
@@ -2146,19 +2148,29 @@
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_operational_inventory.py:4",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_operational_inventory.py:6",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/estate_operational_inventory.py:7",
+     "PYTHON_IMPORT_UNRESOLVED@.github/scripts/repo_hygiene_check.py:3",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/router_flagship_contract.py:3",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/router_flagship_contract.py:5",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_estate_operational_inventory.py:13",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_estate_operational_inventory.py:4",
      "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_estate_operational_inventory.py:6",
+     "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_repo_hygiene_check.py:8",
      "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/estate_alignment_contract.py:1",
      "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/estate_operational_inventory.py:1",
+     "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/repo_hygiene_check.py:1",
      "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/router_flagship_contract.py:1",
      "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_estate_operational_inventory.py:1",
+     "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_repo_hygiene_check.py:1",
      "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:1",
      "SHELL_COMMAND_UNCLASSIFIED@.github/scripts/estate_operational_inventory.py:62",
-     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-operational-inventory.yml:37",
-     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:36"
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-operational-inventory.yml:40",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-operational-inventory.yml:44",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-operational-inventory.yml:49",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-operational-inventory.yml:50",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-operational-inventory.yml:50",
+     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:39",
+     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:43",
+     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-operational-inventory.yml:47"
     ]
    }
   },
