@@ -21,6 +21,12 @@ on:
 permissions:
   contents: read
 
+env:
+  # Repo-relative paths are declared here so the control-plane effect gate can
+  # bind the exact script bytes this workflow executes.
+  HYGIENE_CHECKER: scripts/repo_hygiene_check.py
+  HYGIENE_TESTS: scripts/test_repo_hygiene_check.py
+
 jobs:
   hygiene:
     name: repo hygiene (${{ inputs.tier }})
@@ -47,10 +53,10 @@ jobs:
           set -eu
           base=(--policy .szl-hygiene/.repo-policy.json --self . --repo "$REPO_NAME" --tier "$TIER")
           if [ "$STRICT" = "true" ]; then
-            python3 .szl-hygiene/scripts/repo_hygiene_check.py "${base[@]}" --strict
+            python3 ".szl-hygiene/$HYGIENE_CHECKER" "${base[@]}" --strict
           else
-            python3 .szl-hygiene/scripts/repo_hygiene_check.py "${base[@]}"
+            python3 ".szl-hygiene/$HYGIENE_CHECKER" "${base[@]}"
           fi
 
       - name: Verify the checker itself
-        run: python3 .szl-hygiene/scripts/test_repo_hygiene_check.py
+        run: python3 ".szl-hygiene/$HYGIENE_TESTS"
