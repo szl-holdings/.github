@@ -412,9 +412,17 @@ def validate_authoritative_inventory(
         metadata.get("public_repos"),
         "public",
     )
-    private_value = metadata.get("total_private_repos")
+    # The listing above is /orgs/{org}/repos?type=all, which returns the
+    # repositories the organization OWNS, so the reviewed authority for that
+    # listing is owned_private_repos. total_private_repos also counts
+    # repositories the organization can access without owning, so it is only
+    # a fallback for responses that omit the owned count. This mirrors the
+    # validated census reader's documented "prefer owned counts" rule; a
+    # credential that cannot see the owned set still fails the private
+    # cross-check below, so coverage is never silently reduced.
+    private_value = metadata.get("owned_private_repos")
     if private_value is None:
-        private_value = metadata.get("owned_private_repos")
+        private_value = metadata.get("total_private_repos")
     private_total = _nonnegative_integer(private_value, "private")
     authoritative_total = public_total + private_total
     floor = repository_floor()
