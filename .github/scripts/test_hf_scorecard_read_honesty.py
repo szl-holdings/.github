@@ -1,6 +1,7 @@
 """Fail-closed regression tests for Hub inventory, pagination and scorecard reads."""
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
 import os
@@ -272,6 +273,48 @@ class HubReadHonestyTests(unittest.TestCase):
             _, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
         self.assertFalse(coverage["listing_complete"])
 
+    def test_malformed_link_never_certifies_end_of_inventory(self):
+        def one_page(_url, _token, raw=False, headers_out=None):
+            if headers_out is not None:
+                headers_out["Link"] = (
+                    '<https://huggingface.co/api/models?cursor=second; rel="next"'
+                )
+            return [{"id": "SZLHOLDINGS/one", "private": False}], 200
+
+        with patch.object(prober, "hub_get", side_effect=one_page):
+            _, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertFalse(coverage["listing_complete"])
+        self.assertEqual(coverage["listing_error"], "malformed Hub pagination metadata")
+
+    def test_governance_keywords_without_backlink_cannot_pass(self):
+        with patch.object(prober, "list_repos", return_value=([
+                {"id": "SZLHOLDINGS/keyword-only", "private": False}], 200, {
+                "label": "MEASURED", "listing_complete": True,
+                "listing_pages": 1, "listing_rows": 1})), patch.object(
+                prober, "card_text", return_value=(
+                    "governance model and organization documentation", "MEASURED")):
+            _, summary = prober.probe("models", "SZLHOLDINGS", None, True)
+        self.assertEqual(summary["models_missing_stamp"], 0)
+        self.assertEqual(summary["models_missing_backlink"], 1)
+
+        report = healthy_report()
+        report["assets"][1]["has_backlink"] = False
+        report["summary"]["models_missing_backlink"] = 1
+        incomplete_aggregate = copy.deepcopy(report)
+        incomplete_aggregate["summary"]["missing_backlink"] = 0
+        report["summary"]["missing_backlink"] = 1
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, incomplete_aggregate))
+        self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE
+                            for row in board.findings))
+        report["summary"]["missing_stamp"] = 0
+        board = scorecard.Board()
+        scorecard.audit_hf_report(board, report)
+        stamp = next(row for row in board.findings
+                     if row["check"] == "hf.governance_stamp_present")
+        self.assertEqual(stamp["state"], "FAIL")
+        self.assertEqual(stamp["label"], scorecard.MEASURED)
+
     def test_401_artifact_cannot_award_three_measured_hf_scores(self):
         artifact = {"assets": [], "summary": {
             "label": "UNAVAILABLE", "listing_status": 401, "token_present": True,
@@ -396,6 +439,7 @@ class HubReadHonestyTests(unittest.TestCase):
         for key in ("missing_stamp", "missing_license", "private_license_unavailable",
                     "license_from_card"):
             report["summary"].pop(key)
+        report["summary"]["missing_backlink"] = 0
         for row in report["assets"]:
             for key in ("card_label", "has_stamp", "has_backlink"):
                 row.pop(key)
