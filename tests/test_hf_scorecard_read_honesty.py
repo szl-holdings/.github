@@ -47,6 +47,8 @@ def healthy_report() -> dict:
                 for kind in ("spaces", "models", "datasets")}
     summary = {
         "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
+        "authentication": {"label": "MEASURED", "verified": True,
+                           "http_status": 200, "organization_role": "read"},
         "public_not_running": 0, "public_runtime_unknown": 0,
         "public_runtime_unavailable": 0, "public_runtime_unproven": 0,
         "public_confirmed_not_running": 0,
@@ -84,8 +86,8 @@ class HubReadHonestyTests(unittest.TestCase):
 
     def test_listing_follows_same_origin_next_cursor(self):
         second = "https://huggingface.co/api/models?cursor=opaque"
-        responses = [([{"id": "SZLHOLDINGS/one"}], 200, {"Link": f'<{second}>; rel="next"'}),
-                     ([{"id": "SZLHOLDINGS/two"}], 200, {})]
+        responses = [([{"id": "SZLHOLDINGS/one", "private": False}], 200, {"Link": f'<{second}>; rel="next"'}),
+                     ([{"id": "SZLHOLDINGS/two", "private": False}], 200, {})]
         def fake_get(_url, _token, raw=False, headers_out=None):
             body, status, headers = responses.pop(0)
             if headers_out is not None:
@@ -102,10 +104,10 @@ class HubReadHonestyTests(unittest.TestCase):
 
     def test_extended_link_parameters_and_combined_relations_follow_cursor(self):
         second = "https://huggingface.co/api/models?cursor=opaque"
-        responses = [([{"id": "SZLHOLDINGS/one"}], 200, {
+        responses = [([{"id": "SZLHOLDINGS/one", "private": False}], 200, {
             "Link": f'<https://huggingface.co/api/models?cursor=old>; rel="prev", '
                     f'<{second}>; type="application/json"; rel="alternate next"'}),
-                     ([{"id": "SZLHOLDINGS/two"}], 200, {})]
+                     ([{"id": "SZLHOLDINGS/two", "private": False}], 200, {})]
         def fake_get(_url, _token, raw=False, headers_out=None):
             body, status, headers = responses.pop(0)
             if headers_out is not None:
@@ -117,11 +119,84 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertTrue(coverage["listing_complete"])
         self.assertEqual(coverage["listing_pages"], 2)
 
+    def test_authenticated_organization_coverage_is_explicit(self):
+        for body, status, verified in (
+                (None, 401, False),
+                ({"orgs": []}, 200, False),
+                ({"orgs": [{"name": "szlholdings", "roleInOrg": "read"}]}, 200, True),
+                ({"orgs": [{"name": "SZLHOLDINGS"}]}, 200, False),
+        ):
+            with self.subTest(status=status, verified=verified), patch.object(
+                    prober, "hub_get", return_value=(body, status)):
+                auth = prober.organization_auth("SZLHOLDINGS", "test-only")
+                self.assertEqual(auth["verified"], verified)
+                self.assertNotIn("name", auth)
+        missing = prober.organization_auth("SZLHOLDINGS", None)
+        self.assertFalse(missing["verified"])
+
+    def test_public_listing_without_identity_cannot_be_complete(self):
+        assets = [{"id": "SZLHOLDINGS/one", "private": False,
+                   "cardData": {"license": "apache-2.0"}}]
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                prober, "list_repos", return_value=(assets, 200, {
+                    "label": "MEASURED", "listing_complete": True,
+                    "listing_pages": 1, "listing_rows": 1})), patch.object(
+                prober, "organization_auth", return_value={
+                    "label": "UNAVAILABLE", "verified": False,
+                    "detail": "no HF organization credential supplied"}):
+            out = Path(directory) / "hf.json"
+            argv = ["hf_space_prober.py", "--skip-cards", "--out-json", str(out),
+                    "--out-md", str(Path(directory) / "hf.md")]
+            with patch.object(sys, "argv", argv):
+                self.assertEqual(prober.main(), 1)
+            summary = json.loads(out.read_text())["summary"]
+            self.assertTrue(summary["listing_complete"])
+            self.assertEqual(summary["read_state"], "UNAVAILABLE")
+        report = healthy_report()
+        report["summary"].pop("authentication")
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        self.assertEqual(board.score()["measured_checks"], 0)
+
+    def test_off_origin_redirect_cannot_receive_hub_authorization(self):
+        handler = prober.HubRedirectHandler()
+        with self.assertRaises(prober.urllib.error.URLError):
+            handler.redirect_request(None, None, 302, "Found", {},
+                                     "https://example.invalid/collect")
+        destination = handler.redirect_request
+        self.assertTrue(callable(destination))
+        self.assertEqual(prober.hub_get("https://example.invalid/api/models", "secret"), (None, 0))
+
+    def test_malformed_nested_asset_and_empty_card_fail_closed(self):
+        with patch.object(prober, "list_repos", return_value=([
+                {"id": "SZLHOLDINGS/bad", "cardData": []}], 200, {
+                    "label": "MEASURED", "listing_complete": True,
+                    "listing_pages": 1, "listing_rows": 1})):
+            rows, summary = prober.probe("models", "SZLHOLDINGS", None, False)
+        self.assertEqual(rows, [])
+        self.assertFalse(summary["listing_complete"])
+        with patch.object(prober, "hub_get", return_value=("   ", 200)):
+            self.assertEqual(prober.card_text("models", "SZLHOLDINGS/empty", None)[1], "UNKNOWN")
+        with patch.object(prober, "hub_get", return_value=(None, 500)):
+            self.assertEqual(prober.card_text("models", "SZLHOLDINGS/error", None)[1], "UNAVAILABLE")
+
+    def test_missing_or_nonboolean_visibility_cannot_be_scored_public(self):
+        report = healthy_report()
+        report["assets"][0].pop("private")
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        with patch.object(prober, "list_repos", return_value=([
+                {"id": "SZLHOLDINGS/missing-visibility"}], 200, {
+                    "label": "MEASURED", "listing_complete": True,
+                    "listing_pages": 1, "listing_rows": 1})):
+            _, summary = prober.probe("models", "SZLHOLDINGS", None, False)
+        self.assertFalse(summary["listing_complete"])
+
     def test_off_origin_or_looping_cursor_fails_closed(self):
         def one_page(_url, _token, raw=False, headers_out=None):
             if headers_out is not None:
                 headers_out.update(headers)
-            return [{"id": "x"}], 200
+            return [{"id": "SZLHOLDINGS/x", "private": False}], 200
 
         headers = {"Link": '<https://example.invalid/api/models>; rel="next"'}
         with patch.object(prober, "hub_get", side_effect=one_page):
@@ -227,6 +302,22 @@ class HubReadHonestyTests(unittest.TestCase):
             self.assertFalse(summary["listing_complete"])
             self.assertNotIn("missing_stamp", summary)
             self.assertNotIn("public_not_running", summary)
+
+    def test_unavailable_runtime_exits_nonzero_and_retains_evidence(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                prober, "list_repos", return_value=([
+                    {"id": "SZLHOLDINGS/denied", "private": False}], 200, {
+                        "label": "MEASURED", "listing_complete": True,
+                        "listing_pages": 1, "listing_rows": 1})), patch.object(
+                prober, "hub_get", return_value=(None, 403)):
+            out = Path(directory) / "hf.json"
+            argv = ["hf_space_prober.py", "--kinds", "spaces", "--skip-cards",
+                    "--out-json", str(out), "--out-md", str(Path(directory) / "hf.md")]
+            with patch.object(sys, "argv", argv):
+                self.assertEqual(prober.main(), 1)
+            report = json.loads(out.read_text())
+            self.assertEqual(report["summary"]["public_runtime_unavailable"], 1)
+            self.assertEqual(report["assets"][0]["runtime_detail_status"], 403)
 
     def test_scorecard_strict_unknown_exits_nonzero_for_failed_hf_report(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(

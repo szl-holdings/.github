@@ -33,19 +33,44 @@ FM_LICENSE = re.compile(r"^license:\s*['\"]?([^'\"\s#]+)", re.MULTILINE)
 BACKLINK = re.compile(r"(?:huggingface\.co/(?:spaces/|datasets/)?[\w.-]+/[\w.-]+)|(?:github\.com/szl-holdings/[\w.-]+)", re.I)
 
 
+def hub_url(url: str) -> str:
+    """Admit only an HTTPS Hub origin, never embedded credentials or fragments."""
+    absolute = urllib.parse.urljoin(HUB, url)
+    parsed = urllib.parse.urlparse(absolute)
+    if (parsed.scheme != "https" or parsed.netloc != "huggingface.co"
+            or parsed.username or parsed.password or parsed.fragment):
+        raise ValueError("unsafe Hub URL origin")
+    return absolute
+
+
+class HubRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Do not let urllib forward an organization credential to another origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        try:
+            destination = hub_url(newurl)
+        except ValueError as exc:
+            raise urllib.error.URLError(str(exc)) from exc
+        return super().redirect_request(req, fp, code, msg, headers, destination)
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def hub_get(path: str, token: str | None, raw: bool = False, headers_out: dict | None = None):
-    url = path if path.startswith("http") else HUB + path
+    try:
+        url = hub_url(path)
+    except ValueError:
+        return None, 0
     headers = {"User-Agent": UA, "Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
+    opener = urllib.request.build_opener(HubRedirectHandler())
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with opener.open(req, timeout=30) as resp:
                 body = resp.read().decode("utf-8", "replace")
                 if headers_out is not None:
                     headers_out.update(resp.headers.items())
@@ -63,6 +88,32 @@ def hub_get(path: str, token: str | None, raw: bool = False, headers_out: dict |
         except (UnicodeError, json.JSONDecodeError):
             return None, 0
     return None, 0
+
+
+def organization_auth(org: str, token: str | None) -> dict:
+    """Prove that the selected credential belongs to the requested organization.
+
+    Only aggregate authentication status and organization role are retained.
+    A nonempty public listing without this proof is not full-estate coverage.
+    """
+    if not token:
+        return {"label": "UNAVAILABLE", "verified": False,
+                "detail": "no HF organization credential supplied"}
+    body, status = hub_get("/api/whoami-v2", token)
+    if status != 200 or not isinstance(body, dict) or not isinstance(body.get("orgs"), list):
+        return {"label": "UNAVAILABLE", "verified": False, "http_status": status,
+                "detail": "HF identity preflight failed or returned malformed data"}
+    memberships = [item for item in body["orgs"]
+                   if isinstance(item, dict) and item.get("name", "").casefold() == org.casefold()]
+    if len(memberships) != 1:
+        return {"label": "UNAVAILABLE", "verified": False, "http_status": status,
+                "detail": "credential has no unambiguous requested-organization membership"}
+    role = memberships[0].get("roleInOrg")
+    if role not in ("read", "admin", "write", "contributor"):
+        return {"label": "UNAVAILABLE", "verified": False, "http_status": status,
+                "detail": "requested-organization read role is absent or unrecognized"}
+    return {"label": "MEASURED", "verified": True, "http_status": status,
+            "organization_role": role}
 
 
 def next_link(headers: dict) -> str | None:
@@ -83,13 +134,16 @@ def next_link(headers: dict) -> str | None:
         ]
         if not any("next" in relation.split() for relation in relations):
             continue
-        url = urllib.parse.urljoin(HUB, match.group(1))
-        parsed = urllib.parse.urlparse(url)
-        if (parsed.scheme != "https" or parsed.netloc != "huggingface.co"
-                or parsed.username or parsed.password or parsed.fragment):
-            raise ValueError("unsafe Hub pagination origin")
-        return url
+        try:
+            return hub_url(match.group(1))
+        except ValueError as exc:
+            raise ValueError("unsafe Hub pagination origin") from exc
     return None
+
+
+def valid_listing_row(row) -> bool:
+    return (isinstance(row, dict) and isinstance(row.get("id"), str) and bool(row["id"])
+            and isinstance(row.get("private"), bool))
 
 
 def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]:
@@ -108,11 +162,11 @@ def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]
                 "label": "UNAVAILABLE", "listing_complete": False,
                 "listing_pages": pages, "listing_rows": len(rows),
             }
-        if any(not isinstance(row, dict) for row in body):
+        if any(not valid_listing_row(row) for row in body):
             return rows, status, {
                 "label": "UNAVAILABLE", "listing_complete": False,
                 "listing_pages": pages, "listing_rows": len(rows),
-                "listing_error": "malformed row",
+                "listing_error": "malformed row or repository identifier",
             }
         pages += 1
         rows.extend(body)
@@ -144,9 +198,9 @@ def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]
 def card_text(kind: str, repo_id: str, token: str | None) -> tuple[str, str]:
     seg = {"spaces": "spaces/", "datasets": "datasets/", "models": ""}[kind]
     body, status = hub_get(f"/{seg}{repo_id}/raw/main/README.md", token, raw=True)
-    if status == 200 and isinstance(body, str):
+    if status == 200 and isinstance(body, str) and body.strip():
         return body, "MEASURED"
-    return "", "UNAVAILABLE" if status in (401, 403) else "UNKNOWN"
+    return "", "UNKNOWN" if status == 200 else "UNAVAILABLE"
 
 
 def front_matter_license(text: str) -> str | None:
@@ -196,22 +250,40 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
         }
 
     for r in repos:
-        repo_id = r.get("id") or f"{org}/{r.get('modelId', '?')}"
+        if not valid_listing_row(r):
+            return [], {
+                "listing_status": status, "label": "UNAVAILABLE",
+                "listing_complete": False, "listing_pages": coverage["listing_pages"],
+                "listing_rows": len(rows), "listing_error": "malformed row or repository identifier",
+            }
+        repo_id = r["id"]
+        card_data = r.get("cardData")
+        tags = r.get("tags")
+        runtime = r.get("runtime")
+        if (card_data is not None and not isinstance(card_data, dict)) or (
+                tags is not None and (not isinstance(tags, list)
+                                      or any(not isinstance(tag, str) for tag in tags))) or (
+                runtime is not None and not isinstance(runtime, dict)):
+            return [], {
+                "listing_status": status, "label": "UNAVAILABLE",
+                "listing_complete": False, "listing_pages": coverage["listing_pages"],
+                "listing_rows": len(rows), "listing_error": "malformed nested asset fields",
+            }
         row = {
             "repo_id": repo_id,
             "kind": kind,
-            "private": bool(r.get("private")),
+            "private": r["private"],
             "gated": r.get("gated", False),
             "likes": r.get("likes", 0),
             "last_modified": r.get("lastModified"),
-            "license": ((r.get("cardData") or {}).get("license")
-                        or next((t.split(":", 1)[1] for t in (r.get("tags") or [])
-                                 if t.startswith("license:")), None)),
+            "license": ((card_data or {}).get("license")
+                        or next((tag.split(":", 1)[1] for tag in (tags or [])
+                                 if tag.startswith("license:")), None)),
             "label": "MEASURED",
         }
         row["license_source"] = "index" if row["license"] else "UNKNOWN"
         if kind == "spaces":
-            runtime = r.get("runtime") or {}
+            runtime = runtime or {}
             if not runtime.get("stage"):
                 # 2026-11-26: the Hub spaces listing (GET /api/spaces?author=..&full=true)
                 # no longer carries a runtime object in each row (measured 2026-11-26:
@@ -224,7 +296,14 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
                     runtime = detail["runtime"]
             row["stage"] = runtime.get("stage") or (
                 "UNAVAILABLE" if row.get("runtime_detail_status") != 200 else "UNKNOWN")
-            row["hardware"] = (runtime.get("hardware") or {}).get("current")
+            hardware = runtime.get("hardware")
+            if hardware is not None and not isinstance(hardware, dict):
+                return [], {
+                    "listing_status": status, "label": "UNAVAILABLE",
+                    "listing_complete": False, "listing_pages": coverage["listing_pages"],
+                    "listing_rows": len(rows), "listing_error": "malformed runtime hardware",
+                }
+            row["hardware"] = (hardware or {}).get("current")
             row["sdk"] = r.get("sdk")
             row["running"] = row["stage"] == RUNNING
             row["public_and_running"] = (not row["private"]) and row["running"]
@@ -301,8 +380,9 @@ def main() -> int:
                   ("HF_ORG_TOKEN", "HF_ORG_TOKEN1", "HF_TOKEN", "HF_WRITE_TOKEN")
                   if os.environ.get(k)), None)
     if not token:
-        print("WARN: no HF token; private assets will report UNAVAILABLE", file=sys.stderr)
+        print("WARN: no HF token; full-estate coverage will remain UNAVAILABLE", file=sys.stderr)
 
+    auth = organization_auth(args.org, token)
     all_rows, summary = [], {}
     coverage = {}
     kinds = [k.strip() for k in args.kinds.split(",") if k.strip()]
@@ -321,7 +401,9 @@ def main() -> int:
     summary["read_coverage"] = coverage
     summary["listing_complete"] = bool(kinds) and all(
         item["listing_complete"] is True for item in coverage.values())
-    summary["read_state"] = "COMPLETE" if summary["listing_complete"] else "UNAVAILABLE"
+    summary["authentication"] = auth
+    summary["read_state"] = ("COMPLETE" if summary["listing_complete"] and auth["verified"]
+                             else "UNAVAILABLE")
     summary["cards_checked"] = not args.skip_cards
     if summary["listing_complete"] and not args.skip_cards:
         summary["missing_stamp"] = sum(
@@ -379,7 +461,8 @@ def main() -> int:
         return 1
     unreadable_cards = sum(
         1 for row in all_rows if not args.skip_cards and row.get("card_label") != "MEASURED")
-    unknown_public_runtimes = summary.get("public_runtime_unknown", 0)
+    unknown_public_runtimes = summary.get("public_runtime_unproven",
+                                          summary.get("public_runtime_unknown", 0))
     return 1 if (unreadable_cards or unknown_public_runtimes or
                  summary.get("public_confirmed_not_running", 0) or
                  summary.get("missing_stamp", 0)) else 0
