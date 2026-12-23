@@ -135,7 +135,13 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
                       "Repair authentication, HTTP errors, pagination and empty inventory reads.")
         return False
 
-    required = ("public_not_running", "missing_stamp", "missing_license")
+    card_kinds = (f"{kind}_card_unreadable" for kind in kinds)
+    card_counts = [summary.get(key) for key in card_kinds]
+    cards_complete = summary.get("cards_checked") is True and all(
+        isinstance(value, int) and not isinstance(value, bool) and value >= 0
+        for value in card_counts)
+    required = (("public_not_running", "missing_stamp", "missing_license")
+                if cards_complete else ("public_not_running",))
     if any(not isinstance(summary.get(key), int) or isinstance(summary.get(key), bool)
            or summary[key] < 0 for key in required):
         for check, weight in HF_CHECKS:
@@ -148,6 +154,26 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
               summary["public_not_running"] == 0, MEASURED,
               space_runtime_detail(summary), 3,
               "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
+    if not cards_complete:
+        for check, weight in HF_CHECKS[1:]:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "Card checks were skipped or per-kind card coverage is malformed", weight,
+                      "Run without --skip-cards and retain per-kind card coverage.")
+        board.add("hf.card_read_coverage", "huggingface", None, UNAVAILABLE,
+                  "Card checks were skipped or per-kind card coverage is malformed", 2,
+                  "Run without --skip-cards and retain per-kind card coverage.")
+        return False
+
+    unreadable = sum(card_counts)
+    board.add("hf.card_read_coverage", "huggingface", unreadable == 0, MEASURED,
+              f"{unreadable} asset cards were not read successfully", 2,
+              "Restore card reads; skipped, missing and malformed cards cannot pass.")
+    if unreadable:
+        for check, weight in HF_CHECKS[1:]:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      f"{unreadable} cards were not read; zero legacy counters are not proof", weight,
+                      "Restore complete card reads before scoring stamp/license controls.")
+        return False
     board.add("hf.governance_stamp_present", "huggingface",
               summary["missing_stamp"] == 0, MEASURED,
               f"{summary['missing_stamp']} assets missing a governance stamp backlink", 2,
@@ -156,11 +182,6 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
               summary["missing_license"] == 0, MEASURED,
               f"{summary['missing_license']} public assets without a declared license", 2,
               "Declare a license in public card metadata.")
-    unreadable = sum(value for key, value in summary.items()
-                     if key.endswith("_card_unreadable") and isinstance(value, int))
-    board.add("hf.card_read_coverage", "huggingface", unreadable == 0, MEASURED,
-              f"{unreadable} asset cards were not read successfully", 2,
-              "Restore card reads; skipped, missing and malformed cards cannot pass.")
     return True
 
 

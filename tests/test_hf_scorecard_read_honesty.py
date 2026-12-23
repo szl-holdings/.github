@@ -95,7 +95,7 @@ class HubReadHonestyTests(unittest.TestCase):
         coverage = {kind: {"listing_complete": True, "listing_rows": 1}
                     for kind in ("spaces", "models", "datasets")}
         report = {"summary": {
-            "listing_complete": True, "read_coverage": coverage,
+            "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
             "public_not_running": 0, "missing_stamp": 0, "missing_license": 0,
             "spaces_card_unreadable": 0, "models_card_unreadable": 0,
             "datasets_card_unreadable": 0}}
@@ -108,12 +108,45 @@ class HubReadHonestyTests(unittest.TestCase):
         coverage = {kind: {"listing_complete": True, "listing_rows": 1}
                     for kind in ("spaces", "models", "datasets")}
         report = {"summary": {
-            "listing_complete": True, "read_coverage": coverage,
+            "listing_complete": True, "read_coverage": coverage, "cards_checked": True,
             "public_not_running": 0, "missing_stamp": 0, "missing_license": 0,
-            "models_card_unreadable": 1}}
+            "spaces_card_unreadable": 0, "models_card_unreadable": 1,
+            "datasets_card_unreadable": 0}}
         board = scorecard.Board()
         scorecard.audit_hf_report(board, report)
         self.assertIn("hf.card_read_coverage", {row["check"] for row in board.drift()})
+        card_scores = {row["check"]: row for row in board.findings
+                       if row["check"] in ("hf.governance_stamp_present", "hf.license_declared")}
+        self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE
+                            for row in card_scores.values()))
+
+    def test_skipped_cards_cannot_score_stamp_or_license(self):
+        coverage = {kind: {"listing_complete": True, "listing_rows": 1}
+                    for kind in ("spaces", "models", "datasets")}
+        report = {"summary": {
+            "listing_complete": True, "read_coverage": coverage, "cards_checked": False,
+            "public_not_running": 0}}
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(board, report))
+        card_rows = [row for row in board.findings if row["check"] != "hf.public_spaces_running"]
+        self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE for row in card_rows))
+        self.assertEqual(board.score()["measured_checks"], 1)
+
+    def test_skip_cards_main_does_not_manufacture_card_counters(self):
+        assets = [{"id": "SZLHOLDINGS/one", "private": False,
+                   "cardData": {"license": "apache-2.0"}}]
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+                prober, "list_repos", return_value=(assets, 200, {
+                    "label": "MEASURED", "listing_complete": True,
+                    "listing_pages": 1, "listing_rows": 1})):
+            out = Path(directory) / "hf.json"
+            argv = ["hf_space_prober.py", "--skip-cards", "--dry-run",
+                    "--out-json", str(out), "--out-md", str(Path(directory) / "hf.md")]
+            with patch.object(sys, "argv", argv):
+                self.assertEqual(prober.main(), 0)
+            summary = json.loads(out.read_text())["summary"]
+            self.assertFalse(summary["cards_checked"])
+            self.assertNotIn("missing_stamp", summary)
 
     def test_main_writes_failure_evidence_and_exits_nonzero_for_401(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(

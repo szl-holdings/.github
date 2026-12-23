@@ -303,7 +303,8 @@ def main() -> int:
     summary["listing_complete"] = bool(kinds) and all(
         item["listing_complete"] is True for item in coverage.values())
     summary["read_state"] = "COMPLETE" if summary["listing_complete"] else "UNAVAILABLE"
-    if summary["listing_complete"]:
+    summary["cards_checked"] = not args.skip_cards
+    if summary["listing_complete"] and not args.skip_cards:
         summary["missing_stamp"] = sum(
             v for k, v in summary.items() if k.endswith("_missing_stamp"))
         summary["missing_license"] = sum(
