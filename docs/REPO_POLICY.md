@@ -75,3 +75,34 @@ this workflow ships from.
   because the manifest cannot prove which packaging file a language needs.
 - Tier assignment itself is a judgement: see `docs/audits/repo-registry-2026-12-23.draft.json`
   in the estate audit for per-repo provenance, confidence and dispute notes.
+
+## Why this is not a reusable workflow today
+
+The first version of this change shipped `reusable-repo-hygiene.yml`, which checks out the
+caller and then checks out `szl-holdings/.github` a second time to read the policy and the
+checker. The control-plane effect gate rejects that shape:
+
+```
+ACTION_EXTRA_EFFECT_UNSUPPORTED@.github/workflows/reusable-repo-hygiene.yml:43
+reason_codes: ["UNKNOWN_EFFECT", "UNREVIEWABLE_EFFECT_BOUNDARY"]
+```
+
+`ACTION_EXTRA_EFFECT_UNSUPPORTED` is in `NON_REVIEWABLE_UNKNOWN_CODES`, so no reviewed
+digest or unknown list can admit it: a second `actions/checkout` pointed at another
+repository is outside the reviewed grammar. The rest of the declaration binds cleanly —
+`source_sha256` matches, credentials are empty, the two script dependencies are covered
+(`UNBOUND_EXECUTABLE_CHANGE` cleared), and the observed effects are two read-only
+`github.contents.checkout` calls.
+
+Two honest ways forward, both owner decisions:
+
+1. **Vendor the checker.** Ship `.repo-policy.json`, `scripts/repo_hygiene_check.py` and a
+   caller workflow through `szl-repo-template`, so each repository owns its copy and no
+   workflow reads across repositories. No grammar change, no new central grant.
+2. **Extend the reviewed grammar.** Teach `control_plane_effect_gate.py` that a read-only
+   checkout of `szl-holdings/.github` is a distinct, admissible sink with its own resource
+   key. That is a change to the trust root and needs an explicit review of its own.
+
+Until one is chosen, this policy and checker are correct and tested but not wired into CI.
+Wiring them by weakening the gate, or by relocating the scripts outside the executable
+prefixes, would be exactly the fake green the audit exists to prevent.
