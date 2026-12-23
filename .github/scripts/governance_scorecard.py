@@ -182,7 +182,8 @@ def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
     return ""
 
 
-def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
+def audit_hf_report(board: Board, report, load_error: str = "",
+                    expected_hf_org: str = "SZLHOLDINGS") -> bool:
     """Score only a complete, well-formed, nonempty HF organization read."""
     if not isinstance(report, dict) or not isinstance(report.get("summary"), dict):
         for check, weight in HF_CHECKS:
@@ -193,7 +194,10 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
     org = report.get("hf_org")
     assets = report.get("assets")
     if (report.get("schema") != "szl.governance.hf_probe/v1"
-            or not isinstance(org, str) or not org or not isinstance(assets, list)
+            or not isinstance(expected_hf_org, str) or not expected_hf_org
+            or not isinstance(org, str) or not org
+            or org.casefold() != expected_hf_org.casefold()
+            or not isinstance(assets, list)
             or any(not isinstance(row, dict)
                    or not isinstance(row.get("repo_id"), str)
                    or row["repo_id"].partition("/")[0].casefold() != org.casefold()
@@ -628,6 +632,7 @@ def render(board: Board, org: str, stats: dict, hf_report: dict | None) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default=os.environ.get("GH_ORG", "szl-holdings"))
+    ap.add_argument("--hf-org", default=os.environ.get("HF_ORG", "SZLHOLDINGS"))
     ap.add_argument("--out-json", default="reports/governance/github-scorecard.json")
     ap.add_argument("--out-md", default="reports/governance/scorecard.md")
     ap.add_argument("--hf-report", default="reports/governance/hf-spaces.json")
@@ -657,7 +662,7 @@ def main() -> int:
             hf_error = ""
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
             hf_error = f"HF probe report unreadable: {type(exc).__name__}"
-    audit_hf_report(board, hf_report, hf_error)
+    audit_hf_report(board, hf_report, hf_error, args.hf_org)
 
     score = board.score()
     payload = {

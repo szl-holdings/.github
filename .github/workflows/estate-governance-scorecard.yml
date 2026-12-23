@@ -103,6 +103,7 @@ jobs:
           set +e
           python -I -P .github/scripts/governance_scorecard.py \
             --org "$GH_ORG" \
+            --hf-org "$HF_ORG" \
             --deep-sample "$DEEP_SAMPLE" \
             --hf-report "$REPORT_DIR/hf-spaces.json" \
             --out-json "$REPORT_DIR/github-scorecard.json" \

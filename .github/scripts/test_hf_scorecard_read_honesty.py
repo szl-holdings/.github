@@ -429,6 +429,24 @@ class HubReadHonestyTests(unittest.TestCase):
             self.assertEqual(board.score()["measured_checks"], 0)
             self.assertFalse(board.drift())
 
+    def test_coherent_foreign_organization_cannot_score(self):
+        report = healthy_report()
+        report["hf_org"] = "OTHERORG"
+        for asset in report["assets"]:
+            asset["repo_id"] = asset["repo_id"].replace("SZLHOLDINGS/", "OTHERORG/")
+        board = scorecard.Board()
+        self.assertFalse(scorecard.audit_hf_report(
+            board, report, expected_hf_org="SZLHOLDINGS"))
+        self.assertEqual(board.score()["measured_checks"], 0)
+        self.assertEqual(board.score()["unresolved_checks"], 3)
+        self.assertEqual(len(board.findings), 3)
+
+        expected = healthy_report()
+        expected["hf_org"] = "szlholdings"
+        board = scorecard.Board()
+        self.assertTrue(scorecard.audit_hf_report(
+            board, expected, expected_hf_org="SZLHOLDINGS"))
+
     def test_boolean_inventory_counters_cannot_score(self):
         report = healthy_report()
         inventory = report["summary"]["organization_inventory"]
