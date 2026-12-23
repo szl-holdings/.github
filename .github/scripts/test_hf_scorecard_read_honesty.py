@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / ".github" / "scripts"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = Path(__file__).resolve().parent
 
 
 def load(name: str):
@@ -226,18 +226,23 @@ class HubReadHonestyTests(unittest.TestCase):
             self.assertEqual(prober.card_text("models", "SZLHOLDINGS/error", None)[1], "UNAVAILABLE")
 
     def test_malformed_license_cannot_be_declared(self):
+        for malformed in ({"name": "not-a-license"}, ["apache-2.0"], True, "   "):
+            with self.subTest(malformed=malformed), patch.object(
+                    prober, "list_repos", return_value=([{
+                        "id": "SZLHOLDINGS/bad-license", "private": False,
+                        "cardData": {"license": malformed}}], 200, {
+                        "label": "MEASURED", "listing_complete": True,
+                        "listing_pages": 1, "listing_rows": 1})):
+                rows, summary = prober.probe("models", "SZLHOLDINGS", None, False)
+                self.assertEqual(rows, [])
+                self.assertFalse(summary["listing_complete"])
+                self.assertIn("malformed license", summary["listing_error"])
+
         report = healthy_report()
         report["assets"][1]["license"] = {"name": "not-a-license"}
         board = scorecard.Board()
         self.assertFalse(scorecard.audit_hf_report(board, report))
         self.assertEqual(board.score()["measured_checks"], 0)
-        with patch.object(prober, "list_repos", return_value=([{
-                "id": "SZLHOLDINGS/bad-license", "private": False,
-                "cardData": {"license": {"name": "not-a-license"}}}], 200, {
-                    "label": "MEASURED", "listing_complete": True,
-                    "listing_pages": 1, "listing_rows": 1})):
-            _, summary = prober.probe("models", "SZLHOLDINGS", None, False)
-        self.assertFalse(summary["listing_complete"])
 
     def test_missing_or_nonboolean_visibility_cannot_be_scored_public(self):
         report = healthy_report()
