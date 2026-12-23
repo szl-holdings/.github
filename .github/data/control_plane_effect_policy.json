@@ -12957,7 +12957,7 @@
   ".github/workflows/reusable-repo-hygiene.yml": {
    "intent_id": "repo-hygiene-tier-check-readonly-v1",
    "valid_until": "2027-02-28",
-   "source_sha256": "sha256:8cd82efc6920dd9571ec33a883c2da2f023e8bf81e225fb1fd64dec13ee24776",
+   "source_sha256": "sha256:ffd6121ff4918fbaaf78f9027708be12677f4f1674af98f557cf351e3b5c5ae2",
    "credentials": [],
    "resources": [
     {
@@ -12999,9 +12999,34 @@
    "trusted_transitives": {},
    "reviewed_unknowns": {
     "files": {
-     ".github/workflows/reusable-repo-hygiene.yml": "sha256:8cd82efc6920dd9571ec33a883c2da2f023e8bf81e225fb1fd64dec13ee24776"
+     ".github/workflows/reusable-repo-hygiene.yml": "sha256:ffd6121ff4918fbaaf78f9027708be12677f4f1674af98f557cf351e3b5c5ae2",
+     "scripts/repo_hygiene_check.py": "sha256:d266ad66c54265ec96385a6a5cc5556dcf40a34fbb9aebcf44043485171629b9",
+     "scripts/test_repo_hygiene_check.py": "sha256:2415bfd3fe5b757a6428e1849996484be984879bcbfa94bd3bb6ec3eeaedd5a2"
     },
-    "unknowns": []
+    "unknowns": [
+     "ACTION_EXTRA_EFFECT_UNSUPPORTED@.github/workflows/reusable-repo-hygiene.yml:43",
+     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-repo-hygiene.yml:38",
+     "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-repo-hygiene.yml:43",
+     "PYTHON_IMPORT_UNRESOLVED@scripts/repo_hygiene_check.py:3",
+     "PYTHON_IMPORT_UNRESOLVED@scripts/test_repo_hygiene_check.py:8",
+     "PYTHON_SOURCE_REVIEW_REQUIRED@scripts/repo_hygiene_check.py:1",
+     "PYTHON_SOURCE_REVIEW_REQUIRED@scripts/test_repo_hygiene_check.py:1",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:53",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:54",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:55",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:56",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:57",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:58",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:59",
+     "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-repo-hygiene.yml:62",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-repo-hygiene.yml:54",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-repo-hygiene.yml:55",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-repo-hygiene.yml:56",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-repo-hygiene.yml:58",
+     "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-repo-hygiene.yml:62",
+     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-repo-hygiene.yml:27",
+     "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-repo-hygiene.yml:49"
+    ]
    }
   }
  }
