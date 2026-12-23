@@ -101,6 +101,69 @@ def space_runtime_detail(summary: dict) -> str:
             f"({unknown} UNKNOWN, {stopped} confirmed non-RUNNING)")
 
 
+HF_CHECKS = (
+    ("hf.public_spaces_running", 3),
+    ("hf.governance_stamp_present", 2),
+    ("hf.license_declared", 2),
+)
+
+
+def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
+    """Score only a complete, well-formed, nonempty HF organization read."""
+    if not isinstance(report, dict) or not isinstance(report.get("summary"), dict):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNKNOWN,
+                      load_error or "HF probe report absent or malformed", weight,
+                      "Run the current hf_space_prober.py and retain its read coverage.")
+        return False
+    summary = report["summary"]
+    coverage = summary.get("read_coverage")
+    complete = summary.get("listing_complete") is True and isinstance(coverage, dict)
+    kinds = ("spaces", "models", "datasets")
+    complete = complete and all(
+        isinstance(coverage.get(kind), dict)
+        and coverage[kind].get("listing_complete") is True
+        and isinstance(coverage[kind].get("listing_rows"), int)
+        and coverage[kind]["listing_rows"] > 0
+        for kind in kinds)
+    if not complete:
+        detail = load_error or "HF inventory incomplete: " + json.dumps(
+            coverage if isinstance(coverage, dict) else summary.get("listing_status"),
+            sort_keys=True)
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE, detail[:500], weight,
+                      "Repair authentication, HTTP errors, pagination and empty inventory reads.")
+        return False
+
+    required = ("public_not_running", "missing_stamp", "missing_license")
+    if any(not isinstance(summary.get(key), int) or isinstance(summary.get(key), bool)
+           or summary[key] < 0 for key in required):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "HF summary is missing valid nonnegative control counts", weight,
+                      "Regenerate the report with the current probe schema.")
+        return False
+
+    board.add("hf.public_spaces_running", "huggingface",
+              summary["public_not_running"] == 0, MEASURED,
+              space_runtime_detail(summary), 3,
+              "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
+    board.add("hf.governance_stamp_present", "huggingface",
+              summary["missing_stamp"] == 0, MEASURED,
+              f"{summary['missing_stamp']} assets missing a governance stamp backlink", 2,
+              "Stamp every asset with a literal model-ID backlink.")
+    board.add("hf.license_declared", "huggingface",
+              summary["missing_license"] == 0, MEASURED,
+              f"{summary['missing_license']} public assets without a declared license", 2,
+              "Declare a license in public card metadata.")
+    unreadable = sum(value for key, value in summary.items()
+                     if key.endswith("_card_unreadable") and isinstance(value, int))
+    board.add("hf.card_read_coverage", "huggingface", unreadable == 0, MEASURED,
+              f"{unreadable} asset cards were not read successfully", 2,
+              "Restore card reads; skipped, missing and malformed cards cannot pass.")
+    return True
+
+
 class Board:
     def __init__(self) -> None:
         self.findings: list[dict] = []
@@ -452,29 +515,15 @@ def main() -> int:
     stats = audit_repos(api, args.org, board, args.repo_cap, args.deep_sample)
 
     hf_report = None
+    hf_error = "HF probe report absent this run"
     if os.path.exists(args.hf_report):
         try:
             with open(args.hf_report, encoding="utf-8") as fh:
                 hf_report = json.load(fh)
-        except Exception:
-            hf_report = None
-        if hf_report:
-            s = hf_report.get("summary", {})
-            board.add("hf.public_spaces_running", "huggingface",
-                      s.get("public_not_running", 0) == 0, MEASURED,
-                      space_runtime_detail(s), 3,
-                      "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
-            board.add("hf.governance_stamp_present", "huggingface",
-                      s.get("missing_stamp", 0) == 0, MEASURED,
-                      f"{s.get('missing_stamp', 0)} assets missing a governance stamp backlink", 2,
-                      "Stamp every asset with a literal model-ID backlink.")
-            board.add("hf.license_declared", "huggingface",
-                      s.get("missing_license", 0) == 0, MEASURED,
-                      f"{s.get('missing_license', 0)} public assets without a declared license", 2,
-                      "Declare a license in public card metadata.")
-    else:
-        board.add("hf.public_spaces_running", "huggingface", None, UNKNOWN,
-                  "HF probe report absent this run", 3, "Run hf_space_prober.py first.")
+            hf_error = ""
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            hf_error = f"HF probe report unreadable: {type(exc).__name__}"
+    audit_hf_report(board, hf_report, hf_error)
 
     score = board.score()
     payload = {

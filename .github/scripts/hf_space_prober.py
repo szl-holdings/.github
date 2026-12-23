@@ -37,7 +37,7 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def hub_get(path: str, token: str | None, raw: bool = False):
+def hub_get(path: str, token: str | None, raw: bool = False, headers_out: dict | None = None):
     url = path if path.startswith("http") else HUB + path
     headers = {"User-Agent": UA, "Accept": "application/json"}
     if token:
@@ -47,6 +47,8 @@ def hub_get(path: str, token: str | None, raw: bool = False):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 body = resp.read().decode("utf-8", "replace")
+                if headers_out is not None:
+                    headers_out.update(resp.headers.items())
                 return (body if raw else json.loads(body or "null")), resp.status
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503) and attempt < 2:
@@ -58,13 +60,72 @@ def hub_get(path: str, token: str | None, raw: bool = False):
                 time.sleep(3)
                 continue
             return None, 0
+        except (UnicodeError, json.JSONDecodeError):
+            return None, 0
     return None, 0
 
 
-def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int]:
-    q = urllib.parse.urlencode({"author": org, "full": "true", "limit": 1000})
-    body, status = hub_get(f"/api/{kind}?{q}", token)
-    return (body if isinstance(body, list) else []), status
+def next_link(headers: dict) -> str | None:
+    """Return only a same-origin Hub next link, never a credential-bearing off-origin URL."""
+    for part in (headers.get("Link") or headers.get("link") or "").split(","):
+        match = re.fullmatch(r"\s*<([^>]+)>\s*;\s*rel=\"?next\"?\s*", part)
+        if not match:
+            continue
+        url = urllib.parse.urljoin(HUB, match.group(1))
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme != "https" or parsed.netloc != "huggingface.co" or parsed.username:
+            raise ValueError("unsafe Hub pagination origin")
+        return url
+    return None
+
+
+def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]:
+    """Read every Hub page and return explicit status/coverage instead of zero defaults."""
+    q = urllib.parse.urlencode({"author": org, "full": "true", "limit": 100})
+    url = f"/api/{kind}?{q}"
+    rows: list[dict] = []
+    pages = 0
+    seen_links: set[str] = set()
+    status = 0
+    while url:
+        headers: dict = {}
+        body, status = hub_get(url, token, headers_out=headers)
+        if status != 200 or not isinstance(body, list):
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+            }
+        if any(not isinstance(row, dict) for row in body):
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+                "listing_error": "malformed row",
+            }
+        pages += 1
+        rows.extend(body)
+        try:
+            following = next_link(headers)
+        except ValueError as exc:
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+                "listing_error": str(exc),
+            }
+        if not following:
+            url = ""
+        elif following in seen_links or pages >= 100:
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+                "listing_error": "pagination loop or safety cap",
+            }
+        else:
+            seen_links.add(following)
+            url = following
+    return rows, 200, {
+        "label": "MEASURED", "listing_complete": True,
+        "listing_pages": pages, "listing_rows": len(rows),
+    }
 
 
 def card_text(kind: str, repo_id: str, token: str | None) -> tuple[str, str]:
@@ -108,10 +169,18 @@ def front_matter_license(text: str) -> str | None:
 
 
 def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[list, dict]:
-    repos, status = list_repos(kind, org, token)
+    repos, status, coverage = list_repos(kind, org, token)
     rows: list[dict] = []
-    if status != 200:
-        return rows, {"listing_status": status, "label": "UNAVAILABLE"}
+    if not coverage["listing_complete"]:
+        return rows, {"listing_status": status, **coverage}
+    if not repos:
+        # The governed SZLHOLDINGS estate is known nonempty. Never turn a bad
+        # filter, credential downgrade or empty upstream page into three PASSes.
+        return rows, {
+            "listing_status": status, "label": "UNAVAILABLE",
+            "listing_complete": False, "listing_pages": coverage["listing_pages"],
+            "listing_rows": 0, "listing_error": "unexpected empty organization inventory",
+        }
 
     for r in repos:
         repo_id = r.get("id") or f"{org}/{r.get('modelId', '?')}"
@@ -136,7 +205,8 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
                 # 0/75 rows with runtime.stage). Fall back to the per-space read, which
                 # still reports runtime.stage. This enriches evidence only; the
                 # fail-closed RUNNING admission below is unchanged.
-                detail, _detail_status = hub_get(f"/api/spaces/{repo_id}", token)
+                detail, detail_status = hub_get(f"/api/spaces/{repo_id}", token)
+                row["runtime_detail_status"] = detail_status
                 if isinstance(detail, dict) and isinstance(detail.get("runtime"), dict):
                     runtime = detail["runtime"]
             row["stage"] = runtime.get("stage") or "UNKNOWN"
@@ -163,6 +233,9 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
         f"{kind}_total": len(rows),
         f"{kind}_public": sum(1 for x in rows if not x["private"]),
         f"{kind}_private": sum(1 for x in rows if x["private"]),
+        f"{kind}_listing_status": status,
+        f"{kind}_listing_complete": True,
+        f"{kind}_listing_pages": coverage["listing_pages"],
     }
     if kind == "spaces":
         # Preserve the existing fail-closed admission count. A missing runtime
@@ -212,17 +285,33 @@ def main() -> int:
         print("WARN: no HF token; private assets will report UNAVAILABLE", file=sys.stderr)
 
     all_rows, summary = [], {}
-    for kind in [k.strip() for k in args.kinds.split(",") if k.strip()]:
+    coverage = {}
+    kinds = [k.strip() for k in args.kinds.split(",") if k.strip()]
+    for kind in kinds:
         rows, s = probe(kind, args.org, token, not args.skip_cards)
         all_rows.extend(rows)
         summary.update(s)
+        coverage[kind] = {
+            "listing_complete": s.get(f"{kind}_listing_complete", False),
+            "listing_status": s.get(f"{kind}_listing_status", s.get("listing_status", 0)),
+            "listing_rows": s.get(f"{kind}_total", s.get("listing_rows", 0)),
+            "listing_pages": s.get(f"{kind}_listing_pages", s.get("listing_pages", 0)),
+            "error": s.get("listing_error"),
+        }
 
-    summary["missing_stamp"] = sum(v for k, v in summary.items() if k.endswith("_missing_stamp"))
-    summary["missing_license"] = sum(v for k, v in summary.items() if k.endswith("_missing_license"))
-    summary["private_license_unavailable"] = sum(
-        v for k, v in summary.items() if k.endswith("_private_license_unavailable"))
-    summary["license_from_card"] = sum(v for k, v in summary.items() if k.endswith("_license_from_card"))
-    summary["public_not_running"] = summary.get("public_not_running", 0)
+    summary["read_coverage"] = coverage
+    summary["listing_complete"] = bool(kinds) and all(
+        item["listing_complete"] is True for item in coverage.values())
+    summary["read_state"] = "COMPLETE" if summary["listing_complete"] else "UNAVAILABLE"
+    if summary["listing_complete"]:
+        summary["missing_stamp"] = sum(
+            v for k, v in summary.items() if k.endswith("_missing_stamp"))
+        summary["missing_license"] = sum(
+            v for k, v in summary.items() if k.endswith("_missing_license"))
+        summary["private_license_unavailable"] = sum(
+            v for k, v in summary.items() if k.endswith("_private_license_unavailable"))
+        summary["license_from_card"] = sum(
+            v for k, v in summary.items() if k.endswith("_license_from_card"))
     summary["token_present"] = bool(token)
 
     payload = {
@@ -257,15 +346,23 @@ def main() -> int:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(blob)
 
-    print(f"hf probe: {summary.get('spaces_total', 0)} spaces, "
-          f"{summary.get('public_not_running', 0)} public not running, "
-          f"{summary.get('missing_stamp', 0)} missing stamp, "
-          f"{summary.get('missing_license', 0)} public assets missing license "
-          f"({summary.get('license_from_card', 0)} resolved from card); "
-          f"{summary.get('private_license_unavailable', 0)} private assets unlicensed")
+    print(f"hf probe: read_state={summary['read_state']}; "
+          f"{summary.get('spaces_total', 0)} spaces, "
+          f"{summary.get('public_not_running', 'UNKNOWN')} public not running, "
+          f"{summary.get('missing_stamp', 'UNKNOWN')} missing stamp, "
+          f"{summary.get('missing_license', 'UNKNOWN')} public assets missing license "
+          f"({summary.get('license_from_card', 'UNKNOWN')} resolved from card); "
+          f"{summary.get('private_license_unavailable', 'UNKNOWN')} private assets unlicensed")
     if args.dry_run:
         return 0
-    return 1 if (summary.get("public_not_running", 0) or summary.get("missing_stamp", 0)) else 0
+    if not summary["listing_complete"]:
+        return 1
+    unreadable_cards = sum(
+        1 for row in all_rows if not args.skip_cards and row.get("card_label") != "MEASURED")
+    unknown_public_runtimes = summary.get("public_runtime_unknown", 0)
+    return 1 if (unreadable_cards or unknown_public_runtimes or
+                 summary.get("public_confirmed_not_running", 0) or
+                 summary.get("missing_stamp", 0)) else 0
 
 
 if __name__ == "__main__":

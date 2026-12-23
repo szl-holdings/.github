@@ -22,6 +22,13 @@ governance_scorecard = _load_sibling("governance_scorecard")
 hf_space_prober = _load_sibling("hf_space_prober")
 
 
+def complete_listing(assets):
+    return assets, 200, {
+        "label": "MEASURED", "listing_complete": True,
+        "listing_pages": 1, "listing_rows": len(assets),
+    }
+
+
 class SpaceRuntimeEvidenceTests(unittest.TestCase):
     def test_unknown_is_separate_from_confirmed_nonrunning_without_greenwashing(self):
         assets = [
@@ -30,7 +37,7 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             {"id": "SZLHOLDINGS/healthy", "private": False, "runtime": {"stage": "RUNNING"}},
             {"id": "SZLHOLDINGS/private", "private": True},
         ]
-        with patch.object(hf_space_prober, "list_repos", return_value=(assets, 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(assets)):
             rows, summary = hf_space_prober.probe("spaces", "SZLHOLDINGS", None, False)
         self.assertEqual(len(rows), 4)
         self.assertEqual(summary["public_not_running"], 2)  # existing fail-closed gate
@@ -45,8 +52,8 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
         self.assertEqual(board.findings[0]["state"], "FAIL")
 
     def test_all_unknown_still_fails_closed(self):
-        with patch.object(hf_space_prober, "list_repos", return_value=(
-            [{"id": "SZLHOLDINGS/unknown", "private": False}], 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(
+                [{"id": "SZLHOLDINGS/unknown", "private": False}])):
             _, summary = hf_space_prober.probe("spaces", "SZLHOLDINGS", None, False)
         self.assertEqual(summary["public_not_running"], 1)
         self.assertEqual(summary["public_runtime_unknown"], 1)
@@ -78,7 +85,7 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             {"id": "SZLHOLDINGS/private-licensed", "private": True,
              "cardData": {"license": "apache-2.0"}},
         ]
-        with patch.object(hf_space_prober, "list_repos", return_value=(assets, 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(assets)):
             _, summary = hf_space_prober.probe("models", "SZLHOLDINGS", None, False)
         self.assertEqual(summary["models_missing_license"], 1)
         self.assertEqual(summary["models_private_license_unavailable"], 1)
