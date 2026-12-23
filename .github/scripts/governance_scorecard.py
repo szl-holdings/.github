@@ -190,6 +190,18 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
                       load_error or "HF probe report absent or malformed", weight,
                       "Run the current hf_space_prober.py and retain its read coverage.")
         return False
+    org = report.get("hf_org")
+    assets = report.get("assets")
+    if (not isinstance(org, str) or not org or not isinstance(assets, list)
+            or any(not isinstance(row, dict)
+                   or not isinstance(row.get("repo_id"), str)
+                   or row["repo_id"].partition("/")[0].casefold() != org.casefold()
+                   for row in assets)):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "HF report organization or asset owner does not match", 2,
+                      "Regenerate evidence for one explicitly bound organization.")
+        return False
     summary = report["summary"]
     coverage = summary.get("read_coverage")
     complete = summary.get("listing_complete") is True and isinstance(coverage, dict)

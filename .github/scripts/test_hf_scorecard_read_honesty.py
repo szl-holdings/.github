@@ -67,7 +67,7 @@ def healthy_report() -> dict:
             f"{kind}_missing_license": 0, f"{kind}_private_license_unavailable": 0,
             f"{kind}_license_from_card": 0,
         })
-    return {"summary": summary, "assets": assets}
+    return {"hf_org": "SZLHOLDINGS", "summary": summary, "assets": assets}
 
 
 class HubReadHonestyTests(unittest.TestCase):
@@ -286,6 +286,24 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertFalse(coverage["listing_complete"])
         self.assertEqual(coverage["listing_error"], "malformed Hub pagination Link")
 
+    def test_foreign_owner_never_completes_requested_listing(self):
+        def one_page(_url, _token, raw=False, headers_out=None):
+            return [{"id": "OTHER/foreign", "private": False}], 200
+
+        with patch.object(prober, "hub_get", side_effect=one_page):
+            _, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertFalse(coverage["listing_complete"])
+        self.assertEqual(coverage["listing_error"],
+                         "repository owner differs from requested organization")
+
+        def case_preserved_page(_url, _token, raw=False, headers_out=None):
+            return [{"id": "szlholdings/owned", "private": False}], 200
+
+        with patch.object(prober, "hub_get", side_effect=case_preserved_page):
+            rows, _, coverage = prober.list_repos("models", "SZLHOLDINGS", None)
+        self.assertTrue(coverage["listing_complete"])
+        self.assertEqual(rows[0]["id"], "szlholdings/owned")
+
     def test_governance_keywords_without_backlink_cannot_pass(self):
         with patch.object(prober, "list_repos", return_value=([
                 {"id": "SZLHOLDINGS/keyword-only", "private": False}], 200, {
@@ -380,6 +398,19 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertTrue(scorecard.audit_hf_report(board, healthy_report()))
         self.assertEqual(board.score()["measured_checks"], 4)
         self.assertFalse(board.drift())
+
+    def test_foreign_asset_owner_cannot_score(self):
+        for mutate in (
+                lambda report: report.pop("hf_org"),
+                lambda report: report["assets"][0].update(repo_id="OTHER/foreign")):
+            report = healthy_report()
+            mutate(report)
+            board = scorecard.Board()
+            self.assertFalse(scorecard.audit_hf_report(board, report))
+            self.assertTrue(all(finding["label"] == scorecard.UNAVAILABLE
+                                for finding in board.findings))
+            self.assertEqual(board.score()["measured_checks"], 0)
+            self.assertFalse(board.drift())
 
     def test_boolean_inventory_counters_cannot_score(self):
         report = healthy_report()

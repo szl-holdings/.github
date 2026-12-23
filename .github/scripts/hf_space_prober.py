@@ -201,6 +201,13 @@ def list_repos(kind: str, org: str, token: str | None) -> tuple[list, int, dict]
                 "listing_pages": pages, "listing_rows": len(rows),
                 "listing_error": "malformed row or repository identifier",
             }
+        if any(row["id"].partition("/")[0].casefold() != org.casefold()
+               for row in body):
+            return rows, status, {
+                "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": pages, "listing_rows": len(rows),
+                "listing_error": "repository owner differs from requested organization",
+            }
         pages += 1
         rows.extend(body)
         identifiers = [row["id"] for row in rows]
