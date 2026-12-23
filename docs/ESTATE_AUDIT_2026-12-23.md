@@ -120,18 +120,23 @@ The draft registry is now **100% tiered — zero `UNKNOWN` rows**: `product-serv
 
 **Archived (30):** leave archived; add successor pointers only.
 
-**Candidate duplicates/merges (explicit decision):**
-- `cosmos` → `anatomy`
-- `khipu-lab`, `khipu-pages` → `szl-khipu`
-- `governed-inference-meter` → `szl-energy-attest`
-- `governed-norm-holo`, `lambda-gate-holo` → `szl-lambda-gate`
-- `immune-lattice` → `immune`
-- `counsel` → `ayllu` (or reverse)
-- `living-anatomy` → `anatomy`
-- `terra-assurance` → `terra`; `counsel-assurance` → `counsel`
-- `yarqa` ↔ `yarqa-argo-receipts` (one Space + one source)
-- `ouroboros` → `platform`/`szl-ouroboros`
-- `szl-platform` vs `platform`, `szl-os` vs `szl-substrate` — **UNKNOWN**, require owner review.
+**Verified dispositions (metadata-checked, not name-guessed):**
+
+| Pair | Reality | Disposition |
+|---|---|---|
+| `retrieval-bench` / `szl-retrieval-bench` | both active, 9 vs 10 workflows, same lanes (BM25, RRF, nDCG) | **merge** — pick one, redirect the other |
+| `platform` / `szl-platform` | both active monorepos (TS 57 wf / Python 8 wf) | **owner decides canonical**; the split is the single biggest estate ambiguity |
+| `counsel` | its own description says "Superseded duplicate of ayllu; was mislabeled ARCHIVED" | **archive** (decision), pointer to `ayllu` |
+| `yarqa-argo-receipts` | active 1-workflow research prototype | **archive or fold** into `yarqa` as evidence |
+| `a11oy-ghsa-hch6-g4gg-wvv2`, `killinchu-ghsa-x4vh-8v6w-fg2m`, `szl-skills-ghsa-7gvv-whrr-6q3x` | private advisory copies, 304 workflows | **archive** — advisories belong on branches |
+| `szl-uds-deployment` | archived yet carries 100 workflows | **leave archived**, prune workflows |
+| `ouroboros` | archived, but its successor pointer says `platform` | **fix pointer** → `szl-ouroboros` |
+| `cosmos` | archived, pointer says `anatomy` | **fix pointer** → `szl-cosmos` |
+| `immune-lattice`, `terra-assurance`, `living-anatomy`, `frontier-showcase`, `szl-cookbook`, `developers` | already archived with valid pointers | no action |
+| `counsel-assurance`, `terra`, `ayllu-hf-space`, `khipu-hologram` | HF Space backing repos, distinct from the source repos | keep, keep `space-source` label |
+| `szl-os` vs `szl-substrate` | `szl-os` is a PyPI mirror stub; `szl-substrate` is the installable package | keep both, label `szl-os` MIRROR |
+
+Two merges and eight archives are the entire dedup surface at repo level; the rest of the sprawl is HF-side (`salad-*`, 43) and workflow files, not repositories.
 
 ## 8. Execution waves
 
