@@ -269,6 +269,16 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
                 "listing_complete": False, "listing_pages": coverage["listing_pages"],
                 "listing_rows": len(rows), "listing_error": "malformed nested asset fields",
             }
+        licenses = ((card_data or {}).get("license"),
+                    next((tag.split(":", 1)[1] for tag in (tags or [])
+                          if tag.startswith("license:")), None))
+        if any(value is not None and (not isinstance(value, str) or not value.strip())
+               for value in licenses):
+            return [], {
+                "listing_status": status, "label": "UNAVAILABLE", "listing_complete": False,
+                "listing_pages": coverage["listing_pages"], "listing_rows": len(rows),
+                "listing_error": "malformed license metadata",
+            }
         row = {
             "repo_id": repo_id,
             "kind": kind,
@@ -276,9 +286,7 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
             "gated": r.get("gated", False),
             "likes": r.get("likes", 0),
             "last_modified": r.get("lastModified"),
-            "license": ((card_data or {}).get("license")
-                        or next((tag.split(":", 1)[1] for tag in (tags or [])
-                                 if tag.startswith("license:")), None)),
+            "license": next((value for value in licenses if value), None),
             "label": "MEASURED",
         }
         row["license_source"] = "index" if row["license"] else "UNKNOWN"

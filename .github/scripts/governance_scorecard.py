@@ -128,6 +128,10 @@ def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
             return f"HF {kind} inventory counters do not reconcile with retained assets"
         if any(not isinstance(row.get("private"), bool) for row in rows):
             return f"HF {kind} visibility evidence is malformed"
+        if any(row.get("license") is not None
+               and (not isinstance(row.get("license"), str) or not row["license"].strip())
+               for row in rows):
+            return f"HF {kind} license evidence is malformed"
         if cards_complete:
             unreadable = sum(row.get("card_label") != "MEASURED" for row in rows)
             if (any(row.get("card_label") not in {"MEASURED", "UNKNOWN", "UNAVAILABLE"}
