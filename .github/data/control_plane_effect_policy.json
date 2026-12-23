@@ -1626,7 +1626,7 @@
     ".github/workflows/estate-governance-scorecard.yml": {
       "intent_id": "estate-governance-scorecard-measurement-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:3566ae10e3704afaa998b2705c83e4b796415bd2d8dfbade90251d40c031de7e",
+      "source_sha256": "sha256:6477e3853c652cbf2173b1f7ae95fe807816c6beaded94cdaf1570c7f6657df4",
       "credentials": [
         "GH_PAT",
         "GITHUB_TOKEN",
@@ -1710,9 +1710,10 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/estate-governance-scorecard.yml": "sha256:3566ae10e3704afaa998b2705c83e4b796415bd2d8dfbade90251d40c031de7e",
-          ".github/scripts/governance_scorecard.py": "sha256:140e158a997349a9a86a1ce2f64f36c6d0cad057d7957114f6f93d1159c1867f",
-          ".github/scripts/hf_space_prober.py": "sha256:9f8d0ebd99795572bf25239feb80270ed626bf3b1c5a0c32e1a119f893ef7fcb",
+          ".github/workflows/estate-governance-scorecard.yml": "sha256:6477e3853c652cbf2173b1f7ae95fe807816c6beaded94cdaf1570c7f6657df4",
+          ".github/scripts/governance_scorecard.py": "sha256:9d78972ad0d9139643c510235ad7a0385e1b2abf1eeb274d45362b750d9bd1f3",
+          ".github/scripts/hf_space_prober.py": "sha256:77bbf3cb8ab86a317228426892b077a731a61456d72298194106916c3bd4e3ae",
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:26c2535135657c43abae239c6d2242e23ce9d1ef9edf0d6fc31d9fdb9482b48b",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:095522f22a555db6e521633f86bde844522815f62da5ef33fc44da26c965d230"
         },
         "unknowns": [
@@ -1734,9 +1735,12 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_space_prober.py:23",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_space_prober.py:24",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_space_prober.py:25",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_scorecard_read_honesty.py:2",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_scorecard_read_honesty.py:4",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_space_prober_runtime_honesty.py:2",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/governance_scorecard.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_space_prober.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_scorecard_read_honesty.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_space_prober_runtime_honesty.py:1",
           "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:1",
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:1",
@@ -11514,7 +11518,7 @@
     ".github/workflows/tests.yml": {
       "intent_id": "repository-credentialless-tests-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:66e906e76dc006b7c2f14e54a28dc7893a7b7212ac97b90c5e9257e5d528115b",
+      "source_sha256": "sha256:cdfa2de70ba8e53d1bc5e0f3a166665d0e75b7c5e65864cc9ee34ee3a4c051b0",
       "credentials": [],
       "resources": [
         {
@@ -11581,7 +11585,8 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/tests.yml": "sha256:66e906e76dc006b7c2f14e54a28dc7893a7b7212ac97b90c5e9257e5d528115b",
+          ".github/workflows/tests.yml": "sha256:cdfa2de70ba8e53d1bc5e0f3a166665d0e75b7c5e65864cc9ee34ee3a4c051b0",
+          ".github/policies/hf-collection-navigation.v1.json": "sha256:24306b3620a85e2a4486b511fa7f198798561e9b08b3f704e72f1c8568da5f85",
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
@@ -11622,7 +11627,8 @@
           ".github/scripts/test_szl_codename_gate.py": "sha256:bcfcbbf52dd4cfe7761372fa4acd08b98aec327cb4f7f7dc2c1bc86029fd5b0f",
           ".github/scripts/test_solo_builder_provenance.py": "sha256:50e4971a384b56706831a8c85644da55923bba3d69dee20b49290bc82cc07fc9",
           ".github/scripts/test_hf_release_variables.py": "sha256:07f250642106f0257656385967e22b5946fdf1e412c348bbb8679dcfb6805ebe",
-          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:4472c4a765bafd1bce3a4d44625b34a873c71f676af861cd3016e487090c3f55"
+          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:4472c4a765bafd1bce3a4d44625b34a873c71f676af861cd3016e487090c3f55",
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:26c2535135657c43abae239c6d2242e23ce9d1ef9edf0d6fc31d9fdb9482b48b"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/tests.yml:29",
@@ -11813,6 +11819,8 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_release_variables.py:6",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_runtime_publish_contract.py:3",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_runtime_publish_contract.py:5",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_scorecard_read_honesty.py:2",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_scorecard_read_honesty.py:4",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_seismic_publish_contract.py:3",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_seismic_publish_contract.py:5",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_hf_source_bound_baseline.py:2",
@@ -11897,6 +11905,7 @@
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_publisher_lock.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_release_variables.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_runtime_publish_contract.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_scorecard_read_honesty.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_seismic_publish_contract.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_source_bound_baseline.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_hf_space_lifecycle_reconcile.py:1",
@@ -11975,7 +11984,7 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:328",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:336",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:34",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:344",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:343",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:36",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:38",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:41",
