@@ -1711,8 +1711,8 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/estate-governance-scorecard.yml": "sha256:3566ae10e3704afaa998b2705c83e4b796415bd2d8dfbade90251d40c031de7e",
-          ".github/scripts/governance_scorecard.py": "sha256:a6f09df5934320825ec19a0b0468bb58b397ebd35354bccc71b2573cee6039a1",
-          ".github/scripts/hf_space_prober.py": "sha256:b1bbe8306a3064362a7d508bc1003c641e87b35d3e1ebcb7483b431c2d0cddf3",
+          ".github/scripts/governance_scorecard.py": "sha256:140e158a997349a9a86a1ce2f64f36c6d0cad057d7957114f6f93d1159c1867f",
+          ".github/scripts/hf_space_prober.py": "sha256:9f8d0ebd99795572bf25239feb80270ed626bf3b1c5a0c32e1a119f893ef7fcb",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:095522f22a555db6e521633f86bde844522815f62da5ef33fc44da26c965d230"
         },
         "unknowns": [
@@ -1721,7 +1721,7 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:67",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:73",
           "HTTP_TARGET_UNRESOLVED@.github/scripts/governance_scorecard.py:53",
-          "HTTP_TARGET_UNRESOLVED@.github/scripts/hf_space_prober.py:45",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/hf_space_prober.py:69",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/governance_scorecard.py:18",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/governance_scorecard.py:20",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/governance_scorecard.py:21",
