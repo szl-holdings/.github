@@ -3,7 +3,10 @@ name: Verify canonical A11oy recovery authority
 # Read-only recovery verifier. Canonical deployment authority lives inside
 # szl-holdings/a11oy/.github/workflows/hf-sync.yml, where repository-native
 # github.token and managed Hugging Face authority are available. This workflow
-# intentionally carries no cross-repository PAT and no Hugging Face credential.
+# carries no cross-repository PAT. It may use one repository-local read-only
+# Hugging Face token (the HF_TOKEN secret) for the Space metadata probe so a
+# transient anonymous-Hub 401 cannot fake a parity failure; without that
+# secret the probe stays anonymous and reports it.
 
 on:
   push:
@@ -41,6 +44,7 @@ jobs:
           A11OY_ORIGIN: https://szlholdings-a11oy.hf.space
           A11OY_SPACE_API: https://huggingface.co/api/spaces/SZLHOLDINGS/a11oy
           REPORT_PATH: reports/a11oy-recovery-authority.json
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         with:
           script: |
             const fs = require('fs');
@@ -54,28 +58,57 @@ jobs:
               source: null,
               runtime: null,
               huggingface: null,
+              hf_probe: null,
               ok: false,
               errors: [],
               boundaries: [
-                'No cross-repository PAT or Hugging Face token is consumed.',
-                'This workflow performs public/read-only source and runtime verification.',
+                'No cross-repository PAT is consumed.',
+                'The optional repository-local HF_TOKEN secret, when present, is a read-only Hub credential used only for the Space metadata probe; the probe records whether it ran authenticated or anonymous.',
+                'This workflow performs read-only source and runtime verification.',
                 'Deployment remains repository-native in a11oy/hf-sync.yml.',
                 'No Space, model, dataset, hardware, visibility, secret, ruleset, or branch is mutated.',
               ],
             };
 
-            async function readJson(url) {
-              const response = await fetch(url, {
-                headers: {
+            const hfToken = String(process.env.HF_TOKEN || '').trim();
+
+            async function readJson(url, {huggingFace = false} = {}) {
+              // Only the Hugging Face metadata probe retries: 401/429/5xx from
+              // the anonymous Hub API are provider transients, not parity
+              // failures. The token value is never printed or recorded.
+              const authentication = huggingFace && hfToken ? 'authenticated' : 'anonymous';
+              const retryable = new Set([401, 429, 502, 503, 504]);
+              const maxAttempts = huggingFace ? 3 : 1;
+              let lastError = null;
+              for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+                report.hf_probe = {authentication, attempts: attempt};
+                const headers = {
                   accept: 'application/json',
                   'user-agent': 'szl-a11oy-recovery-authority/3.0',
-                },
-                signal: AbortSignal.timeout(30000),
-              });
-              if (!response.ok) {
-                throw new Error(`GET ${new URL(url).pathname} returned HTTP ${response.status}`);
+                };
+                if (huggingFace && hfToken) {
+                  headers.authorization = `Bearer ${hfToken}`;
+                }
+                try {
+                  const response = await fetch(url, {
+                    headers,
+                    signal: AbortSignal.timeout(30000),
+                  });
+                  if (response.ok) {
+                    return response.json();
+                  }
+                  lastError = new Error(`GET ${new URL(url).pathname} returned HTTP ${response.status}`);
+                  if (!retryable.has(response.status)) {
+                    break;
+                  }
+                } catch (error) {
+                  lastError = error;
+                }
+                if (attempt < maxAttempts) {
+                  await new Promise((resolve) => setTimeout(resolve, 5000));
+                }
               }
-              return response.json();
+              throw lastError;
             }
 
             function immutableSha(value) {
@@ -114,7 +147,7 @@ jobs:
               const [buildInfo, livez, space] = await Promise.all([
                 readJson(`${process.env.A11OY_ORIGIN}/api/build-info`),
                 readJson(`${process.env.A11OY_ORIGIN}/api/livez`),
-                readJson(process.env.A11OY_SPACE_API),
+                readJson(process.env.A11OY_SPACE_API, {huggingFace: true}),
               ]);
 
               const build = buildInfo && typeof buildInfo.build === 'object' ? buildInfo.build : {};
@@ -122,6 +155,11 @@ jobs:
               const buildState = String(build.state || 'UNKNOWN').toUpperCase();
               const receiptMinted = buildInfo?.receipt_minted;
               const liveStatus = String(livez.status || 'UNKNOWN').toUpperCase();
+              // Liveness truth stays separate from readiness: the endpoint's
+              // own scope text asserts process liveness only, and its
+              // production_ready flag is surfaced verbatim, never upgraded.
+              const livezScope = String(livez.scope || '') || null;
+              const livezProductionReady = livez.production_ready === true;
               const runtime = space && typeof space.runtime === 'object' ? space.runtime : {};
               const stageRaw = runtime.stage && typeof runtime.stage === 'object'
                 ? runtime.stage.value
@@ -135,6 +173,8 @@ jobs:
                 build_state: buildState,
                 receipt_minted: receiptMinted,
                 livez_status: liveStatus,
+                livez_scope: livezScope,
+                livez_production_ready: livezProductionReady,
                 source_matches_main: deployed === mainSha,
               };
               report.huggingface = {
@@ -159,7 +199,11 @@ jobs:
               if (receiptMinted !== false) {
                 report.errors.push(`Build identity receipt_minted is ${String(receiptMinted)}, not false.`);
               }
-              if (liveStatus !== 'LIVE') {
+              // The a11oy canonical verifier (.github/scripts/verify_canonical_a11oy.py)
+              // binds the same PROCESS_ALIVE liveness contract; a legacy LIVE
+              // status is still accepted. Neither status is readiness: no
+              // dependency, signing, or storage readiness is inferred here.
+              if (liveStatus !== 'PROCESS_ALIVE' && liveStatus !== 'LIVE') {
                 report.errors.push(`Liveness status is ${liveStatus}.`);
               }
               if (stage !== 'RUNNING') {
