@@ -183,6 +183,8 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
     coverage = summary.get("read_coverage")
     complete = summary.get("listing_complete") is True and isinstance(coverage, dict)
     kinds = ("spaces", "models", "datasets")
+    auth = summary.get("authentication")
+    complete = complete and isinstance(auth, dict) and auth.get("verified") is True
     complete = complete and all(
         isinstance(coverage.get(kind), dict)
         and coverage[kind].get("listing_complete") is True

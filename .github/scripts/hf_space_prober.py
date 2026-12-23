@@ -457,7 +457,7 @@ def main() -> int:
           f"{summary.get('private_license_unavailable', 'UNKNOWN')} private assets unlicensed")
     if args.dry_run:
         return 0
-    if not summary["listing_complete"]:
+    if summary["read_state"] != "COMPLETE":
         return 1
     unreadable_cards = sum(
         1 for row in all_rows if not args.skip_cards and row.get("card_label") != "MEASURED")
