@@ -7,6 +7,9 @@ on:
       - .github/scripts/test_estate_operational_inventory.py
       - .github/scripts/estate_alignment_contract.py
       - .github/scripts/router_flagship_contract.py
+      - .github/scripts/repo_hygiene_check.py
+      - .github/scripts/test_repo_hygiene_check.py
+      - .repo-policy.json
       - .github/workflows/estate-operational-inventory.yml
       - docs/ESTATE_OPERATIONAL_INVENTORY.md
       - docs/ESTATE_ALIGNMENT_CONTRACT_V1.json
@@ -35,3 +38,13 @@ jobs:
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python -m unittest discover -s .github/scripts -p test_estate_operational_inventory.py -v
+      - name: Verify repo hygiene checker contract
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python3 .github/scripts/test_repo_hygiene_check.py
+      - name: Evaluate this repository against its own tier policy
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -eu
+          python3 .github/scripts/repo_hygiene_check.py --policy .repo-policy.json --self . --repo "${GITHUB_REPOSITORY#*/}" --tier control-plane/quartet --strict

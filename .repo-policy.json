@@ -1,0 +1,33 @@
+{
+  "schema": "szl.repo-policy/v1",
+  "enforcement": "fail_closed",
+  "notes": "Required artefacts per repository tier. Only checks the manifest can prove are listed here; anything else is reported as unevaluated, never assumed green.",
+  "tiers": {
+    "product-service": {
+      "required_files": ["README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODEOWNERS"],
+      "require_tests": true,
+      "require_ci": true
+    },
+    "control-plane/quartet": {
+      "required_files": ["README.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODEOWNERS"],
+      "require_tests": true,
+      "require_ci": true
+    },
+    "library/package": {
+      "required_files": ["README.md", "LICENSE", "SECURITY.md"],
+      "require_tests": true,
+      "require_ci": true
+    },
+    "space-source": {
+      "required_files": ["README.md"],
+      "require_ci": true
+    },
+    "research/archive": {
+      "required_files": ["README.md"]
+    },
+    "mirror/stub": {
+      "required_files": []
+    }
+  },
+  "exempt_tiers": ["mirror/stub"]
+}
