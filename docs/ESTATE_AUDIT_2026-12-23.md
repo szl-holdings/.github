@@ -53,7 +53,11 @@ The three `*-ghsa-*` repos hold **304 workflows (10% of the estate)** and mirror
 
 ### Registry status
 
-The draft registry is now **100% tiered — zero `UNKNOWN` rows**: `product-service` 55, `library/package` 69, `research/archive` 88, `space-source` 50, `mirror/stub` 16, `control-plane/quartet` 5. Each row carries `tier_source`, `tier_confidence` and `needs_review`; **111 rows are medium-confidence and marked for owner confirmation**. 17 active repos still ship zero workflows — they need CI before they can be called green.
+The draft registry is **100% tiered — zero `UNKNOWN` rows**: `product-service` 53, `library/package` 70, `research/archive` 86, `space-source` 53, `mirror/stub` 16, `control-plane/quartet` 5.
+
+Every tier was then put to an independent second reviewer (Kimi Pro over the local Ollama host) against repo metadata. It agreed on **104 of 111** rows. Of the 7 disagreements, **5 were reassigned** on the reviewer's evidence (`nexus`, `szl-atelier`, `the-grid` → space-source; `szl-abstention-frontier`, `yarqa` → library/package) and **2 are recorded as disputed** (`frontier-compass`, `szl-nedo`) with both positions kept in `review_note`.
+
+`needs_review` is therefore down from 111 to **7**: the 5 reassignments and the 2 disputes. Every row carries `tier_source`, `tier_confidence` and `review_state`, so a reader can tell a metadata-proven tier from a two-reviewer agreement from an open dispute. Separately, 17 active repos still ship zero workflows — they need CI before they can be called green.
 
 ## 3. P0 controls — real vs stale
 

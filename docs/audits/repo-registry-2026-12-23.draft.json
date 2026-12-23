@@ -20,7 +20,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-quant-witness",
@@ -40,7 +41,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-trust",
@@ -62,7 +64,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-typesafe-triage",
@@ -83,12 +86,13 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "nexus",
-  "tier": "research/archive",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
@@ -105,9 +109,11 @@
   "codeowners": false,
   "ci": true,
   "tests": false,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from research/archive: Playable surface is Hugging Face Space"
  },
  {
   "repo": "szl-command-lab",
@@ -126,8 +132,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "curation-atlas",
@@ -147,7 +154,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-factory",
@@ -169,8 +177,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-specdecode",
@@ -191,8 +200,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "ChaskaLLM",
@@ -213,8 +223,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-lake",
@@ -236,7 +247,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-quant",
@@ -256,7 +268,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-verified-frontier",
@@ -279,7 +292,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "evidence-studio",
@@ -302,7 +316,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipt-attn",
@@ -323,8 +338,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-v14",
@@ -346,8 +362,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-gpu-bridge",
@@ -370,7 +387,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-frontier",
@@ -392,7 +410,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-brand",
@@ -414,7 +433,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "platform",
@@ -436,11 +456,12 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-abstention-frontier",
-  "tier": "research/archive",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -456,9 +477,11 @@
   "codeowners": true,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from research/archive: Paired evaluation harness and acceptance gate"
  },
  {
   "repo": "szl-provctl",
@@ -480,8 +503,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-evidence-mandate",
@@ -502,8 +526,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-receipt",
@@ -523,7 +548,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-sovereign-os",
@@ -545,8 +571,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-holdings.github.io",
@@ -567,8 +594,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-kernels",
@@ -590,7 +618,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "killinchu",
@@ -613,7 +642,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-papers",
@@ -633,7 +663,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lutar-lean",
@@ -653,7 +684,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "commander-bridge",
@@ -677,7 +709,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-forge",
@@ -700,7 +733,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-microscopy-pilot",
@@ -721,8 +755,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ouroboros",
@@ -743,8 +778,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-mesh",
@@ -767,7 +803,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-nedo",
@@ -790,8 +827,10 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "disputed",
+  "needs_review": true,
+  "review_state": "disputed",
+  "review_note": "reviewer proposed research/archive (Governed reproduction experiment with simulation receipts); kept on operational evidence"
  },
  {
   "repo": "memory-covenant-spec",
@@ -813,8 +852,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": ".github",
@@ -837,7 +877,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "immune",
@@ -857,7 +898,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governance-as-code",
@@ -878,8 +920,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-router",
@@ -901,7 +944,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-net",
@@ -922,8 +966,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "uds-bundles",
@@ -943,7 +988,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-crosscheck",
@@ -965,12 +1011,13 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "the-grid",
-  "tier": "library/package",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -987,9 +1034,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from library/package: Canonical source backing Hugging Face Space"
  },
  {
   "repo": "YARQA-ATTN",
@@ -1011,8 +1060,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "gdw-frontier",
@@ -1034,8 +1084,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-seismic-review",
@@ -1055,7 +1106,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "vertical-services",
@@ -1077,7 +1129,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-formulas",
@@ -1099,8 +1152,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "retrieval-bench",
@@ -1120,7 +1174,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-platform",
@@ -1143,7 +1198,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ayllu",
@@ -1162,8 +1218,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "lyte-services",
@@ -1184,8 +1241,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "lyte-lattice",
@@ -1206,8 +1264,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-constellation",
@@ -1230,11 +1289,12 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-atelier",
-  "tier": "product-service",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1251,9 +1311,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from product-service: Model-card walker backing public Hugging Face Space"
  },
  {
   "repo": "szl-khipu",
@@ -1273,7 +1335,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-substrate",
@@ -1294,8 +1357,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-evidence-litellm",
@@ -1317,8 +1381,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "agents-studio",
@@ -1339,8 +1404,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-serve",
@@ -1360,7 +1426,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "anatomy",
@@ -1382,7 +1449,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "puriq-live",
@@ -1404,8 +1472,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-second-brain",
@@ -1424,8 +1493,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "quant-curve",
@@ -1447,8 +1517,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-drift",
@@ -1470,8 +1541,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "pitch-collateral",
@@ -1493,8 +1565,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-estate-os",
@@ -1516,7 +1589,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-vertical-forge",
@@ -1538,8 +1612,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "evidence-doctrine",
@@ -1561,8 +1636,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "scientific-evidence-gate",
@@ -1583,8 +1659,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-command-center",
@@ -1607,7 +1684,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-eclipse",
@@ -1629,8 +1707,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "khipu-x1",
@@ -1652,8 +1731,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "david-leads",
@@ -1673,7 +1753,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-calibration",
@@ -1696,7 +1777,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-hf-frontier",
@@ -1718,8 +1800,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "vsp-otel",
@@ -1738,8 +1821,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-openshell-receipts",
@@ -1761,8 +1845,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-gov",
@@ -1783,8 +1868,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "holographic-unify",
@@ -1805,8 +1891,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-compass",
@@ -1828,8 +1915,10 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "disputed",
+  "needs_review": true,
+  "review_state": "disputed",
+  "review_note": "reviewer proposed research/archive (Read-only nightly observer and posture report); kept on operational evidence"
  },
  {
   "repo": "szl-runbook-catalog",
@@ -1851,8 +1940,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-blocked",
@@ -1874,8 +1964,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-quant-bench",
@@ -1897,8 +1988,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-wave1-report",
@@ -1920,8 +2012,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-bench",
@@ -1943,7 +2036,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-real-estate",
@@ -1965,8 +2059,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-nemo",
@@ -1988,8 +2083,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-govsign",
@@ -2010,8 +2106,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-pin",
@@ -2033,8 +2130,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "ayllu-hf-space",
@@ -2057,7 +2155,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-skills",
@@ -2078,8 +2177,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ci-witness",
@@ -2102,7 +2202,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-block-kv",
@@ -2124,7 +2225,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-engine-bench",
@@ -2144,7 +2246,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "sda",
@@ -2166,8 +2269,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-maskmod",
@@ -2189,8 +2293,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-invariants",
@@ -2211,8 +2316,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-guardrail-receipt",
@@ -2234,8 +2340,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-retrieval-bench",
@@ -2255,11 +2362,12 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "yarqa",
-  "tier": "product-service",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2276,9 +2384,11 @@
   "codeowners": false,
   "ci": true,
   "tests": true,
-  "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_source": "kimi-second-opinion",
+  "tier_confidence": "disputed-resolved",
+  "needs_review": true,
+  "review_state": "reassigned",
+  "review_note": "reassigned from product-service: Clean-room CFD conversion engine, not deployed service"
  },
  {
   "repo": "szl-energy-attest",
@@ -2300,7 +2410,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-consensus",
@@ -2321,8 +2432,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "hatun-mcp",
@@ -2344,7 +2456,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lambda-gate",
@@ -2366,7 +2479,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-sda-core",
@@ -2387,8 +2501,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-fleet-overlay",
@@ -2411,7 +2526,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-build-env",
@@ -2434,7 +2550,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-doctrine",
@@ -2457,7 +2574,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cookbook",
@@ -2479,7 +2597,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lean-kernel",
@@ -2499,7 +2618,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-receipt-spec",
@@ -2520,8 +2640,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-safe-stack",
@@ -2544,7 +2665,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "wink-observatory",
@@ -2565,8 +2687,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-org-health",
@@ -2589,7 +2712,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "dojo-living-anatomy",
@@ -2614,8 +2738,9 @@
   "ci": false,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-model-inference-lab",
@@ -2638,7 +2763,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "nawpaq",
@@ -2664,8 +2790,9 @@
   "ci": false,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "willay",
@@ -2688,8 +2815,9 @@
   "ci": false,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "terra",
@@ -2713,7 +2841,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "finance",
@@ -2737,7 +2866,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lyte",
@@ -2761,7 +2891,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "sentra",
@@ -2782,8 +2913,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "puzzle-frontier",
@@ -2802,8 +2934,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "vessels",
@@ -2831,7 +2964,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-chief-engineer",
@@ -2855,7 +2989,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-dream-architect",
@@ -2879,7 +3014,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "aifor-science-protocol",
@@ -2899,7 +3035,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "formal-ai-underwriting",
@@ -2919,7 +3056,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-science-forum-corpus",
@@ -2939,7 +3077,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-cards",
@@ -2960,8 +3099,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-unification",
@@ -2983,8 +3123,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "registry-mirror",
@@ -3007,7 +3148,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "acoustic-validation",
@@ -3029,7 +3171,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-evidence-core",
@@ -3051,7 +3194,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szlholdings.com",
@@ -3072,8 +3216,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-portal",
@@ -3094,8 +3239,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ops-runbook",
@@ -3117,7 +3263,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ci-witness-action",
@@ -3139,8 +3286,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-research-council",
@@ -3164,7 +3312,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipts-chain",
@@ -3188,7 +3337,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "yarqa-argo-receipts",
@@ -3208,7 +3358,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cram-demo",
@@ -3232,7 +3383,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "developers",
@@ -3255,7 +3407,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-otel-mesh",
@@ -3275,7 +3428,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lean-rlvr-proving-ground",
@@ -3296,8 +3450,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-muhu-frontier",
@@ -3317,7 +3472,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-triage",
@@ -3343,7 +3499,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipts",
@@ -3363,7 +3520,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-receipt-dsse",
@@ -3383,7 +3541,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-re",
@@ -3403,7 +3562,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-os",
@@ -3423,7 +3583,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lyte-enterprise",
@@ -3443,7 +3604,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-khipu-kernels",
@@ -3463,7 +3625,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-frontier-control-plane",
@@ -3483,7 +3646,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl",
@@ -3503,7 +3667,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "puriq-markets",
@@ -3526,7 +3691,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-energy-hologram",
@@ -3550,7 +3716,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-hologram",
@@ -3573,7 +3740,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-holo",
@@ -3596,7 +3764,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-acoustic-research",
@@ -3616,7 +3785,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szlholdings",
@@ -3638,7 +3808,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-recall",
@@ -3660,7 +3831,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-gui",
@@ -3682,7 +3854,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "SZlabeler",
@@ -3704,7 +3877,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-armor",
@@ -3727,8 +3901,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "frontier-54-runs",
@@ -3749,8 +3924,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "abstention-receipt-wall",
@@ -3774,7 +3950,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-eval-harness",
@@ -3795,8 +3972,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-repo-template",
@@ -3819,7 +3997,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-attestation",
@@ -3840,8 +4019,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-ledger",
@@ -3863,7 +4043,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-defensive-control-plane",
@@ -3885,8 +4066,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-billing",
@@ -3909,7 +4091,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-khipu-scholar",
@@ -3931,7 +4114,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-asset-registry",
@@ -3952,8 +4136,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-inference-gateway",
@@ -3974,8 +4159,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-showcase",
@@ -3998,8 +4184,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "rosie",
@@ -4020,8 +4207,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-marketing",
@@ -4044,7 +4232,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "vgl-cold-replay",
@@ -4065,8 +4254,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-forge-lab",
@@ -4089,7 +4279,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-paskay",
@@ -4110,8 +4301,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "newton-trust-upgrade",
@@ -4134,7 +4326,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "prove-it",
@@ -4157,7 +4350,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "conformance-corpus",
@@ -4178,8 +4372,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-infra-warden",
@@ -4203,7 +4398,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "amaru",
@@ -4224,8 +4420,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-science-gate-studio",
@@ -4249,7 +4446,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "living-anatomy",
@@ -4273,7 +4471,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "eternal-auditor",
@@ -4297,7 +4496,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-gardener",
@@ -4321,7 +4521,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cyber-shield",
@@ -4345,7 +4546,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "training-ledger-explorer",
@@ -4368,7 +4570,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-lineage-ledger",
@@ -4390,8 +4593,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-carbon-pnl",
@@ -4413,8 +4617,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-adversarial-arena",
@@ -4436,8 +4641,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "llm-router-live",
@@ -4460,7 +4666,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-release-heatmap",
@@ -4484,7 +4691,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-ops-dashboard",
@@ -4508,7 +4716,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "leanproof-heatmap",
@@ -4532,7 +4741,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "trace-receipts",
@@ -4556,7 +4766,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cosmos-holo",
@@ -4580,7 +4791,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-data-core",
@@ -4601,8 +4813,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-solvability-margins",
@@ -4624,8 +4837,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "gate-replay",
@@ -4649,7 +4863,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-warehouse",
@@ -4670,8 +4885,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-vertical-portal",
@@ -4693,8 +4909,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-tinkuy",
@@ -4714,7 +4931,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-scientific-ml-curriculum",
@@ -4736,8 +4954,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-redteam",
@@ -4758,8 +4977,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-receipt-constellation",
@@ -4783,7 +5003,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-provenance-pitch",
@@ -4807,7 +5028,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-pref-arena-private",
@@ -4830,7 +5052,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-live-eval",
@@ -4851,8 +5074,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-kernel-attest",
@@ -4873,8 +5097,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szlholdings-si",
@@ -4896,7 +5121,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-capability-ledger",
@@ -4917,8 +5143,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-cram",
@@ -4937,8 +5164,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "release-gate-fixture",
@@ -4961,7 +5189,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-playground",
@@ -4984,7 +5213,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-humanitarian-causal-twin",
@@ -5004,7 +5234,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-hatun-conformance",
@@ -5025,8 +5256,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-frontier-deck",
@@ -5050,7 +5282,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-energy-mcp",
@@ -5071,8 +5304,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-energy-ledger",
@@ -5095,7 +5329,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-cosmos",
@@ -5118,7 +5353,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-constellation-staging",
@@ -5141,7 +5377,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-bench-suite",
@@ -5165,7 +5402,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "pentagi",
@@ -5187,7 +5425,8 @@
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "qedrank-salad-port",
@@ -5210,8 +5449,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "oac-system-health-lab",
@@ -5234,7 +5474,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "measured-honesty-census",
@@ -5258,7 +5499,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lip-core",
@@ -5278,7 +5520,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-yachay",
@@ -5302,7 +5545,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-proof-loom",
@@ -5326,7 +5570,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-receipt-verifier",
@@ -5349,7 +5594,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-agent-bench",
@@ -5373,7 +5619,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-console",
@@ -5395,7 +5642,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-55-runs",
@@ -5416,8 +5664,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "foundation-confirmation-v2",
@@ -5441,7 +5690,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "estate-receipt-kernel",
@@ -5463,8 +5713,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "counsel-assurance",
@@ -5488,7 +5739,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "counsel",
@@ -5511,7 +5763,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "alloyscape-sandbox-forge",
@@ -5532,8 +5785,9 @@
   "ci": true,
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-sandbox-pliny",
@@ -5555,8 +5809,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-estate-backup",
@@ -5578,8 +5833,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "alloyscape-sandbox-artifex",
@@ -5601,8 +5857,9 @@
   "ci": true,
   "tests": false,
   "tier_source": "manual-review-2026-12-23",
-  "tier_confidence": "medium",
-  "needs_review": true
+  "tier_confidence": "two-reviewer",
+  "needs_review": false,
+  "review_state": "agreed"
  },
  {
   "repo": "szl-skills-ghsa-7gvv-whrr-6q3x",
@@ -5625,7 +5882,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "killinchu-ghsa-x4vh-8v6w-fg2m",
@@ -5648,7 +5906,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a11oy-ghsa-hch6-g4gg-wvv2",
@@ -5671,7 +5930,8 @@
   "tests": true,
   "tier_source": "manual-review-2026-12-23",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-governed-norm",
@@ -5691,7 +5951,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "terra-assurance",
@@ -5713,7 +5974,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-router-control",
@@ -5735,7 +5997,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "frontier-showcase",
@@ -5757,7 +6020,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-brand-campaign",
@@ -5779,7 +6043,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-marketing-1-1",
@@ -5801,7 +6066,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-foundation-confirmation",
@@ -5823,7 +6089,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "truth-router",
@@ -5845,7 +6112,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "immune-lattice",
@@ -5865,7 +6133,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "lambda-gate-holo",
@@ -5885,7 +6154,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-norm-holo",
@@ -5905,7 +6175,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "energy-attest-holo",
@@ -5925,7 +6196,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "receipt-chain-live",
@@ -5945,7 +6217,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-provctl-live",
@@ -5965,7 +6238,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "cosmos",
@@ -5985,7 +6259,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-pages",
@@ -6005,7 +6280,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "fail-closed-governed-ai-services",
@@ -6025,7 +6301,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "evidence-typed-formula-governance",
@@ -6045,7 +6322,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "a-11-oy.github.io",
@@ -6065,7 +6343,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-kernels-live",
@@ -6085,7 +6364,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "ouroboros",
@@ -6105,7 +6385,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "docs-site",
@@ -6125,7 +6406,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-uds-deployment",
@@ -6147,7 +6429,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "governed-inference-meter",
@@ -6167,7 +6450,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "khipu-lab",
@@ -6187,7 +6471,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-experiments",
@@ -6207,7 +6492,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-telemetry",
@@ -6227,7 +6513,8 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-organ-integrity",
@@ -6247,7 +6534,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "szl-formula-ledger",
@@ -6267,7 +6555,8 @@
   "tests": true,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  },
  {
   "repo": "warhacker-demo",
@@ -6287,6 +6576,7 @@
   "tests": false,
   "tier_source": "prior-audit",
   "tier_confidence": "high",
-  "needs_review": false
+  "needs_review": false,
+  "review_state": "not-reviewed"
  }
 ]
