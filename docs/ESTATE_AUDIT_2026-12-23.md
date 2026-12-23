@@ -32,8 +32,28 @@ Sources: authenticated GitHub (`gh`, connector), Hugging Face connector, Desktop
 | `pyproject.toml` | 130 | Python packages missing manifests |
 | `package.json` | 15 | TS/JS manifests |
 
-**Workflow sprawl:** a11oy 264, .github 147, szl-forge 78, killinchu 70, platform 57, lutar-lean 37.
+**Workflow census (org-wide): 3,037 workflow files across 283 repos.**
+
+| Repo | Workflows | Tier | Note |
+|---|---:|---|---|
+| `a11oy` | 264 | product-service | live flagship |
+| `a11oy-ghsa-hch6-g4gg-wvv2` | 232 | research/archive | **private duplicate of a11oy's workflow set** |
+| `.github` | 147 | control-plane/quartet | org-level controls |
+| `szl-uds-deployment` | 100 | research/archive | **archived, so these never run** |
+| `szl-forge` | 78 | product-service | |
+| `killinchu` | 70 | product-service | |
+| `killinchu-ghsa-x4vh-8v6w-fg2m` | 67 | research/archive | **private duplicate of killinchu's** |
+| `platform` | 57 | product-service | |
+| `lutar-lean` | 37 | research/archive | active, not archived |
+| `szl-skills-ghsa-7gvv-whrr-6q3x` | 5 | research/archive | |
+
+The three `*-ghsa-*` repos hold **304 workflows (10% of the estate)** and mirror the workflow sets of `a11oy`, `killinchu` and `szl-skills`. An advisory fix belongs on a branch or fork, not a permanent org repo: recommend owner decision to archive all three (they are private, so archiving breaks nothing public) and, separately, to archive or thin `szl-uds-deployment`.
+
 **Mirror exemption:** 12 PyPI stubs (`szl`, `szl-os`, `szl-re`, `szl-receipts`, `szl-receipt-dsse`, `szl-recall`, `szl-gui`, `szl-khipu-kernels`, `szl-frontier-control-plane`, `szl-lyte-enterprise`, `szlholdings`, `SZlabeler`) are README-only by design; they must be labeled `MIRROR`, not forced through tests/CI.
+
+### Registry status
+
+The draft registry is now **100% tiered — zero `UNKNOWN` rows**: `product-service` 55, `library/package` 69, `research/archive` 88, `space-source` 50, `mirror/stub` 16, `control-plane/quartet` 5. Each row carries `tier_source`, `tier_confidence` and `needs_review`; **111 rows are medium-confidence and marked for owner confirmation**. 17 active repos still ship zero workflows — they need CI before they can be called green.
 
 ## 3. P0 controls — real vs stale
 
@@ -119,7 +139,7 @@ Sources: authenticated GitHub (`gh`, connector), Hugging Face connector, Desktop
 - **W1 (quartet/control):** retarget #66/#72; land #12 mirror reconciliation; #416 lockfile; #420; enable required checks + 1 review + enforce admins; land runbook/schema on `main`.
 - **W2 (product):** a11oy 214 alerts; WINK readiness; a11oy source binding + `/health`/`/ready`; platform#1176; szl-forge visibility; killinchu identity/restart; vertical health aliases.
 - **W3 (HF):** model cards (base/quant/source/license), 43 salad dedup, 9 source-less assets, 12 GGUF provenance, kernels inventory, Space source map.
-- **W4 (long tail):** classify remaining 124 UNKNOWN tiers; mirrors exempt; archive only by owner decision; add template files via additive PRs.
+- **W4 (long tail):** tiers are classified — confirm the 111 `needs_review` rows; add CI to the 17 active repos with zero workflows; mirrors exempt; archive only by owner decision; add template files via additive PRs.
 
 ## 9. Owner-only decisions
 
@@ -144,7 +164,8 @@ Sources: authenticated GitHub (`gh`, connector), Hugging Face connector, Desktop
 
 ## 11. Open items / next
 
-- `repo-inventory` agent still running for the per-repo consolidation map; 124 UNKNOWN tiers need classification.
+- Registry is fully tiered; next gate is owner confirmation of the 111 medium-confidence rows.
+- Workflow consolidation target: 3,037 files, of which 304 sit in three private `*-ghsa-*` duplicates and 100 in an archived repo.
 - Analytics funnel (docs → demo → receipt verification → trial → paid) is not built; HF download counts are not demand.
 - No signed evidence packet yet; no clean-machine replay; no independent verifier.
 - This report is an audit, not a green claim. Every PASS above is evidence-scoped; every HOLD/FAIL is explicit.

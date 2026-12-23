@@ -7,7 +7,7 @@
   "lang": "Python",
   "open_issues": 88,
   "workflows": 264,
-  "desc": "a11oy \u2014 governed-AI Command Center. Deny by default. Signed receipts. Trust ceiling 0.97. \u039b = Conjecture 1.",
+  "desc": "a11oy — governed-AI Command Center. Deny by default. Signed receipts. Trust ceiling 0.97. Λ = Conjecture 1.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -18,7 +18,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-quant-witness",
@@ -28,7 +31,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 9,
-  "desc": "Second observer for the szl-quant ledger \u2014 independent scheduled vantage point that cross-logs signed gossip observations (REPORTED, offline-replayable). Paper-",
+  "desc": "Second observer for the szl-quant ledger — independent scheduled vantage point that cross-logs signed gossip observations (REPORTED, offline-replayable). Paper-",
   "needs": [],
   "readme": true,
   "license": true,
@@ -36,7 +39,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-trust",
@@ -46,7 +52,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 15,
-  "desc": "SZL Holdings Public Trust Portal \u2014 Covenant Proof Standard run artifacts, deterministic replay receipts. Doctrine v11 LOCKED (749/14/163)",
+  "desc": "SZL Holdings Public Trust Portal — Covenant Proof Standard run artifacts, deterministic replay receipts. Doctrine v11 LOCKED (749/14/163)",
   "needs": [
    "CODEOWNERS"
   ],
@@ -56,17 +62,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-typesafe-triage",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
-  "desc": "TypeSafe triage pack \u2014 deterministic, receipt-bearing typed triage engine. Versioned JSON policies, fixture-gated CI, hash-chained receipts (UNSIGNED_HONEST fal",
+  "desc": "TypeSafe triage pack — deterministic, receipt-bearing typed triage engine. Versioned JSON policies, fixture-gated CI, hash-chained receipts (UNSIGNED_HONEST fal",
   "needs": [
    "CODEOWNERS"
   ],
@@ -76,11 +85,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "nexus",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
@@ -97,11 +109,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-command-lab",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
@@ -115,7 +130,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "curation-atlas",
@@ -133,17 +151,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "a11oy-factory",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
   "open_issues": 2,
   "workflows": 18,
-  "desc": "Bind as an a11oy package. Decision Cell Compiler, admitted Lyte cell, frontier N1\u2013N8.",
+  "desc": "Bind as an a11oy package. Decision Cell Compiler, admitted Lyte cell, frontier N1–N8.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -154,11 +175,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-specdecode",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -174,17 +198,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "ChaskaLLM",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 7,
-  "desc": "ChaskaLLM \u2014 CPU Soft Shield mouth (source). Weights on HF SZLHOLDINGS/ChaskaLLM. Feature expansion deferred.",
+  "desc": "ChaskaLLM — CPU Soft Shield mouth (source). Weights on HF SZLHOLDINGS/ChaskaLLM. Feature expansion deferred.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -194,7 +221,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-lake",
@@ -204,7 +234,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 23,
-  "desc": "SZL Holdings Lake \u2014 append-only DSSE receipt store (GitHub origin, HF dataset SZLHOLDINGS/szl-lake mirror). Doctrine v11 LOCKED. Live receipt infrastructure for",
+  "desc": "SZL Holdings Lake — append-only DSSE receipt store (GitHub origin, HF dataset SZLHOLDINGS/szl-lake mirror). Doctrine v11 LOCKED. Live receipt infrastructure for",
   "needs": [
    "CODEOWNERS"
   ],
@@ -214,7 +244,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-quant",
@@ -224,7 +257,7 @@
   "lang": "JavaScript",
   "open_issues": 1,
   "workflows": 10,
-  "desc": "Doctrine-governed quant research engine \u2014 every advisory signal ships a DSSE-signed receipt. Paper-only. Not financial advice.",
+  "desc": "Doctrine-governed quant research engine — every advisory signal ships a DSSE-signed receipt. Paper-only. Not financial advice.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -232,7 +265,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-verified-frontier",
@@ -253,7 +289,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "evidence-studio",
@@ -274,17 +313,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-receipt-attn",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 14,
-  "desc": "Original SZL Triton tiled fused attention with UnifiedReceiptChain. FlashAttention silhouette, not a rehost. Doctrine v11, \u039b=Conjecture 1, Apache-2.0.",
+  "desc": "Original SZL Triton tiled fused attention with UnifiedReceiptChain. FlashAttention silhouette, not a rehost. Doctrine v11, Λ=Conjecture 1, Apache-2.0.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -294,11 +336,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-v14",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -315,7 +360,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-gpu-bridge",
@@ -325,7 +373,7 @@
   "lang": "Python",
   "open_issues": 34,
   "workflows": 22,
-  "desc": "Doctrine-governed training bridge: DSSE-signed job specs \u2192 owner GPU metal \u2192 signed receipts back. Fail-closed both directions.",
+  "desc": "Doctrine-governed training bridge: DSSE-signed job specs → owner GPU metal → signed receipts back. Fail-closed both directions.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -336,7 +384,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-frontier",
@@ -346,7 +397,7 @@
   "lang": "Python",
   "open_issues": 18,
   "workflows": 16,
-  "desc": "SZL Frontier \u2014 Memory Covenant + Yachay fold. Deny-by-default governed memory plane. Hugging Face runtime: SZLHOLDINGS/szl-frontier. Doctrine v11. \u039b = Conjectur",
+  "desc": "SZL Frontier — Memory Covenant + Yachay fold. Deny-by-default governed memory plane. Hugging Face runtime: SZLHOLDINGS/szl-frontier. Doctrine v11. Λ = Conjectur",
   "needs": [
    "CODEOWNERS"
   ],
@@ -356,7 +407,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-brand",
@@ -366,7 +420,7 @@
   "lang": "Python",
   "open_issues": 9,
   "workflows": 13,
-  "desc": "Brand assets, logos, social-preview templates, and visual doctrine for SZL Holdings \u2014 Sovereign Governed AI. Doctrine v11 LOCKED.",
+  "desc": "Brand assets, logos, social-preview templates, and visual doctrine for SZL Holdings — Sovereign Governed AI. Doctrine v11 LOCKED.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -376,7 +430,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "platform",
@@ -386,7 +443,7 @@
   "lang": "TypeScript",
   "open_issues": 20,
   "workflows": 57,
-  "desc": "SZL Holdings monorepo \u2014 substrate runtime, agentic loops, MCP server (11 tools), reusable workflows, CI gates. Doctrine v11 LOCKED (749/14/163)",
+  "desc": "SZL Holdings monorepo — substrate runtime, agentic loops, MCP server (11 tools), reusable workflows, CI gates. Doctrine v11 LOCKED (749/14/163)",
   "needs": [
    "WORKFLOW_DEDUP"
   ],
@@ -396,11 +453,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-abstention-frontier",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -416,17 +476,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-provctl",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 11,
-  "desc": "Canonical GitHub source for the szl-provctl Kernel Hub package (in-toto/SLSA provenance controller). Hub is the publish mirror. Apache-2.0 \u00b7 Doctrine v11.",
+  "desc": "Canonical GitHub source for the szl-provctl Kernel Hub package (in-toto/SLSA provenance controller). Hub is the publish mirror. Apache-2.0 · Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -437,11 +500,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-evidence-mandate",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -457,7 +523,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-receipt",
@@ -467,7 +536,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 15,
-  "desc": "Shared signed-receipt library \u2014 DSSE/ECDSA-P256, cosign-compatible, UNSIGNED-honest fallback. The one signing primitive every SZL component shares.",
+  "desc": "Shared signed-receipt library — DSSE/ECDSA-P256, cosign-compatible, UNSIGNED-honest fallback. The one signing primitive every SZL component shares.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -475,17 +544,20 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-sovereign-os",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
-  "desc": "SZL Sovereign OS \u2014 fail-closed operator kernel. Five organs, five verticals, eleven category captures. Take the JOB from the leader, never the code. \u039b = Conject",
+  "desc": "SZL Sovereign OS — fail-closed operator kernel. Five organs, five verticals, eleven category captures. Take the JOB from the leader, never the code. Λ = Conject",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -496,17 +568,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-holdings.github.io",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "HTML",
   "open_issues": 0,
   "workflows": 11,
-  "desc": "SZL Holdings \u2014 cryptographic provenance infrastructure. One doctrine, many organs.",
+  "desc": "SZL Holdings — cryptographic provenance infrastructure. One doctrine, many organs.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -516,7 +591,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-kernels",
@@ -536,7 +614,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "killinchu",
@@ -546,7 +627,7 @@
   "lang": "Python",
   "open_issues": 15,
   "workflows": 70,
-  "desc": "Counter-UAS reference at /elite. Tracks, fusion, ROE, BFT, DSSE per interdiction. Public synthetic \u2014 no public effector. \u039b = Conjecture 1.",
+  "desc": "Counter-UAS reference at /elite. Tracks, fusion, ROE, BFT, DSSE per interdiction. Public synthetic — no public effector. Λ = Conjecture 1.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -557,7 +638,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-papers",
@@ -567,7 +651,7 @@
   "lang": "TeX",
   "open_issues": 0,
   "workflows": 22,
-  "desc": "SZL Holdings academic corpus \u2014 preprints, thesis lineage, bounty problems, prior-art disclosures. Doctrine v11 LOCKED 749/14/163.",
+  "desc": "SZL Holdings academic corpus — preprints, thesis lineage, bounty problems, prior-art disclosures. Doctrine v11 LOCKED 749/14/163.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -575,7 +659,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lutar-lean",
@@ -585,7 +672,7 @@
   "lang": "Lean",
   "open_issues": 5,
   "workflows": 37,
-  "desc": "Lean 4 + Mathlib formalization of the \u039b aggregator \u2014 \u039b uniqueness as Conjecture 1 (not a closed theorem). 749 declarations \u00b7 14 axioms \u00b7 163 tracked sorries. Ba",
+  "desc": "Lean 4 + Mathlib formalization of the Λ aggregator — Λ uniqueness as Conjecture 1 (not a closed theorem). 749 declarations · 14 axioms · 163 tracked sorries. Ba",
   "needs": [],
   "readme": true,
   "license": true,
@@ -593,7 +680,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "commander-bridge",
@@ -615,7 +705,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-forge",
@@ -636,11 +729,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-microscopy-pilot",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -656,17 +752,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-ouroboros",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 13,
-  "desc": "Canonical GitHub source for the szl-ouroboros Kernel Hub package (bounded loop-tax accounting). Hub is the publish mirror. Apache-2.0 \u00b7 Doctrine v11.",
+  "desc": "Canonical GitHub source for the szl-ouroboros Kernel Hub package (bounded loop-tax accounting). Hub is the publish mirror. Apache-2.0 · Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -676,7 +775,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-mesh",
@@ -697,11 +799,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-nedo",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -719,11 +824,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "memory-covenant-spec",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -740,7 +848,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": ".github",
@@ -750,7 +861,7 @@
   "lang": "HTML",
   "open_issues": 42,
   "workflows": 147,
-  "desc": "SZL Holdings org profile. Product a-11-oy.com \u00b7 Proof a11oy.net. Doctrine, reusable workflows, community health.",
+  "desc": "SZL Holdings org profile. Product a-11-oy.com · Proof a11oy.net. Doctrine, reusable workflows, community health.",
   "needs": [
    "CODEOWNERS",
    "WORKFLOW_DEDUP"
@@ -761,7 +872,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "immune",
@@ -771,7 +885,7 @@
   "lang": "TypeScript",
   "open_issues": 9,
   "workflows": 20,
-  "desc": "IMMUNE \u2014 fail-closed kernel. SENTRA admits, YAWAR seals hashes. NEXUS Lorenz OP is MEASURED software simulation. Product tab a-11-oy.com/immune. Spaces: SZLHOLD",
+  "desc": "IMMUNE — fail-closed kernel. SENTRA admits, YAWAR seals hashes. NEXUS Lorenz OP is MEASURED software simulation. Product tab a-11-oy.com/immune. Spaces: SZLHOLD",
   "needs": [],
   "readme": true,
   "license": true,
@@ -779,11 +893,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governance-as-code",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -799,7 +916,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-router",
@@ -819,17 +939,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "a11oy-net",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 25,
-  "desc": "a11oy.net \u2014 public proof origin. RECORD, atlas, ROADMAP, diligence. Static. Not runtime.",
+  "desc": "a11oy.net — public proof origin. RECORD, atlas, ROADMAP, diligence. Static. Not runtime.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -839,7 +962,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "uds-bundles",
@@ -849,7 +975,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 27,
-  "desc": "SZL UDS Zarf bundles for the two products (a11oy + killinchu) and their capability services \u2014 airgap-deployable, cosign-signed, SLSA L1+L2. Doctrine v11 LOCKED ",
+  "desc": "SZL UDS Zarf bundles for the two products (a11oy + killinchu) and their capability services — airgap-deployable, cosign-signed, SLSA L1+L2. Doctrine v11 LOCKED ",
   "needs": [],
   "readme": true,
   "license": true,
@@ -857,11 +983,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-crosscheck",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -878,17 +1007,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "the-grid",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 10,
-  "desc": "THE GRID \u2014 isometric extraction protocol. Convergence ring collapse. Canonical source for HF Space SZLHOLDINGS/the-grid. Demo / vertical exhibit, not a governed",
+  "desc": "THE GRID — isometric extraction protocol. Convergence ring collapse. Canonical source for HF Space SZLHOLDINGS/the-grid. Demo / vertical exhibit, not a governed",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -899,11 +1031,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "YARQA-ATTN",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -920,11 +1055,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "gdw-frontier",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -941,7 +1079,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-seismic-review",
@@ -959,7 +1100,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "vertical-services",
@@ -969,7 +1113,7 @@
   "lang": "Python",
   "open_issues": 8,
   "workflows": 14,
-  "desc": "Live deployable FastAPI services for the five SZL vertical Spaces \u2014 sentra (policy gates), lyte (observability), vessels (maritime risk), finance (portfolio ana",
+  "desc": "Live deployable FastAPI services for the five SZL vertical Spaces — sentra (policy gates), lyte (observability), vessels (maritime risk), finance (portfolio ana",
   "needs": [
    "CODEOWNERS"
   ],
@@ -979,17 +1123,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-formulas",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 13,
-  "desc": "Canonical GitHub source for the szl-formulas Kernel Hub package (21 canonical formulas, locked-proven exactly 8). Hub is the publish mirror. Apache-2.0 \u00b7 Doctri",
+  "desc": "Canonical GitHub source for the szl-formulas Kernel Hub package (21 canonical formulas, locked-proven exactly 8). Hub is the publish mirror. Apache-2.0 · Doctri",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1000,7 +1147,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "retrieval-bench",
@@ -1010,7 +1160,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
-  "desc": "Retrieval Benchmark Plane \u2014 sparse BM25, dense, hybrid RRF, cross-encoder rerank lanes with five-state honesty contract (MEASURED/BLOCKED/INVALID/FAILED/PROMOTE",
+  "desc": "Retrieval Benchmark Plane — sparse BM25, dense, hybrid RRF, cross-encoder rerank lanes with five-state honesty contract (MEASURED/BLOCKED/INVALID/FAILED/PROMOTE",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1018,7 +1168,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-platform",
@@ -1028,7 +1181,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 8,
-  "desc": "SZL Platform \u2014 governed-AI engineering monorepo: receipt-first packages, estate audit control plane, KIDS simulator, adversarial harness. Prove, don't assert. D",
+  "desc": "SZL Platform — governed-AI engineering monorepo: receipt-first packages, estate audit control plane, KIDS simulator, adversarial harness. Prove, don't assert. D",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1039,17 +1192,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "ayllu",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 4,
   "workflows": 10,
-  "desc": "Ayllu Counsel \u2014 evidence-bound holographic agent council. 11 Quechua seats, fail-closed \u039b-gate, Maskaq vertical search, UNSIGNED-honest receipts. SOFTWARE/LIVE ",
+  "desc": "Ayllu Counsel — evidence-bound holographic agent council. 11 Quechua seats, fail-closed Λ-gate, Maskaq vertical search, UNSIGNED-honest receipts. SOFTWARE/LIVE ",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1057,11 +1213,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "lyte-services",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1077,17 +1236,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "lyte-lattice",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
   "open_issues": 3,
   "workflows": 10,
-  "desc": "BIND hologram for named frontiers N1\u2013N25. BIND_AS_A11OY_PACKAGE. Not a flagship. Not a product certificate.",
+  "desc": "BIND hologram for named frontiers N1–N25. BIND_AS_A11OY_PACKAGE. Not a flagship. Not a product certificate.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -1097,7 +1259,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-constellation",
@@ -1118,17 +1283,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-atelier",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 13,
-  "desc": "SZL Atelier \u2014 walk SZLHOLDINGS model cards. Public Space: SZLHOLDINGS/szl-atelier. Sibling of szl-forge, not a discarded hologram.",
+  "desc": "SZL Atelier — walk SZLHOLDINGS model cards. Public Space: SZLHOLDINGS/szl-atelier. Sibling of szl-forge, not a discarded hologram.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1139,7 +1307,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-khipu",
@@ -1149,7 +1320,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 18,
-  "desc": "SZL KHIPU \u2014 live Python kernels and tiny trained silhouettes. Knot the run. Hash the proof. Fail closed. Doctrine v11 LOCKED. Apache-2.0.",
+  "desc": "SZL KHIPU — live Python kernels and tiny trained silhouettes. Knot the run. Hash the proof. Fail closed. Doctrine v11 LOCKED. Apache-2.0.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1157,17 +1328,20 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-substrate",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 3,
   "workflows": 13,
-  "desc": "szl-substrate \u2014 installable shared substrate package for a11oy + killinchu. Eliminates 69-file source duplication. Pure-stdlib where possible; DSSE-signed recei",
+  "desc": "szl-substrate — installable shared substrate package for a11oy + killinchu. Eliminates 69-file source duplication. Pure-stdlib where possible; DSSE-signed recei",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1177,17 +1351,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-evidence-litellm",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
-  "desc": "Tamper-evident, hash-chained receipts for every LiteLLM request \u2014 standalone distribution of szl-receipts + the SZL evidence plugin",
+  "desc": "Tamper-evident, hash-chained receipts for every LiteLLM request — standalone distribution of szl-receipts + the SZL evidence plugin",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1198,11 +1375,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "agents-studio",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -1218,7 +1398,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-serve",
@@ -1236,7 +1419,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "anatomy",
@@ -1246,7 +1432,7 @@
   "lang": "JavaScript",
   "open_issues": 7,
   "workflows": 14,
-  "desc": "SZL Living Anatomy \u2014 3D navigable governed-AI organ substrate. Visualizes the 5 organs (reasoning cortex, trust gate, receipt bus, consensus, egress) powering a",
+  "desc": "SZL Living Anatomy — 3D navigable governed-AI organ substrate. Visualizes the 5 organs (reasoning cortex, trust gate, receipt bus, consensus, egress) powering a",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1256,17 +1442,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "puriq-live",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 8,
-  "desc": "PURIQ Live \u2014 execute the SZL formula corpus against live public signals. Symmetric vs Egyptian \u039b, maxAgg counterexample, fail-closed Yuyay-13. \u039b = Conjecture 1.",
+  "desc": "PURIQ Live — execute the SZL formula corpus against live public signals. Symmetric vs Egyptian Λ, maxAgg counterexample, fail-closed Yuyay-13. Λ = Conjecture 1.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1277,17 +1466,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-second-brain",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 5,
   "workflows": 10,
-  "desc": "Public second-brain retrieval hologram. Handles only. SOFTWARE navigator over 575 chunks. \u039b = Conjecture 1.",
+  "desc": "Public second-brain retrieval hologram. Handles only. SOFTWARE navigator over 575 chunks. Λ = Conjecture 1.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1295,17 +1487,20 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "quant-curve",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 3,
   "workflows": 10,
-  "desc": "Quant Curve \u2014 quantization quality-vs-resource Pareto frontier and promotion gates. Quality retention vs memory reduction, five-state receipts (MEASURED/BLOCKED",
+  "desc": "Quant Curve — quantization quality-vs-resource Pareto frontier and promotion gates. Quality retention vs memory reduction, five-state receipts (MEASURED/BLOCKED",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1316,17 +1511,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-drift",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 10,
-  "desc": "Origin-drift receipts: compare a-11-oy.com, a11oy.net, and a Ring 1 preview. \u039b = Conjecture 1. Apache-2.0.",
+  "desc": "Origin-drift receipts: compare a-11-oy.com, a11oy.net, and a Ring 1 preview. Λ = Conjecture 1. Apache-2.0.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1337,17 +1535,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "pitch-collateral",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 5,
-  "desc": "SZL Holdings Series-A pitch collateral (PRIVATE, IP-sensitive) \u2014 one-pager, deck outline, demo scripts, design-partner outreach. Doctrine v11 LOCKED (749/14/163",
+  "desc": "SZL Holdings Series-A pitch collateral (PRIVATE, IP-sensitive) — one-pager, deck outline, demo scripts, design-partner outreach. Doctrine v11 LOCKED (749/14/163",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1358,7 +1559,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-estate-os",
@@ -1378,11 +1582,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-vertical-forge",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1399,11 +1606,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "evidence-doctrine",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1420,17 +1630,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "scientific-evidence-gate",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 7,
-  "desc": "Private scientific evidence gate \u2014 PASS/FAIL/ABSTAIN/ERROR receipts and fixtures for evidence-bound scientific claims (SZL Holdings).",
+  "desc": "Private scientific evidence gate — PASS/FAIL/ABSTAIN/ERROR receipts and fixtures for evidence-bound scientific claims (SZL Holdings).",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1440,7 +1653,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-command-center",
@@ -1450,7 +1666,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 5,
-  "desc": "SZL Command Center \u2014 governed business observability across the estate",
+  "desc": "SZL Command Center — governed business observability across the estate",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1461,11 +1677,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-eclipse",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1482,17 +1701,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "khipu-x1",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
-  "desc": "KHIPU-X1 \u2014 FPGA-first governed LLM accelerator software reference (SOFTWARE_EMULATED; no hardware claimed). Doctrine v11.",
+  "desc": "KHIPU-X1 — FPGA-first governed LLM accelerator software reference (SOFTWARE_EMULATED; no hardware claimed). Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1503,7 +1725,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "david-leads",
@@ -1513,7 +1738,7 @@
   "lang": "Python",
   "open_issues": 6,
   "workflows": 16,
-  "desc": "David Leads \u2014 official-source broker research with evidence receipts. Private Space: SZLHOLDINGS/david-leads (kept private by owner).",
+  "desc": "David Leads — official-source broker research with evidence receipts. Private Space: SZLHOLDINGS/david-leads (kept private by owner).",
   "needs": [],
   "readme": true,
   "license": true,
@@ -1521,7 +1746,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-calibration",
@@ -1531,7 +1759,7 @@
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
-  "desc": "Calibration Intelligence Plane \u2014 exact calibration metrics (ECE/MCE/Brier/NLL/AUROC), UNSIGNED_HONEST hash-chained receipts, fail-closed safetensors weight gate",
+  "desc": "Calibration Intelligence Plane — exact calibration metrics (ECE/MCE/Brier/NLL/AUROC), UNSIGNED_HONEST hash-chained receipts, fail-closed safetensors weight gate",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1542,17 +1770,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-hf-frontier",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
   "open_issues": 4,
   "workflows": 2,
-  "desc": "HF Model + Kernel Frontier Program \u2014 payload SZL-HF-FRONTIER-2026-08-29. CTO work orders for critical findings and the three public lanes. Read-only auditor. Fa",
+  "desc": "HF Model + Kernel Frontier Program — payload SZL-HF-FRONTIER-2026-08-29. CTO work orders for critical findings and the three public lanes. Read-only auditor. Fa",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1563,11 +1794,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "vsp-otel",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1581,11 +1815,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-openshell-receipts",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -1602,11 +1839,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-gov",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1622,17 +1862,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "holographic-unify",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
   "open_issues": 2,
   "workflows": 9,
-  "desc": "HOLOGRAM \u2014 Wave 2026 estate command desk. Not the flagship. Canonical product is a11oy. Not a-11-oy.com certified.",
+  "desc": "HOLOGRAM — Wave 2026 estate command desk. Not the flagship. Canonical product is a11oy. Not a-11-oy.com certified.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1642,11 +1885,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "frontier-compass",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1663,11 +1909,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-runbook-catalog",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -1684,17 +1933,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-blocked",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
-  "desc": "Canonical GitHub source for the szl-blocked Kernel Hub package (honest BLOCKED, fail-closed). Hub is the publish mirror. Apache-2.0 \u00b7 Doctrine v11.",
+  "desc": "Canonical GitHub source for the szl-blocked Kernel Hub package (honest BLOCKED, fail-closed). Hub is the publish mirror. Apache-2.0 · Doctrine v11.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1705,11 +1957,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-quant-bench",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1726,11 +1981,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-wave1-report",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1747,7 +2005,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "frontier-bench",
@@ -1757,7 +2018,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 9,
-  "desc": "Frontier Inference Engine Benchmark Harness \u2014 vendor-neutral OpenAI-compatible benchmarking for vLLM, SGLang, TGI, llama.cpp, MLX, Transformers. Real measured T",
+  "desc": "Frontier Inference Engine Benchmark Harness — vendor-neutral OpenAI-compatible benchmarking for vLLM, SGLang, TGI, llama.cpp, MLX, Transformers. Real measured T",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1767,17 +2028,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-real-estate",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 11,
-  "desc": "SZL Real Estate \u2014 public-records underwriting. Not an MLS. Occupancy UNAVAILABLE. PLUTO MEASURED on Kings/Queens. Nassau has no PLUTO. Apache-2.0.",
+  "desc": "SZL Real Estate — public-records underwriting. Not an MLS. Occupancy UNAVAILABLE. PLUTO MEASURED on Kings/Queens. Nassau has no PLUTO. Apache-2.0.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -1788,11 +2052,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-nemo",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1809,17 +2076,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-govsign",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 9,
-  "desc": "Canonical GitHub source for the szl-govsign Kernel Hub package (DSSE/in-toto governance signatures). Hub is the publish mirror. Apache-2.0 \u00b7 Doctrine v11.",
+  "desc": "Canonical GitHub source for the szl-govsign Kernel Hub package (DSSE/in-toto governance signatures). Hub is the publish mirror. Apache-2.0 · Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -1829,11 +2099,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-pin",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1850,11 +2123,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "ayllu-hf-space",
-  "tier": "UNKNOWN",
+  "tier": "space-source",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1871,11 +2147,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-skills",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1891,7 +2170,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-ci-witness",
@@ -1912,7 +2194,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-block-kv",
@@ -1932,7 +2217,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-engine-bench",
@@ -1950,11 +2238,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "sda",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1971,11 +2262,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-maskmod",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -1992,17 +2286,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-invariants",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 12,
-  "desc": "Canonical GitHub source for the szl-invariants Kernel Hub package (8 falsifiable receipt invariants). Hub is the publish mirror. Apache-2.0 \u00b7 Doctrine v11.",
+  "desc": "Canonical GitHub source for the szl-invariants Kernel Hub package (8 falsifiable receipt invariants). Hub is the publish mirror. Apache-2.0 · Doctrine v11.",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2012,17 +2309,20 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-guardrail-receipt",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 2,
   "workflows": 9,
-  "desc": "Wrap any LLM guardrail (Llama-Guard / NeMo / guardrails-ai / your callable) and emit a signed, hash-chained DSSE decision receipt \u2014 aligned with governed-receip",
+  "desc": "Wrap any LLM guardrail (Llama-Guard / NeMo / guardrails-ai / your callable) and emit a signed, hash-chained DSSE decision receipt — aligned with governed-receip",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2033,7 +2333,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-retrieval-bench",
@@ -2043,7 +2346,7 @@
   "lang": "Python",
   "open_issues": 3,
   "workflows": 10,
-  "desc": "Honest retrieval benchmark lane: BM25, RRF hybrid fusion, nDCG/Recall/MRR/MAP, fairness gates, hash-chained receipts. Fail closed \u2014 BLOCKED, never fabricated. A",
+  "desc": "Honest retrieval benchmark lane: BM25, RRF hybrid fusion, nDCG/Recall/MRR/MAP, fairness gates, hash-chained receipts. Fail closed — BLOCKED, never fabricated. A",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2051,17 +2354,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "yarqa",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 7,
   "workflows": 16,
-  "desc": "yarqa \u2014 plug-flow compartmentalization with signed provenance receipts. Converts CFD velocity fields into auditable compartmental networks. Clean-room Apache-2.",
+  "desc": "yarqa — plug-flow compartmentalization with signed provenance receipts. Converts CFD velocity fields into auditable compartmental networks. Clean-room Apache-2.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2072,7 +2378,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-energy-attest",
@@ -2082,7 +2391,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 11,
-  "desc": "Attestable energy receipts for governed compute \u2014 MEASURED-NVML joules (or honest UNAVAILABLE null), cheapest-watt placement, hash-chained signable receipts. Ve",
+  "desc": "Attestable energy receipts for governed compute — MEASURED-NVML joules (or honest UNAVAILABLE null), cheapest-watt placement, hash-chained signable receipts. Ve",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2092,17 +2401,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-consensus",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 5,
   "workflows": 12,
-  "desc": "BFT 3-of-4 multi-party-witnessed agreement \u2014 each witness signs an action hash with its own ECDSA P-256 cosign key over DSSE. The category SZL builds: multi-par",
+  "desc": "BFT 3-of-4 multi-party-witnessed agreement — each witness signs an action hash with its own ECDSA P-256 cosign key over DSSE. The category SZL builds: multi-par",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2112,7 +2424,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "hatun-mcp",
@@ -2122,7 +2437,7 @@
   "lang": "Python",
   "open_issues": 8,
   "workflows": 13,
-  "desc": "Hatun-MCP \u2014 doctrine-aware Model Context Protocol server. 16 SZL tools under PURIQ governance (Yuyay-13 gate, Khipu receipts, DSSE-signed). Streamable HTTP + SS",
+  "desc": "Hatun-MCP — doctrine-aware Model Context Protocol server. 16 SZL tools under PURIQ governance (Yuyay-13 gate, Khipu receipts, DSSE-signed). Streamable HTTP + SS",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2132,7 +2447,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-lambda-gate",
@@ -2142,7 +2460,7 @@
   "lang": "Python",
   "open_issues": 7,
   "workflows": 12,
-  "desc": "\u039b (Lambda-Spine) aggregator universal kernel \u2014 weighted geometric mean over axis scores in [0,1] with an ADVISORY governance gate + A1-A4 axiom self-checks. \u039b =",
+  "desc": "Λ (Lambda-Spine) aggregator universal kernel — weighted geometric mean over axis scores in [0,1] with an ADVISORY governance gate + A1-A4 axiom self-checks. Λ =",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2152,17 +2470,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-sda-core",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 6,
   "workflows": 10,
-  "desc": "SZL khipu-sda-core \u2014 sovereign clean-room anomaly/SDA engine (Domain-Superiority). Signed receipts + \u039b-gated honest confidence. Doctrine v11. Clean-room from pe",
+  "desc": "SZL khipu-sda-core — sovereign clean-room anomaly/SDA engine (Domain-Superiority). Signed receipts + Λ-gated honest confidence. Doctrine v11. Clean-room from pe",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -2172,11 +2493,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-fleet-overlay",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2193,7 +2517,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-build-env",
@@ -2214,7 +2541,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-doctrine",
@@ -2235,11 +2565,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-cookbook",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "TypeScript",
@@ -2255,7 +2588,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lean-kernel",
@@ -2273,17 +2609,20 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governed-receipt-spec",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 4,
   "workflows": 14,
-  "desc": "Open format for a governed AI inference decision receipt (decision, \u039b status, measured-or-null energy, hash chain, DSSE) + a dependency-free offline verifier. R",
+  "desc": "Open format for a governed AI inference decision receipt (decision, Λ status, measured-or-null energy, hash chain, DSSE) + a dependency-free offline verifier. R",
   "needs": [
    "CODEOWNERS"
   ],
@@ -2293,7 +2632,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-safe-stack",
@@ -2314,11 +2656,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "wink-observatory",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2334,7 +2679,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-org-health",
@@ -2344,7 +2692,7 @@
   "lang": "Python",
   "open_issues": 24,
   "workflows": 27,
-  "desc": "Live org-health dashboard \u2014 real GitHub CI/security, Hugging Face Space health, and DNS/email-auth posture. Honest UNKNOWN over fabricated green.",
+  "desc": "Live org-health dashboard — real GitHub CI/security, Hugging Face Space health, and DNS/email-auth posture. Honest UNKNOWN over fabricated green.",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS"
@@ -2355,11 +2703,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "dojo-living-anatomy",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "JavaScript",
@@ -2379,7 +2730,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-model-inference-lab",
@@ -2400,11 +2754,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "nawpaq",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -2425,11 +2782,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "willay",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2447,7 +2807,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "terra",
@@ -2469,7 +2832,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "finance",
@@ -2491,7 +2857,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lyte",
@@ -2513,11 +2882,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "sentra",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2533,11 +2905,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "puzzle-frontier",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2551,7 +2926,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "vessels",
@@ -2577,7 +2955,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-chief-engineer",
@@ -2599,7 +2980,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-dream-architect",
@@ -2621,7 +3005,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "aifor-science-protocol",
@@ -2639,7 +3026,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "formal-ai-underwriting",
@@ -2649,7 +3039,7 @@
   "lang": "Python",
   "open_issues": 1,
   "workflows": 7,
-  "desc": "Formal AI Underwriting (research specification): signed training-data receipts and Lean-checked receipt formulas. No third-party certification is claimed. \u039b = C",
+  "desc": "Formal AI Underwriting (research specification): signed training-data receipts and Lean-checked receipt formulas. No third-party certification is claimed. Λ = C",
   "needs": [],
   "readme": true,
   "license": true,
@@ -2657,7 +3047,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-science-forum-corpus",
@@ -2675,11 +3068,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-cards",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2695,11 +3091,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "frontier-unification",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2716,11 +3115,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "registry-mirror",
-  "tier": "UNKNOWN",
+  "tier": "mirror/stub",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2737,7 +3139,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "acoustic-validation",
@@ -2757,7 +3162,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-evidence-core",
@@ -2777,11 +3185,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szlholdings.com",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2797,11 +3208,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-portal",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2817,7 +3231,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-ops-runbook",
@@ -2837,11 +3254,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "ci-witness-action",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -2858,7 +3278,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-research-council",
@@ -2880,7 +3303,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-receipts-chain",
@@ -2902,7 +3328,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "yarqa-argo-receipts",
@@ -2920,7 +3349,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-cram-demo",
@@ -2942,11 +3374,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "developers",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "HTML",
@@ -2963,7 +3398,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-otel-mesh",
@@ -2981,11 +3419,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lean-rlvr-proving-ground",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3001,7 +3442,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-muhu-frontier",
@@ -3019,11 +3463,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-triage",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": null,
@@ -3043,7 +3490,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-receipts",
@@ -3061,7 +3511,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-receipt-dsse",
@@ -3079,7 +3532,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-re",
@@ -3097,7 +3553,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-os",
@@ -3115,7 +3574,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-lyte-enterprise",
@@ -3133,7 +3595,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-khipu-kernels",
@@ -3151,7 +3616,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-frontier-control-plane",
@@ -3169,7 +3637,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl",
@@ -3187,7 +3658,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "puriq-markets",
@@ -3208,7 +3682,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-energy-hologram",
@@ -3230,11 +3707,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-hologram",
-  "tier": "UNKNOWN",
+  "tier": "mirror/stub",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3251,7 +3731,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-holo",
@@ -3272,7 +3755,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-acoustic-research",
@@ -3282,7 +3768,7 @@
   "lang": "Python",
   "open_issues": 0,
   "workflows": 2,
-  "desc": "Placeholder \u2014 acoustic research workspace for SZL Holdings. No source yet.",
+  "desc": "Placeholder — acoustic research workspace for SZL Holdings. No source yet.",
   "needs": [],
   "readme": true,
   "license": true,
@@ -3290,7 +3776,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szlholdings",
@@ -3310,7 +3799,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-recall",
@@ -3330,7 +3822,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-gui",
@@ -3350,7 +3845,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "SZlabeler",
@@ -3370,11 +3868,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-armor",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3392,11 +3893,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "frontier-54-runs",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3412,7 +3916,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "abstention-receipt-wall",
@@ -3434,11 +3941,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-eval-harness",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -3454,11 +3964,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-repo-template",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3475,11 +3988,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-attestation",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -3495,7 +4011,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-ledger",
@@ -3515,11 +4034,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-defensive-control-plane",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3536,7 +4058,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-billing",
@@ -3557,7 +4082,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-khipu-scholar",
@@ -3577,11 +4105,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-asset-registry",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3597,11 +4128,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-inference-gateway",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3617,17 +4151,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-showcase",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": true,
   "lang": "Python",
   "open_issues": 1,
   "workflows": 3,
-  "desc": "SZL Holdings ecosystem showcase \u2014 AI that signs its work. Static page rendered from a dated audit snapshot; every card links to its canonical source. (private u",
+  "desc": "SZL Holdings ecosystem showcase — AI that signs its work. Static page rendered from a dated audit snapshot; every card links to its canonical source. (private u",
   "needs": [
    "CONTRIBUTING",
    "CODEOWNERS",
@@ -3639,11 +4176,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "rosie",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3659,7 +4199,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-marketing",
@@ -3680,11 +4223,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "vgl-cold-replay",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3700,7 +4246,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-forge-lab",
@@ -3721,11 +4270,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-paskay",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -3741,7 +4293,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "newton-trust-upgrade",
@@ -3762,7 +4317,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "prove-it",
@@ -3783,17 +4341,20 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "conformance-corpus",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
-  "desc": "Private conformance corpus \u2014 fixtures and expected receipts used to check SZL estate tooling against the doctrine contract.",
+  "desc": "Private conformance corpus — fixtures and expected receipts used to check SZL estate tooling against the doctrine contract.",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -3803,7 +4364,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-infra-warden",
@@ -3825,11 +4389,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "amaru",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3845,7 +4412,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-science-gate-studio",
@@ -3867,7 +4437,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "living-anatomy",
@@ -3889,7 +4462,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "eternal-auditor",
@@ -3911,7 +4487,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-gardener",
@@ -3933,7 +4512,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-cyber-shield",
@@ -3955,7 +4537,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "training-ledger-explorer",
@@ -3976,11 +4561,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-lineage-ledger",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -3997,11 +4585,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-carbon-pnl",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4018,11 +4609,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-adversarial-arena",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4039,7 +4633,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "llm-router-live",
@@ -4060,7 +4657,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-release-heatmap",
@@ -4082,7 +4682,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-ops-dashboard",
@@ -4104,7 +4707,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "leanproof-heatmap",
@@ -4126,7 +4732,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "trace-receipts",
@@ -4148,11 +4757,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-cosmos-holo",
-  "tier": "UNKNOWN",
+  "tier": "mirror/stub",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4170,11 +4782,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-data-core",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4190,11 +4805,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-solvability-margins",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4211,7 +4829,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "gate-replay",
@@ -4233,11 +4854,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-warehouse",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -4253,11 +4877,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-vertical-portal",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4274,7 +4901,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-tinkuy",
@@ -4292,11 +4922,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-scientific-ml-curriculum",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Jupyter Notebook",
@@ -4313,11 +4946,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-redteam",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -4333,7 +4969,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-receipt-constellation",
@@ -4355,7 +4994,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-provenance-pitch",
@@ -4377,7 +5019,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-pref-arena-private",
@@ -4398,11 +5043,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-live-eval",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -4418,11 +5066,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-kernel-attest",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4438,7 +5089,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szlholdings-si",
@@ -4458,11 +5112,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-capability-ledger",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -4478,11 +5135,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-cram",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4496,7 +5156,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "release-gate-fixture",
@@ -4517,7 +5180,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-playground",
@@ -4538,7 +5204,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-humanitarian-causal-twin",
@@ -4556,11 +5225,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-hatun-conformance",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -4576,7 +5248,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-frontier-deck",
@@ -4598,11 +5273,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-energy-mcp",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4618,7 +5296,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-energy-ledger",
@@ -4639,7 +5320,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-cosmos",
@@ -4660,7 +5344,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-constellation-staging",
@@ -4681,7 +5368,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-bench-suite",
@@ -4703,11 +5393,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "pentagi",
-  "tier": "UNKNOWN",
+  "tier": "mirror/stub",
   "archived": false,
   "private": true,
   "lang": "Go",
@@ -4723,11 +5416,14 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "qedrank-salad-port",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4745,7 +5441,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "oac-system-health-lab",
@@ -4766,7 +5465,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "measured-honesty-census",
@@ -4788,7 +5490,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lip-core",
@@ -4806,7 +5511,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-yachay",
@@ -4828,7 +5536,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-proof-loom",
@@ -4850,7 +5561,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governed-receipt-verifier",
@@ -4871,7 +5585,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governed-agent-bench",
@@ -4893,7 +5610,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "frontier-console",
@@ -4913,11 +5633,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "frontier-55-runs",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4933,7 +5656,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "foundation-confirmation-v2",
@@ -4955,11 +5681,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "estate-receipt-kernel",
-  "tier": "UNKNOWN",
+  "tier": "library/package",
   "archived": false,
   "private": false,
   "lang": "Python",
@@ -4976,7 +5705,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "counsel-assurance",
@@ -4998,7 +5730,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "counsel",
@@ -5019,17 +5754,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "alloyscape-sandbox-forge",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 3,
-  "desc": "AlloyScape builder sandbox archive \u00b7 seat=forge",
+  "desc": "AlloyScape builder sandbox archive · seat=forge",
   "needs": [
    "CONTRIBUTING"
   ],
@@ -5039,17 +5777,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "alloyscape-sandbox-pliny",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
-  "desc": "AlloyScape builder sandbox archive \u00b7 seat=pliny",
+  "desc": "AlloyScape builder sandbox archive · seat=pliny",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5060,11 +5801,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "alloyscape-estate-backup",
-  "tier": "UNKNOWN",
+  "tier": "product-service",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -5081,17 +5825,20 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "alloyscape-sandbox-artifex",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": false,
   "lang": "Python",
   "open_issues": 0,
   "workflows": 6,
-  "desc": "AlloyScape builder sandbox archive \u00b7 seat=artifex",
+  "desc": "AlloyScape builder sandbox archive · seat=artifex",
   "needs": [
    "CONTRIBUTING",
    "TESTS"
@@ -5102,11 +5849,14 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "medium",
+  "needs_review": true
  },
  {
   "repo": "szl-skills-ghsa-7gvv-whrr-6q3x",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -5123,11 +5873,14 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "killinchu-ghsa-x4vh-8v6w-fg2m",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -5144,11 +5897,14 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "a11oy-ghsa-hch6-g4gg-wvv2",
-  "tier": "UNKNOWN",
+  "tier": "research/archive",
   "archived": false,
   "private": true,
   "lang": "Python",
@@ -5165,7 +5921,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "manual-review-2026-12-23",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-governed-norm",
@@ -5183,7 +5942,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "terra-assurance",
@@ -5203,7 +5965,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-router-control",
@@ -5223,7 +5988,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "frontier-showcase",
@@ -5243,7 +6011,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-brand-campaign",
@@ -5263,7 +6034,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-marketing-1-1",
@@ -5283,7 +6057,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-foundation-confirmation",
@@ -5303,7 +6080,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "truth-router",
@@ -5323,7 +6103,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "immune-lattice",
@@ -5341,7 +6124,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "lambda-gate-holo",
@@ -5359,7 +6145,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governed-norm-holo",
@@ -5377,7 +6166,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "energy-attest-holo",
@@ -5395,7 +6187,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "receipt-chain-live",
@@ -5413,7 +6208,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-provctl-live",
@@ -5431,7 +6229,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "cosmos",
@@ -5449,7 +6250,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-pages",
@@ -5467,7 +6271,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "fail-closed-governed-ai-services",
@@ -5485,7 +6292,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "evidence-typed-formula-governance",
@@ -5503,7 +6313,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "a-11-oy.github.io",
@@ -5513,7 +6326,7 @@
   "lang": "JavaScript",
   "open_issues": 0,
   "workflows": 0,
-  "desc": "SZL Holdings \u2014 a-11-oy.com front door",
+  "desc": "SZL Holdings — a-11-oy.com front door",
   "needs": [],
   "readme": true,
   "license": true,
@@ -5521,7 +6334,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": false,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-kernels-live",
@@ -5539,7 +6355,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "ouroboros",
@@ -5557,7 +6376,10 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "docs-site",
@@ -5575,7 +6397,10 @@
   "contributing": true,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-uds-deployment",
@@ -5595,7 +6420,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "governed-inference-meter",
@@ -5613,7 +6441,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "khipu-lab",
@@ -5631,7 +6462,10 @@
   "contributing": false,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-experiments",
@@ -5649,7 +6483,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-telemetry",
@@ -5667,7 +6504,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-organ-integrity",
@@ -5685,7 +6525,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "szl-formula-ledger",
@@ -5703,7 +6546,10 @@
   "contributing": false,
   "codeowners": false,
   "ci": true,
-  "tests": true
+  "tests": true,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  },
  {
   "repo": "warhacker-demo",
@@ -5721,6 +6567,9 @@
   "contributing": true,
   "codeowners": true,
   "ci": true,
-  "tests": false
+  "tests": false,
+  "tier_source": "prior-audit",
+  "tier_confidence": "high",
+  "needs_review": false
  }
 ]
