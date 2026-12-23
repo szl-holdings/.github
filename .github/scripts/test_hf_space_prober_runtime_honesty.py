@@ -22,6 +22,13 @@ governance_scorecard = _load_sibling("governance_scorecard")
 hf_space_prober = _load_sibling("hf_space_prober")
 
 
+def complete_listing(assets):
+    return assets, 200, {
+        "label": "MEASURED", "listing_complete": True,
+        "listing_pages": 1, "listing_rows": len(assets),
+    }
+
+
 class SpaceRuntimeEvidenceTests(unittest.TestCase):
     def test_unknown_is_separate_from_confirmed_nonrunning_without_greenwashing(self):
         assets = [
@@ -30,13 +37,14 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             {"id": "SZLHOLDINGS/healthy", "private": False, "runtime": {"stage": "RUNNING"}},
             {"id": "SZLHOLDINGS/private", "private": True},
         ]
-        with patch.object(hf_space_prober, "list_repos", return_value=(assets, 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(assets)), patch.object(
+                hf_space_prober, "hub_get", return_value=({}, 200)):
             rows, summary = hf_space_prober.probe("spaces", "SZLHOLDINGS", None, False)
         self.assertEqual(len(rows), 4)
         self.assertEqual(summary["public_not_running"], 2)  # existing fail-closed gate
         self.assertEqual(summary["public_runtime_unknown"], 1)
         self.assertEqual(summary["public_confirmed_not_running"], 1)
-        self.assertIn("1 UNKNOWN, 1 confirmed non-RUNNING",
+        self.assertIn("1 UNKNOWN, 0 UNAVAILABLE, 1 confirmed non-RUNNING",
                       governance_scorecard.space_runtime_detail(summary))
         board = governance_scorecard.Board()
         board.add("hf.public_spaces_running", "huggingface",
@@ -45,14 +53,28 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
         self.assertEqual(board.findings[0]["state"], "FAIL")
 
     def test_all_unknown_still_fails_closed(self):
-        with patch.object(hf_space_prober, "list_repos", return_value=(
-            [{"id": "SZLHOLDINGS/unknown", "private": False}], 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(
+                [{"id": "SZLHOLDINGS/unknown", "private": False}])), patch.object(
+                    hf_space_prober, "hub_get", return_value=({}, 200)):
             _, summary = hf_space_prober.probe("spaces", "SZLHOLDINGS", None, False)
         self.assertEqual(summary["public_not_running"], 1)
         self.assertEqual(summary["public_runtime_unknown"], 1)
         self.assertEqual(summary["public_confirmed_not_running"], 0)
         self.assertIn("not confirmed RUNNING",
                       governance_scorecard.space_runtime_detail(summary))
+
+    def test_denied_runtime_detail_is_unavailable_not_unknown(self):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(
+                [{"id": "SZLHOLDINGS/denied", "private": False}])), patch.object(
+                    hf_space_prober, "hub_get", return_value=(None, 403)):
+            rows, summary = hf_space_prober.probe("spaces", "SZLHOLDINGS", None, False)
+        self.assertEqual(rows[0]["stage"], "UNAVAILABLE")
+        self.assertEqual(rows[0]["runtime_detail_status"], 403)
+        self.assertEqual(summary["public_runtime_unknown"], 0)
+        self.assertEqual(summary["public_runtime_unavailable"], 1)
+        self.assertEqual(summary["public_runtime_unproven"], 1)
+        self.assertEqual(summary["public_confirmed_not_running"], 0)
+        self.assertIn("1 UNAVAILABLE", governance_scorecard.space_runtime_detail(summary))
 
     def test_legacy_report_fallback_never_claims_stopped(self):
         self.assertEqual(
@@ -78,7 +100,7 @@ class SpaceRuntimeEvidenceTests(unittest.TestCase):
             {"id": "SZLHOLDINGS/private-licensed", "private": True,
              "cardData": {"license": "apache-2.0"}},
         ]
-        with patch.object(hf_space_prober, "list_repos", return_value=(assets, 200)):
+        with patch.object(hf_space_prober, "list_repos", return_value=complete_listing(assets)):
             _, summary = hf_space_prober.probe("models", "SZLHOLDINGS", None, False)
         self.assertEqual(summary["models_missing_license"], 1)
         self.assertEqual(summary["models_private_license_unavailable"], 1)

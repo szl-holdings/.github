@@ -94,11 +94,212 @@ def space_runtime_detail(summary: dict) -> str:
     """
     unproven = summary.get("public_not_running", 0)
     unknown = summary.get("public_runtime_unknown")
+    unavailable = summary.get("public_runtime_unavailable", 0)
     stopped = summary.get("public_confirmed_not_running")
-    if unknown is None or stopped is None:
+    if unknown is None or stopped is None or not isinstance(unavailable, int):
         return f"{unproven} public Spaces not confirmed RUNNING (stage breakdown unavailable)"
     return (f"{unproven} public Spaces not confirmed RUNNING "
-            f"({unknown} UNKNOWN, {stopped} confirmed non-RUNNING)")
+            f"({unknown} UNKNOWN, {unavailable} UNAVAILABLE, {stopped} confirmed non-RUNNING)")
+
+
+HF_CHECKS = (
+    ("hf.public_spaces_running", 3),
+    ("hf.governance_stamp_present", 2),
+    ("hf.license_declared", 2),
+)
+
+
+def exact_count(value) -> bool:
+    return type(value) is int and value >= 0
+
+
+def hf_asset_evidence_error(report: dict, summary: dict, coverage: dict,
+                            kinds: tuple[str, ...], cards_complete: bool) -> str:
+    """Reconcile claimed counters with retained rows before awarding measured scores."""
+    assets = report.get("assets")
+    if not isinstance(assets, list) or any(not isinstance(row, dict) for row in assets):
+        return "HF asset evidence is absent or malformed"
+    by_kind = {kind: [row for row in assets if row.get("kind") == kind] for kind in kinds}
+    if sum(map(len, by_kind.values())) != len(assets):
+        return "HF asset evidence contains an unsupported or missing kind"
+    for kind in kinds:
+        rows = by_kind[kind]
+        if any(not exact_count(value) for value in
+               (coverage[kind]["listing_rows"], summary.get(f"{kind}_total"))):
+            return f"HF {kind} inventory counters are not nonnegative integers"
+        identifiers = [row.get("repo_id") for row in rows]
+        expected = coverage[kind]["listing_rows"]
+        if (expected != len(rows) or summary.get(f"{kind}_total") != len(rows)
+                or len(set(identifiers)) != len(identifiers)
+                or any(not isinstance(repo_id, str) or not repo_id for repo_id in identifiers)):
+            return f"HF {kind} inventory counters do not reconcile with retained assets"
+        if any(not isinstance(row.get("private"), bool) for row in rows):
+            return f"HF {kind} visibility evidence is malformed"
+        if any(row.get("license") is not None
+               and (not isinstance(row.get("license"), str) or not row["license"].strip())
+               for row in rows):
+            return f"HF {kind} license evidence is malformed"
+        if cards_complete:
+            unreadable = sum(row.get("card_label") != "MEASURED" for row in rows)
+            if (any(row.get("card_label") not in {"MEASURED", "UNKNOWN", "UNAVAILABLE"}
+                    or not isinstance(row.get("has_stamp"), bool)
+                    or not isinstance(row.get("has_backlink"), bool) for row in rows)
+                    or summary.get(f"{kind}_card_unreadable") != unreadable
+                    or summary.get(f"{kind}_missing_stamp") != sum(
+                        row["card_label"] == "MEASURED" and not row["has_stamp"] for row in rows)
+                    or summary.get(f"{kind}_missing_backlink") != sum(
+                        row["card_label"] == "MEASURED" and not row["has_backlink"] for row in rows)
+                    or summary.get(f"{kind}_missing_license") != sum(
+                        not row["private"] and not row.get("license") for row in rows)
+                    or summary.get(f"{kind}_private_license_unavailable") != sum(
+                        row["private"] and not row.get("license") for row in rows)
+                    or summary.get(f"{kind}_license_from_card") != sum(
+                        row.get("license_source") == "card_front_matter" for row in rows)):
+                return f"HF {kind} card counters do not reconcile with retained assets"
+
+    public_spaces = [row for row in by_kind["spaces"] if not row["private"]]
+    runtime_expectations = {
+        "public_not_running": sum(not row.get("running") for row in public_spaces),
+        "public_runtime_unknown": sum(row.get("stage") == "UNKNOWN" for row in public_spaces),
+        "public_runtime_unavailable": sum(row.get("stage") == "UNAVAILABLE" for row in public_spaces),
+        "public_confirmed_not_running": sum(
+            row.get("stage") not in {"RUNNING", "UNKNOWN", "UNAVAILABLE"} for row in public_spaces),
+    }
+    if (any(not isinstance(row.get("running"), bool)
+            or row["running"] != (row.get("stage") == "RUNNING")
+            or row.get("public_and_running") is not row["running"] for row in public_spaces)
+            or any(summary.get(key) != expected for key, expected in runtime_expectations.items())
+            or summary.get("public_runtime_unproven") != (
+                runtime_expectations["public_runtime_unknown"]
+                + runtime_expectations["public_runtime_unavailable"])):
+        return "HF Space runtime counters do not reconcile with retained assets"
+    if cards_complete:
+        for aggregate in ("missing_stamp", "missing_backlink", "missing_license",
+                          "private_license_unavailable", "license_from_card"):
+            if summary.get(aggregate) != sum(
+                    summary[f"{kind}_{aggregate}"] for kind in kinds):
+                return f"HF aggregate {aggregate} does not reconcile with per-kind counters"
+    return ""
+
+
+def audit_hf_report(board: Board, report, load_error: str = "",
+                    expected_hf_org: str = "SZLHOLDINGS") -> bool:
+    """Score only a complete, well-formed, nonempty HF organization read."""
+    if not isinstance(report, dict) or not isinstance(report.get("summary"), dict):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNKNOWN,
+                      load_error or "HF probe report absent or malformed", weight,
+                      "Run the current hf_space_prober.py and retain its read coverage.")
+        return False
+    org = report.get("hf_org")
+    assets = report.get("assets")
+    if (report.get("schema") != "szl.governance.hf_probe/v1"
+            or not isinstance(expected_hf_org, str) or not expected_hf_org
+            or not isinstance(org, str) or not org
+            or org.casefold() != expected_hf_org.casefold()
+            or not isinstance(assets, list)
+            or any(not isinstance(row, dict)
+                   or not isinstance(row.get("repo_id"), str)
+                   or row["repo_id"].partition("/")[0].casefold() != org.casefold()
+                   for row in assets)):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "HF report organization or asset owner does not match", 2,
+                      "Regenerate evidence for one explicitly bound organization.")
+        return False
+    summary = report["summary"]
+    coverage = summary.get("read_coverage")
+    complete = summary.get("listing_complete") is True and isinstance(coverage, dict)
+    kinds = ("spaces", "models", "datasets")
+    auth = summary.get("authentication")
+    inventory = summary.get("organization_inventory")
+    complete = complete and isinstance(auth, dict) and auth.get("verified") is True
+    complete = (complete and isinstance(inventory, dict)
+                and inventory.get("verified") is True
+                and inventory.get("totals_reconciled") is True
+                and isinstance(inventory.get("expected_totals"), dict)
+                and isinstance(inventory.get("observed_totals"), dict)
+                and all(exact_count(inventory["expected_totals"].get(kind))
+                        and exact_count(inventory["observed_totals"].get(kind))
+                        for kind in kinds)
+                and all(inventory["expected_totals"].get(kind) ==
+                        inventory["observed_totals"].get(kind) ==
+                        coverage.get(kind, {}).get("listing_rows")
+                        for kind in kinds))
+    complete = complete and all(
+        isinstance(coverage.get(kind), dict)
+        and coverage[kind].get("listing_complete") is True
+        and exact_count(coverage[kind].get("listing_rows"))
+        and coverage[kind]["listing_rows"] > 0
+        for kind in kinds)
+    if not complete:
+        detail = load_error or "HF inventory incomplete: " + json.dumps(
+            coverage if isinstance(coverage, dict) else summary.get("listing_status"),
+            sort_keys=True)
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE, detail[:500], weight,
+                      "Repair authentication, HTTP errors, pagination and empty inventory reads.")
+        return False
+
+    card_kinds = (f"{kind}_card_unreadable" for kind in kinds)
+    card_counts = [summary.get(key) for key in card_kinds]
+    cards_complete = summary.get("cards_checked") is True and all(
+        isinstance(value, int) and not isinstance(value, bool) and value >= 0
+        for value in card_counts)
+    required = (("public_not_running", "missing_stamp", "missing_backlink", "missing_license")
+                if cards_complete else ("public_not_running",))
+    if any(not isinstance(summary.get(key), int) or isinstance(summary.get(key), bool)
+           or summary[key] < 0 for key in required):
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "HF summary is missing valid nonnegative control counts", weight,
+                      "Regenerate the report with the current probe schema.")
+        return False
+
+    evidence_error = hf_asset_evidence_error(report, summary, coverage, kinds, cards_complete)
+    if evidence_error:
+        for check, weight in HF_CHECKS:
+            board.add(check, "huggingface", None, UNAVAILABLE, evidence_error, weight,
+                      "Regenerate a complete report with internally consistent asset evidence.")
+        if not cards_complete:
+            board.add("hf.card_read_coverage", "huggingface", None, UNAVAILABLE,
+                      evidence_error, 2, "Restore complete card and asset coverage before scoring.")
+        return False
+
+    board.add("hf.public_spaces_running", "huggingface",
+              summary["public_not_running"] == 0, MEASURED,
+              space_runtime_detail(summary), 3,
+              "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
+    if not cards_complete:
+        for check, weight in HF_CHECKS[1:]:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      "Card checks were skipped or per-kind card coverage is malformed", weight,
+                      "Run without --skip-cards and retain per-kind card coverage.")
+        board.add("hf.card_read_coverage", "huggingface", None, UNAVAILABLE,
+                  "Card checks were skipped or per-kind card coverage is malformed", 2,
+                  "Run without --skip-cards and retain per-kind card coverage.")
+        return False
+
+    unreadable = sum(card_counts)
+    board.add("hf.card_read_coverage", "huggingface", unreadable == 0, MEASURED,
+              f"{unreadable} asset cards were not read successfully", 2,
+              "Restore card reads; skipped, missing and malformed cards cannot pass.")
+    if unreadable:
+        for check, weight in HF_CHECKS[1:]:
+            board.add(check, "huggingface", None, UNAVAILABLE,
+                      f"{unreadable} cards were not read; zero legacy counters are not proof", weight,
+                      "Restore complete card reads before scoring stamp/license controls.")
+        return False
+    board.add("hf.governance_stamp_present", "huggingface",
+              summary["missing_stamp"] == 0 and summary["missing_backlink"] == 0, MEASURED,
+              f"{summary['missing_stamp']} assets missing a governance stamp; "
+              f"{summary['missing_backlink']} missing a literal repository backlink", 2,
+              "Stamp every asset with a literal model-ID backlink.")
+    board.add("hf.license_declared", "huggingface",
+              summary["missing_license"] == 0, MEASURED,
+              f"{summary['missing_license']} public assets without a declared license", 2,
+              "Declare a license in public card metadata.")
+    return True
 
 
 class Board:
@@ -431,6 +632,7 @@ def render(board: Board, org: str, stats: dict, hf_report: dict | None) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default=os.environ.get("GH_ORG", "szl-holdings"))
+    ap.add_argument("--hf-org", default=os.environ.get("HF_ORG", "SZLHOLDINGS"))
     ap.add_argument("--out-json", default="reports/governance/github-scorecard.json")
     ap.add_argument("--out-md", default="reports/governance/scorecard.md")
     ap.add_argument("--hf-report", default="reports/governance/hf-spaces.json")
@@ -452,29 +654,15 @@ def main() -> int:
     stats = audit_repos(api, args.org, board, args.repo_cap, args.deep_sample)
 
     hf_report = None
+    hf_error = "HF probe report absent this run"
     if os.path.exists(args.hf_report):
         try:
             with open(args.hf_report, encoding="utf-8") as fh:
                 hf_report = json.load(fh)
-        except Exception:
-            hf_report = None
-        if hf_report:
-            s = hf_report.get("summary", {})
-            board.add("hf.public_spaces_running", "huggingface",
-                      s.get("public_not_running", 0) == 0, MEASURED,
-                      space_runtime_detail(s), 3,
-                      "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
-            board.add("hf.governance_stamp_present", "huggingface",
-                      s.get("missing_stamp", 0) == 0, MEASURED,
-                      f"{s.get('missing_stamp', 0)} assets missing a governance stamp backlink", 2,
-                      "Stamp every asset with a literal model-ID backlink.")
-            board.add("hf.license_declared", "huggingface",
-                      s.get("missing_license", 0) == 0, MEASURED,
-                      f"{s.get('missing_license', 0)} public assets without a declared license", 2,
-                      "Declare a license in public card metadata.")
-    else:
-        board.add("hf.public_spaces_running", "huggingface", None, UNKNOWN,
-                  "HF probe report absent this run", 3, "Run hf_space_prober.py first.")
+            hf_error = ""
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            hf_error = f"HF probe report unreadable: {type(exc).__name__}"
+    audit_hf_report(board, hf_report, hf_error, args.hf_org)
 
     score = board.score()
     payload = {
