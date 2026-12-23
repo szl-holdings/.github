@@ -1711,9 +1711,9 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/estate-governance-scorecard.yml": "sha256:6477e3853c652cbf2173b1f7ae95fe807816c6beaded94cdaf1570c7f6657df4",
-          ".github/scripts/governance_scorecard.py": "sha256:d693ddf6d91ad186b150e6b7d6e338c8b0131207745ad6b4887c6c89aa960f8b",
-          ".github/scripts/hf_space_prober.py": "sha256:70cc6309711fcccdb502faaefd5be17379181173d0b0a863420576073a2c6392",
-          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:acafd4362c4b2d990201cbf1fde49f7b4940da3dec96d3afacc6e6546deb76ad",
+          ".github/scripts/governance_scorecard.py": "sha256:8e6ac208474dc8afeff46a563067c67e69a2dea7edfa8864ee0d076a5f08d4ea",
+          ".github/scripts/hf_space_prober.py": "sha256:cf39d67922345bda7afe6c891cbbbebf7b8b0e4eabb8550ada5049f74de11de3",
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:5bd59bea5fb06e57f17fc79877915b5443008f7423327576592e5d07f3801020",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:095522f22a555db6e521633f86bde844522815f62da5ef33fc44da26c965d230"
         },
         "unknowns": [
@@ -11629,7 +11629,7 @@
           ".github/scripts/test_solo_builder_provenance.py": "sha256:50e4971a384b56706831a8c85644da55923bba3d69dee20b49290bc82cc07fc9",
           ".github/scripts/test_hf_release_variables.py": "sha256:07f250642106f0257656385967e22b5946fdf1e412c348bbb8679dcfb6805ebe",
           ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:4472c4a765bafd1bce3a4d44625b34a873c71f676af861cd3016e487090c3f55",
-          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:acafd4362c4b2d990201cbf1fde49f7b4940da3dec96d3afacc6e6546deb76ad"
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:5bd59bea5fb06e57f17fc79877915b5443008f7423327576592e5d07f3801020"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/tests.yml:29",
