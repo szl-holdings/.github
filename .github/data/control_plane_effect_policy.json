@@ -1626,7 +1626,7 @@
     ".github/workflows/estate-governance-scorecard.yml": {
       "intent_id": "estate-governance-scorecard-measurement-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:6477e3853c652cbf2173b1f7ae95fe807816c6beaded94cdaf1570c7f6657df4",
+      "source_sha256": "sha256:4a355df477d4a4ea260e98865c1df8cb6dddd5e9fdefbe222146590659d91fba",
       "credentials": [
         "GH_PAT",
         "GITHUB_TOKEN",
@@ -1710,14 +1710,14 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/estate-governance-scorecard.yml": "sha256:6477e3853c652cbf2173b1f7ae95fe807816c6beaded94cdaf1570c7f6657df4",
-          ".github/scripts/governance_scorecard.py": "sha256:43b4804847ebcef3fcb98ad27ae4e863ca4cb3a6bf7e66c2672dbaf6d287cc47",
+          ".github/workflows/estate-governance-scorecard.yml": "sha256:4a355df477d4a4ea260e98865c1df8cb6dddd5e9fdefbe222146590659d91fba",
+          ".github/scripts/governance_scorecard.py": "sha256:d38afda2b84afd27e99a550ec1b36175988e311bd061dc83258beb8cd5058210",
           ".github/scripts/hf_space_prober.py": "sha256:519f191e819000369211edeb93a3406df220f8df14d5ca762560034f071234a8",
-          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:2b8ad1be4b97d1518855490d46aa87440c3d929a21a21ada635fa8503b174f43",
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:7f206751ee1b90f45be59bcb1639f4fffd9166cd40c1fb57b2b8770c93737f5c",
           ".github/scripts/test_hf_space_prober_runtime_honesty.py": "sha256:095522f22a555db6e521633f86bde844522815f62da5ef33fc44da26c965d230"
         },
         "unknowns": [
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:129",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:130",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:62",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:67",
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:73",
@@ -1755,16 +1755,17 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:110",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:111",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:112",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:118",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:113",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:119",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:120",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:121",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:122",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:123",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:141",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:124",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:142",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:143",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:144",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:145",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:78",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:79",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/estate-governance-scorecard.yml:90",
@@ -1783,13 +1784,14 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:110",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:111",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:112",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:118",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:113",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:119",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:120",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:121",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:142",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:122",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:143",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:144",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:145",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:91",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:92",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:93",
@@ -1797,7 +1799,7 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:95",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/estate-governance-scorecard.yml:96",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:101",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:137",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:138",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:51",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/estate-governance-scorecard.yml:84"
         ]
@@ -11629,7 +11631,7 @@
           ".github/scripts/test_solo_builder_provenance.py": "sha256:50e4971a384b56706831a8c85644da55923bba3d69dee20b49290bc82cc07fc9",
           ".github/scripts/test_hf_release_variables.py": "sha256:07f250642106f0257656385967e22b5946fdf1e412c348bbb8679dcfb6805ebe",
           ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:4472c4a765bafd1bce3a4d44625b34a873c71f676af861cd3016e487090c3f55",
-          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:2b8ad1be4b97d1518855490d46aa87440c3d929a21a21ada635fa8503b174f43"
+          ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:7f206751ee1b90f45be59bcb1639f4fffd9166cd40c1fb57b2b8770c93737f5c"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/tests.yml:29",
