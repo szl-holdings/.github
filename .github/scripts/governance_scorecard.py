@@ -428,6 +428,69 @@ def render(board: Board, org: str, stats: dict, hf_report: dict | None) -> str:
     return "\n".join(lines) + "\n"
 
 
+HF_PROBE_KINDS = ("spaces", "models", "datasets")
+HF_SCOPE_REMEDIATION = (
+    "Restore the Hugging Face organization read credential and rerun "
+    "hf_space_prober.py."
+)
+
+
+def add_hf_findings(board: "Board", hf_report: dict | None) -> None:
+    """Score the Hugging Face estate only over listings that completed.
+
+    The prober writes a report even when its organization listing fails
+    (summary label UNAVAILABLE, no ``{kind}_total`` keys). Such a report
+    observes zero assets, and a zero-asset inventory must never become a
+    measured PASS: per the module doctrine, missing scope degrades to
+    UNAVAILABLE and is reported, never silently passed.
+    """
+    summary = hf_report.get("summary") if isinstance(hf_report, dict) else None
+    if not isinstance(summary, dict):
+        for check, weight in (
+            ("hf.public_spaces_running", 3),
+            ("hf.governance_stamp_present", 2),
+            ("hf.license_declared", 2),
+        ):
+            board.add(check, "huggingface", None, UNKNOWN,
+                      "HF probe report absent or malformed this run", weight,
+                      "Run hf_space_prober.py first.")
+        return
+
+    completed = [kind for kind in HF_PROBE_KINDS if f"{kind}_total" in summary]
+    listing_status = summary.get("listing_status")
+    unavailable_reason = (
+        "HF organization listing did not complete this run "
+        f"(listing_status={listing_status}; kinds completed: "
+        f"{', '.join(completed) if completed else 'none'} "
+        f"of {len(HF_PROBE_KINDS)} requested)"
+    )
+    if "spaces_total" in summary:
+        board.add("hf.public_spaces_running", "huggingface",
+                  summary.get("public_not_running", 0) == 0, MEASURED,
+                  space_runtime_detail(summary), 3,
+                  "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
+    else:
+        board.add("hf.public_spaces_running", "huggingface", None, UNAVAILABLE,
+                  unavailable_reason, 3, HF_SCOPE_REMEDIATION)
+    if len(completed) < len(HF_PROBE_KINDS):
+        # The stamp and license sums are cross-kind totals: with any kind
+        # unlisted they cover only part of the estate, so a zero count is
+        # incomplete evidence, not a clean board.
+        board.add("hf.governance_stamp_present", "huggingface", None, UNAVAILABLE,
+                  unavailable_reason, 2, HF_SCOPE_REMEDIATION)
+        board.add("hf.license_declared", "huggingface", None, UNAVAILABLE,
+                  unavailable_reason, 2, HF_SCOPE_REMEDIATION)
+    else:
+        board.add("hf.governance_stamp_present", "huggingface",
+                  summary.get("missing_stamp", 0) == 0, MEASURED,
+                  f"{summary.get('missing_stamp', 0)} assets missing a governance stamp backlink", 2,
+                  "Stamp every asset with a literal model-ID backlink.")
+        board.add("hf.license_declared", "huggingface",
+                  summary.get("missing_license", 0) == 0, MEASURED,
+                  f"{summary.get('missing_license', 0)} public assets without a declared license", 2,
+                  "Declare a license in public card metadata.")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default=os.environ.get("GH_ORG", "szl-holdings"))
@@ -458,23 +521,7 @@ def main() -> int:
                 hf_report = json.load(fh)
         except Exception:
             hf_report = None
-        if hf_report:
-            s = hf_report.get("summary", {})
-            board.add("hf.public_spaces_running", "huggingface",
-                      s.get("public_not_running", 0) == 0, MEASURED,
-                      space_runtime_detail(s), 3,
-                      "Independently read back UNKNOWN Space runtimes; repair confirmed non-RUNNING Spaces.")
-            board.add("hf.governance_stamp_present", "huggingface",
-                      s.get("missing_stamp", 0) == 0, MEASURED,
-                      f"{s.get('missing_stamp', 0)} assets missing a governance stamp backlink", 2,
-                      "Stamp every asset with a literal model-ID backlink.")
-            board.add("hf.license_declared", "huggingface",
-                      s.get("missing_license", 0) == 0, MEASURED,
-                      f"{s.get('missing_license', 0)} public assets without a declared license", 2,
-                      "Declare a license in public card metadata.")
-    else:
-        board.add("hf.public_spaces_running", "huggingface", None, UNKNOWN,
-                  "HF probe report absent this run", 3, "Run hf_space_prober.py first.")
+    add_hf_findings(board, hf_report)
 
     score = board.score()
     payload = {
