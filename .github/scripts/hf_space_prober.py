@@ -247,7 +247,8 @@ def has_own_backlink(kind: str, repo_id: str, text: str) -> bool:
     owner, separator, name = repo_id.partition("/")
     if not separator or not owner or not name or "/" in name:
         return False
-    hub = re.compile(r"(?:https?://)?huggingface\.co/(?:spaces/|datasets/)?"
+    prefix = {"spaces": "spaces/", "datasets": "datasets/", "models": ""}[kind]
+    hub = re.compile(r"(?:https?://)?huggingface\.co/" + prefix
                      + re.escape(repo_id) + r"(?![\w./-])", re.I)
     source = re.compile(r"(?:https?://)?github\.com/szl-holdings/"
                         + re.escape(name) + r"(?![\w./-])", re.I)

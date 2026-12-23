@@ -192,7 +192,8 @@ def audit_hf_report(board: Board, report, load_error: str = "") -> bool:
         return False
     org = report.get("hf_org")
     assets = report.get("assets")
-    if (not isinstance(org, str) or not org or not isinstance(assets, list)
+    if (report.get("schema") != "szl.governance.hf_probe/v1"
+            or not isinstance(org, str) or not org or not isinstance(assets, list)
             or any(not isinstance(row, dict)
                    or not isinstance(row.get("repo_id"), str)
                    or row["repo_id"].partition("/")[0].casefold() != org.casefold()

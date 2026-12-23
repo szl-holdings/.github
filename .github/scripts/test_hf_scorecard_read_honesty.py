@@ -67,7 +67,8 @@ def healthy_report() -> dict:
             f"{kind}_missing_license": 0, f"{kind}_private_license_unavailable": 0,
             f"{kind}_license_from_card": 0,
         })
-    return {"hf_org": "SZLHOLDINGS", "summary": summary, "assets": assets}
+    return {"schema": "szl.governance.hf_probe/v1", "hf_org": "SZLHOLDINGS",
+            "summary": summary, "assets": assets}
 
 
 class HubReadHonestyTests(unittest.TestCase):
@@ -357,7 +358,8 @@ class HubReadHonestyTests(unittest.TestCase):
         assets["spaces"][0]["runtime"] = {"stage": "RUNNING"}
 
         def fake_card(kind, _repo_id, _token):
-            return ((f"governance evidence https://huggingface.co/SZLHOLDINGS/{kind}-one"
+            prefix = {"spaces": "spaces/", "datasets": "datasets/", "models": ""}[kind]
+            return ((f"governance evidence https://huggingface.co/{prefix}SZLHOLDINGS/{kind}-one"
                      if kind != "models" else "governance evidence"), "MEASURED")
 
         with tempfile.TemporaryDirectory() as directory, patch.dict(
@@ -393,6 +395,18 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertFalse(prober.has_own_backlink(
             "spaces", "SZLHOLDINGS/actual", "https://github.com/szl-holdings/actual-extra"))
 
+    def test_hub_backlink_is_bound_to_asset_kind(self):
+        expected = {
+            "models": "https://huggingface.co/SZLHOLDINGS/actual",
+            "spaces": "https://huggingface.co/spaces/SZLHOLDINGS/actual",
+            "datasets": "https://huggingface.co/datasets/SZLHOLDINGS/actual",
+        }
+        for kind, correct_url in expected.items():
+            for url in expected.values():
+                self.assertEqual(
+                    prober.has_own_backlink(kind, "SZLHOLDINGS/actual", url),
+                    url == correct_url)
+
     def test_complete_nonempty_healthy_report_scores(self):
         board = scorecard.Board()
         self.assertTrue(scorecard.audit_hf_report(board, healthy_report()))
@@ -402,6 +416,9 @@ class HubReadHonestyTests(unittest.TestCase):
     def test_foreign_asset_owner_cannot_score(self):
         for mutate in (
                 lambda report: report.pop("hf_org"),
+                lambda report: report.update(hf_org="OTHERORG"),
+                lambda report: report.update(schema="szl.governance.hf_probe/v0"),
+                lambda report: report.pop("schema"),
                 lambda report: report["assets"][0].update(repo_id="OTHER/foreign")):
             report = healthy_report()
             mutate(report)
