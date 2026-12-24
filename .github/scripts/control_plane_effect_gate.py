@@ -2307,6 +2307,14 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                         path, lines[(*step_location, "uses")],
                         "github:app:qillqaq:installation-token",
                     ))
+                elif (
+                    action == "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
+                    and path in DIGEST_ISSUE_WORKFLOWS
+                ):
+                    # The reviewed installation-token effect does not cover
+                    # changed, missing, or additional token-request inputs.
+                    unknown("ACTION_EXTRA_EFFECT_UNSUPPORTED", (*step_location, "with"))
+                    continue
                 elif action in KNOWN_ACTION_EFFECTS:
                     sink, resource, access = KNOWN_ACTION_EFFECTS[action]
                     if action in {
@@ -2977,6 +2985,22 @@ def digest_controller_contract(content: bytes) -> bool:
     return observed == expected
 
 
+def env_contains_github_token(value: Any) -> bool:
+    """Conservatively recognize the workflow token in environment values."""
+    for scalar in workflow_scalar_values(value):
+        expressions = list(GITHUB_EXPRESSION.finditer(scalar))
+        if scalar.count("$" + "{{") != len(expressions):
+            return True
+        for expression in expressions:
+            text = expression.group(1)
+            if (
+                re.search(r"\bgithub\s*(?:\.\s*token\b|\[)", text, re.I)
+                or re.search(r"\btoJSON\s*\(\s*github\s*\)", text, re.I)
+            ):
+                return True
+    return False
+
+
 def digest_issue_scope(
     source: bytes, workflow_path: str, dependency_blobs: Mapping[str, bytes]
 ) -> bool:
@@ -3004,9 +3028,7 @@ def digest_issue_scope(
         return False
     expected_permissions = {"contents": "read", "issues": "write"}
     workflow_env = document.get("env", {})
-    if not isinstance(workflow_env, dict) or any(
-        name in workflow_env for name in ("GITHUB_TOKEN", "CI_DIGEST_ISSUE_TOKEN")
-    ):
+    if not isinstance(workflow_env, dict) or env_contains_github_token(workflow_env):
         return False
     if workflow_path == DIGEST_WORKFLOW:
         if document.get("permissions") != expected_permissions:
@@ -3030,9 +3052,7 @@ def digest_issue_scope(
         if not isinstance(job, dict):
             return False
         job_env = job.get("env", {})
-        if not isinstance(job_env, dict) or any(
-            name in job_env for name in ("GITHUB_TOKEN", "CI_DIGEST_ISSUE_TOKEN")
-        ):
+        if not isinstance(job_env, dict) or env_contains_github_token(job_env):
             return False
         if job_name == issue_job:
             # Both live writers are selected together by analyze_repository.
@@ -3062,10 +3082,14 @@ def digest_issue_scope(
             if not isinstance(env, dict):
                 return False
             # Other jobs may use the workflow token through their explicitly
-            # read-only permissions; only the issue job receives issues:write.
-            if job_name == issue_job and step.get("id") != issue_step:
-                if "CI_DIGEST_ISSUE_TOKEN" in env or "GITHUB_TOKEN" in env:
-                    return False
+            # read-only permissions; only the exact issue-controller step may
+            # receive it in the issue job, including through an alias.
+            if (
+                job_name == issue_job
+                and step.get("id") != issue_step
+                and env_contains_github_token(env)
+            ):
+                return False
             if "CI_DIGEST_ISSUE_TOKEN" in env:
                 if (
                     job_name != issue_job
@@ -3081,6 +3105,16 @@ def digest_issue_scope(
                 if controller_step_found:
                     return False
                 controller_step_found = True
+            allowed_token_env = set()
+            if job_name == issue_job and step.get("id") == issue_step:
+                allowed_token_env = {
+                    "CI_DIGEST_ISSUE_TOKEN", "REPOSITORY_GITHUB_TOKEN"
+                } if workflow_path == DIGEST_WORKFLOW else {"CI_DIGEST_ISSUE_TOKEN"}
+            if job_name == issue_job and env_contains_github_token({
+                name: value for name, value in env.items()
+                if name not in allowed_token_env
+            }):
+                return False
     return controller_step_found
 
 

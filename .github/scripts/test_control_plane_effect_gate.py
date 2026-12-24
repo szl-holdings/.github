@@ -2673,6 +2673,14 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
             1,
         )
         self.assertFalse(self.scope(changed))
+        for old, new in (
+            (b"    if: github.event_name != 'pull_request'", b"    if: 'true'"),
+            (b"    if: github.event_name != 'pull_request'\n", b""),
+        ):
+            with self.subTest(condition=new):
+                changed = self.sweep.replace(old, new, 1)
+                self.assertNotEqual(changed, self.sweep)
+                self.assertFalse(self.scope(changed, gate.ORGANIZATION_SWEEP_WORKFLOW))
 
     def test_writer_lock_is_required_exactly_once_at_each_live_job(self) -> None:
         for source, path, job_marker in (
@@ -2686,13 +2694,17 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
                     1,
                 )
                 self.assertFalse(self.scope(changed, path))
-            with self.subTest(path=path, case="non-writer-job-lock"):
-                changed = source + (
-                    b"  validation:\n    runs-on: ubuntu-latest\n"
-                    b"    concurrency:\n      group: ci-health-issue-szl-holdings-github\n"
-                    b"      cancel-in-progress: false\n    steps: []\n"
-                )
-                self.assertFalse(self.scope(changed, path))
+            if path == gate.ORGANIZATION_SWEEP_WORKFLOW:
+                with self.subTest(path=path, case="non-writer-job-lock"):
+                    changed = source.replace(
+                        b"  contract:\n    name: Compile and test all control contracts\n",
+                        b"  contract:\n    name: Compile and test all control contracts\n"
+                        b"    concurrency:\n      group: ci-health-issue-szl-holdings-github\n"
+                        b"      cancel-in-progress: false\n",
+                        1,
+                    )
+                    self.assertNotEqual(changed, source)
+                    self.assertFalse(self.scope(changed, path))
 
     def test_issue_token_must_stay_on_exact_controller_step(self) -> None:
         token = b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n"
@@ -2708,14 +2720,62 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
                 self.assertFalse(self.scope(changed))
 
     def test_other_issue_job_steps_cannot_receive_the_workflow_token(self) -> None:
-        for name in (b"GITHUB_TOKEN", b"CI_DIGEST_ISSUE_TOKEN"):
-            with self.subTest(variable=name):
-                marker = b"      - name: Enforce organization-health result\n"
-                value = b"${{ github.token }}"
-                env = b"        env:\n          " + name + b": " + value + b"\n"
-                changed = self.sweep.replace(marker, marker + env, 1)
-                self.assertNotEqual(changed, self.sweep)
-                self.assertFalse(self.scope(changed))
+        for name in (b"GITHUB_TOKEN", b"CI_DIGEST_ISSUE_TOKEN", b"ALT_TOKEN"):
+            for source, path in ((self.main, gate.DIGEST_WORKFLOW), (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW)):
+                with self.subTest(path=path, variable=name):
+                    marker = b"          EXIT_CODE: ${{ steps.digest.outputs.exit_code }}\n" if path == gate.DIGEST_WORKFLOW else b"          EXIT_CODE: ${{ steps.health.outputs.exit_code }}\n"
+                    env = b"          " + name + b": ${{ github.token }}\n"
+                    changed = source.replace(marker, marker + env, 1)
+                    self.assertNotEqual(changed, source)
+                    parsed = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
+                    self.assertFalse(any(item.code in gate.NON_REVIEWABLE_UNKNOWN_CODES for item in parsed["unknowns"]))
+                    self.assertNotIn("issues:write", parsed.get("scoped_write_permissions", []))
+                    self.assertFalse(self.scope(changed, path))
+
+    def test_github_token_aliases_cannot_escape_write_scope(self) -> None:
+        for source, path in ((self.main, gate.DIGEST_WORKFLOW), (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW)):
+            main = path == gate.DIGEST_WORKFLOW
+            cases = (
+                ("workflow", b"jobs:\n", b"  ALT_TOKEN: ${{ github.token }}\njobs:\n") if main else ("workflow", b"jobs:\n", b"env:\n  ALT_TOKEN: ${{ github.token }}\njobs:\n"),
+                ("issue-job", b"  digest:\n" if main else b"  organization-health:\n", (b"  digest:\n" if main else b"  organization-health:\n") + b"    env:\n      ALT_TOKEN: ${{ github.token }}\n"),
+                (
+                    "existing-step-env",
+                    b"          EXIT_CODE: ${{ steps.digest.outputs.exit_code }}\n" if main else b"          EXIT_CODE: ${{ steps.health.outputs.exit_code }}\n",
+                    (b"          EXIT_CODE: ${{ steps.digest.outputs.exit_code }}\n" if main else b"          EXIT_CODE: ${{ steps.health.outputs.exit_code }}\n") + b"          ALT_TOKEN: ${{ github.token }}\n",
+                ),
+                (
+                    "action-step-env",
+                    b"      - name: Checkout\n" if main else b"      - name: Checkout current protected main\n",
+                    (b"      - name: Checkout\n" if main else b"      - name: Checkout current protected main\n") + b"        env:\n          ALT_TOKEN: ${{ github.token }}\n",
+                ),
+                (
+                    "controller-step-alias",
+                    b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n",
+                    b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n          ALT_TOKEN: ${{ github.token }}\n",
+                ),
+            )
+            for label, old, new in cases:
+                with self.subTest(path=path, case=label):
+                    changed = source.replace(old, new, 1)
+                    self.assertNotEqual(changed, source)
+                    parsed = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
+                    self.assertFalse(any(item.code in gate.NON_REVIEWABLE_UNKNOWN_CODES for item in parsed["unknowns"]))
+                    self.assertNotIn("issues:write", parsed.get("scoped_write_permissions", []))
+                    self.assertFalse(self.scope(changed, path))
+
+    def test_token_expression_forms_fail_closed(self) -> None:
+        for value in (
+            "${{ github.token }}",
+            "${{ github['token'] }}",
+            '${{ github["token"] }}',
+            "${{ github.repository && github.token }}",
+            "${{ toJSON(github) }}",
+            "${{ github.token",
+        ):
+            with self.subTest(value=value):
+                self.assertTrue(gate.env_contains_github_token({"ALT_TOKEN": value}))
+        for value in ("${{ github.repository }}", "${{ secrets.OTHER_TOKEN }}", "literal"):
+            self.assertFalse(gate.env_contains_github_token({"ALT_TOKEN": value}))
 
     def test_controller_cannot_use_another_supplied_secret(self) -> None:
         changed = self.controller.replace(
@@ -2731,13 +2791,12 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
         ))
 
     def test_token_cannot_be_promoted_to_job_or_workflow_scope(self) -> None:
-        token = b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n"
         for name, prefix in (("workflow", b"jobs:\n"), ("job", b"  organization-health:\n")):
-            for variable in (b"GITHUB_TOKEN", b"CI_DIGEST_ISSUE_TOKEN"):
+            for variable in (b"GITHUB_TOKEN", b"CI_DIGEST_ISSUE_TOKEN", b"ALT_TOKEN"):
                 with self.subTest(scope=name, variable=variable):
-                    value = b"${{ github.token }}" if variable == b"GITHUB_TOKEN" else b""
-                    indented = b"  " + variable + b": " + value + b"\n"
-                    changed = self.sweep.replace(token, b"", 1).replace(prefix, prefix + indented, 1)
+                    indented = b"  " + variable + b": ${{ github.token }}\n"
+                    changed = self.sweep.replace(prefix, prefix + indented, 1)
+                    self.assertNotEqual(changed, self.sweep)
                     self.assertFalse(self.scope(changed))
         duplicate = self.sweep.replace(b"  github-license:\n", b"  second-health:\n" + self.sweep.split(b"  organization-health:\n", 1)[1].split(b"  github-license:\n", 1)[0] + b"  github-license:\n", 1)
         self.assertFalse(self.scope(duplicate))
@@ -2760,13 +2819,44 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
 
     def test_app_token_only_for_exact_digest_inputs(self) -> None:
         action = b"actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
+        inputs = (
+            b"          client-id: ${{ vars.QILLQAQ_CLIENT_ID }}\n",
+            b"          private-key: ${{ secrets.QILLQAQ_PRIVATE_KEY }}\n",
+            b"          owner: ${{ github.repository_owner }}\n",
+            b"          permission-actions: read\n",
+            b"          permission-contents: read\n",
+            b"          permission-organization-administration: read\n",
+        )
         for source, path in ((self.main, gate.DIGEST_WORKFLOW), (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW)):
             analysis = gate.analyze_workflow_source(source.decode("utf-8"), path=path)
             self.assertIn("github:app:qillqaq:installation-token", {effect.resource for effect in analysis["effects"]})
+            mutations = [(line, line.split(b":", 1)[0] + b": unsupported\n", "changed") for line in inputs]
+            mutations += [(line, b"", "missing") for line in inputs]
+            mutations += [(
+                b"          permission-actions: read\n",
+                b"          permission-actions: read\n          permission-issues: write\n",
+                "additional",
+            )]
+            for old, new, label in mutations:
+                with self.subTest(path=path, input=old, mutation=label):
+                    changed = source.replace(old, new, 1)
+                    self.assertNotEqual(changed, source)
+                    changed_analysis = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
+                    codes = {item.code for item in changed_analysis["unknowns"]}
+                    self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", codes)
+                    self.assertTrue(codes & gate.NON_REVIEWABLE_UNKNOWN_CODES)
+                    self.assertNotIn("github:app:qillqaq:installation-token", {effect.resource for effect in changed_analysis["effects"]})
+                    self.assertNotIn("github.app.token.mint", {effect.sink for effect in changed_analysis["effects"]})
+            candidate = gate.load_policy_bytes(
+                (self.root / gate.DEFAULT_POLICY_PATH).read_bytes(), as_of=date(2026, 12, 24)
+            )["workflow_declarations"][path]
+            candidate["source_sha256"] = gate.sha256_bytes(source.replace(b"          permission-actions: read\n", b"          permission-actions: write\n", 1))
             changed = source.replace(b"          permission-actions: read\n", b"          permission-actions: write\n", 1)
-            self.assertNotEqual(changed, source)
-            changed_analysis = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
-            self.assertNotIn("github:app:qillqaq:installation-token", {effect.resource for effect in changed_analysis["effects"]})
+            parsed = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
+            bound = gate.bind_declaration(path, changed, parsed, candidate, self.dependencies)
+            self.assertEqual(bound["verdict"], "DENY")
+            self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", bound["reason_codes"])
+            self.assertNotIn("issues:write", bound.get("scoped_write_permissions", []))
             other_path = source.replace(action, action + b"-unreviewed", 1)
             self.assertNotIn("github:app:qillqaq:installation-token", {effect.resource for effect in gate.analyze_workflow_source(other_path.decode("utf-8"), path=WORKFLOW_PATH)["effects"]})
 
