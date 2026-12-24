@@ -13351,143 +13351,6 @@
         ]
       }
     },
-    ".github/workflows/ci-health-digest-default-branch-pr.yml": {
-      "intent_id": "ci-health-owned-private-census-v1",
-      "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a6da6a0ca171f38583d2251b7e74e545381289551f86774f9ad92849efec24d1",
-      "credentials": [],
-      "resources": [
-        {
-          "key": "github:repository:szl-holdings/.github:contents",
-          "access": "read"
-        },
-        {
-          "key": "runner:toolchain:python",
-          "access": "local-write"
-        },
-        {
-          "key": "http:configured-notification:unresolved",
-          "access": "external-write"
-        }
-      ],
-      "effects": [
-        {
-          "sink": "github.contents.checkout",
-          "resource": "github:repository:szl-holdings/.github:contents",
-          "access": "read",
-          "max_calls": 1
-        },
-        {
-          "sink": "runner.toolchain.install",
-          "resource": "runner:toolchain:python",
-          "access": "local-write",
-          "max_calls": 1
-        },
-        {
-          "sink": "http.post",
-          "resource": "http:configured-notification:unresolved",
-          "access": "external-write",
-          "max_calls": 1
-        }
-      ],
-      "max_external_writes": 1,
-      "required_controls": {
-        "contents_read": true,
-        "no_explicit_secrets": true,
-        "concurrency": true,
-        "protected_ref": false,
-        "exact_sha": false,
-        "expected_before": false,
-        "readback": false,
-        "triggers": [
-          "pull_request"
-        ]
-      },
-      "trusted_transitives": {},
-      "reviewed_unknowns": {
-        "files": {
-          ".github/scripts/ci_health_digest.py": "sha256:fb4e3deb86a7497c11301a1e3ad7dc84ae4fee2e410cadb1fd0137715d45c621",
-          ".github/scripts/ci_health_digest_http.py": "sha256:984b41346ae44bb5858d27c8b507a8c8388bf9ef4ac89f03479d72c4d79bda1b",
-          ".github/scripts/ci_health_digest_sweep.py": "sha256:c34aa2a39a87fd7ff0fe4167e453528f67a25d720b34e06c71228005c133f7b3",
-          ".github/scripts/test_ci_health_digest.py": "sha256:e2c6ca453f9a17af6f55c36cb5b1d958d036921f2454750701e92d743b3da92a",
-          ".github/scripts/test_ci_health_digest_default_branch.py": "sha256:2bb38498a0236660cffa324983cdeab61787ed1ff27b14829b684ef8ed67e939",
-          ".github/scripts/test_ci_health_digest_rate_budget.py": "sha256:a6766ab803651cf83c4a4a5bcec3e354559f34a9f60e7b7a42f5c004025db4e5",
-          ".github/scripts/test_ci_health_digest_reader_inventory.py": "sha256:077e7d9fdcfd33a8db35bc37296ac331123f50abf6b9a6e8093bccabde758b6a",
-          ".github/workflows/ci-health-digest-default-branch-pr.yml": "sha256:a6da6a0ca171f38583d2251b7e74e545381289551f86774f9ad92849efec24d1",
-          ".github/workflows/ci-health-digest.yml": "sha256:2ec1bed31dbfc2667754f1d3d536ce43eef78e22dce6e4f163e1b879719873bc"
-        },
-        "unknowns": [
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:33",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:39",
-          "HTTP_TARGET_UNRESOLVED@.github/scripts/ci_health_digest.py:170",
-          "HTTP_TARGET_UNRESOLVED@.github/scripts/ci_health_digest_http.py:260",
-          "PYTHON_DYNAMIC_HTTP_METHOD@.github/scripts/ci_health_digest_http.py:260",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:10",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:12",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:15",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:16",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:21",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:29",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:35",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:15",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:19",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:21",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:22",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:23",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:24",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:25",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:13",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:16",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:17",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:18",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:22",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:18",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:19",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:3",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:478",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:3",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:8",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:9",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:12",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:20",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:3",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:5",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:8",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_reader_inventory.py:12",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_reader_inventory.py:2",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest_http.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest_sweep.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_default_branch.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_rate_budget.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_reader_inventory.py:1",
-          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:61",
-          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:1",
-          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest.yml:1",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:44",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:45",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:46",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:47",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:48",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:49",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:50",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:51",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:52",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:53",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:54",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:55",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:56",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:44",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:45",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:46",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:47",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:48",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:49",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:50"
-        ]
-      }
-    },
     ".github/workflows/ci-health-digest.yml": {
       "intent_id": "ci-health-owned-private-census-v1",
       "valid_until": "2027-02-28",
@@ -13717,6 +13580,143 @@
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/ci-health-digest.yml:114",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/ci-health-digest.yml:147",
           "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/ci-health-digest.yml:49"
+        ]
+      }
+    },
+    ".github/workflows/ci-health-digest-default-branch-pr.yml": {
+      "intent_id": "ci-health-owned-private-census-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:a6da6a0ca171f38583d2251b7e74e545381289551f86774f9ad92849efec24d1",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:toolchain:python",
+          "access": "local-write"
+        },
+        {
+          "key": "http:configured-notification:unresolved",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.toolchain.install",
+          "resource": "runner:toolchain:python",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "http.post",
+          "resource": "http:configured-notification:unresolved",
+          "access": "external-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 1,
+      "required_controls": {
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": true,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false,
+        "triggers": [
+          "pull_request"
+        ]
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/scripts/ci_health_digest.py": "sha256:fb4e3deb86a7497c11301a1e3ad7dc84ae4fee2e410cadb1fd0137715d45c621",
+          ".github/scripts/ci_health_digest_http.py": "sha256:984b41346ae44bb5858d27c8b507a8c8388bf9ef4ac89f03479d72c4d79bda1b",
+          ".github/scripts/ci_health_digest_sweep.py": "sha256:c34aa2a39a87fd7ff0fe4167e453528f67a25d720b34e06c71228005c133f7b3",
+          ".github/scripts/test_ci_health_digest.py": "sha256:e2c6ca453f9a17af6f55c36cb5b1d958d036921f2454750701e92d743b3da92a",
+          ".github/scripts/test_ci_health_digest_default_branch.py": "sha256:2bb38498a0236660cffa324983cdeab61787ed1ff27b14829b684ef8ed67e939",
+          ".github/scripts/test_ci_health_digest_rate_budget.py": "sha256:a6766ab803651cf83c4a4a5bcec3e354559f34a9f60e7b7a42f5c004025db4e5",
+          ".github/scripts/test_ci_health_digest_reader_inventory.py": "sha256:077e7d9fdcfd33a8db35bc37296ac331123f50abf6b9a6e8093bccabde758b6a",
+          ".github/workflows/ci-health-digest-default-branch-pr.yml": "sha256:a6da6a0ca171f38583d2251b7e74e545381289551f86774f9ad92849efec24d1",
+          ".github/workflows/ci-health-digest.yml": "sha256:2ec1bed31dbfc2667754f1d3d536ce43eef78e22dce6e4f163e1b879719873bc"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:33",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:39",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/ci_health_digest.py:170",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/ci_health_digest_http.py:260",
+          "PYTHON_DYNAMIC_HTTP_METHOD@.github/scripts/ci_health_digest_http.py:260",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:10",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:12",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:15",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:16",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:21",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:29",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest.py:35",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:15",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:19",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:21",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:22",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:23",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:24",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_http.py:25",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:13",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:16",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:17",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:18",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/ci_health_digest_sweep.py:22",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:18",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:19",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:3",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:478",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:3",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:8",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_default_branch.py:9",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:12",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:20",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:3",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:5",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_rate_budget.py:8",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_reader_inventory.py:12",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest_reader_inventory.py:2",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest_http.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest_sweep.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_default_branch.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_rate_budget.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/test_ci_health_digest_reader_inventory.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:61",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest-default-branch-pr.yml:1",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/ci-health-digest.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:44",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:45",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:46",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:47",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:48",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:49",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:50",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:51",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:52",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:53",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:54",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:55",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/ci-health-digest-default-branch-pr.yml:56",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:44",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:45",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:46",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:47",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:48",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:49",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/ci-health-digest-default-branch-pr.yml:50"
         ]
       }
     },

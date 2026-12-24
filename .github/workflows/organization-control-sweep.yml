@@ -40,6 +40,7 @@ on:
 permissions:
   contents: read
 
+# Contract-only PR validation stays outside the live writers' lock.
 concurrency:
   group: organization-control-sweep-${{ github.ref }}
   cancel-in-progress: true
@@ -89,6 +90,10 @@ jobs:
   organization-health:
     name: Authenticated organization health
     if: github.event_name != 'pull_request'
+    # Only the live writer joins the shared non-cancelling issue lock.
+    concurrency:
+      group: ci-health-issue-szl-holdings-github
+      cancel-in-progress: false
     permissions:
       contents: read
       issues: write

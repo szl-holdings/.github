@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 import unittest
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/organization-control-sweep.yml"
 
@@ -40,6 +42,25 @@ class OrganizationControlSweepTests(unittest.TestCase):
         self.assertNotIn("git push", self.source)
         self.assertNotIn("git commit", self.source)
         self.assertNotIn("createPullRequest", self.source)
+
+    def test_live_issue_writers_share_one_non_cancelling_lock(self) -> None:
+        digest_path = WORKFLOW.with_name("ci-health-digest.yml")
+        sweep = yaml.safe_load(self.source)
+        digest = yaml.safe_load(digest_path.read_text(encoding="utf-8"))
+        expected = {
+            "group": "ci-health-issue-szl-holdings-github",
+            "cancel-in-progress": False,
+        }
+        health = sweep["jobs"]["organization-health"]
+        self.assertEqual(sweep["concurrency"]["group"], "organization-control-sweep-${{ github.ref }}")
+        self.assertNotEqual(sweep["concurrency"]["group"], expected["group"])
+        self.assertEqual(health.get("if"), "github.event_name != 'pull_request'")
+        self.assertEqual(health.get("concurrency"), expected)
+        self.assertEqual(digest.get("concurrency"), expected)
+        self.assertEqual(
+            health.get("permissions"),
+            {"contents": "read", "issues": "write"},
+        )
 
     def test_private_coverage_and_fail_closed_tokens_remain_explicit(self) -> None:
         required = (
