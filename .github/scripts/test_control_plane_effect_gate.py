@@ -2560,7 +2560,6 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
         self.assertFalse(self.scope(b"", gate.DIGEST_WORKFLOW))
 
     def test_bound_analysis_retains_exact_lock_for_conflict_handoff(self) -> None:
-        import json
         for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW):
             source = (self.root / path).read_bytes().replace(b"\r\n", b"\n")
             policy = json.loads((self.root / gate.DEFAULT_POLICY_PATH).read_text())
