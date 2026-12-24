@@ -47,6 +47,61 @@ class InventoryTests(unittest.TestCase):
             with self.assertRaisesRegex(http.DigestError, "listed=122 authoritative=123"):
                 http.validate_authoritative_inventory("token", estate)
 
+    def test_owned_private_count_is_authoritative_when_both_present(self):
+        # /orgs/{org}/repos?type=all lists organization-OWNED repositories, so
+        # owned_private_repos is the authority even when total_private_repos
+        # (which also counts shared-in repositories) disagrees. The 2026-12-23
+        # digest permanently rejected every configured reader because it
+        # preferred total_private_repos (33) over owned_private_repos (36).
+        estate = repositories(123)
+        with patch.dict(os.environ, {"ORG_REPOSITORY_FLOOR": "123"}, clear=False), patch.object(
+            http,
+            "request_json",
+            return_value=(
+                200,
+                {"public_repos": 120, "owned_private_repos": 3, "total_private_repos": 7},
+            ),
+        ):
+            result = http.validate_authoritative_inventory("token", estate)
+        self.assertEqual(result["repository_count"], 123)
+        self.assertTrue(result["inventory_match"])
+
+    def test_disagreeing_total_private_count_cannot_be_substituted(self):
+        # A credential that lists more private repositories than the org owns
+        # must stay rejected against the owned authority.
+        estate = repositories(127, private=7)
+        with patch.dict(os.environ, {"ORG_REPOSITORY_FLOOR": "123"}, clear=False), patch.object(
+            http,
+            "request_json",
+            return_value=(
+                200,
+                {"public_repos": 120, "owned_private_repos": 3, "total_private_repos": 7},
+            ),
+        ):
+            with self.assertRaisesRegex(http.DigestError, "listed=127 authoritative=123"):
+                http.validate_authoritative_inventory("token", estate)
+
+    def test_total_private_fallback_when_owned_absent(self):
+        estate = repositories(123)
+        with patch.dict(os.environ, {"ORG_REPOSITORY_FLOOR": "123"}, clear=False), patch.object(
+            http, "request_json", return_value=(200, {"public_repos": 120, "total_private_repos": 3})
+        ):
+            result = http.validate_authoritative_inventory("token", estate)
+        self.assertEqual(result["repository_count"], 123)
+        self.assertTrue(result["inventory_match"])
+
+    def test_private_listing_must_match_authoritative_private_total(self):
+        # Listing length matches the authoritative total but the observed
+        # private count does not: the private cross-check must reject.
+        estate = repositories(124, private=3)
+        with patch.dict(os.environ, {"ORG_REPOSITORY_FLOOR": "123"}, clear=False), patch.object(
+            http,
+            "request_json",
+            return_value=(200, {"public_repos": 120, "owned_private_repos": 4}),
+        ):
+            with self.assertRaisesRegex(http.DigestError, "private repository listing"):
+                http.validate_authoritative_inventory("token", estate)
+
     def test_stale_first_alias_cannot_mask_valid_second(self):
         estate = repositories(123)
         state = dict(self.empty)

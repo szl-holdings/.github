@@ -31,6 +31,7 @@ on:
       - ".github/workflows/estate-governance-scorecard.yml"
       - ".github/scripts/governance_scorecard.py"
       - ".github/scripts/hf_space_prober.py"
+      - ".github/scripts/test_hf_scorecard_read_honesty.py"
 
 permissions:
   contents: read
@@ -75,6 +76,7 @@ jobs:
         run: |
           set -euo pipefail
           python -I .github/scripts/test_hf_space_prober_runtime_honesty.py
+          python -I .github/scripts/test_hf_scorecard_read_honesty.py
 
       - name: Probe Hugging Face estate
         id: hf
@@ -101,6 +103,7 @@ jobs:
           set +e
           python -I -P .github/scripts/governance_scorecard.py \
             --org "$GH_ORG" \
+            --hf-org "$HF_ORG" \
             --deep-sample "$DEEP_SAMPLE" \
             --hf-report "$REPORT_DIR/hf-spaces.json" \
             --out-json "$REPORT_DIR/github-scorecard.json" \
