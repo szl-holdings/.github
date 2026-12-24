@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/organization-control-sweep.yml
       - .github/scripts/test_organization_control_sweep.py
+      - .github/scripts/test_ci_health_digest_reader_inventory.py
+      - .github/scripts/test_ci_health_digest_rate_budget.py
       - .github/scripts/ci_health_digest.py
       - .github/scripts/ci_health_digest_http.py
       - .github/scripts/ci_health_digest_sweep.py
@@ -20,6 +22,8 @@ on:
     paths:
       - .github/workflows/organization-control-sweep.yml
       - .github/scripts/test_organization_control_sweep.py
+      - .github/scripts/test_ci_health_digest_reader_inventory.py
+      - .github/scripts/test_ci_health_digest_rate_budget.py
       - .github/scripts/ci_health_digest.py
       - .github/scripts/ci_health_digest_http.py
       - .github/scripts/ci_health_digest_sweep.py
@@ -35,7 +39,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: organization-control-sweep-${{ github.ref }}
@@ -67,11 +70,15 @@ jobs:
             .github/scripts/ci_health_digest.py \
             .github/scripts/ci_health_digest_http.py \
             .github/scripts/ci_health_digest_sweep.py \
+            .github/scripts/test_ci_health_digest_reader_inventory.py \
+            .github/scripts/test_ci_health_digest_rate_budget.py \
             .github/scripts/license_consistency.py \
             .github/scripts/hf_license_consistency.py \
             .github/scripts/public_repo_link_check.py \
             .github/scripts/test_organization_control_sweep.py
           python .github/scripts/test_ci_health_digest.py
+          python .github/scripts/test_ci_health_digest_reader_inventory.py
+          python .github/scripts/test_ci_health_digest_rate_budget.py
           python .github/scripts/test_ci_health_digest_default_branch.py
           python .github/scripts/test_license_consistency.py
           python .github/scripts/test_hf_license_consistency.py
@@ -82,6 +89,9 @@ jobs:
   organization-health:
     name: Authenticated organization health
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -129,7 +139,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: organization-health-${{ github.run_id }}
+          name: organization-health-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/organization-control-sweep/ci-health-digest.json
           if-no-files-found: error
           retention-days: 90
@@ -145,6 +155,8 @@ jobs:
   github-license:
     name: GitHub license consistency
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -179,7 +191,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: github-license-${{ github.run_id }}
+          name: github-license-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/organization-control-sweep/github-license.json
           if-no-files-found: error
           retention-days: 90
@@ -195,6 +207,8 @@ jobs:
   hugging-face-license:
     name: Hugging Face license consistency
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -230,7 +244,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hugging-face-license-${{ github.run_id }}
+          name: hugging-face-license-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/organization-control-sweep/hugging-face-license.json
           if-no-files-found: error
           retention-days: 90
@@ -246,6 +260,8 @@ jobs:
   public-links:
     name: Public repository link reachability
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -282,7 +298,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: public-links-${{ github.run_id }}
+          name: public-links-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/organization-control-sweep/public-links.json
           if-no-files-found: error
           retention-days: 90

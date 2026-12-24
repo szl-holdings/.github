@@ -79,6 +79,12 @@ TRUSTED_TOOL_PATHS = frozenset(
         ".github/scripts/test_control_plane_effect_gate.py",
     }
 )
+DIGEST_WORKFLOW = ".github/workflows/ci-health-digest.yml"
+DIGEST_CONTRACT_WORKFLOW = ".github/workflows/ci-health-digest-default-branch-pr.yml"
+ORGANIZATION_SWEEP_WORKFLOW = ".github/workflows/organization-control-sweep.yml"
+DIGEST_ISSUE_WORKFLOWS = frozenset({DIGEST_WORKFLOW, ORGANIZATION_SWEEP_WORKFLOW})
+DIGEST_CONTROLLER = ".github/scripts/ci_health_digest.py"
+DIGEST_ISSUE_RESOURCE = "github:repository:szl-holdings/.github:issues:ci-health"
 TRUST_ROOT_PATHS = frozenset(
     {
         DEFAULT_POLICY_PATH,
@@ -2140,6 +2146,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     if "env" in document:
         unknown("WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED", ("env",))
     dependencies = workflow_dependencies(source, path=path)
+    blocks: list[tuple[int, str, str]] = []
     runtime_profile = path == RUNTIME_PUBLISHER and canonical_runtime_profile(document)
     runtime_signing = runtime_profile and runtime_signing_job(document)
     contract_call = path == RUNTIME_WITNESS and runtime_contract_call(document)
@@ -2220,7 +2227,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                 unknown("WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED", (*step_location, "env"))
             if "working-directory" in step:
                 unknown("WORKING_DIRECTORY_UNSUPPORTED", (*step_location, "working-directory"))
-            if "shell" in step and step["shell"] != "bash":
+            if step.get("shell", "bash") not in {"bash", "python"}:
                 unknown("SHELL_SELECTION_UNSUPPORTED", (*step_location, "shell"))
             if "uses" in step:
                 action = step["uses"]
@@ -2276,6 +2283,25 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             "runner:toolchain:cosign",
                         )
                     )
+                elif (
+                    action == "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
+                    and path in DIGEST_ISSUE_WORKFLOWS
+                    and inputs == {
+                        "client-id": "${{ vars.QILLQAQ_CLIENT_ID }}",
+                        "private-key": "${{ secrets.QILLQAQ_PRIVATE_KEY }}",
+                        "owner": "${{ github.repository_owner }}",
+                        "permission-actions": "read",
+                        "permission-contents": "read",
+                        "permission-organization-administration": "read",
+                    }
+                ):
+                    # Installation-token issuance is a provider-side mutation,
+                    # even though the resulting token is stored on the runner.
+                    effects.append(RawEffect(
+                        "github.app.installation_token.issue", "external-write",
+                        path, lines[(*step_location, "uses")],
+                        "github:app:qillqaq:installation-token",
+                    ))
                 elif action in KNOWN_ACTION_EFFECTS:
                     sink, resource, access = KNOWN_ACTION_EFFECTS[action]
                     if action in {
@@ -2420,6 +2446,17 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             # Exact reviewed attempt-scoped destinations preserve
                             # every retry receipt without overwrite/delete authority.
                             resource = "github:actions:artifact:" + artifact.split("-${{", 1)[0]
+                        elif (
+                            path in {DIGEST_WORKFLOW, ORGANIZATION_SWEEP_WORKFLOW}
+                            and re.fullmatch(
+                                r"[A-Za-z0-9][A-Za-z0-9._-]*-\$\{\{ github\.run_id \}\}"
+                                r"-\$\{\{ github\.run_attempt \}\}",
+                                artifact,
+                            )
+                        ):
+                            # Same-run artifacts are isolated by run_id and an
+                            # optional retry number; overwrite stays denied below.
+                            resource = "github:actions:artifact:" + artifact.split("-${{", 1)[0]
                         elif re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", artifact):
                             resource = f"github:actions:artifact:{artifact}"
                         else:
@@ -2464,19 +2501,26 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                         unknown("PINNED_RUNTIME_OUTPUT_REVIEW_REQUIRED", (*step_location, "run"))
                     else:
                         unknown("WORKFLOW_EXPRESSION_EXECUTION_UNSUPPORTED", (*step_location, "run"))
-                blocks.append((lines[(*step_location, "run")], block))
+                blocks.append((
+                    lines[(*step_location, "run")], block, step.get("shell", "bash")
+                ))
 
-    for start_line, block in blocks:
-        block_effects, block_unknowns = shell_effects(
-            block, path=path, line_offset=start_line - 1
-        )
+    for start_line, block, shell in blocks:
+        if shell == "python":
+            block_effects, block_unknowns = python_effects(
+                block, path=path, line_offset=start_line - 1
+            )
+        else:
+            block_effects, block_unknowns = shell_effects(
+                block, path=path, line_offset=start_line - 1
+            )
+            inline_effects, inline_unknowns = inline_python_blocks(
+                block, path=path, start_line=start_line
+            )
+            block_effects.extend(inline_effects)
+            block_unknowns.extend(inline_unknowns)
         effects.extend(block_effects)
         unknowns.extend(block_unknowns)
-        inline_effects, inline_unknowns = inline_python_blocks(
-            block, path=path, start_line=start_line
-        )
-        effects.extend(inline_effects)
-        unknowns.extend(inline_unknowns)
 
     if forge9_attestor:
         signing_line = lines[("jobs", "attest", "steps", 7, "run")]
@@ -2507,7 +2551,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     concurrency = document.get("concurrency")
     # Only executable blocks supply control hints; workflow names, labels,
     # action inputs, and other metadata cannot spoof those indicators.
-    clean = "\n".join(block for _line, block in blocks)
+    clean = "\n".join(block for _line, block, _shell in blocks)
     controls = {
         "contents_read": "contents:read" in permissions or "*:read" in permissions,
         "no_explicit_secrets": not explicit_credentials,
@@ -2801,6 +2845,258 @@ def lifecycle_possible_resources(source: bytes, dependencies: Mapping[str, bytes
     return tuple(sorted(writable)) if len(writable) == 45 else None
 
 
+def _constant_template(node: ast.AST) -> str | None:
+    """Read literal string templates without resolving arbitrary expressions."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.JoinedStr):
+        parts: list[str] = []
+        for value in node.values:
+            if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                parts.append(value.value)
+            elif (
+                isinstance(value, ast.FormattedValue)
+                and isinstance(value.value, ast.Name)
+                and value.format_spec is None
+                and value.conversion == -1
+            ):
+                parts.append("{" + value.value.id + "}")
+            else:
+                return None
+        return "".join(parts)
+    return None
+
+
+def digest_controller_contract(content: bytes) -> bool:
+    """Recognize only the fixed-repository, single rolling CI-health issue."""
+    try:
+        tree = ast.parse(content.decode("utf-8"))
+    except (SyntaxError, UnicodeDecodeError):
+        return False
+    functions = {
+        node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)
+    }
+    if set(functions) - {
+        "_issue_token", "upsert_issue", "maybe_notify", "_write_summary",
+        "_normalize_coverage", "main",
+    }:
+        return False
+    if not {"_issue_token", "upsert_issue", "maybe_notify"}.issubset(functions):
+        return False
+    imports_request = any(
+        isinstance(node, ast.ImportFrom)
+        and node.module == "ci_health_digest_http"
+        and any(
+            item.name == "ORG" or (item.name == "request_json" and item.asname == "_request_json")
+            for item in node.names
+        )
+        for node in tree.body
+    )
+    assignments = {
+        node.targets[0].id: node.value
+        for node in tree.body
+        if isinstance(node, ast.Assign)
+        and len(node.targets) == 1
+        and isinstance(node.targets[0], ast.Name)
+    }
+    if (
+        not imports_request
+        or assignments.get("ISSUE_TITLE") is None
+        or _constant_template(assignments["ISSUE_TITLE"]) != "🔴 CI Health Digest — org-wide"
+        or _constant_template(assignments.get("ISSUE_LABEL")) != "ci-health"
+        or _constant_template(assignments.get("ISSUE_REPOSITORY")) != "{ORG}/.github"
+    ):
+        return False
+    token_function = functions["_issue_token"]
+    token_assignments = [
+        node for node in token_function.body
+        if isinstance(node, ast.Assign) and len(node.targets) == 1
+        and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "token"
+    ]
+    if len(token_assignments) != 1:
+        return False
+    expected_token = ast.parse(
+        'token = (os.environ.get("CI_DIGEST_ISSUE_TOKEN") or '
+        'os.environ.get("GITHUB_TOKEN") or "")',
+        mode="exec",
+    ).body[0]
+    if ast.dump(token_assignments[0]) != ast.dump(expected_token):
+        return False
+    expected = {
+        (
+            "find rolling CI health issue",
+            "GET",
+            "https://api.github.com/repos/{ISSUE_REPOSITORY}/issues"
+            "?state=all&labels={ISSUE_LABEL}&per_page=100",
+        ),
+        (
+            "update rolling CI health issue #{number}",
+            "PATCH",
+            "https://api.github.com/repos/{ISSUE_REPOSITORY}/issues/{number}",
+        ),
+        (
+            "create rolling CI health issue",
+            "POST",
+            "https://api.github.com/repos/{ISSUE_REPOSITORY}/issues",
+        ),
+        (
+            "close clean rolling CI health issue #{number}",
+            "PATCH",
+            "https://api.github.com/repos/{ISSUE_REPOSITORY}/issues/{number}",
+        ),
+    }
+    expected_issue_token = ast.parse("token = _issue_token()", mode="exec").body[0]
+    if not any(
+        isinstance(node, ast.Assign)
+        and ast.dump(node) == ast.dump(expected_issue_token)
+        for node in functions["upsert_issue"].body
+    ):
+        return False
+    observed: set[tuple[str, str, str]] = set()
+    for node in ast.walk(functions["upsert_issue"]):
+        if not isinstance(node, ast.Call) or dotted_name(node.func) != "_request_json":
+            continue
+        keywords = {item.arg: item.value for item in node.keywords if item.arg is not None}
+        if None in {item.arg for item in node.keywords} or len(node.args) != 2:
+            return False
+        operation = _constant_template(keywords.get("operation", ast.Constant(value=None)))
+        method = _constant_template(keywords.get("method", ast.Constant(value="GET")))
+        url = _constant_template(node.args[1])
+        if operation is None or method is None or url is None:
+            return False
+        if operation == "create rolling CI health issue":
+            attempts = keywords.get("attempts")
+            if not isinstance(attempts, ast.Constant) or attempts.value != 1:
+                return False
+        observed.add((operation, method, url))
+    return observed == expected
+
+
+def digest_issue_scope(
+    source: bytes, workflow_path: str, dependency_blobs: Mapping[str, bytes]
+) -> bool:
+    """The write grant reaches only the exact controller's rolling issue."""
+    if workflow_path not in DIGEST_ISSUE_WORKFLOWS:
+        return False
+    content = dependency_blobs.get(DIGEST_CONTROLLER)
+    if content is None or not digest_controller_contract(content):
+        return False
+    try:
+        document, _ = parse_workflow_yaml(source.decode("utf-8"))
+    except (GateError, UnicodeDecodeError):
+        return False
+    issue_job = "digest" if workflow_path == DIGEST_WORKFLOW else "organization-health"
+    issue_step = "digest" if workflow_path == DIGEST_WORKFLOW else "health"
+    expected_permissions = {"contents": "read", "issues": "write"}
+    workflow_env = document.get("env", {})
+    if not isinstance(workflow_env, dict) or any(
+        name in workflow_env for name in ("GITHUB_TOKEN", "CI_DIGEST_ISSUE_TOKEN")
+    ):
+        return False
+    if workflow_path == DIGEST_WORKFLOW:
+        if document.get("permissions") != expected_permissions:
+            return False
+    elif document.get("permissions") != {"contents": "read"}:
+        return False
+    jobs = document.get("jobs")
+    if not isinstance(jobs, dict):
+        return False
+    expected_jobs = {
+        DIGEST_WORKFLOW: {"digest"},
+        ORGANIZATION_SWEEP_WORKFLOW: {
+            "contract", "organization-health", "github-license",
+            "hugging-face-license", "public-links",
+        },
+    }[workflow_path]
+    if set(jobs) != expected_jobs:
+        return False
+    controller_step_found = False
+    for job_name, job in jobs.items():
+        if not isinstance(job, dict):
+            return False
+        job_env = job.get("env", {})
+        if not isinstance(job_env, dict) or any(
+            name in job_env for name in ("GITHUB_TOKEN", "CI_DIGEST_ISSUE_TOKEN")
+        ):
+            return False
+        if job_name == issue_job:
+            if (
+                workflow_path == ORGANIZATION_SWEEP_WORKFLOW
+                and job.get("permissions") != expected_permissions
+            ):
+                return False
+            if workflow_path == DIGEST_WORKFLOW and "permissions" in job:
+                return False
+        elif job.get("permissions") not in (None, {"contents": "read"}):
+            return False
+        steps = job.get("steps")
+        if not isinstance(steps, list):
+            return False
+        for step in steps:
+            if not isinstance(step, dict):
+                return False
+            env = step.get("env", {})
+            if not isinstance(env, dict):
+                return False
+            # Other jobs may use the workflow token through their explicitly
+            # read-only permissions; only the issue job receives issues:write.
+            if job_name == issue_job and step.get("id") != issue_step:
+                if "CI_DIGEST_ISSUE_TOKEN" in env or "GITHUB_TOKEN" in env:
+                    return False
+            if "CI_DIGEST_ISSUE_TOKEN" in env:
+                if (
+                    job_name != issue_job
+                    or step.get("id") != issue_step
+                    or env.get("CI_DIGEST_ISSUE_TOKEN") != "${{ github.token }}"
+                ):
+                    return False
+                if not isinstance(step.get("run"), str) or not re.search(
+                    r"^\s*python \.github/scripts/ci_health_digest\.py(?:\s|\\|$)",
+                    step["run"], re.M,
+                ):
+                    return False
+                if controller_step_found:
+                    return False
+                controller_step_found = True
+    return controller_step_found
+
+
+def digest_controller_effects(
+    content: bytes,
+) -> tuple[list[RawEffect], list[UnknownEffect]]:
+    """Bind known writes without waiving the controller's remaining unknowns."""
+    effects, unknowns = python_effects(content.decode("utf-8"), path=DIGEST_CONTROLLER)
+    tree = ast.parse(content)
+    upsert = next(
+        node for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "upsert_issue"
+    )
+    for node in ast.walk(upsert):
+        if not isinstance(node, ast.Call) or dotted_name(node.func) != "_request_json":
+            continue
+        keywords = {item.arg: item.value for item in node.keywords if item.arg is not None}
+        operation = _constant_template(keywords["operation"]) or ""
+        method = _constant_template(keywords.get("method", ast.Constant(value="GET")))
+        if method in MUTATING_HTTP_VERBS:
+            sink = "github.issues.create" if operation == "create rolling CI health issue" else "github.issues.update"
+            effects.append(RawEffect(
+                sink, "external-write", DIGEST_CONTROLLER, node.lineno,
+                DIGEST_ISSUE_RESOURCE,
+            ))
+            unknowns.append(UnknownEffect(
+                "GITHUB_TARGET_UNRESOLVED", DIGEST_CONTROLLER, node.lineno
+            ))
+    # This controller's sole POST is the configured notification webhook. Its
+    # dynamic destination remains an unknown; do not discard the effect or
+    # fabricate a literal Slack target during exact-source admission.
+    effects = [
+        RawEffect("http.post", effect.access, effect.path, effect.line, "http:configured-notification:unresolved")
+        if effect.sink == "http.post" and not effect.resource else effect
+        for effect in effects
+    ]
+    return effects, unknowns
+
+
 def bind_declaration(
     workflow_path: str,
     source: bytes,
@@ -2836,9 +3132,22 @@ def bind_declaration(
         for permission in analysis["permissions"]
         if permission.endswith(":write") and permission not in scoped_writes
     }
-    # Only the estate dead-man supervisor may hold exactly issues:write for its
-    # reserved incident lifecycle. All other write grants remain denied here.
-    if write_permissions == {"issues:write"} and workflow_path == ".github/workflows/estate-deadman.yml":
+    # Only the estate dead-man supervisor or the exact rolling CI-health issue
+    # controller may hold this narrow repository grant. Changing the workflow
+    # credential placement or the controller's issue destination fails closed.
+    rolling_issue_scope = (
+        write_permissions == {"issues:write"}
+        and workflow_path in DIGEST_ISSUE_WORKFLOWS
+        and digest_issue_scope(source, workflow_path, dependency_blobs)
+    )
+    if rolling_issue_scope:
+        analysis["scoped_write_permissions"] = sorted(
+            set(analysis.get("scoped_write_permissions", [])) | {"issues:write"}
+        )
+    elif (
+        write_permissions == {"issues:write"}
+        and workflow_path == ".github/workflows/estate-deadman.yml"
+    ):
         analysis["scoped_write_permissions"] = sorted(
             set(analysis.get("scoped_write_permissions", [])) | {"issues:write"}
         )
@@ -2930,7 +3239,14 @@ def bind_declaration(
             # reachable from the pinned local witness.
             all_unknowns.append(UnknownEffect("SCRIPT_SOURCE_REVIEW_REQUIRED", dependency, 1))
             continue
-        dep_effects, dep_unknowns = analyze_dependency(dependency, content)
+        if (
+            rolling_issue_scope
+            and dependency == DIGEST_CONTROLLER
+            and digest_controller_contract(content)
+        ):
+            dep_effects, dep_unknowns = digest_controller_effects(content)
+        else:
+            dep_effects, dep_unknowns = analyze_dependency(dependency, content)
         if workflow_path == RUNTIME_PUBLISHER and dependency in RUNTIME_TOOLS:
             dep_effects = [RawEffect(item.sink, item.access, item.path, item.line,
                 ("huggingface:space:SZLHOLDINGS/a11oy:release-variables"
