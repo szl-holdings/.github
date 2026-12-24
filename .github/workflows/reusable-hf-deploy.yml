@@ -171,6 +171,8 @@ jobs:
       contents: read
     outputs:
       source_sha: ${{ steps.hf.outputs.source_sha }}
+      hf_repo: ${{ steps.hf.outputs.hf_repo }}
+      source_binding: ${{ steps.hf.outputs.source_binding }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -414,7 +416,7 @@ jobs:
   runtime-attestation:
     name: Attest the exact published source binding
     needs: hf-deploy
-    if: ${{ inputs.contract-only == false }}
+    if: ${{ inputs.contract-only == false && inputs.runtime-identity == true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -506,15 +508,17 @@ jobs:
         with:
           name: hf-publication-inputs-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Require both downloaded publication inputs
+      - name: Require downloaded publication inputs for the binding mode
         run: |
           test -s hf-deploy-manifest.json
-          test -s hf-source-binding-bind.json
+          if [ "${{ needs.hf-deploy.outputs.source_binding }}" = "true" ]; then
+            test -s hf-source-binding-bind.json
+          fi
 
       - name: Attest exact running commit, bytes, and smoke routes
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO: SZLHOLDINGS/a11oy
+          HF_REPO: ${{ needs.hf-deploy.outputs.hf_repo }}
           WAIT_RUNNING: ${{ inputs.wait-running }}
         run: |
           set -euo pipefail
@@ -525,9 +529,10 @@ jobs:
             --wait-running "${WAIT_RUNNING}"
 
       - name: Verify running application source identity
+        if: needs.hf-deploy.outputs.source_binding == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO: SZLHOLDINGS/a11oy
+          HF_REPO: ${{ needs.hf-deploy.outputs.hf_repo }}
           SOURCE_SHA: ${{ needs.hf-deploy.outputs.source_sha }}
           SOURCE_REVISION_VARIABLE: ${{ inputs.source-revision-variable }}
           SOURCE_REVISION_PROBE_PATH: ${{ inputs.source-revision-probe-path }}
