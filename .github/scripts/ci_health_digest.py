@@ -29,6 +29,7 @@ from ci_health_digest_http import (
 from ci_health_digest_sweep import (
     classify,
     build_failure_body,
+    public_api_failure,
     sweep,
 )
 
@@ -368,6 +369,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else "coverage_or_execution_failure"
             ),
         }
+        api_failure = public_api_failure(exc)
+        if api_failure is not None:
+            report["fatal"]["api"] = api_failure
         body = build_failure_body(
             error=exc,
             attempts=reader_attempts,
