@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - .github/scripts/hf_a11oy_singleton_verify.py
+      - .github/scripts/hf_a11oy_singleton_attempt.py
+      - .github/scripts/test_hf_a11oy_singleton_attempt.py
       - .github/scripts/test_hf_a11oy_singleton_verify.py
       - .github/scripts/hf_module_drift_check.py
       - .github/workflows/hf-estate-upgrade.yml
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - .github/scripts/hf_a11oy_singleton_verify.py
+      - .github/scripts/hf_a11oy_singleton_attempt.py
+      - .github/scripts/test_hf_a11oy_singleton_attempt.py
       - .github/scripts/test_hf_a11oy_singleton_verify.py
       - .github/scripts/hf_module_drift_check.py
       - .github/workflows/hf-estate-upgrade.yml
@@ -51,6 +55,16 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
+      - name: Determine execution mode
+        id: mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          publish=true
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then publish=false; fi
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" != "true" ]; then publish=false; fi
+          echo "publish=${publish}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout authoritative protected A11oy source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -73,16 +87,6 @@ jobs:
           echo "sha=$expected" >> "$GITHUB_OUTPUT"
           echo "A11OY_EXPECTED_GITHUB_SHA=$expected" >> "$GITHUB_ENV"
           echo "Expected protected A11oy main: \`$expected\`" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Determine execution mode
-        id: mode
-        shell: bash
-        run: |
-          set -euo pipefail
-          publish=true
-          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then publish=false; fi
-          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${{ inputs.publish }}" != "true" ]; then publish=false; fi
-          echo "publish=${publish}" >> "$GITHUB_OUTPUT"
 
       - name: Verify Hugging Face credential without exposing it
         if: github.event_name != 'pull_request'
@@ -113,9 +117,12 @@ jobs:
           set -euo pipefail
           python -m py_compile \
             .github/scripts/hf_a11oy_singleton_verify.py \
+            .github/scripts/hf_a11oy_singleton_attempt.py \
+            .github/scripts/test_hf_a11oy_singleton_attempt.py \
             .github/scripts/test_hf_a11oy_singleton_verify.py \
             .github/scripts/hf_module_drift_check.py
           python .github/scripts/test_hf_a11oy_singleton_verify.py
+          python .github/scripts/test_hf_a11oy_singleton_attempt.py
           git diff --check
 
           # Scan only other workflows and executable, non-test Python sources.
@@ -144,6 +151,8 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set -euo pipefail
+          report_dir="$RUNNER_TEMP/hf-singleton-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$report_dir"
           python .github/scripts/hf_module_drift_check.py \
             --repo-root a11oy-source \
             --github-repo szl-holdings/a11oy \
@@ -151,11 +160,12 @@ jobs:
             --github-ref "${{ steps.source.outputs.sha }}" \
             --hf-ref main \
             --allow a11oy-source/.github/hf-module-drift-allow.json \
-            --report-out hf-canonical-a11oy-drift.json
+            --report-out "$report_dir/drift.json"
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-          report = json.loads(Path('hf-canonical-a11oy-drift.json').read_text())
+          report_dir = Path(os.environ['RUNNER_TEMP']) / f"hf-singleton-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+          report = json.loads((report_dir / 'drift.json').read_text())
           errors = report.get('errors') or report.get('drift_errors') or []
           if errors:
               raise SystemExit(f'Canonical byte parity failed: {errors}')
@@ -171,42 +181,66 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set +e
-          args=(--generation "${GITHUB_SHA}")
+          report_dir="$RUNNER_TEMP/hf-singleton-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          args=(--generation "${GITHUB_SHA}" --report-out "$report_dir/candidate.json")
           if [ "${{ steps.mode.outputs.publish }}" = "true" ]; then args+=(--publish); fi
           python .github/scripts/hf_a11oy_singleton_verify.py "${args[@]}"
           code=$?
           echo "exit_code=${code}" >> "$GITHUB_OUTPUT"
           exit 0
 
-      - name: Upload immutable singleton evidence
+      - name: Adjudicate current singleton attempt
         if: always() && github.event_name != 'pull_request'
+        id: finalize
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ steps.source.outputs.sha }}
+          VERIFIER_EXIT: ${{ steps.estate.outputs.exit_code }}
+          PUBLISH: ${{ steps.mode.outputs.publish }}
+        run: |
+          set -euo pipefail
+          report_dir="$RUNNER_TEMP/hf-singleton-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python .github/scripts/hf_a11oy_singleton_attempt.py \
+            --candidate "$report_dir/candidate.json" \
+            --output "$report_dir/report.json" \
+            --expected-source "$EXPECTED_SHA" \
+            --publish "${PUBLISH:-false}" \
+            --verifier-exit "$VERIFIER_EXIT"
+
+      - name: Upload immutable singleton evidence
+        if: always() && github.event_name != 'pull_request' && steps.finalize.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hf-canonical-a11oy-${{ github.run_id }}
+          name: hf-canonical-a11oy-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            reports/hf-estate-upgrade-latest.json
-            hf-canonical-a11oy-drift.json
+            ${{ runner.temp }}/hf-singleton-${{ github.run_id }}-${{ github.run_attempt }}/report.json
+            ${{ runner.temp }}/hf-singleton-${{ github.run_id }}-${{ github.run_attempt }}/drift.json
           if-no-files-found: error
           retention-days: 90
 
       - name: Persist current result in deterministic issue
-        if: always() && steps.mode.outputs.publish == 'true'
+        if: always() && steps.mode.outputs.publish == 'true' && steps.finalize.outcome == 'success'
         shell: bash
+        env:
+          ATTEMPT_OUTCOME: ${{ steps.finalize.outputs.outcome }}
         run: |
           set -euo pipefail
-          test -f reports/hf-estate-upgrade-latest.json
+          report_dir="$RUNNER_TEMP/hf-singleton-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test -f "$report_dir/report.json"
           {
             echo '<!-- szl-hf-single-a11oy-report -->'
             echo '# Single governed A11oy Space'
+            echo
+            echo "- Current attempt outcome: **$ATTEMPT_OUTCOME** (attempt $GITHUB_RUN_ATTEMPT)"
             echo
             echo "- Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             echo "- Verifier revision: \`${GITHUB_SHA}\`"
             echo "- Expected A11oy source: \`${{ steps.source.outputs.sha }}\`"
             echo
             echo '```json'
-            cat reports/hf-estate-upgrade-latest.json
+            cat "$report_dir/report.json"
             echo '```'
-          } > /tmp/hf-single-a11oy.md
+          } > "$report_dir/issue.md"
           issue_number="$(gh issue list \
             --repo "$GITHUB_REPOSITORY" \
             --state all \
@@ -215,26 +249,36 @@ jobs:
             --jq ".[] | select(.title == env.REPORT_ISSUE_TITLE) | .number" \
             | head -n1)"
           if [ -n "$issue_number" ]; then
-            gh issue edit "$issue_number" --repo "$GITHUB_REPOSITORY" --body-file /tmp/hf-single-a11oy.md
+            gh issue edit "$issue_number" --repo "$GITHUB_REPOSITORY" --body-file "$report_dir/issue.md"
+            if [ "$ATTEMPT_OUTCOME" = FAILED ] && [ "$(gh issue view "$issue_number" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" = CLOSED ]; then
+              gh issue reopen "$issue_number" --repo "$GITHUB_REPOSITORY"
+            fi
           else
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "$REPORT_ISSUE_TITLE" --body-file /tmp/hf-single-a11oy.md
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$REPORT_ISSUE_TITLE" --body-file "$report_dir/issue.md"
           fi
 
       - name: Publish job summary
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         shell: bash
+        env:
+          FINALIZE_OUTCOME: ${{ steps.finalize.outcome }}
         run: |
           python - <<'PY'
           import json
           import os
           from pathlib import Path
-          path = Path('reports/hf-estate-upgrade-latest.json')
+          path = Path(os.environ['RUNNER_TEMP']) / f"hf-singleton-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}" / 'report.json'
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
               out.write('## Canonical A11oy verification\n\n')
-              if not path.exists():
-                  out.write('No report was produced.\n')
+              if os.environ['FINALIZE_OUTCOME'] != 'success' or not path.exists():
+                  out.write('FAILED: no adjudicated report for this attempt.\n')
               else:
                   report = json.loads(path.read_text(encoding='utf-8'))
+                  out.write(f"- Current attempt: {report['github_run_id']}/{report['github_run_attempt']}\n")
+                  out.write(f"- Outcome: **{report['outcome']}**\n")
+                  if report['outcome'] != 'SUCCEEDED':
+                      out.write(f"- Failure reason: {report['failure_reason']}\n")
+                      raise SystemExit(0)
                   canonical = report.get('canonical_flagship_space') or {}
                   out.write(f"- Space: `{canonical.get('repo_id', 'UNKNOWN')}`\n")
                   out.write(f"- Hub revision: `{canonical.get('sha', 'UNKNOWN')}`\n")
@@ -253,8 +297,8 @@ jobs:
       - name: Enforce fail-closed completion
         if: always() && github.event_name != 'pull_request'
         run: |
-          code="${{ steps.estate.outputs.exit_code }}"
-          if [ -z "$code" ]; then code=2; fi
+          code="${{ steps.finalize.outputs.exit_code }}"
+          if [ "${{ steps.finalize.outcome }}" != success ] || [ -z "$code" ]; then code=2; fi
           if [ "$code" -ne 0 ]; then
             echo "::error::Canonical-A11oy verification failed with exit ${code}"
             exit "$code"
