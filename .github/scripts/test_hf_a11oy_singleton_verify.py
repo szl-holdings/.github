@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import importlib
+import os
+import tempfile
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
@@ -83,6 +86,35 @@ class A11oySingletonVerifierContractTests(unittest.TestCase):
         self.assertNotIn("select newest", workflow.lower())
         self.assertNotIn("delete all clones", workflow.lower())
         self.assertNotIn("duplicate_repo(", workflow)
+
+    def test_auth_failure_does_not_create_current_candidate(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            candidate = root / "candidate.json"
+            old = root / "historical.json"
+            old.write_bytes(b'{"schema":"old-dry-run"}')
+            with mock.patch.dict(os.environ, {
+                "HF_ORG_TOKEN": "synthetic-test-only",
+                "A11OY_EXPECTED_GITHUB_SHA": "a" * 40,
+            }, clear=True), mock.patch.object(sys, "argv", [
+                "verifier", "--generation", "b" * 40, "--report-out", str(candidate),
+            ]), mock.patch.object(verifier, "HfApi") as hub, mock.patch.object(verifier.requests, "Session"):
+                hub.return_value.whoami.side_effect = RuntimeError("synthetic invalid credential")
+                self.assertEqual(verifier.main(), 2)
+                hub.return_value.whoami.assert_called_once()
+            self.assertFalse(candidate.exists())
+            self.assertEqual(old.read_bytes(), b'{"schema":"old-dry-run"}')
+
+    def test_existing_report_out_rejected_before_api_access(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            candidate = pathlib.Path(tmp) / "candidate.json"
+            candidate.write_text("historical", encoding="utf-8")
+            with mock.patch.object(sys, "argv", [
+                "verifier", "--report-out", str(candidate),
+            ]), mock.patch.object(verifier, "HfApi") as hub:
+                self.assertEqual(verifier.main(), 2)
+                hub.assert_not_called()
+            self.assertEqual(candidate.read_text(), "historical")
 
     def test_historical_clone_publishers_are_removed(self) -> None:
         for filename in (
