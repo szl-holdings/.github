@@ -18,6 +18,21 @@ def validate(env):
         need(env["WORKFLOW_SHA"] == env["EVENT_SHA"])
         need(env.get("RUNTIME_IDENTITY") == "false")
         return "READ_ONLY_EXACT_SOURCE_CONTRACT"
+    if env.get("CALLER_REPOSITORY") == "szl-holdings/szl-receipt-constellation":
+        need(env.get("EVENT_REF") == "refs/heads/main")
+        need(env.get("EVENT_NAME") in {"push", "workflow_dispatch"})
+        need(env.get("DEPLOY_REF") == env["EVENT_SHA"])
+        need(env.get("HF_REPO") == "SZLHOLDINGS/szl-receipt-constellation")
+        need(env.get("RUNTIME_IDENTITY") == "false" and env.get("REQUIRE_TIP") == "true")
+        need(env.get("DOCKERFILE") == "Dockerfile")
+        need(env.get("SOURCE_VARIABLE") == "" and env.get("SOURCE_PROBE") == "")
+        need(env.get("SOURCE_REVISION_FILE") == "szl-build-info.json")
+        need(env.get("INCLUDE_README") == "true")
+        need(env.get("PRUNE") in {"true", "false"} and env.get("RESTART") in {"true", "false"})
+        need(env.get("RELEASE_MANIFEST_FILE", "") == "")
+        wait = env.get("WAIT_RUNNING", "")
+        need(bool(re.fullmatch(r"[0-9]{1,4}", wait)) and 0 <= int(wait) <= 1200)
+        return "CANONICAL_CONSTELLATION_PUBLICATION"
     need(env.get("CALLER_REPOSITORY") == "szl-holdings/a11oy")
     need(env.get("EVENT_REF") == "refs/heads/main")
     event_name = env.get("EVENT_NAME")
