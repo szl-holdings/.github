@@ -1107,8 +1107,12 @@
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676"
 =======
         ".github/scripts/control_plane_effect_gate.py": "sha256:7568ff890fff5af195b96652f35b06bd3dbb2615894fd9058bfa2bbbb7cd6edb",
+<<<<<<< HEAD
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:b41a6363fbb2db312b35d4e64fb6157e666b33b16cf639b43f100a844a9146fe"
 >>>>>>> 0696388 (fix(governance): close digest token scope gaps)
+=======
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9b4b5bd68a293d2c3ac1ff79f2c86f82cdac09817eabf5d1abf75aed467e84ef"
+>>>>>>> 0a4d357 (test(governance): remove redundant local import)
       },
       "reviewed_unknowns": {
         "files": {
@@ -4230,8 +4234,12 @@
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676"
 =======
         ".github/scripts/control_plane_effect_gate.py": "sha256:7568ff890fff5af195b96652f35b06bd3dbb2615894fd9058bfa2bbbb7cd6edb",
+<<<<<<< HEAD
         ".github/scripts/test_control_plane_effect_gate.py": "sha256:b41a6363fbb2db312b35d4e64fb6157e666b33b16cf639b43f100a844a9146fe"
 >>>>>>> 0696388 (fix(governance): close digest token scope gaps)
+=======
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9b4b5bd68a293d2c3ac1ff79f2c86f82cdac09817eabf5d1abf75aed467e84ef"
+>>>>>>> 0a4d357 (test(governance): remove redundant local import)
       },
       "reviewed_unknowns": {
         "files": {
