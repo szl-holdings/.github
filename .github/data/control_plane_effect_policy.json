@@ -13503,7 +13503,7 @@
           ".github/scripts/test_ci_health_digest_reader_inventory.py": "sha256:077e7d9fdcfd33a8db35bc37296ac331123f50abf6b9a6e8093bccabde758b6a",
           ".github/scripts/test_hf_license_consistency.py": "sha256:247d9028e0f4443dd7920462faaf07b21444200f5224a94ba9c87e1d62447500",
           ".github/scripts/test_license_consistency.py": "sha256:a32c4f929a9004a69454b5be1c84e26fd76552ffaa5aa3cc8ad229a911e6b767",
-          ".github/scripts/test_organization_control_sweep.py": "sha256:46bc97f3cd99c90a0276cd1800739e1624c2e5b42106ca18729d3c63fff8eaa7",
+          ".github/scripts/test_organization_control_sweep.py": "sha256:18550dc7e964910541be3a8b6270342c9da923a8711023eef7a523dfb781ce63",
           ".github/scripts/test_public_repo_link_check.py": "sha256:b8f1abc16ed6adf534a63f1ffd53165948951664788a7cbdca7e1b1408917de0",
           ".github/workflows/organization-control-sweep.yml": "sha256:a358be090ee5be2d43fe4d14022271f23cbabf3ec7e2760af0aa63864c2a6338"
         },
@@ -13607,7 +13607,6 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_license_consistency.py:26",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_license_consistency.py:27",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_organization_control_sweep.py:3",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_organization_control_sweep.py:8",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_repo_link_check.py:35",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_repo_link_check.py:37",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/ci_health_digest.py:1",
