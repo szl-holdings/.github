@@ -26,7 +26,7 @@ def validate(env):
         need(env.get("RUNTIME_IDENTITY") == "false" and env.get("REQUIRE_TIP") == "true")
         need(env.get("DOCKERFILE") == "Dockerfile")
         need(env.get("SOURCE_VARIABLE") == "" and env.get("SOURCE_PROBE") == "")
-        need(env.get("SOURCE_REVISION_FILE") == "szl-build-info.json")
+        need(env.get("SOURCE_REVISION_FILE") == ".szl-source-revision")
         need(env.get("INCLUDE_README") == "true")
         need(env.get("PRUNE") in {"true", "false"} and env.get("RESTART") in {"true", "false"})
         need(env.get("RELEASE_MANIFEST_FILE", "") == "")
