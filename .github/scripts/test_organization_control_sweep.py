@@ -5,8 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 import unittest
 
-import yaml
-
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/organization-control-sweep.yml"
 
@@ -44,23 +42,21 @@ class OrganizationControlSweepTests(unittest.TestCase):
         self.assertNotIn("createPullRequest", self.source)
 
     def test_live_issue_writers_share_one_non_cancelling_lock(self) -> None:
-        digest_path = WORKFLOW.with_name("ci-health-digest.yml")
-        sweep = yaml.safe_load(self.source)
-        digest = yaml.safe_load(digest_path.read_text(encoding="utf-8"))
-        expected = {
-            "group": "ci-health-issue-szl-holdings-github",
-            "cancel-in-progress": False,
-        }
-        health = sweep["jobs"]["organization-health"]
-        self.assertEqual(sweep["concurrency"]["group"], "organization-control-sweep-${{ github.ref }}")
-        self.assertNotEqual(sweep["concurrency"]["group"], expected["group"])
-        self.assertEqual(health.get("if"), "github.event_name != 'pull_request'")
-        self.assertEqual(health.get("concurrency"), expected)
-        self.assertEqual(digest.get("concurrency"), expected)
-        self.assertEqual(
-            health.get("permissions"),
-            {"contents": "read", "issues": "write"},
+        # This dependency-free source contract runs before PyYAML is installed.
+        # Exact structural parsing is covered by the effect-gate regression.
+        digest = WORKFLOW.with_name("ci-health-digest.yml").read_text(encoding="utf-8")
+        lock = (
+            "      group: ci-health-issue-szl-holdings-github\n"
+            "      cancel-in-progress: false\n"
         )
+        for source in (self.source, digest):
+            self.assertIn(lock, source)
+        health = self.source.split("  organization-health:\n", 1)[1].split("  github-license:\n", 1)[0]
+        self.assertEqual(health.count("    concurrency:\n" + lock), 1)
+        self.assertIn("    if: github.event_name != 'pull_request'\n", health)
+        self.assertIn("    permissions:\n      contents: read\n      issues: write\n", health)
+        self.assertNotIn("    concurrency:\n" + lock, self.source.split("  contract:\n", 1)[1].split("  organization-health:\n", 1)[0])
+        self.assertIn("  group: organization-control-sweep-${{ github.ref }}\n  cancel-in-progress: true\n", self.source)
 
     def test_private_coverage_and_fail_closed_tokens_remain_explicit(self) -> None:
         required = (
