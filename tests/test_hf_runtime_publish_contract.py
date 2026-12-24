@@ -53,7 +53,7 @@ def _constellation_env(**over):
         HF_REPO="SZLHOLDINGS/szl-receipt-constellation",
         RUNTIME_IDENTITY="false",
         REQUIRE_TIP="true",
-        SOURCE_REVISION_FILE="szl-build-info.json",
+        SOURCE_REVISION_FILE=".szl-source-revision",
         SOURCE_VARIABLE="",
         SOURCE_PROBE="",
         PRUNE="false",
@@ -80,7 +80,7 @@ def test_constellation_admitted_under_exact_binding():
         {"DEPLOY_REF": "c" * 40},  # deploy ref diverges from event sha
         {"REQUIRE_TIP": "false"},  # tip guard disabled
         {"RUNTIME_IDENTITY": "true"},  # a11oy-only identity attestation
-        {"SOURCE_REVISION_FILE": "other.json"},  # unregistered binding file
+        {"SOURCE_REVISION_FILE": "szl-build-info.json"},  # unregistered binding file
         {"SOURCE_VARIABLE": "SZL_GIT_SHA"},  # variable binding not set up here
         {"WAIT_RUNNING": "5000"},  # unbounded wait
     ],
