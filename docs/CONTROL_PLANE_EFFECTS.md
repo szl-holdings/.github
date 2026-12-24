@@ -180,6 +180,21 @@ attestation effects are all separately visible. This source model establishes
 neither live authorization nor deployment, runtime readiness, complete image
 identity, hardware provenance, or independent witness authority.
 
+## Rolling CI-health issue boundary
+
+The two exact live rolling-issue writers, the `digest` job in
+`ci-health-digest.yml` and the `organization-health` job in
+`organization-control-sweep.yml`, must use the same literal
+`ci-health-issue-szl-holdings-github` concurrency group with
+`cancel-in-progress: false`. Contract-only pull-request jobs remain outside
+this lock so they cannot displace a pending live writer. The exemption binds that lock, the
+single issue-writing job and controller step, the repository token placement,
+and the single-attempt create operation. A changed or missing lock denies the
+write-scope exemption; any third writer remains a cross-workflow conflict.
+This proves bounded mutual exclusion of those two writers, not chronological
+queue ordering, notification delivery, inventory freshness, or issue content
+correctness. It authorizes no live run or notification.
+
 Upstream action sources reviewed for these classifications:
 [wrapper action.yml](https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/action.yml),
 [attest main.ts](https://github.com/actions/attest/blob/508db95dd578ae2727ebd6217d5ba78e4fbda05d/src/main.ts),

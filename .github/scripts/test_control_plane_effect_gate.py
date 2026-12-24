@@ -2559,6 +2559,23 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
         self.assertFalse(self.scope(self.sweep, WORKFLOW_PATH))
         self.assertFalse(self.scope(b"", gate.DIGEST_WORKFLOW))
 
+    def test_bound_analysis_retains_exact_lock_for_conflict_handoff(self) -> None:
+        import json
+        for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW):
+            source = (self.root / path).read_bytes().replace(b"\r\n", b"\n")
+            policy = json.loads((self.root / gate.DEFAULT_POLICY_PATH).read_text())
+            declaration = policy["workflow_declarations"][path]
+            declaration["source_sha256"] = gate.sha256_bytes(source)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            dependencies = {
+                item: (self.root / item).read_bytes().replace(b"\r\n", b"\n")
+                for item in raw["dependencies"]
+                if (self.root / item).is_file()
+            }
+            bound = gate.bind_declaration(path, source, raw, declaration, dependencies)
+            self.assertEqual(bound.get("rolling_issue_serialized"), gate.DIGEST_ISSUE_LOCK)
+            self.assertNotIn("GITHUB_WRITE_PERMISSION_PRESENT", bound["reason_codes"])
+
     def test_issue_grant_cannot_move_or_expand(self) -> None:
         cases = {
             "sweep-root-write": (
@@ -2585,6 +2602,96 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
                 path = gate.DIGEST_WORKFLOW if label == "main-missing-grant" else gate.ORGANIZATION_SWEEP_WORKFLOW
                 changed = source.replace(old, new, 1)
                 self.assertNotEqual(changed, source)
+                self.assertFalse(self.scope(changed, path))
+
+    def test_shared_non_cancelling_issue_lock_cannot_drift(self) -> None:
+        for source, path in (
+            (self.main, gate.DIGEST_WORKFLOW),
+            (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW),
+        ):
+            with self.subTest(path=path):
+                self.assertTrue(self.scope(source, path))
+                for old, new in (
+                    (b"group: ci-health-issue-szl-holdings-github", b"group: ci-health-issue-other"),
+                    (b"cancel-in-progress: false", b"cancel-in-progress: true"),
+                    (b"cancel-in-progress: false", b""),
+                    (b"concurrency:\n", b""),
+                ):
+                    changed = source.replace(old, new, 1)
+                    self.assertNotEqual(changed, source)
+                    self.assertFalse(self.scope(changed, path))
+
+    def test_serialized_issue_pair_is_exempt_only_with_exact_lock_evidence(self) -> None:
+        effect = {
+            "sink": "github.issues.update",
+            "resource": gate.DIGEST_ISSUE_RESOURCE,
+            "access": "external-write",
+        }
+        analyses = [
+            {
+                "workflow": path,
+                "effects": [copy.copy(effect)],
+                "rolling_issue_serialized": copy.copy(gate.DIGEST_ISSUE_LOCK),
+            }
+            for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW)
+        ]
+        self.assertEqual(gate.conflicts(analyses), [])
+        analyses[0].pop("rolling_issue_serialized")
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+        analyses[0]["rolling_issue_serialized"] = copy.copy(gate.DIGEST_ISSUE_LOCK)
+        analyses[0]["rolling_issue_serialized"]["cancel-in-progress"] = "true"
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+        analyses[0]["rolling_issue_serialized"] = copy.copy(gate.DIGEST_ISSUE_LOCK)
+        analyses.append({
+            "workflow": WORKFLOW_PATH,
+            "effects": [copy.copy(effect)],
+            "rolling_issue_serialized": True,
+        })
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+
+    def test_pr_only_sweep_contract_does_not_occupy_the_writer_lock(self) -> None:
+        import yaml
+        document = yaml.safe_load(self.sweep)
+        self.assertEqual(
+            document["concurrency"],
+            {"group": "organization-control-sweep-${{ github.ref }}", "cancel-in-progress": True},
+        )
+        health = document["jobs"]["organization-health"]
+        self.assertEqual(health["if"], "github.event_name != 'pull_request'")
+        self.assertEqual(
+            health["concurrency"],
+            {**gate.DIGEST_ISSUE_LOCK, "cancel-in-progress": False},
+        )
+        canonical, _ = gate.parse_workflow_yaml(self.sweep.decode())
+        self.assertEqual(canonical["jobs"]["organization-health"]["concurrency"], gate.DIGEST_ISSUE_LOCK)
+        for other_job in document["jobs"].values():
+            if other_job is not health:
+                self.assertNotIn("concurrency", other_job)
+        changed = self.sweep.replace(
+            b"  group: organization-control-sweep-${{ github.ref }}",
+            b"  group: ci-health-issue-szl-holdings-github",
+            1,
+        )
+        self.assertFalse(self.scope(changed))
+
+    def test_writer_lock_is_required_exactly_once_at_each_live_job(self) -> None:
+        for source, path, job_marker in (
+            (self.main, gate.DIGEST_WORKFLOW, b"  digest:\n"),
+            (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW, b"  organization-health:\n"),
+        ):
+            with self.subTest(path=path, case="missing-job-lock"):
+                changed = source.replace(
+                    b"      group: ci-health-issue-szl-holdings-github\n      cancel-in-progress: false\n",
+                    b"",
+                    1,
+                )
+                self.assertFalse(self.scope(changed, path))
+            with self.subTest(path=path, case="non-writer-job-lock"):
+                changed = source + (
+                    b"  validation:\n    runs-on: ubuntu-latest\n"
+                    b"    concurrency:\n      group: ci-health-issue-szl-holdings-github\n"
+                    b"      cancel-in-progress: false\n    steps: []\n"
+                )
                 self.assertFalse(self.scope(changed, path))
 
     def test_issue_token_must_stay_on_exact_controller_step(self) -> None:

@@ -39,9 +39,11 @@ permissions:
   contents: read
   issues: write
 
+# Both live rolling-issue writers share one non-cancelling repository lock.
+# This provides mutual exclusion, not a claim of chronological queue ordering.
 concurrency:
-  group: ci-health-digest
-  cancel-in-progress: true
+  group: ci-health-issue-szl-holdings-github
+  cancel-in-progress: false
 
 env:
   REPORT_PATH: reports/ci-health-digest.json
@@ -54,6 +56,9 @@ env:
 jobs:
   digest:
     name: Authenticated organization sweep and rolling evidence issue
+    concurrency:
+      group: ci-health-issue-szl-holdings-github
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:

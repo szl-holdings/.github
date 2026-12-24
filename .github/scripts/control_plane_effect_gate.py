@@ -85,6 +85,11 @@ ORGANIZATION_SWEEP_WORKFLOW = ".github/workflows/organization-control-sweep.yml"
 DIGEST_ISSUE_WORKFLOWS = frozenset({DIGEST_WORKFLOW, ORGANIZATION_SWEEP_WORKFLOW})
 DIGEST_CONTROLLER = ".github/scripts/ci_health_digest.py"
 DIGEST_ISSUE_RESOURCE = "github:repository:szl-holdings/.github:issues:ci-health"
+# parse_workflow_yaml intentionally preserves scalar text, including booleans.
+DIGEST_ISSUE_LOCK = {
+    "group": "ci-health-issue-szl-holdings-github",
+    "cancel-in-progress": "false",
+}
 TRUST_ROOT_PATHS = frozenset(
     {
         DEFAULT_POLICY_PATH,
@@ -2987,6 +2992,16 @@ def digest_issue_scope(
         return False
     issue_job = "digest" if workflow_path == DIGEST_WORKFLOW else "organization-health"
     issue_step = "digest" if workflow_path == DIGEST_WORKFLOW else "health"
+    # Only the live writer joins the shared lock. In particular, the sweep's
+    # contract-only PR run cannot displace a pending live writer's queue slot.
+    if workflow_path == DIGEST_WORKFLOW:
+        if document.get("concurrency") != DIGEST_ISSUE_LOCK:
+            return False
+    elif document.get("concurrency") != {
+        "group": "organization-control-sweep-${{ github.ref }}",
+        "cancel-in-progress": "true",
+    }:
+        return False
     expected_permissions = {"contents": "read", "issues": "write"}
     workflow_env = document.get("env", {})
     if not isinstance(workflow_env, dict) or any(
@@ -3020,6 +3035,12 @@ def digest_issue_scope(
         ):
             return False
         if job_name == issue_job:
+            # Both live writers are selected together by analyze_repository.
+            # Only this exact non-cancelling lock suppresses their conflict.
+            if job.get("concurrency") != DIGEST_ISSUE_LOCK:
+                return False
+            if workflow_path == ORGANIZATION_SWEEP_WORKFLOW and job.get("if") != "github.event_name != 'pull_request'":
+                return False
             if (
                 workflow_path == ORGANIZATION_SWEEP_WORKFLOW
                 and job.get("permissions") != expected_permissions
@@ -3028,6 +3049,8 @@ def digest_issue_scope(
             if workflow_path == DIGEST_WORKFLOW and "permissions" in job:
                 return False
         elif job.get("permissions") not in (None, {"contents": "read"}):
+            return False
+        if job_name != issue_job and "concurrency" in job:
             return False
         steps = job.get("steps")
         if not isinstance(steps, list):
@@ -3144,6 +3167,7 @@ def bind_declaration(
         analysis["scoped_write_permissions"] = sorted(
             set(analysis.get("scoped_write_permissions", [])) | {"issues:write"}
         )
+        analysis["rolling_issue_serialized"] = dict(DIGEST_ISSUE_LOCK)
     elif (
         write_permissions == {"issues:write"}
         and workflow_path == ".github/workflows/estate-deadman.yml"
@@ -3389,6 +3413,8 @@ def bind_declaration(
         "reason_codes": sorted(reasons),
         "verdict": "DENY" if reasons else "ALLOW",
     }
+    if rolling_issue_scope:
+        bound["rolling_issue_serialized"] = dict(DIGEST_ISSUE_LOCK)
     if scoped_writes:
         bound["scoped_write_permissions"] = sorted(scoped_writes)
     return bound
@@ -3422,6 +3448,16 @@ def conflicts(analyses: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
     for resource, resource_claims in sorted(claims.items()):
         workflows = {workflow for workflow, _ in resource_claims}
         if len(workflows) < 2:
+            continue
+        if resource == DIGEST_ISSUE_RESOURCE and workflows != DIGEST_ISSUE_WORKFLOWS:
+            # No exemption for a third writer, including another workflow
+            # attempting to reuse the reviewed concurrency group.
+            pass
+        elif resource == DIGEST_ISSUE_RESOURCE and all(
+            analysis.get("rolling_issue_serialized") == DIGEST_ISSUE_LOCK
+            for analysis in analyses
+            if analysis["workflow"] in workflows
+        ):
             continue
         accesses = {access for _, access in resource_claims}
         if "external-write" in accesses:
