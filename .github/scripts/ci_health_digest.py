@@ -108,6 +108,9 @@ def upsert_issue(
             },
             operation="create rolling CI health issue",
             expected={201},
+            # A committed create with a lost response must not be retried:
+            # the next sweep can discover the exact titled rolling issue.
+            attempts=1,
         )
         number = (
             int(result.get("number") or 0)

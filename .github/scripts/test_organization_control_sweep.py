@@ -41,6 +41,23 @@ class OrganizationControlSweepTests(unittest.TestCase):
         self.assertNotIn("git commit", self.source)
         self.assertNotIn("createPullRequest", self.source)
 
+    def test_live_issue_writers_share_one_non_cancelling_lock(self) -> None:
+        # This dependency-free source contract runs before PyYAML is installed.
+        # Exact structural parsing is covered by the effect-gate regression.
+        digest = WORKFLOW.with_name("ci-health-digest.yml").read_text(encoding="utf-8")
+        lock = (
+            "      group: ci-health-issue-szl-holdings-github\n"
+            "      cancel-in-progress: false\n"
+        )
+        for source in (self.source, digest):
+            self.assertIn(lock, source)
+        health = self.source.split("  organization-health:\n", 1)[1].split("  github-license:\n", 1)[0]
+        self.assertEqual(health.count("    concurrency:\n" + lock), 1)
+        self.assertIn("    if: github.event_name != 'pull_request'\n", health)
+        self.assertIn("    permissions:\n      contents: read\n      issues: write\n", health)
+        self.assertNotIn("    concurrency:\n" + lock, self.source.split("  contract:\n", 1)[1].split("  organization-health:\n", 1)[0])
+        self.assertIn("  group: organization-control-sweep-${{ github.ref }}\n  cancel-in-progress: true\n", self.source)
+
     def test_private_coverage_and_fail_closed_tokens_remain_explicit(self) -> None:
         required = (
             "secrets.SZL_GITHUB_TOKEN",
