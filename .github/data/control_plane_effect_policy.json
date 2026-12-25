@@ -9548,7 +9548,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/workflows/reusable-hf-deploy-source-witness.yml": "sha256:9e39165a2197e44cb6a5b4386c48383babf68704b4fa3caa8b15730d38948b2d",
-          ".github/scripts/hf_runtime_publish_contract.py": "sha256:bc47723465bb54864bd25e58ae604d52747d6fc79ebb05a715eb86b4a53c9a37",
+          ".github/scripts/hf_runtime_publish_contract.py": "sha256:a0a554a940aa38ae7b202dbef2f95035b84f042f55378a94719c69ab6bb76213",
           ".github/workflows/reusable-hf-deploy.yml": "sha256:86d5867036e5f5031d924c16826893d56aa219660071c281590819d4be651ade"
         },
         "unknowns": [
@@ -10161,7 +10161,7 @@
         "files": {
           ".github/workflows/reusable-hf-deploy.yml": "sha256:86d5867036e5f5031d924c16826893d56aa219660071c281590819d4be651ade",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
-          ".github/scripts/hf_runtime_publish_contract.py": "sha256:bc47723465bb54864bd25e58ae604d52747d6fc79ebb05a715eb86b4a53c9a37",
+          ".github/scripts/hf_runtime_publish_contract.py": "sha256:a0a554a940aa38ae7b202dbef2f95035b84f042f55378a94719c69ab6bb76213",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0",
           ".github/scripts/hf_release_variables.py": "sha256:3730902bf302350cadbb7c101e0af00611d53d541cfe66a2e4d66bcbd1c3a63e"
