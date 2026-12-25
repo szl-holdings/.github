@@ -691,12 +691,41 @@ def build_body(
     return "\n".join(lines), actionable, total, counts
 
 
+def public_api_failure(error: Exception) -> dict[str, Any] | None:
+    """Expose only a reviewed operation category and HTTP status.
+
+    ApiError.operation can contain restricted repository, ref and workflow
+    names. Never render the operation string or the exception message.
+    """
+    if not isinstance(error, ApiError):
+        return None
+    prefixes = (
+        ("list workflows for ", "workflow_inventory"),
+        ("prove default-branch workflow path ", "default_branch_path"),
+        ("read latest default-branch run for ", "default_branch_run"),
+        ("read latest GitHub-managed dynamic run for ", "dynamic_run"),
+        ("revalidate public digest repository visibility", "visibility_revalidation"),
+        ("list organization repositories", "organization_inventory"),
+        ("read authoritative organization repository totals", "organization_totals"),
+        ("find rolling CI health issue", "issue_read"),
+        ("update rolling CI health issue", "issue_write"),
+        ("create rolling CI health issue", "issue_write"),
+    )
+    stage = next(
+        (category for prefix, category in prefixes if error.operation.startswith(prefix)),
+        "unknown_api_operation",
+    )
+    status = error.status if type(error.status) is int and 100 <= error.status <= 599 else None
+    return {"stage": stage, "http_status": status}
+
+
 def build_failure_body(
     *,
     error: Exception,
     attempts: Sequence[Mapping[str, Any]],
 ) -> str:
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    api_failure = public_api_failure(error)
     return "\n".join(
         [
             (
@@ -713,6 +742,7 @@ def build_failure_body(
             ),
             "",
             f"- Failure class: `{type(error).__name__}`",
+            *([f"- API failure stage: `{api_failure['stage']}`; HTTP `{api_failure['http_status']}`"] if api_failure is not None else []),
             f"- Reader attempts: `{json.dumps(list(attempts), sort_keys=True)}`",
             "- Credential value recorded: `false`",
             "",
