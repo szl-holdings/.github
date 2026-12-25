@@ -209,7 +209,10 @@ neither is an effect, permission, resource, or budget waiver:
   `DELETE /installation/token` using that saved token, not another job's token.
   Issuance is therefore independent across jobs; successful revocation is not
   asserted. An alternate sink, explicit revocation or destruction, changed
-  token scope, action pin or inputs remains denied or conflicting.
+  token scope, action pin or inputs remains denied or conflicting. Locality
+  also covers GitHub's implicit job and step `if:` expressions, which do not
+  require `${{ ... }}` delimiters: an aggregate, computed, cross-job, suffixed,
+  or otherwise unproved token access removes the compatibility claim.
 - `runner.guard.telemetry` on
   `stepsecurity:monitor:szl-holdings/.github`, from only the four exact pinned
   hosted-runner actions and canonical enabled-telemetry configurations already

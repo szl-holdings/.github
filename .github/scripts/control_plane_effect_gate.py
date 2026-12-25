@@ -3422,6 +3422,45 @@ def workflow_steps_reference(
     return "other", position
 
 
+def app_token_expression_references(
+    expression: str, step_id: str,
+) -> list[tuple[str, int]] | None:
+    """Return proved local step references; None means an unproved token access."""
+    references = [
+        workflow_steps_reference(expression, match.start(), step_id)
+        for match in re.finditer(r"\bsteps\b", expression, re.I)
+    ]
+    # Every symbolic steps access must be a recognized literal reference.
+    # Parentheses, filters, aggregates, computed keys and incomplete selections
+    # fail closed. GitHub job/step `if:` scalars use this same parser because
+    # they are expressions even without an explicit ${{ ... }} delimiter.
+    if any(item is None or item[0] == "aggregate" for item in references):
+        return None
+    token_references = [item for item in references if item[0] == "token"]
+    if token_references:
+        token_words = list(re.finditer(
+            r"(?<![A-Za-z0-9_-])token(?![A-Za-z0-9_-])", expression, re.I,
+        ))
+        if (
+            len(token_references) != len(references)
+            or len(token_words) != len(token_references)
+        ):
+            return None
+    if references and re.search(
+        r"(?:\.\s*token\b|\[\s*'token'\s*\])", expression, re.I,
+    ) and not all(item[0] == "token" for item in references):
+        return None
+    if not any(item[0] in {"token", "outputs"} for item in references):
+        return references
+    if (
+        len(references) != 1
+        or references[0][0] != "token"
+        or references[0][1] != len(expression.rstrip())
+    ):
+        return None
+    return references
+
+
 def app_token_job_locality(
     source: bytes, raw: Mapping[str, Any]
 ) -> dict[str, Any] | None:
@@ -3448,6 +3487,19 @@ def app_token_job_locality(
             for candidate_name, candidate in jobs.items():
                 if not isinstance(candidate, dict):
                     return None
+                expressions = []
+                for container in (candidate, *candidate.get("steps", [])):
+                    if not isinstance(container, dict):
+                        return None
+                    implicit = container.get("if")
+                    if isinstance(implicit, str):
+                        if "$" + "{{" in implicit:
+                            # An `if:` value is one expression even when a
+                            # fragment is delimited. Scanning only the fragment
+                            # could skip a bare aggregate token access; do not
+                            # claim a proof for an unsupported mixed shape.
+                            return None
+                        expressions.append(implicit)
                 for scalar in workflow_scalar_values(candidate):
                     start = scalar.find("$" + "{{")
                     while start >= 0:
@@ -3455,43 +3507,17 @@ def app_token_job_locality(
                         if parsed is None:
                             return None
                         expression, end = parsed
+                        expressions.append(expression)
                         start = scalar.find("$" + "{{", end)
-                        references = [
-                            workflow_steps_reference(expression, match.start(), step_id)
-                            for match in re.finditer(r"\bsteps\b", expression, re.I)
-                        ]
-                        # Every symbolic steps access must be a recognized
-                        # literal reference. Parentheses, filters, aggregates,
-                        # computed keys and incomplete selections fail closed.
-                        if not references:
-                            continue
-                        if any(
-                            item is None or item[0] == "aggregate" for item in references
-                        ):
-                            return None
-                        token_references = [item for item in references if item[0] == "token"]
-                        if token_references:
-                            token_words = list(re.finditer(r"(?<![A-Za-z0-9_-])token(?![A-Za-z0-9_-])", expression, re.I))
-                            if (
-                                len(token_references) != len(references)
-                                or len(token_words) != len(token_references)
-                            ):
-                                return None
-                        if references and re.search(
-                            r"(?:\.\s*token\b|\[\s*'token'\s*\])", expression, re.I,
-                        ) and not all(item[0] == "token" for item in references):
-                            return None
-                        if not any(item[0] in {"token", "outputs"} for item in references):
-                            continue
-                        if (
-                            len(references) != 1
-                            or references[0][0] != "token"
-                            or references[0][1] != len(expression.rstrip())
-                        ):
-                            return None
-                        if candidate_name != job_name or "outputs" in candidate:
-                            return None
-                        allowed += 1
+                for expression in expressions:
+                    references = app_token_expression_references(expression, step_id)
+                    if references is None:
+                        return None
+                    if not any(item[0] in {"token", "outputs"} for item in references):
+                        continue
+                    if candidate_name != job_name or "outputs" in candidate:
+                        return None
+                    allowed += 1
             if allowed < 1:
                 return None
             result[job_name] = {"step_id": step_id, "same_job_references": allowed}

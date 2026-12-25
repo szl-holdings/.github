@@ -3457,6 +3457,60 @@ class CompatibleSharedEffectTests(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertFalse(any(item["resource"] == resource for item in compatible))
 
+    def test_implicit_if_expressions_cannot_export_app_token(self):
+        for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW):
+            source = gate.git_blob(self.root, "HEAD", path)
+            marker = b"        if: always()\n"
+            self.assertIn(marker, source, path)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            self.assertIsNotNone(gate.app_token_job_locality(source, raw), path)
+            for name, expression in (
+                ("aggregate-step", "toJSON(steps.app-token)"),
+                ("aggregate-all", "toJSON(steps)"),
+                ("bare-outputs", "steps.app-token.outputs"),
+                ("computed-token", "steps.app-token.outputs[format('to{0}', 'ken')]"),
+                ("mixed-token", "steps.app-token.outputs.token && steps.app-token.outcome == 'success'"),
+                ("token-suffix", "steps.app-token.outputs.token != ''"),
+                ("mixed-delimited-aggregate", "${{ true }} && toJSON(steps.app-token)"),
+                ("delimited-local-token", "${{ steps.app-token.outputs.token }}"),
+            ):
+                with self.subTest(path=path, name=name):
+                    changed = source.replace(
+                        marker, f"        if: {expression}\n".encode(), 1,
+                    )
+                    changed_raw = gate.analyze_workflow_source(changed.decode(), path=path)
+                    self.assertIsNone(gate.app_token_job_locality(changed, changed_raw))
+            for name, expression in (
+                ("local-token", "steps.app-token.outputs.token"),
+                ("local-token-brackets", "steps['app-token'].outputs['token']"),
+                ("other-step-output", "steps.health.outputs.exit_code == '0'"),
+            ):
+                with self.subTest(path=path, name=name, admitted=True):
+                    changed = source.replace(
+                        marker, f"        if: {expression}\n".encode(), 1,
+                    )
+                    changed_raw = gate.analyze_workflow_source(changed.decode(), path=path)
+                    self.assertIsNotNone(gate.app_token_job_locality(changed, changed_raw))
+
+            foreign_job = (
+                b"  foreign:\n"
+                b"    if: steps.app-token.outputs.token\n"
+                b"    runs-on: ubuntu-latest\n"
+                b"    steps:\n      - run: echo harmless\n"
+            )
+            changed = source.replace(b"jobs:\n", b"jobs:\n" + foreign_job, 1)
+            changed_raw = gate.analyze_workflow_source(changed.decode(), path=path)
+            self.assertIsNone(gate.app_token_job_locality(changed, changed_raw))
+
+        # An invalid locality proof must retain the conflict even in otherwise
+        # valid ALLOW analyses, rather than suppressing shared-token admission.
+        analyses = self.pair("github:app:qillqaq:installation-token")
+        self.assertTrue(all(item["verdict"] == "ALLOW" for item in analyses))
+        analyses[0]["app_token_job_local"] = None
+        found, compatible = gate.effect_conflicts(analyses)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(compatible, [])
+
     def test_same_line_occurrences_keep_distinct_pins_and_jobs(self):
         source = (
             b'"on": [pull_request]\npermissions: {contents: read}\njobs:\n'
