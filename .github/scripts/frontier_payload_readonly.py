@@ -395,6 +395,28 @@ def collect_report(*, deadline: float) -> dict[str, Any]:
     }
 
 
+def blocking_checks(report: Mapping[str, Any]) -> list[str]:
+    """Names and reasons of every check that keeps the report from converging (read-only, no weakening)."""
+    out: list[str] = []
+    for row in report["repository_metadata"]:
+        if not row["verified"]:
+            out.append(f"repository_metadata {row['repository']}: {row.get('error') or 'FIELD_MISMATCH'} (http {row.get('http_status')})")
+    maritime = report["maritime_consolidation"]
+    if not maritime["verified"]:
+        out.append(f"maritime_consolidation: state {maritime['state']}")
+    public = report["public_estate"]
+    for row in public["checks"]:
+        if row["verified"]:
+            continue
+        reason = row.get("error") or (f"http {row.get('http_status')}" if row.get("http_status") != 200 else "CONTRACT_MISMATCH")
+        if row.get("source_revision_matches") is False:
+            reason = f"runtime source {str(row['contract_evidence'].get('source_revision'))[:8]} != expected main {str(row.get('expected_source_revision'))[:8]}"
+        out.append(f"public_estate {row['name']}: {reason}")
+    if public.get("expected_sha_error"):
+        out.append(f"public_estate expected main revision unavailable: {public['expected_sha_error']}")
+    return out
+
+
 def render_summary(report: Mapping[str, Any]) -> str:
     public = report["public_estate"]
     lines = [
@@ -410,6 +432,10 @@ def render_summary(report: Mapping[str, Any]) -> str:
         "",
     ]
     lines.extend(f"- {row['repository']}: {row['state']}" for row in report["repository_metadata"])
+    blockers = blocking_checks(report)
+    if blockers:
+        lines.extend(["", "### Blocking checks", ""])
+        lines.extend(f"- {item}" for item in blockers)
     lines.append("")
     return "\n".join(lines)
 
@@ -437,6 +463,8 @@ def main(argv: list[str] | None = None) -> int:
     report = collect_report(deadline=time.monotonic() + TOTAL_SECONDS)
     write_report(args.report, args.summary, report)
     print(report["status"])
+    for item in blocking_checks(report):
+        print("BLOCKING " + item)
     return 0 if report["status"] == "READ_ONLY_VERIFIED" else 1
 
 
