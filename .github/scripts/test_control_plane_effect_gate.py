@@ -271,6 +271,40 @@ class PolicyAndPathTests(unittest.TestCase):
             self.assertEqual(gate.resolve_commit(fixture.root, commit), commit)
 
 
+class TrivyWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.source = (CHECKER_PATH.parents[2] / gate.TRIVY_WORKFLOW).read_text(encoding="utf-8")
+
+    def test_trivy_exact_source_has_two_scans_and_one_sarif_write(self):
+        analysis = gate.analyze_workflow_source(self.source, path=gate.TRIVY_WORKFLOW)
+        self.assertEqual(analysis["scoped_write_permissions"], ["security-events:write"])
+        self.assertEqual(analysis["triggers"], ["pull_request", "push", "schedule", "workflow_dispatch"])
+        sinks = [effect.sink for effect in analysis["effects"]]
+        self.assertEqual(sinks.count("github.security.trivy_scan"), 2)
+        self.assertEqual(sinks.count("github.code_scanning.sarif_upload"), 1)
+        self.assertNotIn("continue-on-error", self.source)
+        self.assertNotIn("echo ", self.source)
+        self.assertIn("exit-code: '1'", self.source)
+
+    def test_trivy_grant_does_not_travel(self):
+        for old, new in [
+            ("[main]", "[other]"),
+            ("contents: read", "contents: write"),
+            ("category: trivy", "category: other"),
+            ("exit-code: '1'", "exit-code: '0'"),
+            ("scan-type: fs", "scan-type: image"),
+            ("github.token", "secrets.OTHER"),
+            (gate.TRIVY_ACTION, "aquasecurity/trivy-action@main"),
+        ]:
+            with self.subTest(old=old):
+                self.assertIn(old, self.source)
+                other = self.source.replace(old, new, 1)
+                parsed = gate.analyze_workflow_source(other, path=gate.TRIVY_WORKFLOW)
+                self.assertNotIn("security-events:write", parsed.get("scoped_write_permissions", []))
+        copied = gate.analyze_workflow_source(self.source, path=WORKFLOW_PATH)
+        self.assertNotIn("security-events:write", copied.get("scoped_write_permissions", []))
+
+
 class SinkRecognitionTests(unittest.TestCase):
     def test_local_json_path_is_not_truncated_to_javascript(self) -> None:
         source = "python gate.py --policy .github/data/control_plane_effect_policy.json"

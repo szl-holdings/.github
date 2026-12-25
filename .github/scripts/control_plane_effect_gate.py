@@ -29,6 +29,9 @@ from typing import Any, Mapping, Sequence
 POLICY_SCHEMA = "szl.control-plane-effect-policy/v1"
 RECEIPT_SCHEMA = "szl.control-plane-effect-delta/v1"
 DEFAULT_POLICY_PATH = ".github/data/control_plane_effect_policy.json"
+TRIVY_WORKFLOW = ".github/workflows/trivy.yml"
+TRIVY_ACTION = "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25"
+TRIVY_WORKFLOW_DIGEST = "sha256:e1c85598ca4ce9a224a8d7065d5eb92f3fe8aaae9eb5355c51aa07ff90dd3843"
 LIFECYCLE_WORKFLOW = ".github/workflows/hf-space-lifecycle-reconcile.yml"
 LIFECYCLE_POLICY = ".github/data/hf-space-lifecycle-policy.json"
 LIFECYCLE_CONTROLLER = ".github/scripts/hf_space_lifecycle_reconcile.py"
@@ -2143,6 +2146,12 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
             )},
             "effects": [], "unknowns": [UnknownEffect(exc.code, path, 1)],
         }
+    # Bind both scan reads and the single SARIF write grant to the same bytes.
+    # Another path or a change to any trigger, input or step requires review.
+    trivy_profile = (
+        path == TRIVY_WORKFLOW
+        and sha256_bytes(source.encode("utf-8")) == TRIVY_WORKFLOW_DIGEST
+    )
     permissions, permission_unknowns = parsed_workflow_permissions(document, path=path)
     unknowns.extend(permission_unknowns)
     scalar_values = workflow_scalar_values(document)
@@ -2332,6 +2341,12 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             "runner:toolchain:cosign",
                         )
                     )
+                elif trivy_profile and action == TRIVY_ACTION:
+                    effects.append(RawEffect(
+                        "github.security.trivy_scan", "read", path,
+                        lines[(*step_location, "uses")],
+                        "github:repository:szl-holdings/.github:contents",
+                    ))
                 elif action in KNOWN_ACTION_EFFECTS:
                     sink, resource, access = KNOWN_ACTION_EFFECTS[action]
                     if action in {
@@ -2593,6 +2608,8 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
         "unknowns": sorted(set(unknowns)),
     }
     scoped = scoped_write_permissions(document, path=path)
+    if trivy_profile:
+        scoped.append("security-events:write")
     if runtime_signing or contract_call:
         scoped.extend(["id-token:write", "attestations:write"])
     if path == ".github/workflows/hf-card-reconcile.yml" and hf_card_reconcile_oidc_scope(document):
