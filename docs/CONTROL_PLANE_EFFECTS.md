@@ -195,7 +195,60 @@ This proves bounded mutual exclusion of those two writers, not chronological
 queue ordering, notification delivery, inventory freshness, or issue content
 correctness. It authorizes no live run or notification.
 
+## Typed compatible shared effects
+
+Most same-resource external writes remain exclusive conflicts. Two narrow
+classes are recorded separately in the receipt's `compatible_shared_effects`;
+neither is an effect, permission, resource, or budget waiver:
+
+- `github.app.installation_token.issue` on the exact Qillqaq installation-token
+  resource. Only the reviewed token-action profiles above can produce this
+  effect. At `actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`,
+  each action instance saves its newly created token in its own runner state.
+  With the default `skip-token-revoke: false`, its post action authenticates
+  `DELETE /installation/token` using that saved token, not another job's token.
+  Issuance is therefore independent across jobs; successful revocation is not
+  asserted. An alternate sink, explicit revocation or destruction, changed
+  token scope, action pin or inputs remains denied or conflicting. Locality
+  also covers GitHub's implicit job and step `if:` expressions, which do not
+  require `${{ ... }}` delimiters: an aggregate, computed, cross-job, suffixed,
+  or otherwise unproved token access removes the compatibility claim.
+- `runner.guard.telemetry` on
+  `stepsecurity:monitor:szl-holdings/.github`, from only the four exact pinned
+  hosted-runner actions and canonical enabled-telemetry configurations already
+  classified above. These are independent monitoring-agent observation/event
+  attempts, not a serialized configuration writer. The exact bundles show local
+  `pre_event.json`/`post_event.json` signaling and provider telemetry constants;
+  they do **not** prove a direct JavaScript `POST /monitor`, provider receipt,
+  persistence, ordering, completeness, quota, or runtime health. No opt-out,
+  unresolved input, other sink, alternate resource or target fan-out is covered.
+
+The compatibility result binds the exact resource, sink, access, workflows and
+reviewed action evidence. An `http.post` notification, unresolved notification
+target, Hugging Face Space writer, target fan-out, or a third claimant with a
+different operation still produces `CROSS_WORKFLOW_RESOURCE_CONFLICT`.
+Compatibility is a bounded static classification, not proof of token issuance,
+revocation, telemetry delivery, quota availability, or runtime health. The
+rolling-issue pair remains subject to its separate exact writer lock. Only
+`a0aec960…` has admitted canonical-input hashes for this shared telemetry class;
+the other three exact pins remain conflicting rather than inheriting admission.
+
+The reviewed upstream bundles are identified below by Git blob SHA-1 (not a
+claim about runtime success). These identities accompany the immutable action
+commit; no mutable branch or tag supplies this evidence.
+
+| Harden Runner action commit | `dist/index.js` Git blob | `dist/post/index.js` Git blob |
+| --- | --- | --- |
+| `05e31511f85b41b11d1cf0ef85d0992719546e2c` | `cb7dd75a3c59c26d8424eb0c18b4c14148fe0d47` | `5205c49934fe53cb0e58cf68d066bb2d4287ed16` |
+| `a0aec960f8e7f7f2a0335a089fb53d28a4bedeab` | `0dc1d16ced8d72d7b5194406a57401e91de83b11` | `f29340eb49e3f01b35a699b37216dfd90c5e58c9` |
+| `ccd8616d44fd3846e67624a50d5aad6d37bf2d25` | `40bb69b9a9e88b45784837f7edbf903be0d65088` | `be677723ccfcb0318c9883371be1fcb20c4fd302` |
+| `e14015d583714f6e62063499dc959a02595150a1` | `cb7dd75a3c59c26d8424eb0c18b4c14148fe0d47` | `693a70efce11b7ea7b4634c8de07496ae5b29ab4` |
+
 Upstream action sources reviewed for these classifications:
+[token action metadata](https://github.com/actions/create-github-app-token/blob/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/action.yml),
+[token creation main bundle](https://github.com/actions/create-github-app-token/blob/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/dist/main.cjs),
+[token revocation post source](https://github.com/actions/create-github-app-token/blob/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/lib/post.js),
+[token revocation post bundle, Git blob `9c992e7956d103e35a9d2ccf5e2d58b589212fd4`](https://github.com/actions/create-github-app-token/blob/f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc/dist/post.cjs),
 [wrapper action.yml](https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/action.yml),
 [attest main.ts](https://github.com/actions/attest/blob/508db95dd578ae2727ebd6217d5ba78e4fbda05d/src/main.ts),
 [attest.ts](https://github.com/actions/attest/blob/508db95dd578ae2727ebd6217d5ba78e4fbda05d/src/attest.ts).
