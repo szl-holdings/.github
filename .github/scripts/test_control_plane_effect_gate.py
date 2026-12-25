@@ -2410,6 +2410,92 @@ class CanonicalTheGridPublisherTests(unittest.TestCase):
                       {item["code"] for item in result["unknowns"]})
 
 
+class CanonicalConstellationPublisherTests(unittest.TestCase):
+    """Constellation has a separate exact-byte effect boundary."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).resolve().parents[2]
+        cls.source = cls.root.joinpath(gate.CONSTELLATION_PUBLISHER).read_text("utf-8")
+        cls.witness = cls.root.joinpath(gate.CONSTELLATION_WITNESS).read_text("utf-8")
+        cls.policy = json.loads(cls.root.joinpath(POLICY_PATH).read_text("utf-8"))
+
+    def bound(self, path: str, source: str, *, validator: bytes | None = None):
+        analysis = gate.analyze_workflow_source(source, path=path)
+        dependencies = {
+            dep: self.root.joinpath(dep).read_text("utf-8").encode("utf-8")
+            for dep in analysis["dependencies"]
+            if self.root.joinpath(dep).is_file()
+        }
+        if validator is not None:
+            dependencies[gate.CONSTELLATION_VALIDATOR] = validator
+        declaration = self.policy["workflow_declarations"][path]
+        return gate.bind_declaration(path, source.encode("utf-8"), analysis,
+                                     declaration, dependencies)
+
+    def test_exact_constellation_publisher_and_read_only_witness_are_admitted(self):
+        publisher, _ = gate.parse_workflow_yaml(self.source)
+        witness, _ = gate.parse_workflow_yaml(self.witness)
+        self.assertTrue(gate.constellation_publisher_profile(self.source, publisher))
+        self.assertTrue(gate.constellation_contract_call(self.witness, witness))
+        for path, source, expected_writes in (
+            (gate.CONSTELLATION_PUBLISHER, self.source, 5),
+            (gate.CONSTELLATION_WITNESS, self.witness, 0),
+        ):
+            with self.subTest(path=path):
+                result = self.bound(path, source)
+                self.assertEqual(result["verdict"], "ALLOW", result["reason_codes"])
+                self.assertEqual(result["external_write_sites"], expected_writes)
+                self.assertTrue(result["reviewed_unknowns_applied"])
+
+    def test_target_checkout_lock_tool_revision_branch_guard_and_source_drift_deny(self):
+        changes = (
+            ("repository: szl-holdings/szl-receipt-constellation",
+             "repository: szl-holdings/other"),
+            ("--hf-repo SZLHOLDINGS/szl-receipt-constellation",
+             "--hf-repo SZLHOLDINGS/other"),
+            ("group: hf-deploy-SZLHOLDINGS/szl-receipt-constellation",
+             "group: hf-deploy-SZLHOLDINGS/other"),
+            ("ref: ${{ job.workflow_sha }}", "ref: main"),
+            ("if: ${{ inputs.contract-only == false }}", "if: ${{ always() }}"),
+            ("--manifest-out hf-deploy-manifest.json",
+             "--prune --manifest-out hf-deploy-manifest.json"),
+            ("# This version keeps publication and public readback under one Space writer lock.",
+             "# Changed without an effect-policy review."),
+        )
+        for original, replacement in changes:
+            with self.subTest(change=original):
+                self.assertIn(original, self.source)
+                changed = self.source.replace(original, replacement, 1)
+                analysis = gate.analyze_workflow_source(changed, path=gate.CONSTELLATION_PUBLISHER)
+                self.assertIn("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED",
+                              {item.code for item in analysis["unknowns"]})
+                result = self.bound(gate.CONSTELLATION_PUBLISHER, changed)
+                self.assertEqual(result["verdict"], "DENY")
+                self.assertIn("WORKFLOW_DIGEST_MISMATCH", result["reason_codes"])
+                self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", result["reason_codes"])
+
+    def test_witness_and_validator_cannot_change_under_existing_declaration(self):
+        for original, replacement in (
+            ("contract-only: true", "contract-only: false"),
+            ("uses: ./.github/workflows/reusable-hf-deploy-constellation.yml",
+             "uses: ./.github/workflows/reusable-hf-deploy.yml"),
+            ("HF_TOKEN: ${{ github.token }}", "HF_TOKEN: ${{ secrets.HF_TOKEN }}"),
+        ):
+            with self.subTest(change=original):
+                changed = self.witness.replace(original, replacement, 1)
+                result = self.bound(gate.CONSTELLATION_WITNESS, changed)
+                self.assertEqual(result["verdict"], "DENY")
+                self.assertIn("WORKFLOW_DIGEST_MISMATCH", result["reason_codes"])
+                self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", result["reason_codes"])
+        validator = self.root.joinpath(gate.CONSTELLATION_VALIDATOR).read_text("utf-8").encode("utf-8")
+        result = self.bound(gate.CONSTELLATION_PUBLISHER, self.source,
+                            validator=validator + b"\n# unreviewed change\n")
+        self.assertEqual(result["verdict"], "DENY")
+        self.assertIn("CANONICAL_RUNTIME_VALIDATOR_MISMATCH",
+                      {item["code"] for item in result["unknowns"]})
+
+
 CODEQL_PIN = "915412ff23e8b7659517e607487dbeae018f2934"
 CODEQL_INIT = f"github/codeql-action/init@{CODEQL_PIN}"
 CODEQL_AUTOBUILD = f"github/codeql-action/autobuild@{CODEQL_PIN}"
@@ -2770,11 +2856,110 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
             "${{ github.repository && github.token }}",
             "${{ toJSON(github) }}",
             "${{ github.token",
+            "${{ format('}} {0}', github.token) }}",
+            "${{ github[inputs.key] }}",
         ):
             with self.subTest(value=value):
                 self.assertTrue(gate.env_contains_github_token({"ALT_TOKEN": value}))
-        for value in ("${{ github.repository }}", "${{ secrets.OTHER_TOKEN }}", "literal"):
-            self.assertFalse(gate.env_contains_github_token({"ALT_TOKEN": value}))
+        for value in (
+            "${{ github.repository }}",
+            "${{ github['ref'] }}",
+            "${{ 'github.token' }}",
+            "${{ secrets.OTHER_TOKEN }}",
+            "literal",
+        ):
+            with self.subTest(value=value):
+                self.assertFalse(gate.env_contains_github_token({"ALT_TOKEN": value}))
+
+    def test_token_aliases_are_bound_by_expression_at_each_scope(self) -> None:
+        scopes = (
+            ("workflow", b"jobs:\n", b"env:\n  {entry}\njobs:\n"),
+            ("job", b"  organization-health:\n", b"  organization-health:\n    env:\n      {entry}\n"),
+            ("other-step", b"          EXIT_CODE: ${{ steps.health.outputs.exit_code }}\n", b"          {entry}\n          EXIT_CODE: ${{ steps.health.outputs.exit_code }}\n"),
+        )
+        for scope, old, template in scopes:
+            for alias in (b"REPOSITORY_GITHUB_TOKEN", b"APPARENTLY_UNRELATED"):
+                for expression in (b"github.token", b"github['token']", b'toJSON(github)', b"github[inputs.key]", b"format('}} {0}', github.token)"):
+                    with self.subTest(scope=scope, alias=alias, expression=expression):
+                        new = template.replace(b"{entry}", alias + b": ${{ " + expression + b" }}")
+                        changed = self.sweep.replace(old, new, 1)
+                        self.assertNotEqual(changed, self.sweep)
+                        self.assertFalse(self.scope(changed))
+            for label, entry, expected in (
+                ("composite", b"COMPOSITE_ALIAS: prefix-${{ github.token }}", False),
+                ("non-token", b"NON_TOKEN_METADATA: ${{ github.repository }}", True),
+                ("token-literal", b"NON_TOKEN_METADATA: ${{ 'github.token' }}", True),
+                ("non-token-lookup", b"NON_TOKEN_METADATA: ${{ github['ref'] }}", True),
+            ):
+                with self.subTest(scope=scope, expression=label):
+                    changed = self.sweep.replace(old, template.replace(b"{entry}", entry), 1)
+                    self.assertEqual(self.scope(changed), expected)
+
+    def test_quoted_delimiter_cannot_hide_extra_controller_or_reader_tokens(self) -> None:
+        exposure = b"          APPARENTLY_UNRELATED: ${{ format('}} {0}', github.token) }}\n"
+        for source, path, marker in (
+            (self.main, gate.DIGEST_WORKFLOW, b"          REPOSITORY_GITHUB_TOKEN: ${{ github.token }}\n"),
+            (self.sweep, gate.ORGANIZATION_SWEEP_WORKFLOW, b"          GITHUB_TOKEN: ${{ github.token }}\n"),
+        ):
+            changed = source.replace(marker, marker + exposure, 1)
+            self.assertNotEqual(changed, source)
+            self.assertFalse(self.scope(changed, path))
+
+    def test_valid_token_shapes_preserve_readers_and_controller_aliases(self) -> None:
+        self.assertIn(b"          REPOSITORY_GITHUB_TOKEN: ${{ github.token }}\n", self.main)
+        self.assertTrue(self.scope(self.main, gate.DIGEST_WORKFLOW))
+        self.assertTrue(self.scope(self.sweep))
+        alternate_reader = self.sweep.replace(
+            b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n",
+            b"          CI_DIGEST_ISSUE_TOKEN: ${{ github['token'] }}\n",
+            1,
+        )
+        self.assertFalse(self.scope(alternate_reader))
+        noncredential_aliases = self.sweep.replace(
+            b"  organization-health:\n",
+            b"  organization-health:\n    env:\n      REPOSITORY_GITHUB_TOKEN: ${{ github.repository }}\n      CI_DIGEST_ISSUE_TOKEN: not-a-token\n",
+            1,
+        )
+        self.assertTrue(self.scope(noncredential_aliases))
+        readonly_alias = self.sweep.replace(
+            b"          GITHUB_TOKEN: ${{ github.token }}\n          HF_ORG_TOKEN:",
+            b"          GITHUB_TOKEN: ${{ github.token }}\n          REPOSITORY_GITHUB_TOKEN: not-a-token\n          HF_ORG_TOKEN:",
+            1,
+        )
+        self.assertTrue(self.scope(readonly_alias))
+
+    def test_controller_cannot_receive_an_extra_or_missing_token_alias(self) -> None:
+        for old, new in (
+            (
+                b"          REPOSITORY_GITHUB_TOKEN: ${{ github.token }}\n",
+                b"          REPOSITORY_GITHUB_TOKEN: ${{ github.repository }}\n",
+            ),
+            (b"          REPOSITORY_GITHUB_TOKEN: ${{ github.token }}\n", b""),
+            (
+                b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n",
+                b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n          OTHER_READER: ${{ github.token }}\n",
+            ),
+            (
+                b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}\n",
+                b"          CI_DIGEST_ISSUE_TOKEN: ${{ github.token }}-${{ github.run_id }}\n",
+            ),
+        ):
+            with self.subTest(old=old, new=new):
+                changed = self.main.replace(old, new, 1)
+                self.assertNotEqual(changed, self.main)
+                self.assertFalse(self.scope(changed, gate.DIGEST_WORKFLOW))
+
+    def test_readonly_workflow_token_cannot_change_alias_or_scope(self) -> None:
+        marker = b"          GITHUB_TOKEN: ${{ github.token }}\n          HF_ORG_TOKEN:"
+        for old, new in (
+            (marker, b"          GITHUB_TOKEN: ${{ github.token }}\n          OTHER_ALIAS: ${{ github.token }}\n          HF_ORG_TOKEN:"),
+            (marker, b"          GITHUB_TOKEN: ${{ secrets.SZL_GITHUB_TOKEN }}\n          HF_ORG_TOKEN:"),
+            (b"  contract:\n    name:", b"  contract:\n    env:\n      GITHUB_TOKEN: ${{ github.token }}\n    name:"),
+        ):
+            with self.subTest(old=old, new=new):
+                changed = self.sweep.replace(old, new, 1)
+                self.assertNotEqual(changed, self.sweep)
+                self.assertFalse(self.scope(changed))
 
     def test_controller_cannot_use_another_supplied_secret(self) -> None:
         changed = self.controller.replace(
@@ -2835,17 +3020,21 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
                 b"          permission-actions: read\n",
                 b"          permission-actions: read\n          permission-issues: write\n",
                 "additional",
-            )]
+            ), (action, action[:-1] + b"d", "pin-mutation")]
             for old, new, label in mutations:
                 with self.subTest(path=path, input=old, mutation=label):
                     changed = source.replace(old, new, 1)
                     self.assertNotEqual(changed, source)
                     changed_analysis = gate.analyze_workflow_source(changed.decode("utf-8"), path=path)
                     codes = {item.code for item in changed_analysis["unknowns"]}
-                    self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", codes)
+                    expected = "UNCLASSIFIED_EXTERNAL_ACTION" if label == "pin-mutation" else "ACTION_EXTRA_EFFECT_UNSUPPORTED"
+                    self.assertIn(expected, codes)
                     self.assertTrue(codes & gate.NON_REVIEWABLE_UNKNOWN_CODES)
-                    self.assertNotIn("github:app:qillqaq:installation-token", {effect.resource for effect in changed_analysis["effects"]})
-                    self.assertNotIn("github.app.token.mint", {effect.sink for effect in changed_analysis["effects"]})
+                    app_effects = [
+                        effect for effect in changed_analysis["effects"]
+                        if effect.sink.startswith("github.app.")
+                    ]
+                    self.assertEqual(app_effects, [], "generic token-mint fallback must not bypass the exact recognizer")
             candidate = gate.load_policy_bytes(
                 (self.root / gate.DEFAULT_POLICY_PATH).read_bytes(), as_of=date(2026, 12, 24)
             )["workflow_declarations"][path]
