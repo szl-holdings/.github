@@ -31,6 +31,7 @@ RECEIPT_SCHEMA = "szl.control-plane-effect-delta/v1"
 DEFAULT_POLICY_PATH = ".github/data/control_plane_effect_policy.json"
 TRIVY_WORKFLOW = ".github/workflows/trivy.yml"
 TRIVY_ACTION = "aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25"
+TRIVY_WORKFLOW_DIGEST = "sha256:e1c85598ca4ce9a224a8d7065d5eb92f3fe8aaae9eb5355c51aa07ff90dd3843"
 LIFECYCLE_WORKFLOW = ".github/workflows/hf-space-lifecycle-reconcile.yml"
 LIFECYCLE_POLICY = ".github/data/hf-space-lifecycle-policy.json"
 LIFECYCLE_CONTROLLER = ".github/scripts/hf_space_lifecycle_reconcile.py"
@@ -88,6 +89,7 @@ TRUST_ROOT_PATHS = frozenset(
         ".github/scripts/test_control_plane_effect_gate.py",
         ".github/workflows/control-plane-effect-gate.yml",
         "docs/CONTROL_PLANE_EFFECTS.md",
+        "scripts/responsive_estate_v3.py",
     }
 )
 SAFE_REPO_PATH = re.compile(r"[A-Za-z0-9._/-]+")
@@ -193,15 +195,6 @@ KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
     ),
     "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5": (
         "github.security.scorecard_scan",
-        "github:repository:szl-holdings/.github:contents",
-        "read",
-    ),
-    # v0.36.0. Exact pinned filesystem scan; reads the checked-out workspace
-    # and writes only runner-local scan output. GitHub token use is reviewed
-    # at the workflow declaration, while the code-scanning upload remains a
-    # separate effect.
-    TRIVY_ACTION: (
-        "github.security.trivy_scan",
         "github:repository:szl-holdings/.github:contents",
         "read",
     ),
@@ -315,7 +308,7 @@ ATTEST_ACTION = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1e
 # commit. Registry and artifact-metadata storage branches are excluded by the
 # sole admitted subject-path input. See docs/CONTROL_PLANE_EFFECTS.md.
 ATTEST_TRANSITIVE = "actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d"
-RUNTIME_VALIDATOR_DIGEST = "sha256:dde3b03e7fb3498b99d6307b5397c53b6a0b9e1444fd6ed6650ab97520a59caa"
+RUNTIME_VALIDATOR_DIGEST = "sha256:a0a554a940aa38ae7b202dbef2f95035b84f042f55378a94719c69ab6bb76213"
 RUNTIME_TOOLS = frozenset({RUNTIME_VALIDATOR, RUNTIME_LOCK,
     ".github/scripts/hf_deploy_from_dockerfile.py", ".github/scripts/hf_space_source_binding.py",
     ".github/scripts/hf_release_variables.py"})
@@ -341,6 +334,16 @@ THE_GRID_PUBLISHER_DIGEST = "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf23
 THE_GRID_WITNESS_DIGEST = "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0"
 THE_GRID_VALIDATOR_DIGEST = "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056"
 THE_GRID_TOOLS = frozenset({THE_GRID_VALIDATOR, RUNTIME_LOCK,
+    ".github/scripts/hf_deploy_from_dockerfile.py"})
+CONSTELLATION_PUBLISHER = ".github/workflows/reusable-hf-deploy-constellation.yml"
+CONSTELLATION_WITNESS = ".github/workflows/reusable-hf-deploy-constellation-source-witness.yml"
+CONSTELLATION_VALIDATOR = ".github/scripts/hf_constellation_publish_contract.py"
+CONSTELLATION_EVIDENCE_ARTIFACT = "hf-deploy-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
+# Each constellation byte change requires a new trust-root and policy review.
+CONSTELLATION_PUBLISHER_DIGEST = "sha256:1eed02fbfeb76a8d9cfcd7d14be7fe831257d8da335736858e5f29d2f4cb272d"
+CONSTELLATION_WITNESS_DIGEST = "sha256:bd8ae8ff439ebf151d4ba0618e3a7d29a26e185ff9a4d1f38d9046ccc551a05c"
+CONSTELLATION_VALIDATOR_DIGEST = "sha256:081a80d50a6e3260316ad9b7951b9bc0fc427802d415aa4942141b8889bd3cc7"
+CONSTELLATION_TOOLS = frozenset({CONSTELLATION_VALIDATOR, RUNTIME_LOCK,
     ".github/scripts/hf_deploy_from_dockerfile.py"})
 
 PYTHON_MUTATORS: Mapping[str, str] = {
@@ -1340,57 +1343,6 @@ def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
     return needs == ["analysis"]
 
 
-def trivy_security_events_scope(document: Mapping[str, Any]) -> bool:
-    """Admit only the exact Trivy workflow code-scanning write shape."""
-    if document.get("permissions") != {"contents": "read", "security-events": "write"}:
-        return False
-    jobs = document.get("jobs")
-    if not isinstance(jobs, dict) or set(jobs) != {"trivy"}:
-        return False
-    job = jobs["trivy"]
-    if not isinstance(job, dict) or set(job) - {"runs-on", "steps"}:
-        return False
-    if job.get("runs-on") not in {"ubuntu-latest", "ubuntu-24.04", "ubuntu-22.04"}:
-        return False
-    steps = job.get("steps")
-    if not isinstance(steps, list) or len(steps) != 5:
-        return False
-    if (
-        not isinstance(steps[0], dict)
-        or set(steps[0]) != {"uses"}
-        or steps[0].get("uses") != "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
-    ):
-        return False
-    if (
-        not isinstance(steps[1], dict)
-        or steps[1].get("uses") != TRIVY_ACTION
-        or set(steps[1]) - {"name", "continue-on-error", "uses", "env", "with"}
-    ):
-        return False
-    if (
-        not isinstance(steps[2], dict)
-        or set(steps[2]) - {"name", "if", "run"}
-        or not isinstance(steps[2].get("run"), str)
-    ):
-        return False
-    if not isinstance(steps[3], dict) or set(steps[3]) - {"name", "uses", "if", "with"}:
-        return False
-    if steps[3].get("uses") != UPLOAD_SARIF_ACTION:
-        return False
-    upload_inputs = lowered_inputs(steps[3].get("with"))
-    if upload_inputs is None or sarif_upload_resource(upload_inputs) != (
-        "github:repository:szl-holdings/.github:code-scanning:trivy"
-    ):
-        return False
-    if (
-        not isinstance(steps[4], dict)
-        or steps[4].get("uses") != TRIVY_ACTION
-        or set(steps[4]) - {"name", "if", "uses", "env", "with"}
-    ):
-        return False
-    return True
-
-
 def scoped_write_permissions(
     document: Mapping[str, Any], *, path: str = ""
 ) -> list[str]:
@@ -1411,8 +1363,6 @@ def scoped_write_permissions(
         return ["id-token:write"]
     if path == SCORECARD_REUSABLE and scorecard_reusable_publish_scope(document):
         return ["id-token:write", "security-events:write"]
-    if path == TRIVY_WORKFLOW and trivy_security_events_scope(document):
-        return ["security-events:write"]
     jobs = document.get("jobs")
     workflow_permissions = document.get("permissions")
     if not isinstance(jobs, dict) or not isinstance(workflow_permissions, dict):
@@ -1526,6 +1476,11 @@ def the_grid_caller_checkout(inputs: Mapping[str, str]) -> bool:
                       "path": "caller", "persist-credentials": "false", "fetch-depth": "1"}
 
 
+def constellation_caller_checkout(inputs: Mapping[str, str]) -> bool:
+    return inputs == {"repository": "szl-holdings/szl-receipt-constellation", "ref": "${{ github.sha }}",
+                      "path": "caller", "persist-credentials": "false", "fetch-depth": "1"}
+
+
 def seismic_publisher_profile(source: str, document: Mapping[str, Any]) -> bool:
     """Admit only the reviewed, exact-byte seismic publisher graph."""
     return (sha256_bytes(source.encode("utf-8")) == SEISMIC_PUBLISHER_DIGEST
@@ -1570,6 +1525,30 @@ def the_grid_contract_call(source: str, document: Mapping[str, Any]) -> bool:
             and isinstance(jobs, dict) and set(jobs) == {job_name}
             and isinstance(jobs[job_name], dict)
             and jobs[job_name].get("uses") == "./" + THE_GRID_PUBLISHER
+            and jobs[job_name].get("with") == {"contract-only": "true"}
+            and jobs[job_name].get("secrets") == {"HF_TOKEN": "${{ github.token }}"})
+
+
+def constellation_publisher_profile(source: str, document: Mapping[str, Any]) -> bool:
+    """Admit only the reviewed, exact-byte constellation publisher graph."""
+    return (sha256_bytes(source.encode("utf-8")) == CONSTELLATION_PUBLISHER_DIGEST
+            and isinstance(document.get("jobs"), dict)
+            and set(document["jobs"]) == {"invocation", "hf-deploy", "exact-source-contract"}
+            and document.get("permissions") == {"contents": "read"}
+            and document.get("concurrency") == {
+                "group": "hf-deploy-SZLHOLDINGS/szl-receipt-constellation", "cancel-in-progress": "false"}
+            and document["jobs"]["hf-deploy"].get("if") == "${{ inputs.contract-only == false }}"
+            and document["jobs"]["exact-source-contract"].get("if") == "${{ inputs.contract-only == true }}")
+
+
+def constellation_contract_call(source: str, document: Mapping[str, Any]) -> bool:
+    """The constellation local witness is pinned to its read-only exact bytes."""
+    jobs = document.get("jobs")
+    job_name = "constellation-publisher-exact-source-witness"
+    return (sha256_bytes(source.encode("utf-8")) == CONSTELLATION_WITNESS_DIGEST
+            and isinstance(jobs, dict) and set(jobs) == {job_name}
+            and isinstance(jobs[job_name], dict)
+            and jobs[job_name].get("uses") == "./" + CONSTELLATION_PUBLISHER
             and jobs[job_name].get("with") == {"contract-only": "true"}
             and jobs[job_name].get("secrets") == {"HF_TOKEN": "${{ github.token }}"})
 
@@ -1621,6 +1600,12 @@ def canonical_runtime_profile(document: Mapping[str, Any]) -> bool:
         "WORKFLOW_REPOSITORY": "${{ job.workflow_repository }}", "WORKFLOW_SHA": "${{ job.workflow_sha }}",
         "CALLER_REPOSITORY": "${{ github.repository }}", "EVENT_SHA": "${{ github.sha }}",
         "EVENT_REF": "${{ github.ref }}", "EVENT_NAME": "${{ github.event_name }}",
+        "EVENT_WORKFLOW_NAME": "${{ github.event.workflow_run.name || '' }}",
+        "EVENT_WORKFLOW_PATH": "${{ github.event.workflow_run.path || '' }}",
+        "EVENT_WORKFLOW_REPOSITORY": "${{ github.event.workflow_run.repository.full_name || '' }}",
+        "EVENT_WORKFLOW_EVENT": "${{ github.event.workflow_run.event || '' }}",
+        "EVENT_WORKFLOW_CONCLUSION": "${{ github.event.workflow_run.conclusion || '' }}",
+        "EVENT_WORKFLOW_HEAD_SHA": "${{ github.event.workflow_run.head_sha || '' }}",
         "CONTRACT_ONLY": "${{ inputs.contract-only }}", "RUNTIME_IDENTITY": "${{ inputs.runtime-identity }}",
         "HF_REPO": "${{ inputs.hf-repo }}", "DEPLOY_REF": "${{ inputs.ref }}",
         "REQUIRE_TIP": "${{ inputs.require-default-branch-tip }}", "DOCKERFILE": "${{ inputs.dockerfile-path }}",
@@ -1739,6 +1724,8 @@ def runtime_artifact_resource(path: str, name: str, *, read: bool = False) -> st
         return "github:repository:szl-holdings/szl-seismic-review:artifact:hf-deploy-evidence"
     if path == THE_GRID_PUBLISHER and name == THE_GRID_EVIDENCE_ARTIFACT and not read:
         return "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence"
+    if path == CONSTELLATION_PUBLISHER and name == CONSTELLATION_EVIDENCE_ARTIFACT and not read:
+        return "github:repository:szl-holdings/szl-receipt-constellation:artifact:hf-deploy-evidence"
     if path == ".github/workflows/hf-public-smoke-contract.yml" and name in {
         "hf-public-smoke-py311-${{ github.run_id }}-${{ github.run_attempt }}",
         "hf-public-smoke-py312-${{ github.run_id }}-${{ github.run_attempt }}",
@@ -1755,6 +1742,8 @@ def workflow_dependencies(source: str, *, path: str = "") -> list[str]:
     seismic_call = False
     the_grid_profile = False
     the_grid_call = False
+    constellation_profile = False
+    constellation_call = False
     try:
         document, _lines = parse_workflow_yaml(source)
         clean += "\n" + "\n".join(workflow_scalar_values(document))
@@ -1764,6 +1753,8 @@ def workflow_dependencies(source: str, *, path: str = "") -> list[str]:
         seismic_call = path == SEISMIC_WITNESS and seismic_contract_call(source, document)
         the_grid_profile = path == THE_GRID_PUBLISHER and the_grid_publisher_profile(source, document)
         the_grid_call = path == THE_GRID_WITNESS and the_grid_contract_call(source, document)
+        constellation_profile = path == CONSTELLATION_PUBLISHER and constellation_publisher_profile(source, document)
+        constellation_call = path == CONSTELLATION_WITNESS and constellation_contract_call(source, document)
     except GateError:
         # A malformed workflow still fails analysis; retain discoverable raw paths.
         pass
@@ -1773,9 +1764,9 @@ def workflow_dependencies(source: str, *, path: str = "") -> list[str]:
         # A leading ./ is GitHub's explicit repository-local uses syntax.
         # The policy and receipt still use one canonical Git-tree path.
         dependency = spelling[2:] if spelling.startswith("./") else spelling
-        if (runtime_profile or seismic_profile or the_grid_profile) and dependency.startswith("tools/") and (
+        if (runtime_profile or seismic_profile or the_grid_profile or constellation_profile) and dependency.startswith("tools/") and (
             dependency[6:] in RUNTIME_TOOLS or dependency[6:] in SEISMIC_TOOLS
-            or dependency[6:] in THE_GRID_TOOLS
+            or dependency[6:] in THE_GRID_TOOLS or dependency[6:] in CONSTELLATION_TOOLS
         ):
             dependency = dependency[6:]
         dependencies.add(safe_repo_path(dependency))
@@ -1793,6 +1784,10 @@ def workflow_dependencies(source: str, *, path: str = "") -> list[str]:
         dependencies.update(THE_GRID_TOOLS)
     if the_grid_call:
         dependencies.update({THE_GRID_PUBLISHER, THE_GRID_VALIDATOR})
+    if constellation_profile:
+        dependencies.update(CONSTELLATION_TOOLS)
+    if constellation_call:
+        dependencies.update({CONSTELLATION_PUBLISHER, CONSTELLATION_VALIDATOR})
     return sorted(dependencies)
 
 
@@ -2151,6 +2146,12 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
             )},
             "effects": [], "unknowns": [UnknownEffect(exc.code, path, 1)],
         }
+    # Bind both scan reads and the single SARIF write grant to the same bytes.
+    # Another path or a change to any trigger, input or step requires review.
+    trivy_profile = (
+        path == TRIVY_WORKFLOW
+        and sha256_bytes(source.encode("utf-8")) == TRIVY_WORKFLOW_DIGEST
+    )
     permissions, permission_unknowns = parsed_workflow_permissions(document, path=path)
     unknowns.extend(permission_unknowns)
     scalar_values = workflow_scalar_values(document)
@@ -2206,6 +2207,8 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     forge9_attestor = path == FORGE9_ATTESTOR and forge9_attestor_profile(document)
     the_grid_profile = path == THE_GRID_PUBLISHER and the_grid_publisher_profile(source, document)
     the_grid_call = path == THE_GRID_WITNESS and the_grid_contract_call(source, document)
+    constellation_profile = path == CONSTELLATION_PUBLISHER and constellation_publisher_profile(source, document)
+    constellation_call = path == CONSTELLATION_WITNESS and constellation_contract_call(source, document)
     if path == RUNTIME_PUBLISHER and not (runtime_profile and runtime_signing):
         unknown("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", ())
     if path == RUNTIME_WITNESS and not contract_call:
@@ -2217,6 +2220,10 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     if path == THE_GRID_PUBLISHER and not the_grid_profile:
         unknown("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", ())
     if path == THE_GRID_WITNESS and not the_grid_call:
+        unknown("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", ())
+    if path == CONSTELLATION_PUBLISHER and not constellation_profile:
+        unknown("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", ())
+    if path == CONSTELLATION_WITNESS and not constellation_call:
         unknown("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", ())
     jobs = document.get("jobs")
     if not isinstance(jobs, dict) or not jobs:
@@ -2245,7 +2252,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
         if "env" in job:
             unknown("WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED", (*location, "env"))
         if "uses" in job:
-            if contract_call or seismic_call or the_grid_call:
+            if contract_call or seismic_call or the_grid_call or constellation_call:
                 # This exact caller delegates grants to a same-source callee,
                 # whose typed contract-only graph is validated by the binder.
                 # Only two credential-free contents reads are reachable.
@@ -2334,6 +2341,12 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             "runner:toolchain:cosign",
                         )
                     )
+                elif trivy_profile and action == TRIVY_ACTION:
+                    effects.append(RawEffect(
+                        "github.security.trivy_scan", "read", path,
+                        lines[(*step_location, "uses")],
+                        "github:repository:szl-holdings/.github:contents",
+                    ))
                 elif action in KNOWN_ACTION_EFFECTS:
                     sink, resource, access = KNOWN_ACTION_EFFECTS[action]
                     if action in {
@@ -2366,6 +2379,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             ("stepsecurity:monitor:szl-holdings/a11oy" if runtime_profile else
                              "stepsecurity:monitor:szl-holdings/szl-seismic-review" if seismic_profile else
                              "stepsecurity:monitor:szl-holdings/The-grid" if the_grid_profile else
+                             "stepsecurity:monitor:szl-holdings/szl-receipt-constellation" if constellation_profile else
                              "stepsecurity:monitor:szl-holdings/.github"),
                         ))
                         if inputs.get("egress-policy", "block") == "block":
@@ -2405,6 +2419,8 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                                 or (job_name == "hf-deploy" and seismic_caller_checkout(inputs)))
                             or the_grid_profile and (runtime_tools_checkout(inputs)
                                 or (job_name == "hf-deploy" and the_grid_caller_checkout(inputs)))
+                            or constellation_profile and (runtime_tools_checkout(inputs)
+                                or (job_name == "hf-deploy" and constellation_caller_checkout(inputs)))
                         )
                         if (
                             inputs.get("github-server-url", "https://github.com") != "https://github.com"
@@ -2435,7 +2451,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             unknown("CHECKOUT_SOURCE_BOUNDARY_UNSUPPORTED", (*step_location, "with"))
                     if sink == "github.contents.checkout" and "repository" in inputs:
                         repository = inputs["repository"]
-                        if (runtime_profile or seismic_profile or the_grid_profile) and runtime_tools_checkout(inputs):
+                        if (runtime_profile or seismic_profile or the_grid_profile or constellation_profile) and runtime_tools_checkout(inputs):
                             repository = "szl-holdings/.github"
                         if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
                             unknown("ACTION_RESOURCE_OVERRIDE_UNSUPPORTED", (*step_location, "with"))
@@ -2447,8 +2463,8 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                         artifact = inputs.get("name", "artifact")
                         runtime_resource = runtime_artifact_resource(path, artifact)
                         if runtime_resource and (path not in {
-                                RUNTIME_PUBLISHER, SEISMIC_PUBLISHER, THE_GRID_PUBLISHER}
-                                or runtime_profile or seismic_profile or the_grid_profile):
+                                RUNTIME_PUBLISHER, SEISMIC_PUBLISHER, THE_GRID_PUBLISHER, CONSTELLATION_PUBLISHER}
+                                or runtime_profile or seismic_profile or the_grid_profile or constellation_profile):
                             resource = runtime_resource
                         elif artifact == "control-plane-effect-${{ github.run_id }}":
                             # This exact run-scoped namespace is the enforcing
@@ -2592,6 +2608,8 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
         "unknowns": sorted(set(unknowns)),
     }
     scoped = scoped_write_permissions(document, path=path)
+    if trivy_profile:
+        scoped.append("security-events:write")
     if runtime_signing or contract_call:
         scoped.extend(["id-token:write", "attestations:write"])
     if path == ".github/workflows/hf-card-reconcile.yml" and hf_card_reconcile_oidc_scope(document):
@@ -2964,6 +2982,21 @@ def bind_declaration(
             if not valid_callee:
                 all_unknowns.append(UnknownEffect(
                     "CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", THE_GRID_PUBLISHER, 1))
+    constellation_contract = workflow_path in {CONSTELLATION_PUBLISHER, CONSTELLATION_WITNESS}
+    if constellation_contract:
+        validator = dependency_blobs.get(CONSTELLATION_VALIDATOR)
+        if validator is None or sha256_bytes(validator) != CONSTELLATION_VALIDATOR_DIGEST:
+            all_unknowns.append(UnknownEffect("CANONICAL_RUNTIME_VALIDATOR_MISMATCH", workflow_path, 1))
+        if workflow_path == CONSTELLATION_WITNESS:
+            try:
+                source_text = dependency_blobs[CONSTELLATION_PUBLISHER].decode("utf-8")
+                callee, _ = parse_workflow_yaml(source_text)
+                valid_callee = constellation_publisher_profile(source_text, callee)
+            except (KeyError, GateError, UnicodeError, TypeError, AttributeError):
+                valid_callee = False
+            if not valid_callee:
+                all_unknowns.append(UnknownEffect(
+                    "CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED", CONSTELLATION_PUBLISHER, 1))
     for dependency in analysis["dependencies"]:
         content = dependency_blobs.get(dependency)
         if content is None:
@@ -2984,6 +3017,11 @@ def bind_declaration(
             all_unknowns.append(UnknownEffect("SCRIPT_SOURCE_REVIEW_REQUIRED", dependency, 1))
             continue
         if workflow_path == THE_GRID_WITNESS and dependency == THE_GRID_PUBLISHER:
+            # Only contract-only validation and exact-source comparison are
+            # reachable from the pinned local witness.
+            all_unknowns.append(UnknownEffect("SCRIPT_SOURCE_REVIEW_REQUIRED", dependency, 1))
+            continue
+        if workflow_path == CONSTELLATION_WITNESS and dependency == CONSTELLATION_PUBLISHER:
             # Only contract-only validation and exact-source comparison are
             # reachable from the pinned local witness.
             all_unknowns.append(UnknownEffect("SCRIPT_SOURCE_REVIEW_REQUIRED", dependency, 1))
@@ -3010,6 +3048,11 @@ def bind_declaration(
         if workflow_path == THE_GRID_PUBLISHER and dependency in THE_GRID_TOOLS:
             dep_effects = [RawEffect(item.sink, item.access, item.path, item.line,
                 "huggingface:space:SZLHOLDINGS/the-grid"
+                if item.sink in {"sdk.repository.create_commit", "sdk.huggingface.restart_space"}
+                else item.resource) for item in dep_effects]
+        if workflow_path == CONSTELLATION_PUBLISHER and dependency in CONSTELLATION_TOOLS:
+            dep_effects = [RawEffect(item.sink, item.access, item.path, item.line,
+                "huggingface:space:SZLHOLDINGS/szl-receipt-constellation"
                 if item.sink in {"sdk.repository.create_commit", "sdk.huggingface.restart_space"}
                 else item.resource) for item in dep_effects]
         all_effects.extend(dep_effects)

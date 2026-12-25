@@ -271,6 +271,40 @@ class PolicyAndPathTests(unittest.TestCase):
             self.assertEqual(gate.resolve_commit(fixture.root, commit), commit)
 
 
+class TrivyWorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.source = (CHECKER_PATH.parents[2] / gate.TRIVY_WORKFLOW).read_text(encoding="utf-8")
+
+    def test_trivy_exact_source_has_two_scans_and_one_sarif_write(self):
+        analysis = gate.analyze_workflow_source(self.source, path=gate.TRIVY_WORKFLOW)
+        self.assertEqual(analysis["scoped_write_permissions"], ["security-events:write"])
+        self.assertEqual(analysis["triggers"], ["pull_request", "push", "schedule", "workflow_dispatch"])
+        sinks = [effect.sink for effect in analysis["effects"]]
+        self.assertEqual(sinks.count("github.security.trivy_scan"), 2)
+        self.assertEqual(sinks.count("github.code_scanning.sarif_upload"), 1)
+        self.assertNotIn("continue-on-error", self.source)
+        self.assertNotIn("echo ", self.source)
+        self.assertIn("exit-code: '1'", self.source)
+
+    def test_trivy_grant_does_not_travel(self):
+        for old, new in [
+            ("[main]", "[other]"),
+            ("contents: read", "contents: write"),
+            ("category: trivy", "category: other"),
+            ("exit-code: '1'", "exit-code: '0'"),
+            ("scan-type: fs", "scan-type: image"),
+            ("github.token", "secrets.OTHER"),
+            (gate.TRIVY_ACTION, "aquasecurity/trivy-action@main"),
+        ]:
+            with self.subTest(old=old):
+                self.assertIn(old, self.source)
+                other = self.source.replace(old, new, 1)
+                parsed = gate.analyze_workflow_source(other, path=gate.TRIVY_WORKFLOW)
+                self.assertNotIn("security-events:write", parsed.get("scoped_write_permissions", []))
+        copied = gate.analyze_workflow_source(self.source, path=WORKFLOW_PATH)
+        self.assertNotIn("security-events:write", copied.get("scoped_write_permissions", []))
+
+
 class SinkRecognitionTests(unittest.TestCase):
     def test_local_json_path_is_not_truncated_to_javascript(self) -> None:
         source = "python gate.py --policy .github/data/control_plane_effect_policy.json"
@@ -2404,6 +2438,92 @@ class CanonicalTheGridPublisherTests(unittest.TestCase):
                 self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", result["reason_codes"])
         validator = self.root.joinpath(gate.THE_GRID_VALIDATOR).read_text("utf-8").encode("utf-8")
         result = self.bound(gate.THE_GRID_PUBLISHER, self.source,
+                            validator=validator + b"\n# unreviewed change\n")
+        self.assertEqual(result["verdict"], "DENY")
+        self.assertIn("CANONICAL_RUNTIME_VALIDATOR_MISMATCH",
+                      {item["code"] for item in result["unknowns"]})
+
+
+class CanonicalConstellationPublisherTests(unittest.TestCase):
+    """Constellation has a separate exact-byte effect boundary."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).resolve().parents[2]
+        cls.source = cls.root.joinpath(gate.CONSTELLATION_PUBLISHER).read_text("utf-8")
+        cls.witness = cls.root.joinpath(gate.CONSTELLATION_WITNESS).read_text("utf-8")
+        cls.policy = json.loads(cls.root.joinpath(POLICY_PATH).read_text("utf-8"))
+
+    def bound(self, path: str, source: str, *, validator: bytes | None = None):
+        analysis = gate.analyze_workflow_source(source, path=path)
+        dependencies = {
+            dep: self.root.joinpath(dep).read_text("utf-8").encode("utf-8")
+            for dep in analysis["dependencies"]
+            if self.root.joinpath(dep).is_file()
+        }
+        if validator is not None:
+            dependencies[gate.CONSTELLATION_VALIDATOR] = validator
+        declaration = self.policy["workflow_declarations"][path]
+        return gate.bind_declaration(path, source.encode("utf-8"), analysis,
+                                     declaration, dependencies)
+
+    def test_exact_constellation_publisher_and_read_only_witness_are_admitted(self):
+        publisher, _ = gate.parse_workflow_yaml(self.source)
+        witness, _ = gate.parse_workflow_yaml(self.witness)
+        self.assertTrue(gate.constellation_publisher_profile(self.source, publisher))
+        self.assertTrue(gate.constellation_contract_call(self.witness, witness))
+        for path, source, expected_writes in (
+            (gate.CONSTELLATION_PUBLISHER, self.source, 5),
+            (gate.CONSTELLATION_WITNESS, self.witness, 0),
+        ):
+            with self.subTest(path=path):
+                result = self.bound(path, source)
+                self.assertEqual(result["verdict"], "ALLOW", result["reason_codes"])
+                self.assertEqual(result["external_write_sites"], expected_writes)
+                self.assertTrue(result["reviewed_unknowns_applied"])
+
+    def test_target_checkout_lock_tool_revision_branch_guard_and_source_drift_deny(self):
+        changes = (
+            ("repository: szl-holdings/szl-receipt-constellation",
+             "repository: szl-holdings/other"),
+            ("--hf-repo SZLHOLDINGS/szl-receipt-constellation",
+             "--hf-repo SZLHOLDINGS/other"),
+            ("group: hf-deploy-SZLHOLDINGS/szl-receipt-constellation",
+             "group: hf-deploy-SZLHOLDINGS/other"),
+            ("ref: ${{ job.workflow_sha }}", "ref: main"),
+            ("if: ${{ inputs.contract-only == false }}", "if: ${{ always() }}"),
+            ("--manifest-out hf-deploy-manifest.json",
+             "--prune --manifest-out hf-deploy-manifest.json"),
+            ("# This version keeps publication and public readback under one Space writer lock.",
+             "# Changed without an effect-policy review."),
+        )
+        for original, replacement in changes:
+            with self.subTest(change=original):
+                self.assertIn(original, self.source)
+                changed = self.source.replace(original, replacement, 1)
+                analysis = gate.analyze_workflow_source(changed, path=gate.CONSTELLATION_PUBLISHER)
+                self.assertIn("CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED",
+                              {item.code for item in analysis["unknowns"]})
+                result = self.bound(gate.CONSTELLATION_PUBLISHER, changed)
+                self.assertEqual(result["verdict"], "DENY")
+                self.assertIn("WORKFLOW_DIGEST_MISMATCH", result["reason_codes"])
+                self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", result["reason_codes"])
+
+    def test_witness_and_validator_cannot_change_under_existing_declaration(self):
+        for original, replacement in (
+            ("contract-only: true", "contract-only: false"),
+            ("uses: ./.github/workflows/reusable-hf-deploy-constellation.yml",
+             "uses: ./.github/workflows/reusable-hf-deploy.yml"),
+            ("HF_TOKEN: ${{ github.token }}", "HF_TOKEN: ${{ secrets.HF_TOKEN }}"),
+        ):
+            with self.subTest(change=original):
+                changed = self.witness.replace(original, replacement, 1)
+                result = self.bound(gate.CONSTELLATION_WITNESS, changed)
+                self.assertEqual(result["verdict"], "DENY")
+                self.assertIn("WORKFLOW_DIGEST_MISMATCH", result["reason_codes"])
+                self.assertIn("UNREVIEWABLE_EFFECT_BOUNDARY", result["reason_codes"])
+        validator = self.root.joinpath(gate.CONSTELLATION_VALIDATOR).read_text("utf-8").encode("utf-8")
+        result = self.bound(gate.CONSTELLATION_PUBLISHER, self.source,
                             validator=validator + b"\n# unreviewed change\n")
         self.assertEqual(result["verdict"], "DENY")
         self.assertIn("CANONICAL_RUNTIME_VALIDATOR_MISMATCH",
