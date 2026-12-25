@@ -307,3 +307,9 @@ Before policy expiry:
 
 Expired intent, a weakened default, broader resource matching, or an unreviewed
 trust expansion must remain denied.
+
+## Declared shared resources
+
+A resource that more than one declared workflow must write is recorded explicitly in `shared_resources` in the policy. Each entry names one resource key and the exact, sorted list of declared workflows permitted to claim it. The list is a scope, not a waiver: `conflicts()` suppresses a `CROSS_WORKFLOW_RESOURCE_CONFLICT` only when the observed set of claiming workflows is byte-for-byte the declared set. One new writer, one writer removed, or one writer renamed reopens the conflict and denies again, so fan-out can only grow through another reviewed policy change.
+
+Validation is closed: entries must be a non-empty object, keys are validated resource keys, values must name at least two distinct declared workflows in sorted order, and a name that is not declared in the same policy is rejected. A policy that omits `shared_resources` behaves exactly as before, and every conflict remains a hard denial.

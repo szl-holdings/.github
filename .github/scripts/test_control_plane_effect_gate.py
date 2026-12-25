@@ -2409,6 +2409,85 @@ class CanonicalTheGridPublisherTests(unittest.TestCase):
         self.assertIn("CANONICAL_RUNTIME_VALIDATOR_MISMATCH",
                       {item["code"] for item in result["unknowns"]})
 
+class SharedResourceScopeTests(unittest.TestCase):
+    EFFECT = {
+        "sink": "http.post",
+        "resource": "http:slack:webhook",
+        "access": "external-write",
+    }
+
+    def analyses(self, *names: str) -> list[dict[str, object]]:
+        return [
+            {"workflow": name, "effects": [copy.copy(self.EFFECT)]} for name in names
+        ]
+
+    def test_exact_declared_fan_out_is_not_a_conflict(self) -> None:
+        analyses = self.analyses(
+            ".github/workflows/a.yml", ".github/workflows/b.yml"
+        )
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+        shared = {
+            "http:slack:webhook": [
+                ".github/workflows/a.yml",
+                ".github/workflows/b.yml",
+            ]
+        }
+        self.assertEqual(gate.conflicts(analyses, shared), [])
+
+    def test_extra_writer_reopens_the_conflict(self) -> None:
+        analyses = self.analyses(
+            ".github/workflows/a.yml",
+            ".github/workflows/b.yml",
+            ".github/workflows/c.yml",
+        )
+        shared = {
+            "http:slack:webhook": [
+                ".github/workflows/a.yml",
+                ".github/workflows/b.yml",
+            ]
+        }
+        found = gate.conflicts(analyses, shared)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["code"], "CROSS_WORKFLOW_RESOURCE_CONFLICT")
+
+    def test_absent_shared_resources_keep_every_conflict(self) -> None:
+        analyses = self.analyses(
+            ".github/workflows/a.yml", ".github/workflows/b.yml"
+        )
+        loaded = gate.load_policy_bytes(policy_bytes(policy_for(workflow())), as_of=AS_OF)
+        self.assertEqual(loaded["shared_resources"], {})
+        self.assertEqual(len(gate.conflicts(analyses, loaded["shared_resources"])), 1)
+
+    def test_shared_resource_shape_is_closed(self) -> None:
+        base = policy_for(workflow())
+        candidates = [
+            {"http:slack:webhook": [WORKFLOW_PATH]},
+            {
+                "http:slack:webhook": [
+                    ".github/workflows/absent.yml",
+                    WORKFLOW_PATH,
+                ]
+            },
+            {"http:slack:webhook": [WORKFLOW_PATH, ".github/workflows/absent.yml"]},
+            "not-an-object",
+        ]
+        for value in candidates:
+            candidate = copy.deepcopy(base)
+            candidate["shared_resources"] = value
+            with self.assertRaises(gate.GateError):
+                gate.load_policy_bytes(policy_bytes(candidate), as_of=AS_OF)
+
+    def test_shared_resource_must_name_declared_workflows(self) -> None:
+        candidate = copy.deepcopy(policy_for(workflow()))
+        candidate["shared_resources"] = {
+            "http:slack:webhook": [
+                WORKFLOW_PATH,
+                ".github/workflows/other.yml",
+            ]
+        }
+        with self.assertRaises(gate.GateError):
+            gate.load_policy_bytes(policy_bytes(candidate), as_of=AS_OF)
+
 
 class CanonicalConstellationPublisherTests(unittest.TestCase):
     """Constellation has a separate exact-byte effect boundary."""

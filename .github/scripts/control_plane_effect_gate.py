@@ -491,6 +491,8 @@ def load_policy_bytes(raw: bytes, *, as_of: date) -> dict[str, Any]:
     policy = strict_json(raw)
     if not isinstance(policy, dict):
         raise GateError("POLICY_SCHEMA_INVALID", "effect policy root must be an object")
+    # shared_resources is optional: an absent key preserves the previous policy exactly.
+    shared_declared = policy.pop("shared_resources", {})
     strict_keys(
         policy,
         {
@@ -774,6 +776,38 @@ def load_policy_bytes(raw: bytes, *, as_of: date) -> dict[str, Any]:
             "trusted_transitives": dict(sorted(normalized_trusted.items())),
             "reviewed_unknowns": normalized_reviewed,
         }
+    shared = shared_declared
+    if not isinstance(shared, dict):
+        raise GateError("POLICY_SCHEMA_INVALID", "shared_resources must be an object")
+    normalized_shared: dict[str, list[str]] = {}
+    for raw_resource, workflows_named in shared.items():
+        shared_resource = validate_resource_key(raw_resource)
+        if (
+            not isinstance(workflows_named, list)
+            or len(workflows_named) < 2
+            or any(not isinstance(item, str) for item in workflows_named)
+        ):
+            raise GateError(
+                "POLICY_SCHEMA_INVALID",
+                "shared_resources entries must name at least two workflows",
+            )
+        named = [safe_repo_path(item) for item in workflows_named]
+        if sorted(named) != named or len(named) != len(set(named)):
+            raise GateError(
+                "POLICY_SCHEMA_INVALID",
+                "shared_resources entries must be sorted unique workflow paths",
+            )
+        if any(item not in normalized for item in named):
+            raise GateError(
+                "POLICY_SCHEMA_INVALID",
+                "shared_resources must only name declared workflows",
+            )
+        if shared_resource in normalized_shared:
+            raise GateError(
+                "POLICY_SCHEMA_INVALID", "shared_resources keys must be unique"
+            )
+        normalized_shared[shared_resource] = named
+    policy["shared_resources"] = dict(sorted(normalized_shared.items()))
     policy["workflow_declarations"] = dict(sorted(normalized.items()))
     policy["_sha256"] = sha256_bytes(raw)
     return policy
@@ -3177,7 +3211,10 @@ def conflict_resource(resource: str) -> str:
     return resource
 
 
-def conflicts(analyses: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+def conflicts(
+    analyses: Sequence[Mapping[str, Any]],
+    shared_resources: Mapping[str, Sequence[str]] | None = None,
+) -> list[dict[str, Any]]:
     claims: dict[str, list[tuple[str, str]]] = {}
     for analysis in analyses:
         for effect in analysis["effects"]:
@@ -3192,6 +3229,11 @@ def conflicts(analyses: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
             continue
         accesses = {access for _, access in resource_claims}
         if "external-write" in accesses:
+            declared = (
+                list(shared_resources.get(resource, ())) if shared_resources else []
+            )
+            if declared and declared == sorted(workflows):
+                continue
             found.append(
                 {
                     "resource": resource,
@@ -3322,7 +3364,7 @@ def analyze_repository(
         analyses.append(analysis)
         reason_codes.update(analysis["reason_codes"])
 
-    conflict_records = conflicts(analyses)
+    conflict_records = conflicts(analyses, policy.get("shared_resources", {}))
     if conflict_records:
         reason_codes.add("CROSS_WORKFLOW_RESOURCE_CONFLICT")
     covered_paths = set(selected)
