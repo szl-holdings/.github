@@ -434,6 +434,38 @@ def probe(kind: str, org: str, token: str | None, check_cards: bool) -> tuple[li
     return rows, summary
 
 
+def inventory_diagnostics(summary: dict, expected_totals: dict) -> list[str]:
+    """Compare counts without relaxing the full-inventory gate or logging IDs."""
+    lines = []
+    for kind in OVERVIEW_COUNTS:
+        coverage = summary["read_coverage"].get(kind)
+        if coverage is None:
+            continue
+        status = coverage["listing_status"]
+        http = status if type(status) is int and 100 <= status <= 599 else "UNKNOWN"
+        complete = coverage["listing_complete"] is True
+        observed = summary.get(f"{kind}_total") if complete else None
+        public = summary.get(f"{kind}_public") if complete else None
+        expected = expected_totals.get(kind)
+        if None in (observed, public, expected):
+            comparison = "UNAVAILABLE"
+        elif expected == observed:
+            comparison = "TOTAL_MATCH"
+        elif expected == public and public < observed:
+            # Numeric agreement alone does not establish the overview's scope.
+            comparison = "PUBLIC_ONLY_MATCH"
+        else:
+            comparison = "MISMATCH"
+        coverage["overview_comparison"] = comparison
+        lines.append(
+            f"hf inventory: {kind} http={http} "
+            f"public={public if public is not None else 'UNKNOWN'} "
+            f"observed={observed if observed is not None else 'UNKNOWN'} "
+            f"overview={expected if expected is not None else 'UNKNOWN'} "
+            f"comparison={comparison}")
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default=os.environ.get("HF_ORG", "SZLHOLDINGS"))
@@ -482,6 +514,7 @@ def main() -> int:
     summary["organization_inventory"] = inventory
     summary["read_state"] = ("COMPLETE" if summary["listing_complete"] and auth["verified"]
                              and inventory["totals_reconciled"] else "UNAVAILABLE")
+    diagnostics = inventory_diagnostics(summary, expected_totals)
     summary["cards_checked"] = not args.skip_cards
     if summary["listing_complete"] and not args.skip_cards:
         summary["missing_stamp"] = sum(
@@ -528,8 +561,10 @@ def main() -> int:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(blob)
 
+    for line in diagnostics:
+        print(line)
     print(f"hf probe: read_state={summary['read_state']}; "
-          f"{summary.get('spaces_total', 0)} spaces, "
+          f"{summary.get('spaces_total', 'UNKNOWN')} spaces, "
           f"{summary.get('public_not_running', 'UNKNOWN')} public not running, "
           f"{summary.get('missing_stamp', 'UNKNOWN')} missing stamp, "
           f"{summary.get('missing_license', 'UNKNOWN')} public assets missing license "
