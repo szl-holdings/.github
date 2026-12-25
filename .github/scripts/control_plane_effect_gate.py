@@ -104,6 +104,12 @@ SAFE_REPO_PATH = re.compile(r"[A-Za-z0-9._/-]+")
 # Exact action classifications are part of the analyzer's trusted computing
 # base. An unknown external action is denied rather than optimistically called
 # read-only.
+STEPSECURITY_HARDEN_RUNNER_ACTIONS = frozenset({
+    "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
+    "step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25",
+    "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+    "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c",
+})
 KNOWN_ACTION_EFFECTS: Mapping[str, tuple[str, str, str]] = {
     "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1": (
         "runner.guard.configure",
@@ -393,11 +399,21 @@ class RawEffect:
     path: str
     line: int
     resource: str = ""
+    job: str = ""
+    step_index: int = -1
+    step_id: str = ""
+    action_commit: str = ""
+    canonical_inputs_sha256: str = ""
 
     def public(self) -> dict[str, Any]:
         value = asdict(self)
         if not value["resource"]:
             value.pop("resource")
+        for key in ("job", "step_id", "action_commit", "canonical_inputs_sha256"):
+            if not value[key]:
+                value.pop(key)
+        if value["step_index"] == -1:
+            value.pop("step_index")
         return value
 
 
@@ -1886,14 +1902,16 @@ def shell_effects(
                         UnknownEffect("GH_API_DYNAMIC_METHOD", path, line_no)
                     )
                 elif method in MUTATING_HTTP_VERBS:
-                    effects.append(
-                        RawEffect(
-                            f"github.api.{method.lower()}",
-                            "external-write",
-                            path,
-                            line_no,
-                        )
-                    )
+                    sink = f"github.api.{method.lower()}"
+                    if method == "DELETE" and re.search(
+                        r'''(?:^|[\s"'])(?:(?:https://api\.github\.com)?/(?:'''
+                        r'''repos/(?:\$\{?GITHUB_REPOSITORY\}?|[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/)?'''
+                        r'''installation/token|repos/(?:\$\{?GITHUB_REPOSITORY\}?|'''
+                        r'''[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/installation/token)(?:[\s"']|$)''',
+                        stripped,
+                    ):
+                        sink = "github.app.installation_token.revoke"
+                    effects.append(RawEffect(sink, "external-write", path, line_no))
             elif re.search(
                 r"(?:^|\s)(?:-f|-F|--field|--raw-field)(?:=|\s)", stripped
             ):
@@ -2331,6 +2349,9 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             path,
                             lines[(*step_location, "uses")],
                             "github:app:qillqaq:installation-token",
+                            job_name, index, str(step.get("id", "")),
+                            FORGE9_APP_TOKEN_ACTION.rsplit("@", 1)[1],
+                            canonical_action_inputs(action, inputs),
                         )
                     )
                 elif forge9_attestor and action == FORGE9_COSIGN_INSTALLER_ACTION:
@@ -2346,6 +2367,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                 elif (
                     action == "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
                     and path in DIGEST_ISSUE_WORKFLOWS
+                    and qillqaq_token_inputs_reviewed(inputs)
                     and inputs == {
                         "client-id": "${{ vars.QILLQAQ_CLIENT_ID }}",
                         "private-key": "${{ secrets.QILLQAQ_PRIVATE_KEY }}",
@@ -2361,6 +2383,9 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                         "github.app.installation_token.issue", "external-write",
                         path, lines[(*step_location, "uses")],
                         "github:app:qillqaq:installation-token",
+                        job_name, index, str(step.get("id", "")),
+                        FORGE9_APP_TOKEN_ACTION.rsplit("@", 1)[1],
+                        canonical_action_inputs(action, inputs),
                     ))
                 elif (
                     action == "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc"
@@ -2372,26 +2397,17 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                     continue
                 elif action in KNOWN_ACTION_EFFECTS:
                     sink, resource, access = KNOWN_ACTION_EFFECTS[action]
-                    if action in {
-                        "step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c",
-                        "step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1",
-                        "step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25",
-                        "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-                    }:
+                    if action in STEPSECURITY_HARDEN_RUNNER_ACTIONS:
                         # Only the reviewed hosted-runner guard configuration.
                         # Policy-store credentials, self-hosted deployment, and
                         # disabling monitoring are separate effects, not a pin upgrade.
                         # Accept only the static, canonical enabled-telemetry
                         # configuration. Do not claim telemetry for an opt-out
                         # or an unresolved value, even if its source is reviewed.
-                        if inputs.get("disable-telemetry", "false") != "false":
+                        reviewed_telemetry_inputs = harden_runner_inputs_reviewed(inputs)
+                        if reviewed_telemetry_inputs is None:
                             unknown("ACTION_EXTRA_EFFECT_UNSUPPORTED", (*step_location, "with"))
                             continue
-                        if set(inputs) - {
-                            "egress-policy", "allowed-endpoints", "denied-endpoints",
-                            "disable-telemetry", "disable-sudo",
-                        } or inputs.get("egress-policy", "block") not in {"audit", "block"} or inputs.get("disable-sudo", "false") not in {"true", "false"}:
-                            unknown("ACTION_EXTRA_EFFECT_UNSUPPORTED", (*step_location, "with"))
                         # This exact action registers monitoring and reports
                         # security telemetry. Do not hide those writes behind
                         # its local guard configuration. Budgets count action
@@ -2404,6 +2420,9 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                              "stepsecurity:monitor:szl-holdings/The-grid" if the_grid_profile else
                              "stepsecurity:monitor:szl-holdings/szl-receipt-constellation" if constellation_profile else
                              "stepsecurity:monitor:szl-holdings/.github"),
+                            job_name, index, str(step.get("id", "")),
+                            action.rsplit("@", 1)[1],
+                            canonical_action_inputs(action, reviewed_telemetry_inputs),
                         ))
                         if inputs.get("egress-policy", "block") == "block":
                             effects.append(RawEffect(
@@ -3043,7 +3062,9 @@ def digest_controller_contract(content: bytes) -> bool:
     return observed == expected
 
 
-def digest_workflow_expression(source: str, start: int) -> tuple[str, int] | None:
+def digest_workflow_expression(
+    source: str, start: int, preserve_properties: bool = False,
+) -> tuple[str, int] | None:
     """Mask string literals and find an expression's quoted-aware terminator."""
     masked: list[str] = []
     cursor = start
@@ -3075,10 +3096,13 @@ def digest_workflow_expression(source: str, start: int) -> tuple[str, int] | Non
             cursor += 1
         else:
             return None
-        # Only a bracket lookup can make the literal name "token" significant.
-        # Other literals become the empty string, so quoted token-like text
-        # cannot be mistaken for an expression that reads a credential.
-        masked.append("'token'" if "".join(literal).lower() == "token" else "''")
+        # Preserve property keys only for the App-token locality parser. The
+        # GitHub-token parser retains its conservative quoted-text masking.
+        text = "".join(literal)
+        masked.append(
+            "'" + text.replace("'", "''") + "'"
+            if preserve_properties or text.lower() == "token" else "''"
+        )
     return None
 
 
@@ -3238,6 +3262,364 @@ def digest_issue_scope(
                     return False
                 controller_step_found = True
     return controller_step_found
+
+
+def harden_runner_inputs_reviewed(inputs: Mapping[str, str]) -> dict[str, str] | None:
+    """Only the statically reviewed hosted telemetry/egress input subset."""
+    if set(inputs) - {"egress-policy", "disable-telemetry", "disable-sudo"}:
+        return None
+    if inputs.get("disable-telemetry", "false") != "false":
+        return None
+    if inputs.get("egress-policy", "block") not in {"audit", "block"}:
+        return None
+    if inputs.get("disable-sudo", "false") not in {"true", "false"}:
+        return None
+    return {
+        "egress-policy": inputs.get("egress-policy", "block"),
+        "disable-telemetry": "false",
+        "disable-sudo": inputs.get("disable-sudo", "false"),
+    }
+
+
+def canonical_action_inputs(action: str, inputs: Mapping[str, str]) -> str:
+    """Canonical action pin plus runner-normalized inputs, without secret values."""
+    normalized = {key.lower(): value for key, value in inputs.items()}
+    if len(normalized) != len(inputs):
+        raise GateError("WORKFLOW_SHAPE_INVALID", "action input keys collide")
+    return sha256_bytes(canonical_bytes({"action": action, "inputs": normalized}))
+
+
+def qillqaq_token_inputs_reviewed(inputs: Mapping[str, str]) -> bool:
+    if inputs.get("client-id") != "${{ vars.QILLQAQ_CLIENT_ID }}":
+        return False
+    if inputs.get("private-key") != "${{ secrets.QILLQAQ_PRIVATE_KEY }}":
+        return False
+    if inputs.get("skip-token-revoke", "false") != "false":
+        return False
+    permissions = {key: value for key, value in inputs.items() if key.startswith("permission-")}
+    if (
+        not permissions
+        or inputs.get("permission-contents") != "read"
+        or any(value not in {"read", "write"} for value in permissions.values())
+        or set(inputs) - {"client-id", "private-key", "owner", "repositories", "skip-token-revoke"} - set(permissions)
+    ):
+        return False
+    owner = inputs.get("owner", "${{ github.repository_owner }}")
+    repositories = inputs.get("repositories")
+    return (
+        owner in {"${{ github.repository_owner }}", "szl-holdings"}
+        and (
+            repositories is None
+            or repositories == "${{ github.event.repository.name }}"
+            or (
+                isinstance(repositories, str)
+                and all(re.fullmatch(r"[A-Za-z0-9_.-]+", item) for item in repositories.split(","))
+            )
+        )
+    )
+
+
+def workflow_steps_reference(
+    expression: str, start: int, step_id: str,
+) -> tuple[str, int] | None:
+    """Parse one symbolic steps reference, including redundant parentheses."""
+    match = re.compile(r"steps\b", re.IGNORECASE).match(expression, start)
+    if match is None:
+        return None
+    position = match.end()
+    while True:
+        while position < len(expression) and expression[position].isspace():
+            position += 1
+        if position < len(expression) and expression[position] == "(":
+            # Parentheses around the base steps object are harmless; a
+            # computed base or method call is not treated as a steps alias.
+            position += 1
+            continue
+        break
+    if position < len(expression) and expression[position] == ")":
+        position += 1
+
+    def property_name(index: int) -> tuple[str, int] | None:
+        while index < len(expression) and expression[index].isspace():
+            index += 1
+        if index < len(expression) and expression[index] == ".":
+            item = re.match(r"\s*([A-Za-z_*][A-Za-z0-9_-]*)", expression[index + 1:])
+            if item is None:
+                return None
+            return item.group(1).lower(), index + 1 + item.end()
+        if index < len(expression) and expression[index] == "[":
+            index += 1
+            while index < len(expression) and expression[index].isspace():
+                index += 1
+            if index >= len(expression) or expression[index] not in "'\"":
+                return None
+            quote = expression[index]
+            index += 1
+            value = []
+            while index < len(expression):
+                char = expression[index]
+                if char == quote:
+                    if index + 1 < len(expression) and expression[index + 1] == quote:
+                        value.append(quote)
+                        index += 2
+                        continue
+                    close = re.match(r"\s*\]", expression[index + 1:])
+                    if close is None:
+                        return None
+                    return "".join(value).lower(), index + 1 + close.end()
+                value.append(char)
+                index += 1
+        return None
+
+    first = property_name(position)
+    if first is None:
+        return "aggregate", position
+    name, position = first
+    if name == "*":
+        return "aggregate", position
+    issuer = name == step_id.lower()
+    if not issuer:
+        other = property_name(position)
+        if other is None:
+            return "other", position
+        name, position = other
+        if name == "outputs":
+            selected = property_name(position)
+            return ("token" if selected and selected[0] == "token" else "other"), position
+        return "other", position
+    while position < len(expression) and expression[position].isspace():
+        position += 1
+    if position < len(expression) and expression[position] == ")":
+        position += 1
+    second = property_name(position)
+    if second is None:
+        return "aggregate", position
+    name, position = second
+    if name == "*":
+        return "aggregate", position
+    if name != "outputs":
+        return "other", position
+    while position < len(expression) and expression[position].isspace():
+        position += 1
+    if position < len(expression) and expression[position] in ")&|,":
+        return "outputs", position
+    if position < len(expression) and expression[position] == "[" and not re.match(
+        r"\[\s*['\"]token['\"]\s*\]", expression[position:], re.IGNORECASE
+    ):
+        return "aggregate", position
+    third = property_name(position)
+    if third is None:
+        return "outputs", position
+    name, position = third
+    if name == "*":
+        return "aggregate", position
+    if name == "token":
+        return "token", position
+    while position < len(expression) and expression[position].isspace():
+        position += 1
+    if position < len(expression) and expression[position] in ")&|,":
+        return "other", position
+    return "other", position
+
+
+def app_token_job_locality(
+    source: bytes, raw: Mapping[str, Any]
+) -> dict[str, Any] | None:
+    """Prove each App token is used only in its issuing job, never exported."""
+    try:
+        document, _lines = parse_workflow_yaml(source.decode("utf-8", errors="strict"))
+        jobs = document["jobs"]
+        result = {}
+        token_steps = {}
+        for effect in raw["effects"]:
+            if effect.sink != "github.app.installation_token.issue" or not effect.action_commit:
+                continue
+            if effect.job in token_steps:
+                return None
+            token_steps[effect.job] = effect
+        for job_name, effect in token_steps.items():
+            step = jobs[job_name]["steps"][effect.step_index]
+            step_id = step.get("id")
+            if not isinstance(step_id, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", step_id):
+                return None
+            if not qillqaq_token_inputs_reviewed(step.get("with", {})):
+                return None
+            allowed = 0
+            for candidate_name, candidate in jobs.items():
+                if not isinstance(candidate, dict):
+                    return None
+                for scalar in workflow_scalar_values(candidate):
+                    start = scalar.find("$" + "{{")
+                    while start >= 0:
+                        parsed = digest_workflow_expression(scalar, start + 3, preserve_properties=True)
+                        if parsed is None:
+                            return None
+                        expression, end = parsed
+                        start = scalar.find("$" + "{{", end)
+                        references = [
+                            workflow_steps_reference(expression, match.start(), step_id)
+                            for match in re.finditer(r"\bsteps\b", expression, re.I)
+                        ]
+                        # Every symbolic steps access must be a recognized
+                        # literal reference. Parentheses, filters, aggregates,
+                        # computed keys and incomplete selections fail closed.
+                        if not references:
+                            continue
+                        if any(
+                            item is None or item[0] == "aggregate" for item in references
+                        ):
+                            return None
+                        token_references = [item for item in references if item[0] == "token"]
+                        if token_references:
+                            token_words = list(re.finditer(r"(?<![A-Za-z0-9_-])token(?![A-Za-z0-9_-])", expression, re.I))
+                            if (
+                                len(token_references) != len(references)
+                                or len(token_words) != len(token_references)
+                            ):
+                                return None
+                        if references and re.search(
+                            r"(?:\.\s*token\b|\[\s*'token'\s*\])", expression, re.I,
+                        ) and not all(item[0] == "token" for item in references):
+                            return None
+                        if not any(item[0] in {"token", "outputs"} for item in references):
+                            continue
+                        if (
+                            len(references) != 1
+                            or references[0][0] != "token"
+                            or references[0][1] != len(expression.rstrip())
+                        ):
+                            return None
+                        if candidate_name != job_name or "outputs" in candidate:
+                            return None
+                        allowed += 1
+            if allowed < 1:
+                return None
+            result[job_name] = {"step_id": step_id, "same_job_references": allowed}
+        return result if result else None
+    except (GateError, KeyError, IndexError, TypeError, UnicodeError):
+        return None
+
+
+def rolling_issue_effect_claim(
+    analysis: Mapping[str, Any], effect: Mapping[str, Any]
+) -> dict[str, Any] | None:
+    """Rebuild lock and exact issue-operation evidence from one writer."""
+    controller_digest = dependency_source_digests(analysis).get(DIGEST_CONTROLLER)
+    if (
+        analysis.get("rolling_issue_serialized") != DIGEST_ISSUE_LOCK
+        or not EXACT_DIGEST.fullmatch(str(controller_digest))
+        or analysis.get("source_sha256", "").startswith("sha256:") is False
+        or effect.get("sink") not in {"github.issues.create", "github.issues.update"}
+        or effect.get("access") != "external-write"
+        or effect.get("path") != DIGEST_CONTROLLER
+        or not isinstance(effect.get("line"), int)
+        or isinstance(effect.get("line"), bool)
+        or effect["line"] < 1
+    ):
+        return None
+    return {
+        "workflow": analysis["workflow"],
+        "source_sha256": analysis["source_sha256"],
+        "path": effect["path"],
+        "source_blob_sha256": controller_digest,
+        "line": effect["line"],
+        "sink": effect["sink"],
+        "access": effect["access"],
+        "operation": "issue_create" if effect["sink"] == "github.issues.create" else "rolling_issue_upsert_or_close",
+        "lock": dict(DIGEST_ISSUE_LOCK),
+    }
+
+
+def compatible_shared_claim(
+    analysis: Mapping[str, Any], effect: Mapping[str, Any], resource: str
+) -> dict[str, Any] | None:
+    """Return complete source/action evidence, never infer it from a resource name."""
+    contract = COMPATIBLE_SHARED_EFFECTS.get(resource)
+    if (
+        analysis.get("verdict") != "ALLOW"
+        or "WORKFLOW_DIGEST_MISMATCH" in analysis.get("reason_codes", [])
+        or not analysis.get("reviewed_unknowns_applied", False) and analysis.get("unknowns")
+        or contract is None
+        or effect.get("sink") != contract["sink"]
+        or effect.get("access") != "external-write"
+        or effect.get("resource") != resource
+        or effect.get("path") != analysis.get("workflow")
+        or "possible_resources" in effect
+    ):
+        return None
+    for key, minimum in (("line", 1), ("step_index", 0)):
+        if not isinstance(effect.get(key), int) or isinstance(effect.get(key), bool) or effect[key] < minimum:
+            return None
+    if not isinstance(effect.get("job"), str) or not effect["job"]:
+        return None
+    if effect.get("step_id", "") != "" and not isinstance(effect.get("step_id"), str):
+        return None
+    if resource == "github:app:qillqaq:installation-token" and not effect.get("step_id"):
+        return None
+    if not EXACT_DIGEST.fullmatch(str(analysis.get("source_sha256", ""))):
+        return None
+    if dependency_source_digests(analysis).get(analysis["workflow"]) != analysis["source_sha256"]:
+        return None
+    pin = str(effect.get("action_commit", ""))
+    if resource == "github:app:qillqaq:installation-token":
+        locality = analysis.get("app_token_job_local")
+        if (
+            pin != contract["action_commit"]
+            or not isinstance(locality, dict)
+            or not isinstance(locality.get(effect["job"]), dict)
+            or locality[effect["job"]].get("step_id") != effect.get("step_id")
+            or not isinstance(locality[effect["job"]].get("same_job_references"), int)
+            or locality[effect["job"]]["same_job_references"] < 1
+        ):
+            return None
+    elif resource == "stepsecurity:monitor:szl-holdings/.github":
+        if pin not in contract["action_commits"]:
+            return None
+    else:
+        return None
+    expected_inputs = contract["canonical_inputs_sha256"].get(pin, [])
+    if (
+        not EXACT_DIGEST.fullmatch(str(effect.get("canonical_inputs_sha256", "")))
+        or effect["canonical_inputs_sha256"] not in expected_inputs
+    ):
+        return None
+    source = analysis.get("_source")
+    if (
+        not isinstance(source, bytes)
+        or sha256_bytes(source) != analysis["source_sha256"]
+        or analysis.get("_source_sha256") != analysis["source_sha256"]
+    ):
+        return None
+    try:
+        fresh = analyze_workflow_source(source.decode("utf-8", errors="strict"), path=analysis["workflow"])
+    except (GateError, UnicodeError):
+        return None
+    candidates = [
+        item.public() for item in fresh["effects"]
+        if item.public() == {**effect, "step_id": effect.get("step_id", "")}
+        or "step_id" not in effect and item.public() == effect
+    ]
+    if len(candidates) != 1:
+        return None
+    # Rebuild the source/action binding from the exact parsed occurrence.
+    rebound = {"effects": [dict(effect)]}
+    bind_compatible_action_claims(rebound, source, fresh)
+    if rebound["effects"][0] != effect:
+        return None
+    return {
+        "workflow": analysis["workflow"],
+        "source_sha256": analysis["source_sha256"],
+        "resource": resource,
+        "path": effect["path"],
+        "line": effect["line"],
+        "job": effect["job"],
+        "step_index": effect["step_index"],
+        "step_id": effect.get("step_id", ""),
+        "action_commit": pin,
+        "canonical_inputs_sha256": effect["canonical_inputs_sha256"],
+        "sink": effect["sink"],
+        "access": effect["access"],
+    }
 
 
 def digest_controller_effects(
@@ -3566,6 +3948,23 @@ def bind_declaration(
     if external_writes > declaration["max_external_writes"]:
         reasons.add("EXTERNAL_WRITE_BUDGET_EXCEEDED")
 
+    # One observation stream supplies both declarations and conflict census.
+    # A denied workflow's raw records remain conservative conflict evidence.
+    census_effects = []
+    for raw_effect in all_effects:
+        matches = [
+            key for key in declarations
+            if key[0] == raw_effect.sink and key[2] == raw_effect.access
+            and (isinstance(key[1], tuple) or not raw_effect.resource or key[1] == raw_effect.resource)
+        ]
+        public = raw_effect.public()
+        if len(matches) == 1 and isinstance(matches[0][1], tuple):
+            public["possible_resources"] = list(matches[0][1])
+        elif len(matches) == 1:
+            public["resource"] = matches[0][1]
+        census_effects.append(public)
+    bind_compatible_action_claims(bound={"effects": bound_effects}, source=source, raw=analysis)
+
     bound = {
         "workflow": workflow_path,
         "intent_id": declaration["intent_id"],
@@ -3579,6 +3978,11 @@ def bind_declaration(
             for path in analysis["dependencies"]
             if path in dependency_blobs
         ],
+        # Internal-only exact bytes are stripped before public receipt assembly.
+        # Compatibility must re-read source occurrences, not trust hand-edited
+        # derived evidence. Their digest is bound here and checked at use.
+        "_source": source,
+        "_source_sha256": sha256_bytes(source),
         "effects": sorted(
             bound_effects,
             key=lambda item: (
@@ -3588,17 +3992,34 @@ def bind_declaration(
                 item["line"],
             ),
         ),
+        "census_effects": sorted(
+            census_effects,
+            key=lambda item: (
+                item["sink"], item.get("resource", "|".join(item.get("possible_resources", []))),
+                item["path"], item["line"],
+                item.get("job", ""), item.get("step_index", -1),
+            ),
+        ),
         "unknowns": [item.public() for item in all_unknowns],
         "reviewed_unknowns_applied": unknowns_reviewed,
         "external_write_sites": external_writes,
         "reason_codes": sorted(reasons),
         "verdict": "DENY" if reasons else "ALLOW",
     }
+    token_locality = app_token_job_locality(source, analysis)
+    if token_locality is not None:
+        bound["app_token_job_local"] = token_locality
     if rolling_issue_scope:
         bound["rolling_issue_serialized"] = dict(DIGEST_ISSUE_LOCK)
     if scoped_writes:
         bound["scoped_write_permissions"] = sorted(scoped_writes)
     return bound
+
+
+def public_analysis(analysis: Mapping[str, Any]) -> dict[str, Any]:
+    """Remove internal source witnesses at every public receipt boundary."""
+    return {key: value for key, value in analysis.items()
+            if key not in {"_source", "_source_sha256"}}
 
 
 def effect_signature(item: Mapping[str, Any]) -> tuple[str, tuple[str, ...], str]:
@@ -3617,42 +4038,311 @@ def conflict_resource(resource: str) -> str:
     return resource
 
 
-def conflicts(analyses: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    claims: dict[str, list[tuple[str, str]]] = {}
-    for analysis in analyses:
-        for effect in analysis["effects"]:
-            for resource in effect.get("possible_resources", [effect.get("resource")]):
-                claims.setdefault(conflict_resource(resource), []).append(
-                    (analysis["workflow"], effect["access"])
-                )
-    found: list[dict[str, Any]] = []
-    for resource, resource_claims in sorted(claims.items()):
-        workflows = {workflow for workflow, _ in resource_claims}
-        if len(workflows) < 2:
-            continue
-        if resource == DIGEST_ISSUE_RESOURCE and workflows != DIGEST_ISSUE_WORKFLOWS:
-            # No exemption for a third writer, including another workflow
-            # attempting to reuse the reviewed concurrency group.
-            pass
-        elif resource == DIGEST_ISSUE_RESOURCE and all(
-            analysis.get("rolling_issue_serialized") == DIGEST_ISSUE_LOCK
-            for analysis in analyses
-            if analysis["workflow"] in workflows
+# These classes describe independent provider-side occurrences, not a shared
+# mutable document. Every other external-write collision remains a conflict.
+# The exact source/pin recognizers and per-workflow budgets remain mandatory.
+COMPATIBLE_SHARED_EFFECTS: Mapping[str, Mapping[str, Any]] = {
+    "github:app:qillqaq:installation-token": {
+        "sink": "github.app.installation_token.issue",
+        "semantics": "independent_issuance_with_own_token_post_revocation_attempt",
+        "action_commit": "f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc",
+        "post_blob_git_sha1": "9c992e7956d103e35a9d2ccf5e2d58b589212fd4",
+        "canonical_inputs_sha256": {
+            "f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc": [
+                "sha256:70726f91c4cdc043cf3c0a14c9d4394afa2b77c0692e8ad48083ab902a5df3d4",
+                "sha256:e9d03f67ad277d7f9c05132dd96df9486d44ca0018ebba5bcd1c4333ddbe3151",
+            ],
+        },
+    },
+    "stepsecurity:monitor:szl-holdings/.github": {
+        "sink": "runner.guard.telemetry",
+        "semantics": "independent_job_observation_event_attempts",
+        "action_commits": [
+            "05e31511f85b41b11d1cf0ef85d0992719546e2c",
+            "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+            "ccd8616d44fd3846e67624a50d5aad6d37bf2d25",
+            "e14015d583714f6e62063499dc959a02595150a1",
+        ],
+        "canonical_inputs_sha256": {
+            "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab": [
+                "sha256:95333e42c79e563ac3ed534459aa5ab2cf63a17ac4e4c82e41b4d2d62e707cd6",
+                "sha256:c04fe96b22b65e2f3a0a50bd03cbcec52a2fef875257901690d9540d8a68a184",
+            ],
+        },
+    },
+}
+
+
+def bind_compatible_action_claims(
+    bound: dict[str, Any], source: bytes, raw: Mapping[str, Any]
+) -> None:
+    """Bind each existing action observation without line-based aliasing."""
+    for effect in bound["effects"]:
+        contract = COMPATIBLE_SHARED_EFFECTS.get(effect.get("resource", ""))
+        if (
+            contract is None
+            or effect.get("sink") != contract["sink"]
+            or "job" not in effect
+            or "step_index" not in effect
+            or "action_commit" not in effect
+            or "canonical_inputs_sha256" not in effect
         ):
             continue
-        accesses = {access for _, access in resource_claims}
-        if "external-write" in accesses:
-            found.append(
-                {
-                    "resource": resource,
-                    "claims": [
-                        {"workflow": workflow, "access": access}
-                        for workflow, access in sorted(set(resource_claims))
-                    ],
-                    "code": "CROSS_WORKFLOW_RESOURCE_CONFLICT",
-                }
+        # RawEffect.public() propagated the exact parsed job/step identity.
+        # Re-read the exact YAML occurrence; never reconstruct it from line.
+        try:
+            document, lines = parse_workflow_yaml(source.decode("utf-8", errors="strict"))
+            job_name = effect["job"]
+            index = effect["step_index"]
+            step = document["jobs"][job_name]["steps"][index]
+            action = step["uses"]
+            inputs = step.get("with", {})
+            if (
+                not isinstance(action, str)
+                or action.rsplit("@", 1)[1] != effect["action_commit"]
+                or effect.get("step_id", "") != step.get("id", "")
+                or lines[("jobs", job_name, "steps", index, "uses")] != effect["line"]
+                or not isinstance(inputs, dict)
+                or any(not isinstance(key, str) or not isinstance(value, str) for key, value in inputs.items())
+            ):
+                effect.pop("action_commit", None)
+                continue
+            if effect["sink"] == "github.app.installation_token.issue":
+                valid = qillqaq_token_inputs_reviewed(inputs)
+            else:
+                canonical = harden_runner_inputs_reviewed(inputs)
+                valid = canonical is not None and action in STEPSECURITY_HARDEN_RUNNER_ACTIONS
+                inputs = canonical or inputs
+            expected = canonical_action_inputs(action, inputs)
+            if not valid or expected != effect["canonical_inputs_sha256"]:
+                effect.pop("action_commit", None)
+        except (GateError, KeyError, IndexError, TypeError, UnicodeError):
+            effect.pop("action_commit", None)
+
+
+def dependency_source_digests(
+    analysis: Mapping[str, Any]
+) -> dict[str, str]:
+    result = {
+        item["path"]: item["sha256"]
+        for item in analysis.get("dependencies", [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+        and isinstance(item.get("sha256"), str)
+    }
+    workflow = analysis.get("workflow")
+    source_digest = analysis.get("source_sha256")
+    if isinstance(workflow, str) and EXACT_DIGEST.fullmatch(str(source_digest)):
+        result[workflow] = source_digest
+    return result
+
+
+def compatible_shared_effect(
+    resource: str,
+    claims: Sequence[Mapping[str, Any]],
+) -> dict[str, Any] | None:
+    """Return exact occurrence-bound evidence or None for an exclusive claim."""
+    contract = COMPATIBLE_SHARED_EFFECTS.get(resource)
+    if contract is None or len(claims) < 2:
+        return None
+    for claim in claims:
+        if (
+            not isinstance(claim, dict)
+            or claim.get("sink") != contract["sink"]
+            or claim.get("access") != "external-write"
+            or set(claim) != {
+                "workflow", "source_sha256", "resource", "path", "line", "job",
+                "step_index", "step_id", "action_commit", "canonical_inputs_sha256",
+                "sink", "access",
+            }
+            or not isinstance(claim.get("workflow"), str)
+            or not EXACT_DIGEST.fullmatch(str(claim.get("source_sha256", "")))
+            or not EXACT_DIGEST.fullmatch(str(claim.get("canonical_inputs_sha256", "")))
+            or claim["canonical_inputs_sha256"] not in contract["canonical_inputs_sha256"].get(claim["action_commit"], [])
+            or claim["action_commit"] != (
+                contract["action_commit"] if resource == "github:app:qillqaq:installation-token"
+                else claim["action_commit"]
             )
-    return found
+            or resource == "stepsecurity:monitor:szl-holdings/.github"
+            and claim["action_commit"] not in contract["action_commits"]
+        ):
+            return None
+    ordered = sorted(
+        (dict(claim) for claim in claims),
+        key=lambda claim: (
+            claim["workflow"], claim["path"], claim["line"],
+            claim["job"], claim["step_index"], claim["action_commit"],
+        ),
+    )
+    return {
+        "resource": resource,
+        "sink": contract["sink"],
+        "access": "external-write",
+        "semantics": contract["semantics"],
+        "claims": ordered,
+        "evidence": {
+            key: value for key, value in contract.items()
+            if key not in {"sink", "canonical_inputs_sha256"}
+        },
+        "limit": (
+            "Independent source occurrences only; no proof of provider success, "
+            "token revocation, telemetry delivery/persistence, quota availability, "
+            "authorization, correctness, or runtime health."
+        ),
+    }
+
+
+def effect_conflicts(
+    analyses: Sequence[Mapping[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    by_workflow = {analysis.get("workflow"): analysis for analysis in analyses}
+    if len(by_workflow) != len(analyses):
+        raise GateError("CONFLICT_CENSUS_INVALID", "workflow analyses must be unique")
+    claims: dict[str, list[dict[str, Any]]] = {}
+    for analysis in analyses:
+        workflow = analysis.get("workflow")
+        if not isinstance(workflow, str):
+            raise GateError("CONFLICT_CENSUS_INVALID", "workflow identity is required")
+        for effect in analysis.get("census_effects", analysis["effects"]):
+            possible = "possible_resources" in effect
+            resources = effect.get("possible_resources", [effect.get("resource")])
+            # A recognized but undeclared mutation may have no target. Keep a
+            # conservative unresolved claim rather than crashing the receipt.
+            # A unique compatible sink may identify a *potential* collision,
+            # but compatible_shared_claim still requires the literal resource.
+            if resources == [None]:
+                candidates = [
+                    candidate for candidate, contract in COMPATIBLE_SHARED_EFFECTS.items()
+                    if effect.get("sink") == contract["sink"]
+                ]
+                resources = candidates if len(candidates) == 1 else [
+                    "unresolved:" + str(effect.get("sink") or "unknown-effect")
+                ]
+            if (
+                not isinstance(resources, list) or not resources
+                or any(not isinstance(item, str) or not item for item in resources)
+            ):
+                raise GateError("CONFLICT_CENSUS_INVALID", "effect resource is invalid")
+            for target in resources:
+                resource = conflict_resource(target)
+                claim = {
+                    "workflow": workflow,
+                    "sink": effect.get("sink", ""),
+                    "access": effect.get("access", ""),
+                    "path": effect.get("path"),
+                    "line": effect.get("line"),
+                    "possible_resources": possible,
+                    "source_sha256": analysis.get("source_sha256"),
+                    "effect": effect,
+                }
+                claims.setdefault(resource, []).append(claim)
+    found: list[dict[str, Any]] = []
+    compatible: list[dict[str, Any]] = []
+    for resource, resource_claims in sorted(claims.items()):
+        workflows = {claim["workflow"] for claim in resource_claims}
+        if len(workflows) < 2 or "external-write" not in {claim["access"] for claim in resource_claims}:
+            continue
+        if resource == DIGEST_ISSUE_RESOURCE and workflows == DIGEST_ISSUE_WORKFLOWS:
+            issue_claims = []
+            for claim in resource_claims:
+                evidence = rolling_issue_effect_claim(by_workflow[claim["workflow"]], claim)
+                if evidence is None:
+                    break
+                issue_claims.append(evidence)
+            else:
+                # Keep the exemption in compatibility evidence; never silently
+                # discard a real rolling-issue write from the receipt.
+                compatible.append({
+                    "resource": resource,
+                    "sink": "github.issues.serialized_upsert",
+                    "access": "external-write",
+                    "semantics": "non_cancelling_job_lock_on_one_rolling_issue",
+                    "claims": sorted(issue_claims, key=lambda claim: (claim["workflow"], claim["path"], claim["line"], claim["sink"])),
+                    "limit": "Static lock/source evidence only; not queue ordering, issue correctness, notification delivery, or a live run.",
+                })
+                continue
+        typed_claims = [
+            compatible_shared_claim(
+                by_workflow[claim["workflow"]], claim["effect"], resource,
+            )
+            for claim in resource_claims
+        ]
+        shared = (
+            compatible_shared_effect(resource, typed_claims)
+            if all(claim is not None for claim in typed_claims) else None
+        )
+        if shared is not None:
+            compatible.append(shared)
+            continue
+        found.append({
+            "resource": resource,
+            "claims": sorted(
+                ({key: value for key, value in claim.items() if key not in {"possible_resources", "effect"}} for claim in resource_claims),
+                key=lambda claim: (
+                    claim["workflow"], str(claim.get("path")), str(claim.get("line")),
+                    claim.get("sink", ""), claim.get("access", ""),
+                ),
+            ),
+            "code": "CROSS_WORKFLOW_RESOURCE_CONFLICT",
+        })
+    return found, compatible
+
+
+def conflicts(analyses: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Compatibility-preserving interface for existing offline reviewers."""
+    return effect_conflicts(analyses)[0]
+
+
+def declared_conflict_census(
+    root: Path, head: str, policy: Mapping[str, Any],
+    selected_analyses: Sequence[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Independently analyze every declared writer, including unchanged files."""
+    selected_by_workflow = {
+        item["workflow"]: item for item in selected_analyses
+    }
+    if len(selected_by_workflow) != len(selected_analyses):
+        raise GateError("CONFLICT_CENSUS_INVALID", "selected workflow analyses must be unique")
+    missing: list[str] = []
+    census_analyses: list[dict[str, Any]] = []
+    for workflow, declaration in sorted(policy["workflow_declarations"].items()):
+        blob = git_blob(root, head, workflow)
+        if blob is None:
+            if workflow not in selected_by_workflow:
+                raise GateError("CONFLICT_CENSUS_INCOMPLETE", "undeclared deletion lacks a denial record")
+            # The selected DENY record remains authoritative; a deleted writer
+            # cannot contribute a head-side operation to the resource census.
+            missing.append(workflow)
+            continue
+        if workflow in selected_by_workflow:
+            census_analyses.append(dict(selected_by_workflow[workflow]))
+            continue
+        raw = analyze_workflow_source(blob.decode("utf-8", errors="strict"), path=workflow)
+        dependencies = {
+            path: content
+            for path in raw["dependencies"]
+            if (content := git_blob(root, head, path)) is not None
+        }
+        bound = bind_declaration(workflow, blob, raw, declaration, dependencies)
+        # Unknown/denied analyses still expose recognized writes. They cannot
+        # create compatibility, but neither may they erase a potential conflict.
+        census_analyses.append(bound)
+    conflicts_found, compatible = effect_conflicts(census_analyses)
+    census_analyses = [public_analysis(analysis) for analysis in census_analyses]
+    return {
+        "head_revision": head,
+        "head_tree": git_tree(root, head),
+        "scope": "all_policy_declared_workflows",
+        "workflow_count": len(census_analyses),
+        "deleted_declared_workflows": missing,
+        "workflow_sha256": {
+            item["workflow"]: item["source_sha256"] for item in census_analyses
+        },
+        "selected_verdict_counts": dict(sorted(Counter(item["verdict"] for item in census_analyses).items())),
+        "reason_codes": sorted({code for item in census_analyses for code in item.get("reason_codes", [])}),
+        "analyses": census_analyses,
+        "conflicts": conflicts_found,
+        "compatible_shared_effects": compatible,
+    }
 
 
 def analyze_repository(
@@ -3772,7 +4462,14 @@ def analyze_repository(
         analyses.append(analysis)
         reason_codes.update(analysis["reason_codes"])
 
-    conflict_records = conflicts(analyses)
+    # Selected workflows describe the change. Conflict/compatibility decisions
+    # always use the complete independent declared-writer census at this head.
+    census = declared_conflict_census(root, head, policy, analyses)
+    conflict_records = census["conflicts"]
+    compatible_shared_effects = census["compatible_shared_effects"]
+    reason_codes.update(census["reason_codes"])
+    if census["selected_verdict_counts"].get("DENY"):
+        reason_codes.add("CONFLICT_CENSUS_INCOMPLETE")
     if conflict_records:
         reason_codes.add("CROSS_WORKFLOW_RESOURCE_CONFLICT")
     covered_paths = set(selected)
@@ -3867,8 +4564,14 @@ def analyze_repository(
         "changed_objects": changes,
         "trust_root_changes": trust_root_changes,
         "unbound_executable_changes": unbound_executable_changes,
-        "analyses": analyses,
+        "analyses": [
+            public_analysis(analysis) for analysis in analyses
+        ],
         "conflicts": conflict_records,
+        "compatible_shared_effects": compatible_shared_effects,
+        "conflict_census": {
+            key: value for key, value in census.items() if key != "analyses"
+        },
         "reason_codes": sorted(reason_codes),
         "verdict": verdict,
         "claim": (

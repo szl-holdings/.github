@@ -52,6 +52,13 @@ def workflow(*, name: str = "fixture", extra_step: str = "") -> bytes:
     ).encode("utf-8")
 
 
+def effect_signature(effect):
+    return (
+        effect.sink, effect.access, effect.path, effect.line, effect.resource,
+        effect.job, effect.step_index, effect.step_id,
+    )
+
+
 def policy_for(
     source: bytes,
     *,
@@ -1168,7 +1175,10 @@ class YamlBoundaryRegressionTests(unittest.TestCase):
                     for revision in (prior, current):
                         source = workflow(extra_step=f"      - uses: {repository}@{revision}\n        with: {json.dumps(inputs)}\n")
                         parsed.append(gate.analyze_workflow_source(source.decode(), path=WORKFLOW_PATH))
-                    self.assertEqual(parsed[0]["effects"], parsed[1]["effects"])
+                    self.assertEqual(
+                        [effect_signature(item) for item in parsed[0]["effects"]],
+                        [effect_signature(item) for item in parsed[1]["effects"]],
+                    )
                     self.assertEqual(parsed[0]["unknowns"], parsed[1]["unknowns"])
                     self.assertNotIn("UNCLASSIFIED_EXTERNAL_ACTION", {item.code for item in parsed[1]["unknowns"]})
 
@@ -2707,19 +2717,24 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
                     self.assertFalse(self.scope(changed, path))
 
     def test_serialized_issue_pair_is_exempt_only_with_exact_lock_evidence(self) -> None:
-        effect = {
-            "sink": "github.issues.update",
-            "resource": gate.DIGEST_ISSUE_RESOURCE,
-            "access": "external-write",
-        }
-        analyses = [
-            {
-                "workflow": path,
-                "effects": [copy.copy(effect)],
-                "rolling_issue_serialized": copy.copy(gate.DIGEST_ISSUE_LOCK),
+        import json
+        policy = json.loads((self.root / gate.DEFAULT_POLICY_PATH).read_text())
+        analyses = []
+        for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW):
+            source = self.main if path == gate.DIGEST_WORKFLOW else self.sweep
+            declaration = policy["workflow_declarations"][path]
+            declaration["source_sha256"] = gate.sha256_bytes(source)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            dependencies = {
+                item: (self.root / item).read_bytes().replace(b"\r\n", b"\n")
+                for item in raw["dependencies"] if (self.root / item).is_file()
             }
-            for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW)
-        ]
+            bound = gate.bind_declaration(path, source, raw, declaration, dependencies)
+            effects = [item for item in bound["effects"] if item.get("resource") == gate.DIGEST_ISSUE_RESOURCE]
+            self.assertTrue(effects)
+            bound["effects"] = effects
+            bound["census_effects"] = effects
+            analyses.append(bound)
         self.assertEqual(gate.conflicts(analyses), [])
         analyses[0].pop("rolling_issue_serialized")
         self.assertEqual(len(gate.conflicts(analyses)), 1)
@@ -2729,7 +2744,11 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
         analyses[0]["rolling_issue_serialized"] = copy.copy(gate.DIGEST_ISSUE_LOCK)
         analyses.append({
             "workflow": WORKFLOW_PATH,
-            "effects": [copy.copy(effect)],
+            "effects": [{
+                "sink": "github.issues.update", "resource": gate.DIGEST_ISSUE_RESOURCE,
+                "access": "external-write", "path": gate.DIGEST_CONTROLLER, "line": 1,
+            }],
+            "source_sha256": "sha256:" + "0" * 64,
             "rolling_issue_serialized": True,
         })
         self.assertEqual(len(gate.conflicts(analyses)), 1)
@@ -3080,6 +3099,462 @@ class DigestIssueScopeRegressionTests(unittest.TestCase):
         analysis = gate.analyze_workflow_source(real_post.decode("utf-8"), path=WORKFLOW_PATH)
         self.assertIn("http.post", {effect.sink for effect in analysis["effects"]})
 
+
+class CompatibleSharedEffectTests(unittest.TestCase):
+    """Compatibility is a strict exact-source, valid-binding exception."""
+
+    root = CHECKER_PATH.parents[2]
+
+    @classmethod
+    def bind_declared(cls, revision="HEAD", *, candidate_tools=False, policy=None):
+        if policy is None:
+            policy = gate.load_policy_bytes(
+                gate.git_blob(cls.root, revision, gate.DEFAULT_POLICY_PATH), as_of=AS_OF
+            )
+        analyses = {}
+        for path, declaration in policy["workflow_declarations"].items():
+            source = gate.git_blob(cls.root, revision, path)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            dependencies = {
+                item: blob for item in raw["dependencies"]
+                if (blob := gate.git_blob(cls.root, revision, item)) is not None
+            }
+            # Production always reads immutable Git blobs. Only tests may
+            # overlay candidate tool bytes; never treat this as committed HEAD.
+            if candidate_tools:
+                for item, digest in declaration["trusted_transitives"].items():
+                    candidate = (cls.root / item).read_bytes().replace(b"\r\n", b"\n")
+                    if gate.sha256_bytes(candidate) != digest:
+                        raise AssertionError(f"candidate trusted tool does not match policy: {item}")
+                    dependencies[item] = candidate
+            analyses[path] = gate.bind_declaration(path, source, raw, declaration, dependencies)
+        census = gate.declared_conflict_census(
+            cls.root, cls.head, policy, list(analyses.values())
+        )
+        return policy, census, analyses
+
+    @classmethod
+    def setUpClass(cls):
+        cls.head = gate.git_output(cls.root, ["rev-parse", "HEAD"]).decode().strip()
+        cls.head_policy = gate.load_policy_bytes(
+            gate.git_blob(cls.root, "HEAD", gate.DEFAULT_POLICY_PATH), as_of=AS_OF
+        )
+        cls.policy = gate.load_policy_bytes(
+            (cls.root / gate.DEFAULT_POLICY_PATH).read_bytes(), as_of=AS_OF
+        )
+        _candidate_policy, cls.census, cls.analyses = cls.bind_declared(
+            candidate_tools=True, policy=cls.policy
+        )
+
+    def by_resource(self, resource):
+        return next(item for item in self.census["compatible_shared_effects"] if item["resource"] == resource)
+
+    def claim_analysis(self, resource, workflow=None):
+        compatible = self.by_resource(resource)
+        claim = next((item for item in compatible["claims"] if item["workflow"] == workflow), compatible["claims"][0])
+        analysis = self.analyses[claim["workflow"]]
+        effect = next(
+            item for item in analysis["effects"]
+            if item.get("resource") == resource and item.get("path") == claim["path"]
+            and item.get("line") == claim["line"] and item.get("job") == claim["job"]
+            and item.get("step_index") == claim["step_index"]
+        )
+        copied = copy.deepcopy(analysis)
+        copied_effect = next(
+            item for item in copied["effects"]
+            if item.get("resource") == resource and item.get("path") == claim["path"]
+            and item.get("line") == claim["line"] and item.get("job") == claim["job"]
+            and item.get("step_index") == claim["step_index"]
+        )
+        return copied, copied_effect
+
+    def focus(self, analysis, resource, effect=None):
+        """Isolate one real resource while retaining both analyzer views."""
+        effects = [effect] if effect is not None else [
+            item for item in analysis["effects"] if item.get("resource") == resource
+        ]
+        analysis["effects"] = effects
+        analysis["census_effects"] = copy.deepcopy(effects)
+        return analysis
+
+    def pair(self, resource, sink=None):
+        analyses = []
+        for claim in self.by_resource(resource)["claims"][:2]:
+            analysis, effect = self.claim_analysis(resource, claim["workflow"])
+            analyses.append(self.focus(analysis, resource, effect))
+            if sink is not None:
+                analyses[-1]["census_effects"][0]["sink"] = sink
+        return analyses
+
+    def test_real_sources_bind_all_compatible_occurrences(self):
+        self.assertEqual(self.census["workflow_count"], 73)
+        self.assertEqual(self.census["selected_verdict_counts"], {"ALLOW": 73})
+        token = self.by_resource("github:app:qillqaq:installation-token")
+        telemetry = self.by_resource("stepsecurity:monitor:szl-holdings/.github")
+        self.assertEqual(len(token["claims"]), 3)
+        self.assertEqual(len(telemetry["claims"]), 47)
+        for record in (token, telemetry):
+            self.assertEqual(len(record["claims"]), len({
+                (claim["workflow"], claim["job"], claim["step_index"], claim["line"])
+                for claim in record["claims"]
+            }))
+            for claim in record["claims"]:
+                self.assertRegex(claim["source_sha256"], r"^sha256:[0-9a-f]{64}$")
+                self.assertRegex(claim["canonical_inputs_sha256"], r"^sha256:[0-9a-f]{64}$")
+                self.assertRegex(claim["action_commit"], r"^[0-9a-f]{40}$")
+                self.assertEqual(claim["path"], claim["workflow"])
+                self.assertGreaterEqual(claim["line"], 1)
+                self.assertGreaterEqual(claim["step_index"], 0)
+                analysis, effect = self.claim_analysis(record["resource"], claim["workflow"])
+                self.assertEqual(analysis["verdict"], "ALLOW")
+                self.assertIn(effect, analysis["effects"])
+        self.assertEqual(token["semantics"], "independent_issuance_with_own_token_post_revocation_attempt")
+        self.assertEqual(telemetry["semantics"], "independent_job_observation_event_attempts")
+        self.assertIn("persistence", telemetry["limit"])
+        self.assertIn("revocation", token["limit"])
+        for analysis in self.analyses.values():
+            serialized = json.dumps(gate.public_analysis(analysis))
+            self.assertNotIn('"_source"', serialized)
+            self.assertNotIn('"_source_sha256"', serialized)
+        receipt = gate.analyze_repository(
+            self.root, base_revision=self.head, head_revision=self.head,
+            policy_path=gate.DEFAULT_POLICY_PATH, as_of=AS_OF,
+        )
+        serialized = json.dumps(receipt)
+        self.assertNotIn('"_source"', serialized)
+        self.assertNotIn('"_source_sha256"', serialized)
+
+    def test_committed_head_and_candidate_tool_authority_are_distinct(self):
+        self.assertEqual(self.census["selected_verdict_counts"], {"ALLOW": 73})
+        for analysis in self.analyses.values():
+            self.assertEqual(analysis["verdict"], "ALLOW", (analysis["workflow"], analysis["reason_codes"]))
+        # Production uses exact committed bytes, never the test-only overlay.
+        for path, declaration in self.policy["workflow_declarations"].items():
+            source = gate.git_blob(self.root, "HEAD", path)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            dependencies = {
+                item: blob for item in raw["dependencies"]
+                if (blob := gate.git_blob(self.root, "HEAD", item)) is not None
+            }
+            bound = gate.bind_declaration(path, source, raw, declaration, dependencies)
+            mismatches = [
+                (dependency, expected)
+                for dependency, expected in declaration["trusted_transitives"].items()
+                if gate.sha256_bytes(gate.git_blob(self.root, "HEAD", dependency)) != expected
+            ]
+            if mismatches:
+                # Before the first candidate commit, only its two self-binding
+                # workflows can be stale. Afterward, this entire branch is green
+                # from immutable committed bytes with no test overlay.
+                self.assertEqual(mismatches, [
+                    (dependency, declaration["trusted_transitives"][dependency])
+                    for dependency in (CHECKER_REPO_PATH, ".github/scripts/test_control_plane_effect_gate.py")
+                ])
+                self.assertEqual(bound["verdict"], "DENY")
+                self.assertEqual(bound["reason_codes"], ["TRUSTED_TRANSITIVE_DIGEST_MISMATCH"])
+            else:
+                self.assertEqual(bound["verdict"], "ALLOW", (path, bound["reason_codes"]))
+        for path, declaration in self.policy["workflow_declarations"].items():
+            for dependency, expected in declaration["trusted_transitives"].items():
+                self.assertEqual(gate.sha256_bytes(gate.git_blob(self.root, "HEAD", path)), declaration["source_sha256"])
+                observed = gate.sha256_bytes((self.root / dependency).read_bytes())
+                if expected == observed:
+                    self.assertEqual(gate.sha256_bytes(gate.git_blob(self.root, "HEAD", dependency)), expected)
+
+    def test_complete_census_retains_unresolved_and_hf_conflicts(self):
+        self.assertEqual(self.census["scope"], "all_policy_declared_workflows")
+        self.assertEqual(self.census["head_revision"], self.head)
+        self.assertEqual(self.census["head_revision"], gate.resolve_commit(self.root, self.head))
+        self.assertRegex(self.head, r"^[0-9a-f]{40}$")
+        self.assertEqual(len(self.census["conflicts"]), 5)
+        self.assertEqual({item["resource"] for item in self.census["conflicts"]}, {
+            "http:configured-notification:unresolved", "http:slack:webhook",
+            "huggingface:space:SZLHOLDINGS/README",
+            "huggingface:space:SZLHOLDINGS/a11oy",
+            "huggingface:space:SZLHOLDINGS/nexus",
+        })
+
+    def test_missing_or_tampered_provenance_cannot_be_compatible(self):
+        for resource in gate.COMPATIBLE_SHARED_EFFECTS:
+            for field in (
+                "path", "line", "job", "step_index",
+                "action_commit", "canonical_inputs_sha256", "resource",
+            ):
+                with self.subTest(resource=resource, field=field):
+                    analyses = self.pair(resource)
+                    effect = next(item for item in analyses[0]["census_effects"] if item.get("resource") == resource)
+                    effect.pop(field, None)
+                    found, compatible = gate.effect_conflicts(analyses)
+                    self.assertEqual(len(found), 1)
+                    self.assertEqual(compatible, [])
+            for field, value in (
+                ("line", True), ("step_index", -1), ("job", "other"),
+                ("action_commit", "0" * 40),
+                ("canonical_inputs_sha256", "sha256:" + "0" * 64),
+            ):
+                with self.subTest(resource=resource, field=field, value=value):
+                    analyses = self.pair(resource)
+                    next(item for item in analyses[0]["census_effects"] if item.get("resource") == resource)[field] = value
+                    self.assertEqual(len(gate.conflicts(analyses)), 1)
+                    self.assertEqual(gate.effect_conflicts(analyses)[1], [])
+            analyses = self.pair(resource)
+            analyses[0]["source_sha256"] = "sha256:" + "0" * 64
+            # Source tampering necessarily makes a previously valid binding
+            # DENY; dependency self-digests alone are not the binding verdict.
+            analyses[0]["verdict"] = "DENY"
+            analyses[0]["reason_codes"] = ["WORKFLOW_DIGEST_MISMATCH"]
+            for dependency in analyses[0].get("dependencies", []):
+                if dependency["path"] == analyses[0]["workflow"]:
+                    dependency["sha256"] = "sha256:" + "0" * 64
+            self.assertEqual(len(gate.conflicts(analyses)), 1)
+
+    def test_step_id_requirements_match_token_locality_and_telemetry_identity(self):
+        token = "github:app:qillqaq:installation-token"
+        analyses = self.pair(token)
+        analyses[0]["census_effects"][0]["step_id"] = ""
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+        for resource in (token, "stepsecurity:monitor:szl-holdings/.github"):
+            analyses = self.pair(resource)
+            analyses[0]["census_effects"][0]["step_id"] = "different-step"
+            self.assertEqual(len(gate.conflicts(analyses)), 1)
+            self.assertEqual(gate.effect_conflicts(analyses)[1], [])
+
+    def test_denied_or_invalid_binding_cannot_suppress_conflict(self):
+        for resource in gate.COMPATIBLE_SHARED_EFFECTS:
+            for code in ("WORKFLOW_DIGEST_MISMATCH", "UNDECLARED_EFFECT", "MUTATION_BUDGET_EXCEEDED", "UNKNOWN_EFFECT"):
+                with self.subTest(resource=resource, code=code):
+                    analyses = self.pair(resource)
+                    analyses[0]["verdict"] = "DENY"
+                    analyses[0]["reason_codes"] = [code]
+                    found, compatible = gate.effect_conflicts(analyses)
+                    self.assertEqual(len(found), 1)
+                    self.assertEqual(compatible, [])
+
+    def test_wrong_sink_access_mixed_claim_or_third_writer_conflicts(self):
+        for resource, contract in gate.COMPATIBLE_SHARED_EFFECTS.items():
+            with self.subTest(resource=resource):
+                self.assertEqual(len(gate.conflicts(self.pair(resource, sink="other.mutation"))), 1)
+                analyses = self.pair(resource)
+                effect = next(item for item in analyses[0]["census_effects"] if item.get("resource") == resource)
+                effect["access"] = "read"
+                self.assertEqual(len(gate.conflicts(analyses)), 1)
+                third, third_effect = self.claim_analysis(resource, self.by_resource(resource)["claims"][-1]["workflow"])
+                third = self.focus(third, resource, third_effect)
+                self.assertEqual(gate.conflicts(self.pair(resource) + [third]), [])
+                other, effect = self.claim_analysis(resource, self.by_resource(resource)["claims"][-1]["workflow"])
+                other = self.focus(other, resource, effect)
+                other["census_effects"][0]["sink"] = "github.app.installation_token.revoke"
+                analyses = self.pair(resource) + [other]
+                self.assertEqual(len(gate.conflicts(analyses)), 1)
+                self.assertEqual(gate.effect_conflicts(analyses)[1], [])
+                self.assertIsNone(gate.compatible_shared_effect(resource, []))
+
+    def test_fanout_and_duplicate_claims_remain_conservative(self):
+        resource = "stepsecurity:monitor:szl-holdings/.github"
+        analyses = self.pair(resource)
+        effect = next(item for item in analyses[1]["census_effects"] if item.get("resource") == resource)
+        analyses[1]["census_effects"].append(copy.deepcopy(effect))
+        found, compatible = gate.effect_conflicts(analyses)
+        self.assertEqual(found, [])
+        self.assertEqual(len(compatible[0]["claims"]), 3)
+        analyses = self.pair(resource)
+        effect = next(item for item in analyses[1]["census_effects"] if item.get("resource") == resource)
+        effect["possible_resources"] = [resource]
+        effect.pop("resource")
+        self.assertEqual(len(gate.conflicts(analyses)), 1)
+        with self.assertRaises(gate.GateError):
+            gate.effect_conflicts([analyses[0], analyses[0]])
+
+    def test_token_output_forms_and_cross_job_exports_fail_closed(self):
+        for path in (gate.DIGEST_WORKFLOW, gate.ORGANIZATION_SWEEP_WORKFLOW, gate.FORGE9_ATTESTOR):
+            source = gate.git_blob(self.root, "HEAD", path)
+            raw = gate.analyze_workflow_source(source.decode(), path=path)
+            self.assertIsNotNone(gate.app_token_job_locality(source, raw))
+            for expression in (
+                "steps['app-token'].outputs.token",
+                'steps.app-token.outputs["token"]',
+            ):
+                changed = source.replace(b"${{ steps.app-token.outputs.token }}", ("${{ " + expression + " }}").encode(), 1)
+                changed_raw = gate.analyze_workflow_source(changed.decode(), path=path)
+                self.assertIsNotNone(gate.app_token_job_locality(changed, changed_raw))
+            for expression in (
+                "toJSON(steps.app-token.outputs)", "toJSON(steps)",
+                "steps.app-token.outputs[format('to{0}', 'ken')]",
+                "steps.app-token.outputs.token == steps.app-token.outputs.token",
+                "steps.app-token.outputs.token && true",
+            ):
+                changed = source.replace(b"${{ steps.app-token.outputs.token }}", ("${{ " + expression + " }}").encode(), 1)
+                changed_raw = gate.analyze_workflow_source(changed.decode(), path=path)
+                self.assertIsNone(gate.app_token_job_locality(changed, changed_raw))
+        source = gate.git_blob(self.root, "HEAD", gate.ORGANIZATION_SWEEP_WORKFLOW)
+        issuing_job = next(
+            claim["job"]
+            for claim in self.by_resource("github:app:qillqaq:installation-token")["claims"]
+            if claim["workflow"] == gate.ORGANIZATION_SWEEP_WORKFLOW
+        )
+        document, lines = gate.parse_workflow_yaml(source.decode())
+        job_start = lines[("jobs", issuing_job)] - 1
+        next_job = min(
+            line - 1 for name, line in lines.items()
+            if len(name) == 2 and name[0] == "jobs" and name[1] != issuing_job
+            and line - 1 > job_start
+        )
+        job = source.splitlines(keepends=True)[job_start:next_job]
+        old = b"    runs-on: ubuntu-latest\n"
+        self.assertEqual(b"".join(job).count(old), 1)
+        new_job = b"".join(job).replace(
+            old,
+            b"    outputs:\n      exported: ${{ steps.app-token.outputs.token }}\n" + old,
+            1,
+        )
+        chunks = source.splitlines(keepends=True)
+        changed = b"".join(chunks[:job_start]) + new_job + b"".join(chunks[next_job:])
+        self.assertNotEqual(changed, source)
+        raw = gate.analyze_workflow_source(changed.decode(), path=gate.ORGANIZATION_SWEEP_WORKFLOW)
+        self.assertIsNone(gate.app_token_job_locality(changed, raw))
+
+    def test_computed_or_aggregate_step_access_cannot_export_app_token(self):
+        source = gate.git_blob(self.root, "HEAD", gate.ORGANIZATION_SWEEP_WORKFLOW)
+        marker = b"  contract:\n"
+        self.assertIn(marker, source)
+        for name, expression in (
+            ("computed-step-id", "steps[format('{0}{1}', 'app-', 'token')].outputs.token"),
+            ("case-variant-export", "STEPS.APP-TOKEN.OUTPUTS.TOKEN"),
+            ("case-variant-bracket-export", "STEPS['APP-TOKEN'].OUTPUTS.TOKEN"),
+            ("bracketed-output-export", "steps['app-token']['outputs']['token']"),
+            ("mixed-bracket-output-export", "steps.app-token['outputs'].token"),
+            ("quoted-expression-terminator", "format('}} {0}', steps.app-token.outputs.token)"),
+            ("parenthesized-step", "(steps.app-token).outputs.token"),
+            ("parenthesized-steps", "(steps)['app-token'].outputs.token"),
+            ("filtered-steps", "join(steps.*.outputs.token, ',')"),
+            ("issuer-wildcard", "toJSON(steps.app-token.*)"),
+            ("outputs-wildcard", "join(steps.app-token.outputs.*, ',')"),
+            ("aggregate-step", "toJSON(steps.app-token)"),
+            ("bare-outputs", "steps.app-token.outputs"),
+            ("aggregate-all-steps", "toJSON(steps)"),
+            ("computed-selector", "steps[format('{0}', 'digest')].outputs.exit_code"),
+            ("unrelated-output", "steps.app-token.outputs.other.token"),
+        ):
+            with self.subTest(name=name):
+                injected = (
+                    "  injected:\n"
+                    "    outputs:\n"
+                    f"      exported: ${{{{ {expression} }}}}\n"
+                    "    runs-on: ubuntu-latest\n"
+                    "    steps:\n      - run: echo harmless\n"
+                ).encode()
+                changed = source.replace(marker, injected + marker, 1)
+                raw = gate.analyze_workflow_source(changed.decode(), path=gate.ORGANIZATION_SWEEP_WORKFLOW)
+                self.assertIsNone(gate.app_token_job_locality(changed, raw), name)
+        # Exercise compatibility with real valid ALLOW analyses, not an
+        # unrelated binding denial. Missing locality evidence must retain the
+        # shared-token conflict even when the ordinary issuer reference exists.
+        resource = "github:app:qillqaq:installation-token"
+        analyses = self.pair(resource)
+        self.assertTrue(all(item["verdict"] == "ALLOW" for item in analyses))
+        analyses[0].pop("app_token_job_local", None)
+        found, compatible = gate.effect_conflicts(analyses)
+        self.assertEqual(len(found), 1)
+        self.assertFalse(any(item["resource"] == resource for item in compatible))
+
+    def test_same_line_occurrences_keep_distinct_pins_and_jobs(self):
+        source = (
+            b'"on": [pull_request]\npermissions: {contents: read}\njobs:\n'
+            b'  one: {runs-on: ubuntu-latest, steps: [{uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab, with: {egress-policy: audit}}, {uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25, with: {egress-policy: audit}}]}\n'
+        )
+        raw = gate.analyze_workflow_source(source.decode(), path=WORKFLOW_PATH)
+        effects = [item for item in raw["effects"] if item.sink == "runner.guard.telemetry"]
+        self.assertEqual(len(effects), 2)
+        self.assertEqual({item.step_index for item in effects}, {0, 1})
+        self.assertEqual(len({item.action_commit for item in effects}), 2)
+        self.assertEqual(len({item.canonical_inputs_sha256 for item in effects}), 2)
+
+    def test_explicit_revocation_is_not_issuance_or_arbitrary_app_deletion(self):
+        for target in ("/installation/token", "repos/$GITHUB_REPOSITORY/installation/token"):
+            effects, _unknowns = gate.shell_effects(f"gh api -X DELETE {target}", path=WORKFLOW_PATH)
+            self.assertEqual([effect.sink for effect in effects], ["github.app.installation_token.revoke"])
+            self.assertNotEqual(effects[0].sink, "github.app.installation_token.issue")
+        for target in ("/repos/other/app", "/applications/other"):
+            effects, _unknowns = gate.shell_effects(f"gh api -X DELETE {target}", path=WORKFLOW_PATH)
+            self.assertEqual([effect.sink for effect in effects], ["github.api.delete"])
+
+    def test_empty_malformed_deleted_and_unselected_writers_fail_closed(self):
+        resource = "stepsecurity:monitor:szl-holdings/.github"
+        source = workflow(extra_step=(
+            "      - id: monitor\n        uses: step-security/harden-runner@"
+            "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab\n"
+            "        with:\n          egress-policy: audit\n"
+        ))
+        declaration = reviewed_policy_for(source)["workflow_declarations"][WORKFLOW_PATH]
+        declaration["resources"].append({"key": resource, "access": "external-write"})
+        declaration["effects"].append({
+            "sink": "runner.guard.telemetry", "resource": resource,
+            "access": "external-write", "max_calls": 1,
+        })
+        declaration["max_external_writes"] = 1
+        for name, changed in (("empty", b""), ("malformed", b"jobs: [")):
+            with self.subTest(name=name):
+                raw = gate.analyze_workflow_source(changed.decode(), path=WORKFLOW_PATH)
+                bound = gate.bind_declaration(WORKFLOW_PATH, changed, raw, declaration, {})
+                self.assertEqual(bound["verdict"], "DENY")
+                self.assertFalse(any(item.get("action_commit") for item in bound["census_effects"]))
+        with TemporaryRepository() as fixture:
+            paths = [".github/workflows/one.yml", ".github/workflows/two.yml", ".github/workflows/three.yml"]
+            policy = reviewed_policy_for(source)
+            declaration = policy["workflow_declarations"].pop(WORKFLOW_PATH)
+            declaration["source_sha256"] = gate.sha256_bytes(source)
+            declaration["reviewed_unknowns"]["files"] = {paths[0]: gate.sha256_bytes(source)}
+            policy["workflow_declarations"][paths[0]] = declaration
+            declaration["resources"].append({"key": resource, "access": "external-write"})
+            declaration["effects"].extend([{
+                "sink": "runner.guard.telemetry", "resource": resource,
+                "access": "external-write", "max_calls": 1,
+            }, {
+                "sink": "runner.guard.configure", "resource": "runner:guard:egress",
+                "access": "local-write", "max_calls": 1,
+            }])
+            declaration["max_external_writes"] = 1
+            parsed = gate.analyze_workflow_source(source.decode(), path=paths[0])
+            declaration["reviewed_unknowns"]["unknowns"] = sorted({
+                f"{item.code}@{item.path}:{item.line}" for item in parsed["unknowns"]
+            })
+            for path in paths[1:]:
+                other = copy.deepcopy(declaration)
+                other["reviewed_unknowns"]["files"] = {path: gate.sha256_bytes(source)}
+                other["reviewed_unknowns"]["unknowns"] = sorted({
+                    f"{item.code}@{item.path}:{item.line}"
+                    for item in gate.analyze_workflow_source(source.decode(), path=path)["unknowns"]
+                })
+                policy["workflow_declarations"][path] = other
+            for path in paths:
+                fixture.write(path, source)
+            fixture.write(POLICY_PATH, policy_bytes(policy))
+            head = fixture.commit("three compatible writers")
+            raw = gate.analyze_workflow_source(source.decode(), path=paths[0])
+            selected = gate.bind_declaration(paths[0], source, raw, policy["workflow_declarations"][paths[0]], {})
+            census = gate.declared_conflict_census(fixture.root, head, policy, [selected])
+            self.assertEqual(census["workflow_count"], 3)
+            self.assertEqual(census["selected_verdict_counts"], {"ALLOW": 3})
+            self.assertEqual(census["conflicts"], [])
+            self.assertEqual(len(census["compatible_shared_effects"][0]["claims"]), 3)
+            fixture.root.joinpath(*paths[2].split("/")).unlink()
+            head = fixture.commit("delete declared writer")
+            with self.assertRaises(gate.GateError) as raised:
+                gate.declared_conflict_census(fixture.root, head, policy, [selected])
+            self.assertEqual(raised.exception.code, "CONFLICT_CENSUS_INCOMPLETE")
+        self.assertEqual(self.census["workflow_count"], len(self.policy["workflow_declarations"]))
+        self.assertEqual(set(self.census["workflow_sha256"]), set(self.policy["workflow_declarations"]))
+
+    def test_policy_remains_deny_by_default_and_sources_are_exact(self):
+        self.assertEqual(self.policy["default_decision"], "deny")
+        for path, declaration in self.policy["workflow_declarations"].items():
+            self.assertEqual(
+                gate.sha256_bytes(gate.git_blob(self.root, "HEAD", path)),
+                declaration["source_sha256"],
+            )
+        for pin, digests in gate.COMPATIBLE_SHARED_EFFECTS["stepsecurity:monitor:szl-holdings/.github"]["canonical_inputs_sha256"].items():
+            self.assertIn(pin, gate.COMPATIBLE_SHARED_EFFECTS["stepsecurity:monitor:szl-holdings/.github"]["action_commits"])
+            self.assertTrue(digests)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
