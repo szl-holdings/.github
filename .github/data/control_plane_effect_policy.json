@@ -11630,7 +11630,7 @@
           ".github/scripts/test_szl_codename_gate.py": "sha256:bcfcbbf52dd4cfe7761372fa4acd08b98aec327cb4f7f7dc2c1bc86029fd5b0f",
           ".github/scripts/test_solo_builder_provenance.py": "sha256:50e4971a384b56706831a8c85644da55923bba3d69dee20b49290bc82cc07fc9",
           ".github/scripts/test_hf_release_variables.py": "sha256:07f250642106f0257656385967e22b5946fdf1e412c348bbb8679dcfb6805ebe",
-          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:4472c4a765bafd1bce3a4d44625b34a873c71f676af861cd3016e487090c3f55",
+          ".github/scripts/test_hf_runtime_publish_contract.py": "sha256:ef6ad1ab19baa54151681217ebc1927fabdc55f00561ce5c1806077fdf208395",
           ".github/scripts/test_hf_scorecard_read_honesty.py": "sha256:7f206751ee1b90f45be59bcb1639f4fffd9166cd40c1fb57b2b8770c93737f5c"
         },
         "unknowns": [
