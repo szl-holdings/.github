@@ -932,6 +932,31 @@ class TestLiveRouteProbe(unittest.TestCase):
             )
         self.assertEqual(failures[0][1], 200)
 
+    def test_source_revision_requires_exact_manifest_sha(self):
+        expected = "a" * 40
+        with mock.patch.object(
+            dep, "_http", return_value=(200, (expected + "\n").encode("utf-8"))
+        ):
+            failures = dep.probe_smoke_routes(
+                "SZLHOLDINGS/a11oy", ["/api/source-revision"], retries=1,
+                expected_revision=expected,
+            )
+        self.assertEqual(failures, [])
+        for body in (("b" * 40 + "\n").encode("utf-8"), b"extra"):
+            with self.subTest(body=body), mock.patch.object(dep, "_http", return_value=(200, body)):
+                failures = dep.probe_smoke_routes(
+                    "SZLHOLDINGS/a11oy", ["/api/source-revision"], retries=1,
+                    expected_revision=expected,
+                )
+            self.assertEqual(len(failures), 1)
+            self.assertEqual(failures[0][1], 200)
+            self.assertIn("source revision mismatch", failures[0][2])
+        with self.assertRaises(dep.DeployContractError):
+            dep.probe_smoke_routes(
+                "SZLHOLDINGS/a11oy", ["/api/source-revision"], retries=1,
+                expected_revision="bad",
+            )
+
 
 class TestImmutableAttestation(unittest.TestCase):
     def _args(self, manifest_path):
@@ -967,6 +992,33 @@ class TestImmutableAttestation(unittest.TestCase):
         resolve.assert_called_once_with("SZLHOLDINGS/a11oy", "app.py", oid)
         probe.assert_called_once_with(
             "SZLHOLDINGS/a11oy", ["/", "/openapi.json"], retries=2
+        )
+
+    def test_source_revision_manifest_forwards_exact_readback_sha(self):
+        oid = "a" * 40
+        source = "b" * 40
+        body = b"deployed"
+        manifest = {
+            "hf_repo": "SZLHOLDINGS/a11oy",
+            "hf_commit_oid": oid,
+            "source_revision_file": ".szl-source-revision",
+            "source_sha": source,
+            "smoke_paths": ["/api/source-revision"],
+            "files": {"app.py": {"sha256": dep.sha256(body)}},
+        }
+        with tempfile.NamedTemporaryFile("w", delete=False) as fh:
+            json.dump(manifest, fh)
+            manifest_path = fh.name
+        self.addCleanup(lambda: os.unlink(manifest_path))
+        with (
+            mock.patch.object(dep, "wait_for_expected_runtime", return_value=True),
+            mock.patch.object(dep, "hf_resolve", return_value=(200, body)),
+            mock.patch.object(dep, "probe_smoke_routes", return_value=[]) as probe,
+        ):
+            self.assertEqual(dep.attest(self._args(manifest_path)), 0)
+        probe.assert_called_once_with(
+            "SZLHOLDINGS/a11oy", ["/api/source-revision"], retries=2,
+            expected_revision=source,
         )
 
     def _manifest_file(self, files):

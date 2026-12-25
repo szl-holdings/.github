@@ -105,6 +105,12 @@ class ConstellationPublisherAdmission(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "HF_REPO"):
             CONTRACT.validate(env)
 
+    def test_workflow_evidence_is_fail_closed(self) -> None:
+        workflow = (Path(__file__).resolve().parents[1] / ".github" / "workflows" /
+                    "reusable-hf-deploy-constellation.yml").read_text(encoding="utf-8")
+        self.assertIn("if-no-files-found: error", workflow)
+        self.assertNotIn("if-no-files-found: warn", workflow)
+
 
 if __name__ == "__main__":
     unittest.main()

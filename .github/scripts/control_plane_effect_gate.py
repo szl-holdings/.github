@@ -304,7 +304,7 @@ ATTEST_ACTION = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1e
 # commit. Registry and artifact-metadata storage branches are excluded by the
 # sole admitted subject-path input. See docs/CONTROL_PLANE_EFFECTS.md.
 ATTEST_TRANSITIVE = "actions/attest@508db95dd578ae2727ebd6217d5ba78e4fbda05d"
-RUNTIME_VALIDATOR_DIGEST = "sha256:a0a554a940aa38ae7b202dbef2f95035b84f042f55378a94719c69ab6bb76213"
+RUNTIME_VALIDATOR_DIGEST = "sha256:bc47723465bb54864bd25e58ae604d52747d6fc79ebb05a715eb86b4a53c9a37"
 RUNTIME_TOOLS = frozenset({RUNTIME_VALIDATOR, RUNTIME_LOCK,
     ".github/scripts/hf_deploy_from_dockerfile.py", ".github/scripts/hf_space_source_binding.py",
     ".github/scripts/hf_release_variables.py"})
@@ -336,7 +336,7 @@ CONSTELLATION_WITNESS = ".github/workflows/reusable-hf-deploy-constellation-sour
 CONSTELLATION_VALIDATOR = ".github/scripts/hf_constellation_publish_contract.py"
 CONSTELLATION_EVIDENCE_ARTIFACT = "hf-deploy-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
 # Each constellation byte change requires a new trust-root and policy review.
-CONSTELLATION_PUBLISHER_DIGEST = "sha256:1eed02fbfeb76a8d9cfcd7d14be7fe831257d8da335736858e5f29d2f4cb272d"
+CONSTELLATION_PUBLISHER_DIGEST = "sha256:28a621cf147259d4f9f261c48af01b2d68225598841a626ba94e98e0b617eec3"
 CONSTELLATION_WITNESS_DIGEST = "sha256:bd8ae8ff439ebf151d4ba0618e3a7d29a26e185ff9a4d1f38d9046ccc551a05c"
 CONSTELLATION_VALIDATOR_DIGEST = "sha256:081a80d50a6e3260316ad9b7951b9bc0fc427802d415aa4942141b8889bd3cc7"
 CONSTELLATION_TOOLS = frozenset({CONSTELLATION_VALIDATOR, RUNTIME_LOCK,
@@ -3033,10 +3033,12 @@ def bind_declaration(
                 if item.sink in {"sdk.repository.create_commit", "sdk.huggingface.restart_space"}
                 else item.resource) for item in dep_effects]
         if workflow_path == CONSTELLATION_PUBLISHER and dependency in CONSTELLATION_TOOLS:
+            # The dedicated invocation contract requires RESTART=false; do not admit restart authority.
             dep_effects = [RawEffect(item.sink, item.access, item.path, item.line,
                 "huggingface:space:SZLHOLDINGS/szl-receipt-constellation"
-                if item.sink in {"sdk.repository.create_commit", "sdk.huggingface.restart_space"}
-                else item.resource) for item in dep_effects]
+                if item.sink == "sdk.repository.create_commit"
+                else item.resource) for item in dep_effects
+                if item.sink != "sdk.huggingface.restart_space"]
         all_effects.extend(dep_effects)
         all_unknowns.extend(dep_unknowns)
     # Preserve multiplicity through binding too, including separate Python

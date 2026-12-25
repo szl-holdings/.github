@@ -2439,7 +2439,7 @@ class CanonicalConstellationPublisherTests(unittest.TestCase):
         self.assertTrue(gate.constellation_publisher_profile(self.source, publisher))
         self.assertTrue(gate.constellation_contract_call(self.witness, witness))
         for path, source, expected_writes in (
-            (gate.CONSTELLATION_PUBLISHER, self.source, 5),
+            (gate.CONSTELLATION_PUBLISHER, self.source, 3),
             (gate.CONSTELLATION_WITNESS, self.witness, 0),
         ):
             with self.subTest(path=path):
@@ -2447,6 +2447,15 @@ class CanonicalConstellationPublisherTests(unittest.TestCase):
                 self.assertEqual(result["verdict"], "ALLOW", result["reason_codes"])
                 self.assertEqual(result["external_write_sites"], expected_writes)
                 self.assertTrue(result["reviewed_unknowns_applied"])
+
+    def test_restart_authority_is_not_admitted_for_constellation(self):
+        result = self.bound(gate.CONSTELLATION_PUBLISHER, self.source)
+        self.assertEqual(result["verdict"], "ALLOW", result["reason_codes"])
+        self.assertNotIn(
+            "sdk.huggingface.restart_space",
+            {item["sink"] for item in result["effects"]},
+        )
+        self.assertEqual(result["external_write_sites"], 3)
 
     def test_target_checkout_lock_tool_revision_branch_guard_and_source_drift_deny(self):
         changes = (

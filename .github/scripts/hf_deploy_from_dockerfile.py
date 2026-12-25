@@ -1080,7 +1080,7 @@ def wait_for_expected_runtime(hf_repo, expected_sha, timeout, poll_interval=15):
     return False
 
 
-def probe_smoke_routes(hf_repo, smoke_paths, retries=6, delay=5):
+def probe_smoke_routes(hf_repo, smoke_paths, retries=6, delay=5, expected_revision=None):
     """Probe the public application, not a Hub-authenticated tenant session.
 
     HF_TOKEN belongs to Hub control/file APIs, not the application's bearer
@@ -1089,6 +1089,8 @@ def probe_smoke_routes(hf_repo, smoke_paths, retries=6, delay=5):
     Redirect, non-200, empty-body, source, and immutable-byte gates are unchanged.
     """
     paths = normalize_smoke_paths(smoke_paths)
+    if expected_revision is not None and re.fullmatch(r"[0-9a-f]{40}", expected_revision) is None:
+        raise DeployContractError("expected_revision must be an exact lowercase 40-character SHA")
     origin = hf_live_origin(hf_repo)
     failures = []
     for path in paths:
@@ -1104,8 +1106,14 @@ def probe_smoke_routes(hf_repo, smoke_paths, retries=6, delay=5):
                 last_status = status
                 last_detail = f"HTTP {status}, {len(body)} bytes"
                 if status == 200 and body:
-                    print(f"   smoke OK: {path} (HTTP 200, {len(body)} bytes)")
-                    break
+                    revision_mismatch = (
+                        path == "/api/source-revision" and expected_revision is not None
+                        and body != (expected_revision + "\n").encode("utf-8")
+                    )
+                    if not revision_mismatch:
+                        print(f"   smoke OK: {path} (HTTP 200, {len(body)} bytes)")
+                        break
+                    last_detail = f"source revision mismatch: expected {expected_revision}"
             except RuntimeError as exc:
                 last_detail = str(exc)
             if attempt + 1 < max(1, int(retries)):
@@ -2128,6 +2136,12 @@ def attest(args):
               "40-character commit SHA")
         return 2
     smoke_paths = normalize_smoke_paths(manifest.get("smoke_paths", ["/"]))
+    expected_revision = None
+    if manifest.get("source_revision_file"):
+        expected_revision = manifest.get("source_sha")
+        if not isinstance(expected_revision, str) or re.fullmatch(r"[0-9a-f]{40}", expected_revision) is None:
+            print("::error::attest requires manifest.source_sha as an exact lowercase 40-character SHA when source_revision_file is set")
+            return 2
 
     # A RUNNING old revision is not this deployment. Require both exact state
     # and exact API identity before immutable content and live routes are tested.
@@ -2165,9 +2179,10 @@ def attest(args):
         print("\nFAIL: live Space does not match the pushed git blobs.")
         return 1
 
-    route_failures = probe_smoke_routes(
-        hf_repo, smoke_paths, retries=args.smoke_retries
-    )
+    probe_options = {"retries": args.smoke_retries}
+    if expected_revision is not None:
+        probe_options["expected_revision"] = expected_revision
+    route_failures = probe_smoke_routes(hf_repo, smoke_paths, **probe_options)
     for path, status, detail in route_failures:
         print(f"::error title=HF live route failed::{path}: expected exact HTTP "
               f"200 with non-empty body; status={status!r}; {detail}")
