@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("hf_constellation_publish_contract.py")
+SCRIPT = Path(__file__).resolve().parents[1] / ".github" / "scripts" / "hf_constellation_publish_contract.py"
 SPEC = importlib.util.spec_from_file_location("hf_constellation_publish_contract", SCRIPT)
 assert SPEC is not None and SPEC.loader is not None
 CONTRACT = importlib.util.module_from_spec(SPEC)
