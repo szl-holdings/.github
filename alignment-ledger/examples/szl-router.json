@@ -1,0 +1,102 @@
+{
+  "schema_version": "szl.alignment-ledger/v1",
+  "artifact_id": "szl-holdings/szl-router",
+  "authority": "READ_ONLY",
+  "status": "BLOCKED",
+  "github": {
+    "repository": "szl-holdings/szl-router",
+    "commit_sha": "fe9252c9c525f8cc4251359ebb7f1122efd86a01",
+    "ref": "main"
+  },
+  "huggingface": [
+    {
+      "id": "SZLHOLDINGS/llm-router-live",
+      "kind": "space",
+      "status": "OBSERVED",
+      "revision": "37a366ac91e1494a6faf6ca9e58abd1d2a82df1b",
+      "runtime_revision": "37a366ac91e1494a6faf6ca9e58abd1d2a82df1b",
+      "source_revision": "8b664752c7b86e61cd66c83c4d87253e33e55078",
+      "relation": "UNKNOWN",
+      "evidence": [
+        "https://huggingface.co/api/spaces/SZLHOLDINGS/llm-router-live",
+        "https://szlholdings-llm-router-live.hf.space/api/build-info"
+      ]
+    }
+  ],
+  "pypi": [
+    {
+      "package": "szl-router",
+      "status": "OBSERVED",
+      "version": "1.2.1",
+      "files": [
+        {
+          "filename": "szl_router-1.2.1-py3-none-any.whl",
+          "sha256": "aae29022dcd91088455679ac52308530953b8029d02c73734c622879b7a63d8b"
+        },
+        {
+          "filename": "szl_router-1.2.1.tar.gz",
+          "sha256": "faa03560c46bf112b8669c967ddff5090b990fe75a535ed990a40d829e2a49d9"
+        }
+      ],
+      "evidence": [
+        "https://pypi.org/pypi/szl-router/1.2.1/json"
+      ]
+    }
+  ],
+  "cloudflare": [
+    {
+      "surface": "inference edge",
+      "zone": "a-11-oy.com",
+      "hostname": "inference.a-11-oy.com",
+      "worker": "szl-inference-guard",
+      "status": "UNKNOWN",
+      "evidence": [
+        "https://github.com/szl-holdings/szl-org-health/actions/runs/47803747563"
+      ]
+    }
+  ],
+  "unknowns": [
+    "HF runtime self-reports source 8b664752c7b86e61cd66c83c4d87253e33e55078, not GitHub main fe9252c9c525f8cc4251359ebb7f1122efd86a01; exact source-byte parity is unverified.",
+    "PyPI release metadata and file digests were observed, but independent source-attestation verification is separate.",
+    "Public edge contract passes; authenticated Worker deployment IDs are not included in this public example. Source-to-Worker parity and paid settlement are not proven.",
+    "Live model catalog includes szl-nemotron but does not yet list szl-nemokimi. No paid request was sent."
+  ],
+  "evidence": [
+    {
+      "kind": "github",
+      "url": "https://github.com/szl-holdings/szl-router/commit/fe9252c9c525f8cc4251359ebb7f1122efd86a01",
+      "observed_at": "2026-12-07T10:53:07.526877Z",
+      "notes": "Exact default branch readback."
+    },
+    {
+      "kind": "huggingface",
+      "url": "https://huggingface.co/api/spaces/SZLHOLDINGS/llm-router-live",
+      "observed_at": "2026-12-07T10:53:07.640098Z",
+      "notes": "Hub and runtime revision agree; RUNNING does not establish source parity."
+    },
+    {
+      "kind": "huggingface",
+      "url": "https://szlholdings-llm-router-live.hf.space/api/build-info",
+      "observed_at": "2026-12-07T10:53:07.712523Z",
+      "notes": "Runtime self-reports SOURCE_BOUND to older GitHub revision; not an independent source-byte verification."
+    },
+    {
+      "kind": "pypi",
+      "url": "https://pypi.org/pypi/szl-router/1.2.1/json",
+      "observed_at": "2026-12-07T10:53:07.780456Z",
+      "notes": "Public release metadata and distribution digest readback; no release action performed."
+    },
+    {
+      "kind": "runtime",
+      "url": "https://github.com/szl-holdings/szl-org-health/actions/runs/47803747563",
+      "observed_at": "2026-12-07T10:53:08.268986Z",
+      "notes": "Completed independent edge-contract workflow: success; does not attest Worker source or paid settlement."
+    },
+    {
+      "kind": "runtime",
+      "url": "https://inference.a-11-oy.com/v1/models",
+      "observed_at": "2026-12-07T10:53:08.562811Z",
+      "notes": "Public catalog observed; no generation or paid settlement verified."
+    }
+  ]
+}
