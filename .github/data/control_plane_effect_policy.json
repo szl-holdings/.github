@@ -12968,6 +12968,387 @@
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/ci.yml:16"
         ]
       }
+    },
+    ".github/workflows/reusable-hf-deploy-constellation.yml": {
+      "intent_id": "canonical-constellation-ubuntu24-publisher-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:1eed02fbfeb76a8d9cfcd7d14be7fe831257d8da335736858e5f29d2f4cb272d",
+      "credentials": [
+        "GITHUB_TOKEN",
+        "HF_TOKEN"
+      ],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "github:repository:szl-holdings/szl-receipt-constellation:artifact:hf-deploy-evidence",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/szl-receipt-constellation:contents",
+          "access": "read"
+        },
+        {
+          "key": "huggingface:space:SZLHOLDINGS/szl-receipt-constellation",
+          "access": "external-write"
+        },
+        {
+          "key": "runner:guard:egress",
+          "access": "local-write"
+        },
+        {
+          "key": "runner:toolchain:python",
+          "access": "local-write"
+        },
+        {
+          "key": "stepsecurity:monitor:szl-holdings/szl-receipt-constellation",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:repository:szl-holdings/szl-receipt-constellation:artifact:hf-deploy-evidence",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 3
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/szl-receipt-constellation:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.configure",
+          "resource": "runner:guard:egress",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.telemetry",
+          "resource": "stepsecurity:monitor:szl-holdings/szl-receipt-constellation",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.toolchain.install",
+          "resource": "runner:toolchain:python",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "sdk.huggingface.restart_space",
+          "resource": "huggingface:space:SZLHOLDINGS/szl-receipt-constellation",
+          "access": "external-write",
+          "max_calls": 2
+        },
+        {
+          "sink": "sdk.repository.create_commit",
+          "resource": "huggingface:space:SZLHOLDINGS/szl-receipt-constellation",
+          "access": "external-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 5,
+      "required_controls": {
+        "triggers": [
+          "workflow_call"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": true,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/reusable-hf-deploy-constellation.yml": "sha256:1eed02fbfeb76a8d9cfcd7d14be7fe831257d8da335736858e5f29d2f4cb272d",
+          ".github/scripts/hf_constellation_publish_contract.py": "sha256:081a80d50a6e3260316ad9b7951b9bc0fc427802d415aa4942141b8889bd3cc7",
+          ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
+          "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:105",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:154",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:159",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:168",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:201",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:286",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:304",
+          "DYNAMIC_EXECUTION@.github/workflows/reusable-hf-deploy-constellation.yml:234",
+          "DYNAMIC_EXECUTION@.github/workflows/reusable-hf-deploy-constellation.yml:262",
+          "DYNAMIC_EXECUTION@.github/workflows/reusable-hf-deploy-constellation.yml:264",
+          "DYNAMIC_EXECUTION@.github/workflows/reusable-hf-deploy-constellation.yml:266",
+          "DYNAMIC_EXECUTION@.github/workflows/reusable-hf-deploy-constellation.yml:328",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:1712",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:906",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1127",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1139",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1140",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1153",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1163",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1169",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1170",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1349",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1351",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1353",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1366",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1385",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1390",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1412",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1432",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1641",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1642",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1644",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1646",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1655",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1656",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1767",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1778",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1780",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1881",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1961",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:1967",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:2094",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:309",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:801",
+          "PYTHON_DYNAMIC_EXECUTION@.github/scripts/hf_deploy_from_dockerfile.py:975",
+          "PYTHON_DYNAMIC_SUBPROCESS@.github/scripts/hf_deploy_from_dockerfile.py:263",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_constellation_publish_contract.py:4",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:2035",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:43",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:45",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:46",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:48",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:49",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:51",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:52",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:53",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:54",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:56",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:57",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:61",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:62",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:63",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:64",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:65",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:972",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_constellation_publish_contract.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_deploy_from_dockerfile.py:1",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@requirements/hf-publisher.lock:1",
+          "SDK_TARGET_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:1869",
+          "SDK_TARGET_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:974",
+          "SDK_TARGET_UNRESOLVED@.github/scripts/hf_deploy_from_dockerfile.py:998",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:116",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:117",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:140",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:181",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:182",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:183",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:184",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:185",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:186",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:187",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:188",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:189",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:190",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:191",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:192",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:193",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:194",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:195",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:196",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:207",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:208",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:209",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:210",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:211",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:212",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:213",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:214",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:215",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:216",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:217",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:222",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:232",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:233",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:234",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:235",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:236",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:237",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:238",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:245",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:246",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:247",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:248",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:257",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:258",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:259",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:260",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:261",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:262",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:263",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:264",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:265",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:266",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:267",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:268",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:276",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:277",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:278",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:279",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:280",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:318",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:319",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:320",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:321",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:322",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:323",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:324",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:325",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:326",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:327",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:328",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:329",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:330",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:331",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:332",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:333",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:334",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:335",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:336",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:337",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:338",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:339",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:340",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:341",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-hf-deploy-constellation.yml:342",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:116",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:117",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:181",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:182",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:185",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:186",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:187",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:190",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:191",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:194",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:195",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:196",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:207",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:208",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:212",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:213",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:214",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:215",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:222",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:232",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:233",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:237",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:238",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:245",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:257",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:258",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:259",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:260",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:261",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:262",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:263",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:264",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:265",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:266",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:267",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:276",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:277",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:278",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:279",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:280",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:318",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:319",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:322",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:323",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:324",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:327",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:328",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:331",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:332",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:335",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:336",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:339",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:340",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:341",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-hf-deploy-constellation.yml:342",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:113",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:120",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:177",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:229",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:242",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:252",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:272",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:313"
+        ]
+      }
+    },
+    ".github/workflows/reusable-hf-deploy-constellation-source-witness.yml": {
+      "intent_id": "readonly-constellation-publisher-source-witness-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:bd8ae8ff439ebf151d4ba0618e3a7d29a26e185ff9a4d1f38d9046ccc551a05c",
+      "credentials": [
+        "GITHUB_TOKEN"
+      ],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 2
+        }
+      ],
+      "max_external_writes": 0,
+      "required_controls": {
+        "triggers": [
+          "push"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/workflows/reusable-hf-deploy-constellation-source-witness.yml": "sha256:bd8ae8ff439ebf151d4ba0618e3a7d29a26e185ff9a4d1f38d9046ccc551a05c",
+          ".github/scripts/hf_constellation_publish_contract.py": "sha256:081a80d50a6e3260316ad9b7951b9bc0fc427802d415aa4942141b8889bd3cc7",
+          ".github/workflows/reusable-hf-deploy-constellation.yml": "sha256:1eed02fbfeb76a8d9cfcd7d14be7fe831257d8da335736858e5f29d2f4cb272d"
+        },
+        "unknowns": [
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_constellation_publish_contract.py:4",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_constellation_publish_contract.py:1",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation.yml:1",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation-source-witness.yml:1"
+        ]
+      }
     }
   }
 }

@@ -171,8 +171,6 @@ jobs:
       contents: read
     outputs:
       source_sha: ${{ steps.hf.outputs.source_sha }}
-      hf_repo: ${{ steps.hf.outputs.hf_repo }}
-      source_binding: ${{ steps.hf.outputs.source_binding }}
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -182,9 +180,7 @@ jobs:
       - name: Checkout caller source of truth
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # The admitted caller of this reusable workflow; admission has already
-          # pinned caller identity, event, ref and exact sha before this checkout.
-          repository: ${{ github.repository }}
+          repository: szl-holdings/a11oy
           path: caller
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -416,7 +412,7 @@ jobs:
   runtime-attestation:
     name: Attest the exact published source binding
     needs: hf-deploy
-    if: ${{ inputs.contract-only == false && inputs.runtime-identity == true }}
+    if: ${{ inputs.contract-only == false }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -508,17 +504,15 @@ jobs:
         with:
           name: hf-publication-inputs-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Require downloaded publication inputs for the binding mode
+      - name: Require both downloaded publication inputs
         run: |
           test -s hf-deploy-manifest.json
-          if [ "${{ needs.hf-deploy.outputs.source_binding }}" = "true" ]; then
-            test -s hf-source-binding-bind.json
-          fi
+          test -s hf-source-binding-bind.json
 
       - name: Attest exact running commit, bytes, and smoke routes
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO: ${{ needs.hf-deploy.outputs.hf_repo }}
+          HF_REPO: SZLHOLDINGS/a11oy
           WAIT_RUNNING: ${{ inputs.wait-running }}
         run: |
           set -euo pipefail
@@ -529,10 +523,9 @@ jobs:
             --wait-running "${WAIT_RUNNING}"
 
       - name: Verify running application source identity
-        if: needs.hf-deploy.outputs.source_binding == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_REPO: ${{ needs.hf-deploy.outputs.hf_repo }}
+          HF_REPO: SZLHOLDINGS/a11oy
           SOURCE_SHA: ${{ needs.hf-deploy.outputs.source_sha }}
           SOURCE_REVISION_VARIABLE: ${{ inputs.source-revision-variable }}
           SOURCE_REVISION_PROBE_PATH: ${{ inputs.source-revision-probe-path }}
