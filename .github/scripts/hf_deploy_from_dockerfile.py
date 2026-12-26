@@ -2081,6 +2081,16 @@ def deploy(args):
     print(f"\nHF commit: {commit.oid} -> {args.hf_repo}  added:{len(files)} pruned:{len(deleted)}")
     manifest["hf_commit_oid"] = commit.oid
     manifest["pruned"] = deleted
+    # Stamp the manifest's own digest so the source-facts binder can bind the
+    # exact bytes this deployment carried. The digest covers the manifest
+    # WITHOUT this field (canonical JSON), so the binder recomputes over the
+    # same pre-stamp bytes and the two agree. Computed after the push that
+    # created hf_commit_oid; never a hash of the manifest including itself.
+    _pre_stamp = {k: v for k, v in manifest.items() if k != "manifest_sha256"}
+    manifest["manifest_sha256"] = hashlib.sha256(
+        json.dumps(_pre_stamp, sort_keys=True, separators=(",", ":"),
+                   ensure_ascii=False, allow_nan=False).encode("utf-8")
+    ).hexdigest()
     if options:
         manifest["transaction"] = {
             "operation_id": options["operation_id"],
