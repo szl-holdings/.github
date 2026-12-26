@@ -1,0 +1,61 @@
+name: public Space smoke test
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+  push:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  public-space-smoke:
+    name: Public Space liveness
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout registry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Probe registered public health endpoints
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from urllib.error import URLError, HTTPError
+          from urllib.request import Request, urlopen
+
+          with open("SPACE_REGISTRY.json", encoding="utf-8") as handle:
+              registry = json.load(handle)
+
+          failures = []
+          for entry in registry["spaces"]:
+              url = entry["public_base_url"].rstrip("/") + entry["health_path"]
+              row = {
+                  "space": entry["space"],
+                  "url": url,
+                  "health_semantics": entry["health_semantics"],
+              }
+              try:
+                  request = Request(url, headers={"User-Agent": "szl-space-smoke/1"})
+                  with urlopen(request, timeout=20) as response:
+                      body = response.read(8192).decode("utf-8", "replace")
+                      row["http_status"] = response.status
+                      row["state"] = "PASS" if 200 <= response.status < 300 else "UNKNOWN"
+                      row["body_prefix"] = body[:160]
+              except (HTTPError, URLError, TimeoutError, OSError) as exc:
+                  row["state"] = "UNKNOWN"
+                  row["error_class"] = type(exc).__name__
+                  row["error"] = str(exc)[:240]
+              print(json.dumps(row, sort_keys=True))
+              if row["state"] != "PASS":
+                  failures.append(row["space"])
+
+          if failures:
+              print("Registered Space liveness did not produce PASS for: " + ", ".join(failures))
+              sys.exit(1)
+          print("All registered Space liveness probes returned PASS.")
+          PY

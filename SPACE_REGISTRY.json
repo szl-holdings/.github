@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SZL Hugging Face Space registry",
+  "description": "Source and public liveness map. HTTP health is transport evidence only; production readiness remains a separately signed gate.",
+  "version": 1,
+  "observed_at": "2026-12-07",
+  "spaces": [
+    {
+      "space": "SZLHOLDINGS/a11oy",
+      "canonical_source_repo": "szl-holdings/a11oy",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-a11oy.hf.space",
+      "health_path": "/healthz",
+      "operational_readiness_path": "/api/a11oy/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/killinchu",
+      "canonical_source_repo": "szl-holdings/killinchu",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-killinchu.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/counsel",
+      "canonical_source_repo": "szl-holdings/counsel",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-counsel.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/terra",
+      "canonical_source_repo": "szl-holdings/terra",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-terra.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/sentra",
+      "canonical_source_repo": "szl-holdings/sentra",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-sentra.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/finance",
+      "canonical_source_repo": "szl-holdings/finance",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-finance.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/lyte",
+      "canonical_source_repo": "szl-holdings/lyte-services",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-lyte.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/vertical-services",
+      "canonical_source_repo": "szl-holdings/vertical-services",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-vertical-services.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/anatomy",
+      "canonical_source_repo": "szl-holdings/anatomy",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-anatomy.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/szl-command-lab",
+      "canonical_source_repo": "szl-holdings/szl-command-lab",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-szl-command-lab.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/david-leads",
+      "canonical_source_repo": "szl-holdings/david-leads",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-david-leads.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/szl-frontier",
+      "canonical_source_repo": "szl-holdings/szl-frontier",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-szl-frontier.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    },
+    {
+      "space": "SZLHOLDINGS/szl-model-inference-lab",
+      "canonical_source_repo": "szl-holdings/szl-model-inference-lab",
+      "source_mapping_state": "NAME_MATCH_REQUIRES_REVISION_CHECK",
+      "public_base_url": "https://szlholdings-szl-model-inference-lab.hf.space",
+      "health_path": "/healthz",
+      "health_semantics": "PROCESS_LIVENESS_ONLY",
+      "readiness_semantics": "REQUIRES_SIGNED_EVIDENCE"
+    }
+  ]
+}
