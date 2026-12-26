@@ -1102,17 +1102,8 @@
         "readback": true
       },
       "trusted_transitives": {
-<<<<<<< HEAD
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fcfdbbde2c4b614c026cf5af36f272b8309465d4b92dd2bb0cf9ca5733c050d6",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676"
-=======
-        ".github/scripts/control_plane_effect_gate.py": "sha256:7568ff890fff5af195b96652f35b06bd3dbb2615894fd9058bfa2bbbb7cd6edb",
-<<<<<<< HEAD
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b41a6363fbb2db312b35d4e64fb6157e666b33b16cf639b43f100a844a9146fe"
->>>>>>> 0696388 (fix(governance): close digest token scope gaps)
-=======
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9b4b5bd68a293d2c3ac1ff79f2c86f82cdac09817eabf5d1abf75aed467e84ef"
->>>>>>> 0a4d357 (test(governance): remove redundant local import)
+        ".github/scripts/control_plane_effect_gate.py": "sha256:253d23c48c7a6a525e0fea547e90888e506972541c442bfc93a5d709ce11aefc",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9a83ba255449ca274e0a1435d33363c85df9cd9beab2540b28337e602cee5c72"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4229,17 +4220,8 @@
         "readback": false
       },
       "trusted_transitives": {
-<<<<<<< HEAD
-        ".github/scripts/control_plane_effect_gate.py": "sha256:fcfdbbde2c4b614c026cf5af36f272b8309465d4b92dd2bb0cf9ca5733c050d6",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676"
-=======
-        ".github/scripts/control_plane_effect_gate.py": "sha256:7568ff890fff5af195b96652f35b06bd3dbb2615894fd9058bfa2bbbb7cd6edb",
-<<<<<<< HEAD
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b41a6363fbb2db312b35d4e64fb6157e666b33b16cf639b43f100a844a9146fe"
->>>>>>> 0696388 (fix(governance): close digest token scope gaps)
-=======
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9b4b5bd68a293d2c3ac1ff79f2c86f82cdac09817eabf5d1abf75aed467e84ef"
->>>>>>> 0a4d357 (test(governance): remove redundant local import)
+        ".github/scripts/control_plane_effect_gate.py": "sha256:253d23c48c7a6a525e0fea547e90888e506972541c442bfc93a5d709ce11aefc",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9a83ba255449ca274e0a1435d33363c85df9cd9beab2540b28337e602cee5c72"
       },
       "reviewed_unknowns": {
         "files": {
@@ -11626,7 +11608,7 @@
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_build_drift_alert.py": "sha256:c2185652af353d2e1efafb1e2d02291a6a39a513a9ddc9d42e65ba95f547272c",
           ".github/scripts/test_bundle_ref_check.py": "sha256:e63582db27bb0ecb0e9b5d5ed425abfcd0a1cba9016dca6dfd7841a503a3221e",
-          ".github/scripts/test_ci_health_digest.py": "sha256:cea6b3118facfbc12f8b8e1e26b0dc455a0acf3e497982026198f95e21a7e93f",
+          ".github/scripts/test_ci_health_digest.py": "sha256:e2c6ca453f9a17af6f55c36cb5b1d958d036921f2454750701e92d743b3da92a",
           ".github/scripts/test_code_security_drift.py": "sha256:c42d1cfbcc1e38df4c4ee76b87e02b69fd0378dfcdac22941ab188f27c6e3a61",
           ".github/scripts/test_doctrine_check.py": "sha256:97b0da8a0068c00a3a3d06e0d12ecc7fedc10247a09a50027f3bef514bd0ec1d",
           ".github/scripts/test_energy_provenance_check.py": "sha256:ccd110d4c3e2fb3a089529713b0828da662b62ac93bdf7f821150f4ec28b41fb",
@@ -11771,7 +11753,7 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:18",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:19",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:3",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:456",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_ci_health_digest.py:478",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_code_security_drift.py:10",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_code_security_drift.py:11",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_code_security_drift.py:7",
@@ -11976,8 +11958,6 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:260",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:263",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:266",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:269",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:276",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:282",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:283",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:284",
@@ -11997,17 +11977,8 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:298",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:299",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:300",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:301",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:302",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:303",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:311",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:318",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:32",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:322",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:331",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:339",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:34",
-          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:346",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:36",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:38",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:41",
@@ -12018,18 +11989,29 @@
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:74",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:84",
           "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:92",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:282",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:283",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:287",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:288",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:289",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:290",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:293",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:294",
-          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:296",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:297",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:298",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:300",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:269",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:276",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:301",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:302",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:303",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:311",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:318",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:322",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:331",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:339",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/tests.yml:346",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:282",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:283",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:288",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:289",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:296",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:301",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:302",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/tests.yml:303"
