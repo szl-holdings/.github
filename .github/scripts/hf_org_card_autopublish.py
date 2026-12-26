@@ -25,6 +25,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import hf_space_visibility as visibility  # noqa: E402
 import hf_static_space_deploy as deploy  # noqa: E402
+from hf_org_card_publish_cleanup import failure_summary  # noqa: E402
 
 SCHEMA = "szl.hf-org-card-autopublish/v1"
 SOURCE_REPOSITORY = "szl-holdings/.github"
@@ -136,10 +137,31 @@ def publish_org_card(
     }
 
 
+def safe_evidence(value: Any) -> Any:
+    """Keep file digests and status checks without recording signed redirect URLs."""
+    if isinstance(value, list):
+        return [safe_evidence(item) for item in value]
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "error":
+                result[key] = "[REDACTED]"
+            elif key.endswith("_url") and isinstance(item, str):
+                public_path = item.partition("?")[0].partition("#")[0]
+                result[key] = (
+                    public_path if re.fullmatch(r"https://[A-Za-z0-9.-]+(?:/[^\\\s]*)?", public_path)
+                    else "[REDACTED]"
+                )
+            else:
+                result[key] = safe_evidence(item)
+        return result
+    return value
+
+
 def write_report(path: Path | None, report: dict[str, Any]) -> None:
     payload = (
         json.dumps(
-            deploy.sanitize_report(report),
+            safe_evidence(deploy.sanitize_report(report)),
             sort_keys=True,
             indent=2,
             allow_nan=False,
@@ -171,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     report: dict[str, Any] = {
         "schema": SCHEMA,
         "state": "FAILED",
-        "source_revision": args.source_sha,
+        "source_revision": args.source_sha if SHA40.fullmatch(args.source_sha) else None,
     }
     try:
         repo_root = args.repo_root.resolve()
@@ -189,10 +211,35 @@ def main(argv: list[str] | None = None) -> int:
         write_report(args.report, report)
         return 0
     except deploy.PublicationVerificationError as exc:
-        report.update(exc.result)
-        report["error"] = deploy.describe_exception(exc)
+        # Keep commit receipts and verification outcomes, never raw provider responses.
+        report["state"] = "COMMIT_CREATED_UNVERIFIED"
+        for key in ("hf_commit", "hub_head", "live_source_revision"):
+            value = exc.result.get(key)
+            if isinstance(value, str) and SHA40.fullmatch(value):
+                report[key] = value
+        for key in ("manifest_status", "smoke_status"):
+            value = exc.result.get(key)
+            if type(value) is int and 0 <= value <= 599:
+                report[key] = value
+        for key in (
+            "remote_file_set_match", "immutable_files_match", "manifest_same_origin",
+            "manifest_bookend_match", "smoke_same_origin", "runtime_files_match",
+        ):
+            if type(exc.result.get(key)) is bool:
+                report[key] = exc.result[key]
+        for key in ("immutable_file_readback", "runtime_file_readback"):
+            if isinstance(exc.result.get(key), list):
+                report[key] = exc.result[key]
+        report.update(failure_summary(exc, "READBACK_UNVERIFIED"))
     except Exception as exc:
-        report["error"] = deploy.describe_exception(exc)
+        code = "UNEXPECTED_ERROR"
+        if isinstance(exc, AuthorityError):
+            code = "AUTHORITY_REJECTED"
+        elif isinstance(exc, deploy.ContractError):
+            code = "CONTRACT_REJECTED"
+        elif isinstance(exc, visibility.VisibilityContractError):
+            code = "VISIBILITY_UNVERIFIED"
+        report.update(failure_summary(exc, code))
     write_report(args.report, report)
     return 1
 
