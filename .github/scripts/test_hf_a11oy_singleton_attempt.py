@@ -165,10 +165,12 @@ class AttemptTests(unittest.TestCase):
         self.assertNotIn("hf-estate-upgrade-latest.json", text)
         self.assertIn("--candidate \"$report_dir/candidate.json\"", text)
         self.assertIn('--output "$report_dir/report.json"', text)
-        self.assertIn('cat "$report_dir/report.json"', text)
+        helper = (ROOT / ".github/scripts/hf_a11oy_singleton_steps.py").read_text(encoding="utf-8")
+        self.assertIn("hf_a11oy_singleton_steps.py persist-issue", text)
+        self.assertIn('report_dir() / "report.json"', helper)
         self.assertIn("steps.finalize.outputs.exit_code", text)
         self.assertIn("steps.finalize.outcome == 'success'", text)
-        self.assertIn("gh issue reopen", text)
+        self.assertIn('_gh("issue", "reopen"', helper)
         self.assertIn("github.run_attempt", text)
 
 
