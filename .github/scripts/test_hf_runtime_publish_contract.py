@@ -55,6 +55,7 @@ SOLO_GREEN_MERGE_RUN = {
     "EVENT_WORKFLOW_CONCLUSION": "success",
     # A squash merge can change the main SHA after the upstream PR head.
     "EVENT_WORKFLOW_HEAD_SHA": "3" * 40,
+    "EVENT_WORKFLOW_RUN_ID": "46521033462",
 }
 
 
@@ -86,6 +87,8 @@ class RuntimePublishContractTests(unittest.TestCase):
             ("EVENT_WORKFLOW_EVENT", "schedule"),
             ("EVENT_WORKFLOW_CONCLUSION", "failure"),
             ("EVENT_WORKFLOW_HEAD_SHA", "not-a-sha"),
+            ("EVENT_WORKFLOW_RUN_ID", ""),
+            ("EVENT_WORKFLOW_RUN_ID", "0"),
         )
         for key, value in bad_values:
             with self.subTest(key=key), self.assertRaises(ValueError):

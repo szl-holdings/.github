@@ -44,6 +44,10 @@ def validate(env):
         need(env.get("EVENT_WORKFLOW_EVENT") in {"pull_request", "push", "workflow_dispatch"})
         need(env.get("EVENT_WORKFLOW_CONCLUSION") == "success")
         need(bool(re.fullmatch(r"[0-9a-f]{40}", env.get("EVENT_WORKFLOW_HEAD_SHA", ""))))
+        # The shape check above is not a guarantee: the run id is what
+        # hf_workflow_run_provenance.py re-reads from the API and compares
+        # this payload against. Refuse publication when it is absent.
+        need(bool(re.fullmatch(r"[1-9][0-9]{0,19}", env.get("EVENT_WORKFLOW_RUN_ID", ""))))
     need(env.get("DEPLOY_REF") == env["EVENT_SHA"])
     need(env.get("HF_REPO") == "SZLHOLDINGS/a11oy")
     need(env.get("RUNTIME_IDENTITY") == env.get("REQUIRE_TIP") == "true")
