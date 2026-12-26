@@ -104,11 +104,6 @@ COMPILED = [
     ".github/scripts/hf_a11oy_singleton_steps.py",
     ".github/scripts/test_hf_a11oy_singleton_steps.py",
 ]
-TESTS = [
-    ".github/scripts/test_hf_a11oy_singleton_verify.py",
-    ".github/scripts/test_hf_a11oy_singleton_attempt.py",
-    ".github/scripts/test_hf_a11oy_singleton_steps.py",
-]
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 ISSUE_MARKER = "<!-- szl-hf-single-a11oy-report -->"
 
@@ -157,8 +152,9 @@ def credential_check() -> int:
 
 
 def contract(root: Path) -> int:
+    # Test suites are invoked directly by the workflow so the repository
+    # contract verifier can see their execution path.
     for cmd in ([sys.executable, "-m", "py_compile", *COMPILED],
-                *([sys.executable, t] for t in TESTS),
                 ["git", "diff", "--check"]):
         rc = subprocess.run(cmd, cwd=root).returncode
         if rc != 0:

@@ -97,7 +97,11 @@ jobs:
             "requests>=2.32,<3"
 
       - name: Verify permanent no-clone contract
-        run: python .github/scripts/hf_a11oy_singleton_steps.py contract
+        run: |
+          python .github/scripts/test_hf_a11oy_singleton_steps.py
+          python .github/scripts/test_hf_a11oy_singleton_verify.py
+          python .github/scripts/test_hf_a11oy_singleton_attempt.py
+          python .github/scripts/hf_a11oy_singleton_steps.py contract
 
       - name: Prove Dockerfile-derived byte parity with canonical Space
         if: github.event_name != 'pull_request'
