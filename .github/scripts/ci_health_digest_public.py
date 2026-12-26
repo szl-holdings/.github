@@ -164,6 +164,52 @@ def public_digest(
         f"and **{dynamic} GitHub-managed dynamic workflows** inspected. "
         f"Registered active entries: **{registered}**; excluded non-default files: **{excluded}**.",
         "",
+
+    ]
+    unreadable = coverage.get("unreadable_repositories") or []
+    if not isinstance(unreadable, list):
+        raise PublicationError("unreadable repository evidence is malformed")
+    unreadable_count = len(unreadable)
+    not_found = 0
+    inaccessible = 0
+    public_unreadable: list[str] = []
+    by_name = {
+        str(item.get("name")): item
+        for item in repositories
+        if isinstance(item, Mapping)
+    }
+    for item in unreadable:
+        if not isinstance(item, Mapping):
+            raise PublicationError("unreadable repository entry is malformed")
+        state = item.get("state")
+        name = item.get("repository")
+        if state not in {"NOT_FOUND", "UNACCESSIBLE"} or not isinstance(name, str):
+            raise PublicationError("unreadable repository state is unknown")
+        if state == "NOT_FOUND":
+            not_found += 1
+        else:
+            inaccessible += 1
+        metadata = by_name.get(name)
+        if metadata is not None and _public(metadata, name):
+            public_unreadable.append(f"{name} ({state})")
+    tick = chr(96)
+    lines.append(
+        f"Unreadable repositories recorded: **{unreadable_count}** "
+        f"(NOT_FOUND **{not_found}**, UNACCESSIBLE **{inaccessible}**). "
+        "They are not dropped from the organization inventory and are not treated as healthy."
+    )
+    if public_unreadable:
+        lines.append(
+            "Public unreadable repositories: "
+            + ", ".join(tick + _cell(item) + tick for item in public_unreadable)
+            + "."
+        )
+    elif unreadable_count:
+        lines.append(
+            "Unreadable repository identities are withheld because they are not public."
+        )
+    lines.extend([
+        "",
         f"Authentication mode: `{_cell(authentication_mode)}`; credential value recorded: `false`.",
         "",
         f"**{total} red workflow(s)** across the observed estate — "
@@ -176,7 +222,7 @@ def public_digest(
         "Branch protection is **NOT VERIFIED** by this digest. Default-branch file existence and "
         + "branch-bound runs do not establish enforced branch policies or current-head CI success.",
         "",
-    ]
+    ])
     lines.extend(rows)
     if total == 0:
         lines.append("No red latest workflow runs were observed in the completed sweep. This is not a release or runtime qualification.")

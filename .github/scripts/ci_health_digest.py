@@ -335,10 +335,31 @@ def main(argv: Sequence[str] | None = None) -> int:
         dispositions = public.dispositions
         issue = upsert_issue(body, red_total=red_total)
         notification = maybe_notify(actionable, red_total)
+        published_coverage = dict(coverage)
+        raw_unreadable = published_coverage.get("unreadable_repositories") or []
+        public_names = {
+            str(item.get("name"))
+            for item in reader.repositories
+            if isinstance(item, dict)
+            and item.get("private") is False
+            and item.get("visibility") == "public"
+        }
+        published_coverage["unreadable_repositories"] = [
+            {
+                "state": item.get("state"),
+                **(
+                    {"repository": item.get("repository")}
+                    if item.get("repository") in public_names
+                    else {"repository": None, "identity": "withheld_not_public"}
+                ),
+            }
+            for item in raw_unreadable
+            if isinstance(item, dict)
+        ]
         report.update(
             {
                 "status": "VERIFIED",
-                "coverage": coverage,
+                "coverage": published_coverage,
                 "red_runs": public.red_runs,
                 "publication": {
                     "scope": "public-detail-restricted-aggregate/v1",

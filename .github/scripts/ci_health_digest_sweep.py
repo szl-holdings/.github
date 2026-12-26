@@ -154,6 +154,33 @@ def classify(
     return "ACTIONABLE", ""
 
 
+UNREADABLE_STATES = {"NOT_FOUND", "UNACCESSIBLE"}
+
+
+def classify_unreadable_repository(token: str, repository: str) -> str:
+    """Classify a repository whose Actions workflow registry returned 404.
+
+    A repository that is itself gone or hidden is NOT_FOUND. A repository that
+    is still readable, but whose Actions registry is hidden or disabled, is
+    UNACCESSIBLE. Any other API failure stays terminal.
+    """
+    try:
+        _, payload = request_json(
+            token,
+            f"https://api.github.com/repos/{ORG}/{urllib.parse.quote(repository, safe='')}",
+            operation=f"classify unreadable repository {repository}",
+        )
+    except ApiError as exc:
+        if exc.status == 404:
+            return "NOT_FOUND"
+        raise
+    if not isinstance(payload, dict) or payload.get("name") != repository:
+        raise DigestError(
+            f"unreadable repository classification for {repository} is malformed"
+        )
+    return "UNACCESSIBLE"
+
+
 def list_workflows(
     token: str,
     repository: str,
@@ -429,9 +456,16 @@ def repository_reds(
 ) -> tuple[str, tuple[RedRun, ...], int, int, int, int]:
     name = str(repository["name"])
     default_branch = str(repository["default_branch"])
+    try:
+        listed = list_workflows(token, name)
+    except ApiError as exc:
+        if exc.status != 404:
+            raise
+        state = classify_unreadable_repository(token, name)
+        return (name, tuple(), 0, 0, 0, 0, state)
     registered = tuple(
         item
-        for item in list_workflows(token, name)
+        for item in listed
         if item.get("state") == "active"
     )
     source_registered: list[Mapping[str, Any]] = []
@@ -497,6 +531,7 @@ def repository_reds(
         len(dynamic_registered),
         len(registered),
         excluded,
+        "READ",
     )
 
 
@@ -510,6 +545,8 @@ def sweep(
     github_managed_dynamic_workflows = 0
     registered_active_workflows = 0
     excluded_non_default_workflows = 0
+    unreadable: list[dict[str, str]] = []
+    queried = 0
     with ThreadPoolExecutor(max_workers=8) as executor:
         for (
             name,
@@ -518,7 +555,16 @@ def sweep(
             dynamic_count,
             registered_count,
             excluded_count,
+            access_state,
         ) in executor.map(lambda item: repository_reds(token, item), active):
+            if access_state != "READ":
+                if access_state not in UNREADABLE_STATES:
+                    raise DigestError(
+                        f"repository {name} returned unknown access state {access_state!r}"
+                    )
+                unreadable.append({"repository": name, "state": access_state})
+                continue
+            queried += 1
             default_branch_workflows += default_count
             github_managed_dynamic_workflows += dynamic_count
             registered_active_workflows += registered_count
@@ -532,7 +578,9 @@ def sweep(
         "organization_repositories": len(repositories),
         "active_repositories": len(active),
         "archived_repositories": len(repositories) - len(active),
-        "queried_active_repositories": len(active),
+        "queried_active_repositories": queried,
+        "unreadable_repositories": sorted(unreadable, key=lambda item: item["repository"].lower()),
+        "unreadable_repository_count": len(unreadable),
         "active_workflows": inspected_workflows,
         "default_branch_workflows": default_branch_workflows,
         "github_managed_dynamic_workflows": github_managed_dynamic_workflows,
