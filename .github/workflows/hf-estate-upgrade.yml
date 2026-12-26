@@ -36,7 +36,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: hf-canonical-a11oy-verification-${{ github.event_name }}-${{ github.ref }}
@@ -49,7 +48,6 @@ jobs:
     timeout-minutes: 180
     env:
       HF_HUB_DISABLE_PROGRESS_BARS: "1"
-      REPORT_ISSUE_TITLE: '[hf-canonicalization-report] single A11oy Space'
     steps:
       - name: Checkout singleton verifier
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -69,14 +67,9 @@ jobs:
           PUBLISH_INPUT: ${{ inputs.publish }}
         run: python .github/scripts/hf_a11oy_singleton_steps.py mode
 
-      - name: Checkout authoritative protected A11oy source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: szl-holdings/a11oy
-          ref: main
-          path: a11oy-source
-          fetch-depth: 0
-          persist-credentials: false
+      - name: Fetch authoritative protected A11oy source (anonymous, pinned)
+        shell: bash
+        run: python .github/scripts/hf_a11oy_singleton_steps.py fetch-a11oy --dest a11oy-source
 
       - name: Bind exact protected A11oy main revision
         id: source
@@ -110,19 +103,7 @@ jobs:
           HF_ORG_TOKEN: ${{ secrets.HF_ORG_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ steps.source.outputs.sha }}
-        run: |
-          set -euo pipefail
-          report_dir="$RUNNER_TEMP/hf-singleton-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          mkdir -p "$report_dir"
-          python .github/scripts/hf_module_drift_check.py \
-            --repo-root a11oy-source \
-            --github-repo szl-holdings/a11oy \
-            --hf-repo SZLHOLDINGS/a11oy \
-            --github-ref "$EXPECTED_SHA" \
-            --hf-ref main \
-            --allow a11oy-source/.github/hf-module-drift-allow.json \
-            --report-out "$report_dir/drift.json"
-          python .github/scripts/hf_a11oy_singleton_steps.py drift-report-check --report "$report_dir/drift.json"
+        run: python .github/scripts/hf_a11oy_singleton_steps.py drift --repo-root a11oy-source
 
       - name: Verify canonical runtime, routes, collections, and clone absence
         if: github.event_name != 'pull_request'
@@ -159,25 +140,25 @@ jobs:
             --publish "${PUBLISH:-false}" \
             --verifier-exit "$VERIFIER_EXIT"
 
-      - name: Upload immutable singleton evidence
+      - name: Bind evidence to this attempt in an immutable manifest
         if: always() && github.event_name != 'pull_request' && steps.finalize.outcome == 'success'
+        id: manifest
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ steps.source.outputs.sha }}
+        run: python .github/scripts/hf_a11oy_singleton_steps.py manifest
+
+      - name: Upload immutable singleton evidence
+        if: always() && github.event_name != 'pull_request' && steps.manifest.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: hf-canonical-a11oy-${{ github.run_id }}-${{ github.run_attempt }}
+          name: hf-canonical-a11oy-evidence
           path: |
+            ${{ runner.temp }}/hf-singleton-${{ github.run_id }}-${{ github.run_attempt }}/evidence-manifest.json
             ${{ runner.temp }}/hf-singleton-${{ github.run_id }}-${{ github.run_attempt }}/report.json
             ${{ runner.temp }}/hf-singleton-${{ github.run_id }}-${{ github.run_attempt }}/drift.json
           if-no-files-found: error
           retention-days: 90
-
-      - name: Persist current result in deterministic issue
-        if: always() && steps.mode.outputs.publish == 'true' && steps.finalize.outcome == 'success'
-        shell: bash
-        env:
-          ATTEMPT_OUTCOME: ${{ steps.finalize.outputs.outcome }}
-          EXPECTED_SHA: ${{ steps.source.outputs.sha }}
-          GH_TOKEN: ${{ github.token }}
-        run: python .github/scripts/hf_a11oy_singleton_steps.py persist-issue
 
       - name: Publish job summary
         if: always() && github.event_name != 'pull_request'

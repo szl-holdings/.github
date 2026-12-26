@@ -4,8 +4,11 @@
 Moves the workflow's former inline shell/Python bodies into one reviewed,
 hash-pinned source so the control-plane effect boundary can declare them.
 Effects: local reads/writes under the checkout and RUNNER_TEMP and the GitHub
-step files; persist-issue edits/creates/reopens one deterministic issue in
-GITHUB_REPOSITORY through the gh CLI (GH_TOKEN = github.token, issues:write).
+step files only. fetch-a11oy performs one anonymous, credential-free read of the
+public canonical A11oy repository and pins the exact protected main SHA; there
+is no GitHub write path (the former issue mirror was removed so the workflow
+needs only contents: read). manifest binds run id, run attempt, verifier SHA,
+expected source SHA and the sha256 of every evidence file into the payload.
 credential-check only tests that HF_ORG_TOKEN is non-empty; it never prints it.
 """
 from __future__ import annotations
@@ -62,6 +65,29 @@ def drift_report_check(report_path: Path) -> int:
     return 0
 
 
+def drift(repo_root: Path, expected_sha: str, report: Path) -> int:
+    """Run the byte-parity check against the pinned A11oy tree.
+
+    The allowlist is data inside the fetched A11oy tree (repo_root), resolved
+    at runtime so it is never mistaken for a file of this repository.
+    """
+    if not SHA_RE.match(expected_sha or ""):
+        print("::error::No pinned A11oy revision for the parity check.")
+        return 2
+    report.parent.mkdir(parents=True, exist_ok=True)
+    allow = repo_root / ".github" / "hf-module-drift-allow.json"
+    checker = Path(__file__).resolve().with_name("hf_module_drift_check.py")
+    cmd = [sys.executable, str(checker), "--repo-root", str(repo_root),
+           "--github-repo", "szl-holdings/a11oy", "--hf-repo", "SZLHOLDINGS/a11oy",
+           "--github-ref", expected_sha, "--hf-ref", "main",
+           "--allow", str(allow), "--report-out", str(report)]
+    rc = subprocess.run(cmd).returncode
+    if rc != 0:
+        print(f"::error::Canonical byte parity checker failed (exit {rc}).")
+        return rc
+    return drift_report_check(report)
+
+
 def summary(report_path: Path, finalize_outcome: str, summary_path: Path) -> int:
     with summary_path.open("a", encoding="utf-8") as out:
         out.write("## Canonical A11oy verification\n\n")
@@ -105,7 +131,9 @@ COMPILED = [
     ".github/scripts/test_hf_a11oy_singleton_steps.py",
 ]
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
-ISSUE_MARKER = "<!-- szl-hf-single-a11oy-report -->"
+A11OY_REMOTE = "https://github.com/szl-holdings/a11oy.git"
+EVIDENCE_ARTIFACT = "hf-canonical-a11oy-evidence"
+MANIFEST_SCHEMA = "szl.hf-canonical-a11oy.evidence-manifest.v1"
 
 
 def _append(var: str, line: str) -> None:
@@ -163,47 +191,109 @@ def contract(root: Path) -> int:
     return contract_scan(root)
 
 
-def _gh(*args: str, capture: bool = False) -> str:
-    proc = subprocess.run(["gh", *args], check=True, text=True,
-                          capture_output=capture)
-    return proc.stdout if capture else ""
+def _git(args: list[str], *, cwd: Path | None = None) -> subprocess.CompletedProcess:
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1",
+           "GIT_CONFIG_GLOBAL": os.devnull, "GIT_ASKPASS": "true"}
+    env.pop("GITHUB_TOKEN", None)
+    env.pop("GH_TOKEN", None)
+    return subprocess.run(["git", "-c", "credential.helper=", *args], cwd=cwd, env=env,
+                          capture_output=True, text=True)
 
 
-def persist_issue(report: Path, title: str, outcome: str, expected_sha: str) -> int:
-    if not report.is_file():
-        raise SystemExit(f"missing adjudicated report: {report}")
-    repo = os.environ["GITHUB_REPOSITORY"]
-    run_url = f"{os.environ['GITHUB_SERVER_URL']}/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}"
-    body = "\n".join([
-        ISSUE_MARKER,
-        "# Single governed A11oy Space",
-        "",
-        f"- Current attempt outcome: **{outcome}** (attempt {os.environ['GITHUB_RUN_ATTEMPT']})",
-        "",
-        f"- Run: {run_url}",
-        f"- Verifier revision: {BT}{os.environ['GITHUB_SHA']}{BT}",
-        f"- Expected A11oy source: {BT}{expected_sha}{BT}",
-        "",
-        f"{FENCE}json",
-        report.read_text(encoding="utf-8").rstrip("\n"),
-        FENCE,
-        "",
-    ])
-    body_file = report.parent / "issue.md"
-    body_file.write_text(body, encoding="utf-8")
-    listed = json.loads(_gh("issue", "list", "--repo", repo, "--state", "all",
-                            "--search", f"{title} in:title", "--json", "number,title",
-                            capture=True) or "[]")
-    numbers = [str(i["number"]) for i in listed if i.get("title") == title]
-    if numbers:
-        number = numbers[0]
-        _gh("issue", "edit", number, "--repo", repo, "--body-file", str(body_file))
-        state = _gh("issue", "view", number, "--repo", repo, "--json", "state", "--jq", ".state",
-                    capture=True).strip()
-        if outcome == "FAILED" and state == "CLOSED":
-            _gh("issue", "reopen", number, "--repo", repo)
-    else:
-        _gh("issue", "create", "--repo", repo, "--title", title, "--body-file", str(body_file))
+def fetch_source(dest: Path, remote: str = A11OY_REMOTE) -> int:
+    """Anonymously fetch the exact protected-main revision of canonical A11oy.
+
+    Fails closed when the destination is not empty (no stale-tree reuse), when
+    main cannot be resolved to one 40-hex SHA, or when main moves between the
+    ls-remote pin and the fetch. No credential is ever presented.
+    """
+    if dest.exists() and any(dest.iterdir()):
+        print(f"::error::A11oy source destination is not empty: {dest}")
+        return 2
+    ls = _git(["ls-remote", "--exit-code", remote, "refs/heads/main"])
+    lines = [ln.split("\t") for ln in ls.stdout.splitlines() if ln.strip()]
+    if ls.returncode != 0 or len(lines) != 1 or lines[0][1:] != ["refs/heads/main"] \
+            or not SHA_RE.match(lines[0][0]):
+        print("::error::Could not pin exact protected A11oy main revision.")
+        return 2
+    pinned = lines[0][0]
+    dest.mkdir(parents=True, exist_ok=True)
+    for args in (["init", "-q", str(dest)],
+                 ["-C", str(dest), "fetch", "--no-tags", "-q", remote,
+                  "+refs/heads/main:refs/remotes/origin/main"]):
+        if _git(args).returncode != 0:
+            print("::error::A11oy source fetch failed.")
+            return 2
+    fetched = _git(["-C", str(dest), "rev-parse", "refs/remotes/origin/main"]).stdout.strip()
+    if fetched != pinned:
+        print("::error::A11oy main moved between pin and fetch; refusing a mixed source.")
+        return 2
+    if _git(["-C", str(dest), "checkout", "-q", "--detach", pinned]).returncode != 0:
+        print("::error::Could not check out pinned A11oy revision.")
+        return 2
+    head = _git(["-C", str(dest), "rev-parse", "HEAD"]).stdout.strip()
+    if head != pinned:
+        print("::error::Checked-out A11oy revision does not match the pin.")
+        return 2
+    return 0
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def manifest(rdir: Path, expected_sha: str) -> int:
+    """Bind this attempt's evidence into an immutable in-payload manifest.
+
+    The artifact name is static; run id, attempt, verifier SHA, expected
+    source SHA and per-file sha256 live inside the payload, so any replay of an
+    older attempt's files is detectable from the bytes alone.
+    """
+    report_path = rdir / "report.json"
+    if not report_path.is_file():
+        print("::error::missing adjudicated report; no manifest for this attempt.")
+        return 2
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    run_id = os.environ.get("GITHUB_RUN_ID", "")
+    attempt = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+    if str(report.get("github_run_id")) != run_id or str(report.get("github_run_attempt")) != attempt:
+        print("::error::report run/attempt does not match the current attempt.")
+        return 2
+    if not SHA_RE.match(expected_sha or "") or report.get("expected_github_source_sha") != expected_sha:
+        print("::error::report source binding does not match the pinned A11oy revision.")
+        return 2
+    files = {}
+    for name in ("report.json", "drift.json"):
+        p = rdir / name
+        files[name] = {"sha256": _sha256(p), "bytes": p.stat().st_size} if p.is_file() else None
+    payload = {
+        "schema": MANIFEST_SCHEMA,
+        "artifact": EVIDENCE_ARTIFACT,
+        "github_repository": os.environ.get("GITHUB_REPOSITORY", ""),
+        "github_run_id": run_id,
+        "github_run_attempt": attempt,
+        "github_sha": os.environ.get("GITHUB_SHA", ""),
+        "expected_github_source_sha": expected_sha,
+        "outcome": report.get("outcome"),
+        "files": files,
+    }
+    out = rdir / "evidence-manifest.json"
+    if out.exists():
+        print("::error::evidence manifest already exists for this attempt; refusing overwrite.")
+        return 2
+    data = json.dumps(payload, indent=2, sort_keys=True) + "\n"
+    out.write_text(data, encoding="utf-8")
+    digest = _sha256(out)
+    target = os.environ.get("GITHUB_STEP_SUMMARY")
+    if target:
+        with open(target, "a", encoding="utf-8") as fh:
+            fh.write(f"- Evidence manifest sha256: {BT}{digest}{BT} "
+                     f"(run {run_id} attempt {attempt})\n")
     return 0
 
 
@@ -241,10 +331,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("credential-check")
     k = sub.add_parser("contract")
     k.add_argument("--root", type=Path, default=Path("."))
-    i = sub.add_parser("persist-issue")
-    i.add_argument("--title", default=os.environ.get("REPORT_ISSUE_TITLE", ""))
-    i.add_argument("--outcome", default=os.environ.get("ATTEMPT_OUTCOME", ""))
-    i.add_argument("--expected-sha", default=os.environ.get("EXPECTED_SHA", ""))
+    dr = sub.add_parser("drift")
+    dr.add_argument("--repo-root", type=Path, required=True)
+    dr.add_argument("--expected-sha", default=os.environ.get("EXPECTED_SHA", ""))
+    f = sub.add_parser("fetch-a11oy")
+    f.add_argument("--dest", type=Path, required=True)
+    m = sub.add_parser("manifest")
+    m.add_argument("--expected-sha", default=os.environ.get("EXPECTED_SHA", ""))
     e = sub.add_parser("enforce")
     e.add_argument("--exit-code", default=os.environ.get("FINALIZE_EXIT", ""))
     e.add_argument("--outcome", default=os.environ.get("FINALIZE_OUTCOME", ""))
@@ -257,10 +350,12 @@ def main(argv: list[str] | None = None) -> int:
         return credential_check()
     if a.cmd == "contract":
         return contract(a.root)
-    if a.cmd == "persist-issue":
-        if not a.title:
-            raise SystemExit("REPORT_ISSUE_TITLE is required")
-        return persist_issue(report_dir() / "report.json", a.title, a.outcome, a.expected_sha)
+    if a.cmd == "drift":
+        return drift(a.repo_root, a.expected_sha, report_dir() / "drift.json")
+    if a.cmd == "fetch-a11oy":
+        return fetch_source(a.dest)
+    if a.cmd == "manifest":
+        return manifest(report_dir(), a.expected_sha)
     if a.cmd == "enforce":
         return enforce(a.exit_code, a.outcome)
     if a.cmd == "contract-scan":

@@ -118,5 +118,124 @@ class StepsTest(unittest.TestCase):
         self.assertNotIn("synthetic-test-only", buf.getvalue())
 
 
+    # --- least privilege / static artifact / no path checkout (gate-shaped) ---
+    def test_workflow_least_privilege_and_static_evidence_name(self):
+        text = (ROOT / ".github/workflows/hf-estate-upgrade.yml").read_text(encoding="utf-8")
+        perms = text.split("permissions:", 1)[1].split("\n\n", 1)[0]
+        self.assertEqual([ln.strip() for ln in perms.strip().splitlines()], ["contents: read"])
+        self.assertNotIn("write", perms)
+        self.assertNotIn("GH_TOKEN", text)
+        self.assertNotIn("gh issue", text)
+        self.assertIn("name: " + steps.EVIDENCE_ARTIFACT + "\n", text)
+        for line in text.splitlines():
+            if line.strip().startswith("name: hf-canonical-a11oy"):
+                self.assertNotIn(EXPR, line)
+            self.assertFalse(line.strip().startswith("overwrite:"), line)
+        # Only the self checkout remains; no repository:/ref:/path: overrides.
+        self.assertEqual(text.count("uses: actions/checkout@"), 1)
+        for key in ("repository:", "path: a11oy", "ref: main"):
+            self.assertNotIn(key, text)
+
+    def _bare_repo(self, tmp):
+        import subprocess
+        src = tmp / "src"
+        src.mkdir()
+        g = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-C", str(src)]
+        subprocess.run(["git", "init", "-q", "-b", "main", str(src)], check=True)
+        (src / "Dockerfile").write_text("FROM scratch\n")
+        subprocess.run(g + ["add", "."], check=True)
+        subprocess.run(g + ["commit", "-qm", "c1"], check=True)
+        sha = subprocess.run(g + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+        return src, sha
+
+    def test_fetch_source_pins_exact_main_without_credentials(self):
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            src, sha = self._bare_repo(tmp)
+            dest = tmp / "a11oy-source"
+            self.assertEqual(steps.fetch_source(dest, remote=str(src)), 0)
+            head = steps._git(["-C", str(dest), "rev-parse", "HEAD"]).stdout.strip()
+            self.assertEqual(head, sha)
+            # Retry into the same (now non-empty) destination fails closed: no stale reuse.
+            self.assertEqual(steps.fetch_source(dest, remote=str(src)), 2)
+
+    def test_fetch_source_fails_closed_when_main_moves(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            src, _ = self._bare_repo(tmp)
+            real = steps._git
+            def fake(args, cwd=None):
+                proc = real(args, cwd=cwd)
+                if args[:1] == ["ls-remote"]:
+                    proc.stdout = ("f" * 40) + "\trefs/heads/main\n"
+                return proc
+            with mock.patch.object(steps, "_git", side_effect=fake):
+                self.assertEqual(steps.fetch_source(tmp / "dest", remote=str(src)), 2)
+            self.assertEqual(steps.fetch_source(tmp / "d2", remote=str(tmp / "missing")), 2)
+
+    def _report_dir(self, tmp, run="7", attempt="2", source="b" * 40):
+        rdir = tmp / "r"
+        rdir.mkdir()
+        (rdir / "report.json").write_text(json.dumps({
+            "github_run_id": run, "github_run_attempt": attempt,
+            "expected_github_source_sha": source, "outcome": "SUCCEEDED"}))
+        (rdir / "drift.json").write_text(json.dumps({"status": "ok"}))
+        return rdir
+
+    def test_manifest_binds_attempt_and_hashes(self):
+        import hashlib, os
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            rdir = self._report_dir(tmp)
+            env = {"GITHUB_RUN_ID": "7", "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": "a" * 40,
+                   "GITHUB_REPOSITORY": "szl-holdings/.github", "GITHUB_STEP_SUMMARY": str(tmp / "s.md")}
+            with mock.patch.dict(os.environ, env):
+                self.assertEqual(steps.manifest(rdir, "b" * 40), 0)
+                # Idempotent retry of the same step never overwrites a bound manifest.
+                self.assertEqual(steps.manifest(rdir, "b" * 40), 2)
+            m = json.loads((rdir / "evidence-manifest.json").read_text())
+            self.assertEqual((m["github_run_id"], m["github_run_attempt"]), ("7", "2"))
+            self.assertEqual(m["artifact"], steps.EVIDENCE_ARTIFACT)
+            want = hashlib.sha256((rdir / "report.json").read_bytes()).hexdigest()
+            self.assertEqual(m["files"]["report.json"]["sha256"], want)
+
+    def test_manifest_rejects_stale_attempt_and_source_mismatch(self):
+        import os
+        from unittest import mock
+        env = {"GITHUB_RUN_ID": "7", "GITHUB_RUN_ATTEMPT": "3"}
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, env):
+            tmp = pathlib.Path(t)
+            rdir = self._report_dir(tmp)          # report from attempt 2, current is 3
+            self.assertEqual(steps.manifest(rdir, "b" * 40), 2)
+        env = {"GITHUB_RUN_ID": "7", "GITHUB_RUN_ATTEMPT": "2"}
+        with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, env):
+            tmp = pathlib.Path(t)
+            rdir = self._report_dir(tmp)
+            self.assertEqual(steps.manifest(rdir, "c" * 40), 2)   # source mismatch
+            self.assertEqual(steps.manifest(rdir, "short"), 2)
+            (rdir / "report.json").unlink()
+            self.assertEqual(steps.manifest(rdir, "b" * 40), 2)   # missing dependency
+            self.assertFalse((rdir / "evidence-manifest.json").exists())
+
+    def test_drift_requires_pinned_sha_and_resolves_allowlist_in_source_tree(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as t:
+            tmp = pathlib.Path(t)
+            self.assertEqual(steps.drift(tmp, "", tmp / "r" / "drift.json"), 2)
+            seen = {}
+            def fake_run(cmd, *a, **k):
+                seen["cmd"] = cmd
+                (tmp / "r" / "drift.json").write_text(json.dumps({"status": "ok"}))
+                class P: returncode = 0
+                return P()
+            with mock.patch.object(steps.subprocess, "run", side_effect=fake_run):
+                self.assertEqual(steps.drift(tmp, "b" * 40, tmp / "r" / "drift.json"), 0)
+            allow = seen["cmd"][seen["cmd"].index("--allow") + 1]
+            self.assertEqual(pathlib.Path(allow), tmp / ".github" / "hf-module-drift-allow.json")
+            self.assertEqual(seen["cmd"][seen["cmd"].index("--github-ref") + 1], "b" * 40)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -166,11 +166,13 @@ class AttemptTests(unittest.TestCase):
         self.assertIn("--candidate \"$report_dir/candidate.json\"", text)
         self.assertIn('--output "$report_dir/report.json"', text)
         helper = (ROOT / ".github/scripts/hf_a11oy_singleton_steps.py").read_text(encoding="utf-8")
-        self.assertIn("hf_a11oy_singleton_steps.py persist-issue", text)
-        self.assertIn('report_dir() / "report.json"', helper)
+        self.assertIn("hf_a11oy_singleton_steps.py manifest", text)
+        self.assertIn('return manifest(report_dir(), a.expected_sha)', helper)
         self.assertIn("steps.finalize.outputs.exit_code", text)
         self.assertIn("steps.finalize.outcome == 'success'", text)
-        self.assertIn('_gh("issue", "reopen"', helper)
+        self.assertIn("steps.manifest.outcome == 'success'", text)
+        self.assertNotIn("persist-issue", text)
+        self.assertNotIn('"issue"', helper)
         self.assertIn("github.run_attempt", text)
 
 
