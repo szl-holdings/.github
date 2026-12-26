@@ -1,0 +1,54 @@
+{
+  "schema": "szl.holo-source/v1",
+  "upstream": {
+    "repository": "szl-holdings/estate-cards",
+    "revision": "bce78e54b6c09d5e6a8cd8c767def3b3bbcefe29",
+    "path": "hf/README-space/holo",
+    "pull_request": 49
+  },
+  "publisher_repository": "szl-holdings/.github",
+  "assets": [
+    {
+      "path": "index.html",
+      "sha256": "67db64c370d56e0b616cffeea2fe850dd912ac1ce3d163ae1aca49ddaaa89a29"
+    },
+    {
+      "path": "style.css",
+      "sha256": "b2d75fb436e759be53df3f658808cfa6261dfc8cc43c823d86f8e81590abacb0"
+    },
+    {
+      "path": "app.js",
+      "sha256": "982f00b11db2b094f14ea246960107e70c55a239cf2e6c5c1a98304400a61c62"
+    },
+    {
+      "path": "snapshot.mjs",
+      "sha256": "0c620d0d52ba52cefde942dbc14714ba556b00f7d8809b093609019c9276ab74"
+    },
+    {
+      "path": "preview.png",
+      "sha256": "76cfe306194510153dbf1215eb85d79bae80cc4105361451d2bc0c09ae3f571c",
+      "size": 363559,
+      "upstream_lfs": {
+        "oid": "sha256:76cfe306194510153dbf1215eb85d79bae80cc4105361451d2bc0c09ae3f571c",
+        "size": 363559,
+        "pointer_sha256": "47687c2b0619b21344741e571608bfca3fbe6055f36cc6acd6c04b1aa7a68d1a",
+        "source_url": "https://media.githubusercontent.com/media/szl-holdings/estate-cards/bce78e54b6c09d5e6a8cd8c767def3b3bbcefe29/hf/README-space/holo/preview.png"
+      }
+    }
+  ],
+  "preview": {
+    "path": "preview.png",
+    "kind": "historical_static_artwork",
+    "live_metrics": false
+  },
+  "observations": {
+    "path": "data.json",
+    "collector": ".github/scripts/collect_holo_public.py",
+    "runtime_readiness": "not inferred from inventory",
+    "mode": "generated_public_observation",
+    "generated_bytes_are_git_committed": false
+  },
+  "local_adaptations": [
+    "Unknown aggregate and package totals remain UNKNOWN when public inventory or metrics are incomplete."
+  ]
+}
