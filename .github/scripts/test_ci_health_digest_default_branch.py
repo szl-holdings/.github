@@ -202,6 +202,7 @@ class WorkflowProvenanceTests(unittest.TestCase):
                 dynamic_count,
                 registered_count,
                 excluded,
+                access_state,
             ) = sweep.repository_reds(
                 "token",
                 {"name": "repo", "default_branch": "main"},
@@ -216,9 +217,10 @@ class WorkflowProvenanceTests(unittest.TestCase):
         self.assertEqual(dynamic_count, 1)
         self.assertEqual(registered_count, 3)
         self.assertEqual(excluded, 1)
+        self.assertEqual(access_state, "READ")
 
     def test_coverage_reports_all_provenance_counts(self):
-        repository_result = ("repo", (), 3, 2, 7, 2)
+        repository_result = ("repo", (), 3, 2, 7, 2, "READ")
         with patch.object(
             sweep,
             "repository_reds",
@@ -334,6 +336,63 @@ class ClassificationPolicyTests(unittest.TestCase):
             ("ACTIONABLE", ""),
         )
 
+
+
+class UnreadableRepositoryTests(unittest.TestCase):
+    def test_actions_404_on_readable_repository_is_recorded(self):
+        err = sweep.ApiError(
+            operation="list workflows for advisory page 1",
+            status=404,
+            detail_class="not_found_or_hidden",
+        )
+        with patch.object(sweep, "list_workflows", side_effect=err), patch.object(
+            sweep,
+            "classify_unreadable_repository",
+            return_value="UNACCESSIBLE",
+        ):
+            result = sweep.repository_reds(
+                "token",
+                {"name": "advisory", "default_branch": "main"},
+            )
+        self.assertEqual(result[-1], "UNACCESSIBLE")
+        self.assertEqual(result[1], ())
+
+    def test_non_404_workflow_listing_failure_stays_terminal(self):
+        err = sweep.ApiError(
+            operation="list workflows for repo page 1",
+            status=403,
+            detail_class="unauthorized",
+        )
+        with patch.object(sweep, "list_workflows", side_effect=err):
+            with self.assertRaises(sweep.ApiError):
+                sweep.repository_reds(
+                    "token",
+                    {"name": "repo", "default_branch": "main"},
+                )
+
+    def test_sweep_records_unreadable_without_dropping_inventory(self):
+        def fake(_token, item):
+            if item["name"] == "gone":
+                return ("gone", (), 0, 0, 0, 0, "NOT_FOUND")
+            return ("repo", (), 1, 0, 1, 0, "READ")
+
+        with patch.object(sweep, "repository_reds", side_effect=fake), patch.object(
+            sweep, "repository_floor", return_value=1
+        ):
+            _, coverage = sweep.sweep(
+                "token",
+                (
+                    {"name": "repo", "default_branch": "main", "archived": False},
+                    {"name": "gone", "default_branch": "main", "archived": False},
+                ),
+            )
+        self.assertEqual(coverage["organization_repositories"], 2)
+        self.assertEqual(coverage["queried_active_repositories"], 1)
+        self.assertEqual(coverage["unreadable_repository_count"], 1)
+        self.assertEqual(
+            coverage["unreadable_repositories"],
+            [{"repository": "gone", "state": "NOT_FOUND"}],
+        )
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
