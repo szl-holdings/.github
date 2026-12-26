@@ -26,7 +26,7 @@ on:
       - .github/scripts/test_estate_alignment_identity.py
       - .github/workflows/estate-one-fabric-alignment.yml
   workflow_run:
-    workflows: ["Hugging Face organization front door"]
+    workflows: ["Hugging Face organization front door (central)"]
     types: [completed]
     branches: [main]
   schedule:
@@ -154,7 +154,7 @@ jobs:
     if: >-
       always() &&
       (
-        (github.event_name == 'workflow_run' &&
+        (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' &&
          github.event.workflow_run.conclusion == 'success') ||
         ((github.event_name == 'schedule' ||
           github.event_name == 'workflow_dispatch') &&

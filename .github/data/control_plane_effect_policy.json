@@ -1808,7 +1808,7 @@
     ".github/workflows/estate-one-fabric-alignment.yml": {
       "intent_id": "estate-one-fabric-alignment-readback-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:1f4837f1477fdf2c39aae9dc3bcfc750cdc8b8b0fb15e570dce4b7a41c78ab19",
+      "source_sha256": "sha256:cf239679144f61915e10c333e4ad403a4b085ad9b9f8ebc2dea518f2d11aa49b",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -1908,10 +1908,10 @@
         "files": {
           ".github/scripts/estate_alignment_contract.py": "sha256:029456867ba96973db06f92f476b31eb0c3e6b0528ffa4db2b2cb22e3dda8418",
           ".github/scripts/hf_static_space_deploy.py": "sha256:93b280bc64fa9e308d7d9cd540f2888d04f668804b6431403dc00a397a9d3663",
-          ".github/scripts/test_estate_alignment_contract.py": "sha256:dec3f81cf64095483a885651b9bd5a9642f02be2b9ce2a325e0d43e42cae68c9",
+          ".github/scripts/test_estate_alignment_contract.py": "sha256:a8d8cbe788270dbdde0392c45a3588828b5139fa5924989f388b60c4daf0a962",
           ".github/scripts/test_estate_alignment_identity.py": "sha256:663bd924115227421ba45658ba84490c9be1858f9bc54f0135edb51dd97dee12",
           ".github/scripts/test_estate_alignment_org_card.py": "sha256:f1ff1c72403efb0fc58ff9b153423b02bf1be0190698a04acd4d6f3f50e9ba03",
-          ".github/workflows/estate-one-fabric-alignment.yml": "sha256:1f4837f1477fdf2c39aae9dc3bcfc750cdc8b8b0fb15e570dce4b7a41c78ab19"
+          ".github/workflows/estate-one-fabric-alignment.yml": "sha256:cf239679144f61915e10c333e4ad403a4b085ad9b9f8ebc2dea518f2d11aa49b"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/estate-one-fabric-alignment.yml:105",
