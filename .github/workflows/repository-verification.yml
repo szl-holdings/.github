@@ -65,3 +65,4 @@ jobs:
           python3 -I -P tests/test_hf_org_card_touch_targets.py
           python3 -I -P tests/test_inventory_scope_declaration.py
           python3 -I -P tests/test_responsive_estate_v3.py
+          python3 -I -P .github/scripts/test_hf_workflow_run_provenance.py
