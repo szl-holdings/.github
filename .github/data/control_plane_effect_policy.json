@@ -13350,6 +13350,267 @@
           "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-hf-deploy-constellation-source-witness.yml:1"
         ]
       }
+    },
+    ".github/workflows/overclaim-sweep.yml": {
+      "intent_id": "overclaim-sweep-honesty-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:a6d63fd6237f5d874df20ac80a818e965a387fae58676edb5e5f65ceb9e1b5ed",
+      "credentials": [
+        "GITHUB_TOKEN",
+        "SZL_GITHUB_TOKEN"
+      ],
+      "resources": [
+        {
+          "key": "github:actions:artifact:overclaim-sweep",
+          "access": "external-write"
+        },
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:guard:egress",
+          "access": "local-write"
+        },
+        {
+          "key": "runner:toolchain:python",
+          "access": "local-write"
+        },
+        {
+          "key": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.artifact.upload",
+          "resource": "github:actions:artifact:overclaim-sweep",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.configure",
+          "resource": "runner:guard:egress",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.telemetry",
+          "resource": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.toolchain.install",
+          "resource": "runner:toolchain:python",
+          "access": "local-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 2,
+      "required_controls": {
+        "triggers": [
+          "push",
+          "schedule",
+          "workflow_call",
+          "workflow_dispatch"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": false,
+        "concurrency": true,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/data/overclaim_sweep_allowlist.json": "sha256:8f1b7efe7992a2d574c1298c464e0abbe3dedfea18bf01e8f2a2ef4c3568d009",
+          ".github/scripts/overclaim_sweep.py": "sha256:bcb17d787478cb2223be8e13da06af5a3aa8af4f007ad8604bdc324f74cbb3f9",
+          ".github/tests/test_overclaim_negation.py": "sha256:b6f2075aaccc7fa95fd92f0b73ebb505606f98921dda19b8a04ab08f31b18c4d",
+          ".github/workflows/overclaim-sweep.yml": "sha256:a6d63fd6237f5d874df20ac80a818e965a387fae58676edb5e5f65ceb9e1b5ed",
+          ".github/workflows/reusable-overclaim-guard.yml": "sha256:0be6761532a5a3e92b44ef66fe70ce61e879ff40998b54b5658f79372e9e3821"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:66",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:71",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:76",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:98",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/overclaim_sweep.py:208",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/overclaim_sweep.py:218",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:60",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:62",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:67",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:68",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:69",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:70",
+          "PYTHON_IMPORT_UNRESOLVED@.github/tests/test_overclaim_negation.py:2",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/overclaim_sweep.py:1",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/tests/test_overclaim_negation.py:1",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:1",
+          "SCRIPT_SOURCE_REVIEW_REQUIRED@.github/workflows/reusable-overclaim-guard.yml:1",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/overclaim-sweep.yml:79",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/overclaim-sweep.yml:90",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/overclaim-sweep.yml:91",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/overclaim-sweep.yml:92",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/overclaim-sweep.yml:90",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/overclaim-sweep.yml:91",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/overclaim-sweep.yml:92",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/overclaim-sweep.yml:86"
+        ]
+      }
+    },
+    ".github/workflows/reusable-overclaim-guard.yml": {
+      "intent_id": "reusable-overclaim-guard-honesty-v1",
+      "valid_until": "2027-02-28",
+      "source_sha256": "sha256:0be6761532a5a3e92b44ef66fe70ce61e879ff40998b54b5658f79372e9e3821",
+      "credentials": [],
+      "resources": [
+        {
+          "key": "github:repository:szl-holdings/.github:contents",
+          "access": "read"
+        },
+        {
+          "key": "runner:guard:egress",
+          "access": "local-write"
+        },
+        {
+          "key": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write"
+        }
+      ],
+      "effects": [
+        {
+          "sink": "github.contents.checkout",
+          "resource": "github:repository:szl-holdings/.github:contents",
+          "access": "read",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.configure",
+          "resource": "runner:guard:egress",
+          "access": "local-write",
+          "max_calls": 1
+        },
+        {
+          "sink": "runner.guard.telemetry",
+          "resource": "stepsecurity:monitor:szl-holdings/.github",
+          "access": "external-write",
+          "max_calls": 1
+        }
+      ],
+      "max_external_writes": 1,
+      "required_controls": {
+        "triggers": [
+          "workflow_call"
+        ],
+        "contents_read": true,
+        "no_explicit_secrets": true,
+        "concurrency": false,
+        "protected_ref": false,
+        "exact_sha": false,
+        "expected_before": false,
+        "readback": false
+      },
+      "trusted_transitives": {},
+      "reviewed_unknowns": {
+        "files": {
+          ".github/scripts/overclaim_sweep.py": "sha256:bcb17d787478cb2223be8e13da06af5a3aa8af4f007ad8604bdc324f74cbb3f9",
+          ".github/workflows/reusable-overclaim-guard.yml": "sha256:0be6761532a5a3e92b44ef66fe70ce61e879ff40998b54b5658f79372e9e3821"
+        },
+        "unknowns": [
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-overclaim-guard.yml:43",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-overclaim-guard.yml:48",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/overclaim_sweep.py:208",
+          "HTTP_TARGET_UNRESOLVED@.github/scripts/overclaim_sweep.py:218",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:60",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:62",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:67",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:68",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:69",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/overclaim_sweep.py:70",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/overclaim_sweep.py:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:100",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:101",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:102",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:103",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:104",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:105",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:106",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:107",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:108",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:109",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:110",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:111",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:112",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:113",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:114",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:115",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:116",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:117",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:118",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:119",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:120",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:121",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:122",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:123",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:124",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:125",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:126",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:127",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:129",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:130",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:131",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:132",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:133",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:55",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:56",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:60",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:61",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:62",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:63",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:64",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:65",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:66",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:67",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:68",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:69",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:70",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:71",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:72",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:73",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:77",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:80",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:81",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:83",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:84",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:85",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:86",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-overclaim-guard.yml:87",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:101",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:125",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:129",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:60",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:61",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:66",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:67",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:69",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:73",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:80",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:81",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:83",
+          "SHELL_COMPOSITION_UNKNOWN@.github/workflows/reusable-overclaim-guard.yml:84",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-overclaim-guard.yml:53"
+        ]
+      }
     }
   }
 }

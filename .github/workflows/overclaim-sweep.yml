@@ -41,6 +41,8 @@ on:
     branches: [main]
     paths:
       - ".github/scripts/overclaim_sweep.py"
+      - ".github/tests/test_overclaim_negation.py"
+      - ".github/workflows/reusable-overclaim-guard.yml"
       - ".github/data/overclaim_sweep_allowlist.json"
       - ".github/workflows/overclaim-sweep.yml"
   workflow_call: {}
@@ -57,8 +59,6 @@ jobs:
     name: No governed Markdown doc carries an honesty overclaim
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write # only to commit the refreshed report in szl-holdings/.github
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -67,11 +67,16 @@ jobs:
 
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+
+      - name: Test affirmative and negated Conjecture 1 claims
+        run: python3 -I .github/tests/test_overclaim_negation.py
 
       - name: Sweep org governed Markdown for honesty overclaims
         env:
@@ -81,47 +86,16 @@ jobs:
           SZL_GITHUB_TOKEN: ${{ secrets.SZL_GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set +e
+          set -euo pipefail
           python3 .github/scripts/overclaim_sweep.py \
             --include-archived \
-            --report .github/data/overclaim_sweep_report.json
-          echo "CHECK_EXIT=$?" >> "$GITHUB_ENV"
+            --report "$RUNNER_TEMP/overclaim_sweep_report.json"
 
-      - name: Commit refreshed report if changed
-        # Best-effort: if main is protected (or the token can't push), this must
-        # NOT mask the real signal. The fail step below is the source of truth.
-        continue-on-error: true
-        if: github.repository == 'szl-holdings/.github' && github.event_name != 'pull_request'
-        run: |
-          if git diff --quiet -- .github/data/overclaim_sweep_report.json; then
-            echo "Report unchanged; nothing to commit."
-            exit 0
-          fi
-          git config user.name "Stephen P. Lutar Jr."
-          git config user.email "stephenlutar2@gmail.com"
-          git add .github/data/overclaim_sweep_report.json
-          git commit -s -m "chore(overclaim): refresh overclaim sweep report [skip ci]"
-          git push
-
-      - name: Fail on an honesty overclaim
-        run: |
-          if [ "${CHECK_EXIT:-1}" != "0" ]; then
-            echo "::error::The org-wide overclaim honesty sweep found a forbidden"
-            echo "::error::claim in a governed Markdown surface (README.md /"
-            echo "::error::PROVEN_FORMULAS.md / STATUS.md / DEPENDENCY_MAP.md /"
-            echo "::error::PAPERS_INDEX.md / preprints/puriq/README.md)."
-            echo "::error::Forbidden: 'Theorem U' / U1 / U2 stated as PROVEN (it is"
-            echo "::error::REAL but CONDITIONAL); unqualified Λ-uniqueness;"
-            echo "::error::'Conjecture 1 proven' (Conjecture 1 is OPEN); or a generic"
-            echo "::error::security/correctness absolute (tamper-proof / unbreakable /"
-            echo "::error::100%-secure / mathematically-guaranteed / impossible-to-forge)."
-            echo "::error::Fix: qualify the claim (Theorem U = real·conditional;"
-            echo "::error::Λ-uniqueness = Conjecture 1, OPEN) per lutar-lean honesty"
-            echo "::error::doctrine v11. A genuinely intended surface can be"
-            echo "::error::ignore-listed in"
-            echo "::error::.github/data/overclaim_sweep_allowlist.json."
-            echo "::error::See the annotations above and"
-            echo "::error::.github/data/overclaim_sweep_report.json (full results)."
-            exit 1
-          fi
-          echo "✓ No governed Markdown doc carries an honesty overclaim."
+      - name: Publish run-specific sweep report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: overclaim-sweep
+          path: ${{ runner.temp }}/overclaim_sweep_report.json
+          if-no-files-found: error
+          retention-days: 90

@@ -124,6 +124,12 @@ _B_RE = re.compile(
     r"(proven|proved|closed|resolved|solved|a theorem|holds unconditionally)",
     re.IGNORECASE,
 )
+# Remove only a negated predicate, never exempt a whole line for emphasis.
+# A second affirmative claim on the same line must still be checked.
+_B_NEGATED_PREDICATE_RE = re.compile(
+    r"""(?<![\w*])(\*{1,3}|_{1,3})not\1[ \t]+["'“‘]?(?:proven|proved|closed|resolved|solved|a theorem|holds unconditionally)\b""",
+    re.IGNORECASE,
+)
 # B-specific exclusion list (narrower than _SAFE_RE, matching the reusable guard).
 _B_EXCLUDE_RE = re.compile(
     r"statement-only|machine-checked|FALSE|false|OPEN|open|not |never|stays|"
@@ -176,7 +182,7 @@ def grep_overclaims(text: str):
         ln = i + 1
         if _A_RE.search(line) and not _SAFE_RE.search(line):
             hits.append({"line": ln, "type": "lambda_uniqueness", "text": line.strip()[:300]})
-        if _B_RE.search(line) and not _B_EXCLUDE_RE.search(line):
+        if _B_RE.search(_B_NEGATED_PREDICATE_RE.sub("", line)) and not _B_EXCLUDE_RE.search(line):
             hits.append({"line": ln, "type": "conjecture1_proven", "text": line.strip()[:300]})
         if _C_TRIGGER_RE.search(line):
             prev = lines[i - 1] if i > 0 else ""
