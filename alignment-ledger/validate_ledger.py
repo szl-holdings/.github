@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -28,7 +29,13 @@ def strict_json(raw: bytes):
         return result
     def invalid(_):
         raise ValueError("non-finite JSON number")
-    return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            raise ValueError("non-finite JSON number")
+        return parsed
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid,
+                      parse_float=finite_float)
 
 
 def https_url(value):
