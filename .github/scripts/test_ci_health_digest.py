@@ -339,6 +339,28 @@ class IssueAndReportTests(unittest.TestCase):
         self.assertEqual(result["state"], "open")
         self.assertEqual(calls[-1][1]["body"], {"body": "red", "state": "open"})
 
+    def test_missing_issue_creation_cannot_be_retried_into_duplicates(self):
+        calls = []
+
+        def request(token, url, **kwargs):
+            calls.append((url, kwargs))
+            if "?state=all" in url:
+                return 200, []
+            return 200, {
+                "number": 999,
+                "state": "open",
+                "html_url": "https://github.com/szl-holdings/.github/issues/999",
+                "updated_at": "2026-09-06T00:00:00Z",
+            }
+
+        with patch.object(chd, "_issue_token", return_value="issue-token"), patch.object(
+            chd, "_request_json", side_effect=request,
+        ):
+            result = chd.upsert_issue("red", red_total=1)
+        self.assertEqual(result["number"], 999)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[-1][1]["attempts"], 1)
+
     def test_failed_reader_writes_not_verified_receipt_and_exits_two(self):
         attempts = (
             {

@@ -62,6 +62,20 @@ class RuntimePublishContractTests(unittest.TestCase):
     def test_canonical_publication_without_release_manifest(self) -> None:
         self.assertEqual(CONTRACT.validate(publication()), "CANONICAL_A11OY_PUBLICATION")
 
+    def test_constellation_must_use_its_dedicated_bounded_publisher(self) -> None:
+        with self.assertRaises(ValueError):
+            CONTRACT.validate(publication(
+                CALLER_REPOSITORY="szl-holdings/szl-receipt-constellation",
+                HF_REPO="SZLHOLDINGS/szl-receipt-constellation",
+                RUNTIME_IDENTITY="false",
+                SOURCE_REVISION_FILE=".szl-source-revision",
+                SOURCE_VARIABLE="",
+                SOURCE_PROBE="",
+                PRUNE="false",
+                RESTART="false",
+                WAIT_RUNNING="600",
+            ))
+
     def test_canonical_publication_with_release_manifest(self) -> None:
         self.assertEqual(CONTRACT.validate(publication(**RELEASE)), "CANONICAL_A11OY_PUBLICATION")
 
