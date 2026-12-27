@@ -26,7 +26,9 @@ class Response(io.BytesIO):
 class LiveReportTests(unittest.TestCase):
     def simulate(self, *, token=CREDENTIAL, private=False, stage="RUNNING", hub_sha=HF,
                  runtime_sha=HF, source_sha=MAIN, attested_hf=HF, recheck=MAIN,
-                 http_error=None, repo="szl-holdings/szl-router", bound="SOURCE_BOUND_DEPLOYMENT"):
+                 http_error=None, repo="szl-holdings/szl-router", bound="SOURCE_BOUND_DEPLOYMENT",
+                 source_fields=None, deployment_fields=None, ready_fields=None,
+                 attestation_fields=None, readiness_http_error=None):
         now = [0]
         main_reads = []
         hosts = []
@@ -44,9 +46,24 @@ class LiveReportTests(unittest.TestCase):
                 value = {"sha": runtime_sha, "stage": stage}
             elif host == "huggingface.co":
                 value = {"sha": hub_sha, "private": private}
+            elif request.selector.split("?", 1)[0] == "/readyz":
+                if readiness_http_error:
+                    raise urllib.error.HTTPError(request.full_url, readiness_http_error, CREDENTIAL, None, None)
+                value = {"schema": "szl.router-ready/v1", "service": "llm-router-live",
+                         "status": "ready", "access_mode": "PUBLIC_READONLY",
+                         "surface": "STATUS_SURFACE", "source_binding": "SOURCE_BOUND",
+                         "router_runtime": "NOT_MEASURED", "credential_value_recorded": False,
+                         "authority_state": "READ_ONLY", "verification_state": "SOURCE_BOUND",
+                         **(ready_fields or {})}
             else:
-                value = {"source": {"commit": source_sha, "repository": repo},
-                         "deployment": {"hf_revision": attested_hf}, "alignment_state": bound}
+                value = {"schema": "szl.deployment-source/v1", "authority_state": "READ_ONLY",
+                         "verification_state": "SOURCE_BOUND", "alignment_state": bound,
+                         "source": {"commit": source_sha, "repository": repo,
+                                    "path": "space", "relation": "exact-deployed-subtree",
+                                    "state": "SOURCE_BOUND", **(source_fields or {})},
+                         "deployment": {"hf_revision": attested_hf, "revision_state": "MEASURED",
+                                        "hf_space": "SZLHOLDINGS/llm-router-live",
+                                        **(deployment_fields or {})}, **(attestation_fields or {})}
             return Response(json.dumps(value).encode("utf-8"))
 
         def expire(_):
@@ -75,6 +92,39 @@ class LiveReportTests(unittest.TestCase):
         self.assertEqual(result["status"], "VERIFIED")
         self.assertEqual(hosts.count("api.github.com"), 2)
         self.assertEqual(result["observation"]["main_at_verification"], MAIN)
+        self.assertTrue(result["observation"]["status_surface_ready"])
+        self.assertEqual(result["observation"]["router_runtime"], "NOT_MEASURED")
+        self.assertEqual(hosts[-2:], ["szlholdings-llm-router-live.hf.space", "api.github.com"])
+
+    def test_source_and_space_identifiers_cannot_be_substituted(self):
+        for change in (dict(source_fields={"path": CREDENTIAL}), dict(source_fields={"state": None}),
+                       dict(source_fields={"relation": CREDENTIAL}),
+                       dict(deployment_fields={"hf_space": CREDENTIAL}),
+                       dict(deployment_fields={"revision_state": None}),
+                       dict(attestation_fields={"authority_state": "WRITE"}),
+                       dict(attestation_fields={"schema": "unexpected"}),
+                       dict(attestation_fields={"verification_state": "STRUCTURAL_ONLY"})):
+            with self.subTest(change=change):
+                result, hosts = self.simulate(**change)
+                self.assertEqual(result["reason"], "SOURCE_BINDING_UNCONFIRMED")
+                self.assertEqual(hosts.count("api.github.com"), 1)
+
+    def test_status_surface_needs_a_fresh_read_only_readiness_witness(self):
+        for change in ({"status": "degraded"}, {"access_mode": "WRITE"}, {"schema": None},
+                       {"service": CREDENTIAL}, {"surface": "INFERENCE"},
+                       {"source_binding": "UNAVAILABLE"}, {"authority_state": CREDENTIAL},
+                       {"verification_state": "UNAVAILABLE"}, {"credential_value_recorded": 0},
+                       {"router_runtime": "LIVE"}):
+            with self.subTest(change=change):
+                result, hosts = self.simulate(ready_fields=change)
+                self.assertEqual(result["reason"], "STATUS_SURFACE_NOT_READY")
+                self.assertIs(result["observation"]["status_surface_ready"], False)
+                self.assertEqual(hosts.count("api.github.com"), 1)
+
+    def test_readiness_http_failure_preserves_observation(self):
+        result, _ = self.simulate(readiness_http_error=503)
+        self.assertEqual(result["reason"], "READINESS_HTTP_503")
+        self.assertEqual(result["observation"]["attested_source_sha"], MAIN)
 
     def test_mismatch_survives_deadline(self):
         result, _ = self.simulate(source_sha="c" * 40)

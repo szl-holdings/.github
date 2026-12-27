@@ -233,7 +233,17 @@ jobs:
                   attested_source = commit(source.get("commit"))
                   attested_hf = commit(deployment.get("hf_revision"))
                   matches = source.get("repository") == repo
-                  bound = att.get("alignment_state") == "SOURCE_BOUND_DEPLOYMENT"
+                  bound = (
+                      att.get("schema") == "szl.deployment-source/v1"
+                      and att.get("alignment_state") == "SOURCE_BOUND_DEPLOYMENT"
+                      and att.get("authority_state") == "READ_ONLY"
+                      and att.get("verification_state") == "SOURCE_BOUND"
+                      and source.get("path") == "space"
+                      and source.get("relation") == "exact-deployed-subtree"
+                      and source.get("state") == "SOURCE_BOUND"
+                      and deployment.get("hf_space") == "SZLHOLDINGS/llm-router-live"
+                      and deployment.get("revision_state") == "MEASURED"
+                  )
                   observed.update(
                       attested_source_sha=attested_source,
                       attested_hf_sha=attested_hf,
@@ -253,13 +263,34 @@ jobs:
                   elif not matches or not bound:
                       reason = "SOURCE_BINDING_UNCONFIRMED"
                   else:
-                      phase = "MAIN_RECHECK"
-                      observed["main_at_verification"] = commit(request_json(github).get("sha"))
-                      if observed["main_at_verification"] != source_sha:
-                          reason = "MAIN_CHANGED_OR_UNREADABLE"
-                          break
-                      emit("ALIGNED", "VERIFIED")
-                      raise SystemExit(0)
+                      # Witness the public status surface separately. Its readiness
+                      # cannot certify inference or grant authority to a provider.
+                      phase = "READINESS"
+                      ready = request_json(endpoint + "/readyz?nonce=" + str(time.time_ns()))
+                      surface_ready = (
+                          ready.get("schema") == "szl.router-ready/v1"
+                          and ready.get("service") == "llm-router-live"
+                          and ready.get("status") == "ready"
+                          and ready.get("authority_state") == "READ_ONLY"
+                          and ready.get("access_mode") == "PUBLIC_READONLY"
+                          and ready.get("surface") == "STATUS_SURFACE"
+                          and ready.get("source_binding") == "SOURCE_BOUND"
+                          and ready.get("verification_state") == "SOURCE_BOUND"
+                          and ready.get("router_runtime") == "NOT_MEASURED"
+                          and ready.get("credential_value_recorded") is False
+                      )
+                      observed["status_surface_ready"] = surface_ready
+                      if not surface_ready:
+                          reason = "STATUS_SURFACE_NOT_READY"
+                      else:
+                          observed["router_runtime"] = "NOT_MEASURED"
+                          phase = "MAIN_RECHECK"
+                          observed["main_at_verification"] = commit(request_json(github).get("sha"))
+                          if observed["main_at_verification"] != source_sha:
+                              reason = "MAIN_CHANGED_OR_UNREADABLE"
+                              break
+                          emit("ALIGNED", "VERIFIED")
+                          raise SystemExit(0)
               except urllib.error.HTTPError as exc:
                   reason = f"{phase}_HTTP_{exc.code}"
                   if exc.code in (401, 403):
