@@ -142,6 +142,20 @@ def split_front_matter(text: str) -> tuple[dict[str, Any], str, int]:
                 raise CardError(f"front matter is not valid YAML: {exc}") from None
             if not isinstance(data, dict):
                 raise CardError("front matter must be a YAML mapping")
+            # A classifier-only legacy prefix followed by a second YAML block
+            # is not a publishable card, even if its first block has a license.
+            # Scope this guard to the observed classifier prefix to avoid
+            # conflating ordinary Markdown body rules with front matter.
+            tags = data.get("tags")
+            next_line = next((line for line in lines[index + 1 :] if line.strip()), "")
+            if (
+                set(data) <= {"tags", "license"}
+                and isinstance(tags, list)
+                and len(tags) == 1
+                and tags[0] in ("szl-kind:corpus", "szl-kind:evidence")
+                and next_line.strip() == "---"
+            ):
+                raise CardError("legacy classifier prefix has a second YAML front matter block")
             return data, "".join(lines[index + 1 :]), index + 2
     raise CardError("front matter is not closed by a second --- line")
 
