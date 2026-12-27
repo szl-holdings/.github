@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -429,6 +430,23 @@ class ClaimLintTests(unittest.TestCase):
                 self.assertEqual(lint.main([str(broken), "--type", "kernel"]), 2)
             data = json.loads(report.read_text(encoding="utf-8"))
             self.assertEqual([row["ok"] for row in data], [True, False])
+
+
+class LegacyDatasetContractTests(unittest.TestCase):
+    def test_legacy_dataset_normalizer_in_normal_and_optimized_python(self) -> None:
+        # The existing CI entry point discovers test_hf_card.py only. Keep the
+        # independent synthetic regression suite mandatory in that entry point
+        # without touching any deployment-related workflow.
+        test_file = HERE / "test_normalize_legacy_dataset.py"
+        for flags in (("-I", "-B"), ("-I", "-O", "-B")):
+            with self.subTest(flags=flags):
+                result = subprocess.run(
+                    [sys.executable, *flags, str(test_file)],
+                    cwd=ROOT, capture_output=True, text=True,
+                    encoding="utf-8", errors="replace", timeout=60,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertRegex(result.stderr, r"Ran [1-9][0-9]* tests?")
 
 
 if __name__ == "__main__":
