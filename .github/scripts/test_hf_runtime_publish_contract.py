@@ -94,6 +94,21 @@ class RuntimePublishContractTests(unittest.TestCase):
                     **{**SOLO_GREEN_MERGE_RUN, key: value},
                 ))
 
+    def test_constellation_cannot_use_the_a11oy_publisher(self) -> None:
+        # This workflow checks out A11oy and verifies its Space. Constellation
+        # has a dedicated publisher, witness and invocation contract.
+        for event in ("push", "workflow_dispatch"):
+            with self.subTest(event=event), self.assertRaises(ValueError):
+                CONTRACT.validate(publication(
+                    EVENT_NAME=event,
+                    CALLER_REPOSITORY="szl-holdings/szl-receipt-constellation",
+                    HF_REPO="SZLHOLDINGS/szl-receipt-constellation",
+                    RUNTIME_IDENTITY="false",
+                    SOURCE_REVISION_FILE=".szl-source-revision",
+                    SOURCE_VARIABLE="",
+                    SOURCE_PROBE="",
+                ))
+
     def test_other_event_names_are_rejected(self) -> None:
         with self.assertRaises(ValueError):
             CONTRACT.validate(publication(EVENT_NAME="pull_request"))
