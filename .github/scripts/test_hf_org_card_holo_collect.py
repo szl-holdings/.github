@@ -160,6 +160,14 @@ class PublicInventoryTests(unittest.TestCase):
         self.assertIsNone(result["public_active"])
         self.assertNotIn("now-private", json.dumps(result))
 
+    def test_unverified_repository_description_is_not_republished(self):
+        description = "External repository marketing claim without reviewed evidence"
+        api, _ = client(lambda url: (200, {}, [gh_row("public", description=description)]))
+        result = collector.collect_github(api, {}, clock)
+        self.assertEqual(result["public_count"], 1)
+        self.assertNotIn("description", result["items"][0])
+        self.assertNotIn(description, json.dumps(result))
+
 
 class RequestBoundaryTests(unittest.TestCase):
     def test_cross_host_pagination_never_receives_credentials(self):

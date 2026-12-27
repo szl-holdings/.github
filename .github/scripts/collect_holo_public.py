@@ -330,7 +330,7 @@ def collect_github(client, previous, clock):
             items.append({"id": name, "url": "https://github.com/" + GH_ORG + "/" + name,
                           "archived": row["archived"], "fork": row.get("fork") if type(row.get("fork")) is bool else None,
                           "primary_language": text_value(row.get("language")), "stars": integer(row.get("stargazers_count")),
-                          "open_issues": integer(row.get("open_issues_count")), "description": text_value(row.get("description")),
+                          "open_issues": integer(row.get("open_issues_count")),
                           "last_modified": valid_date(row.get("pushed_at"), clock()), "classify_error": None,
                           **classification(row, old_items.get(name), old_date, attempted)})
         if incomplete and not items:

@@ -87,7 +87,11 @@ jobs:
         run: |
           set -euo pipefail
           # Run Python and JavaScript contracts before materialization.
-          python -m unittest discover -s .github/scripts -p 'test_hf_org_card_*.py'
+          python .github/scripts/test_hf_org_card_autopublish.py
+          python .github/scripts/test_hf_org_card_publish_cleanup.py
+          python .github/scripts/test_hf_org_card_holo_collect.py
+          python .github/scripts/test_hf_org_card_holo_publish.py
+          python .github/scripts/test_hf_org_card_source_publish.py
           python -m unittest discover -s .github/scripts -p test_hf_static_space_deploy.py
           python -I -B .github/scripts/test_acquire_hf_publisher_token.py
           node --test .github/scripts/holo_snapshot.test.mjs
@@ -150,7 +154,11 @@ jobs:
       - name: Test cleanup and central publisher before provider access
         run: |
           set -euo pipefail
-          python -m unittest discover -s .github/scripts -p 'test_hf_org_card_*.py'
+          python .github/scripts/test_hf_org_card_autopublish.py
+          python .github/scripts/test_hf_org_card_publish_cleanup.py
+          python .github/scripts/test_hf_org_card_holo_collect.py
+          python .github/scripts/test_hf_org_card_holo_publish.py
+          python .github/scripts/test_hf_org_card_source_publish.py
           python -I -B .github/scripts/test_acquire_hf_publisher_token.py
           node --test .github/scripts/holo_snapshot.test.mjs
 
