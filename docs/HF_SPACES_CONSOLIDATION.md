@@ -230,4 +230,5 @@ role address before the flip is the cheap fix.
 - Space listing, visibility, SDK, last-modified: <https://huggingface.co/SZLHOLDINGS>
 - File trees: `hf_fs ls hf://spaces/SZLHOLDINGS/<name> --recursive`
 - Public-Space liveness: HTTP 200 verified on `szlholdings-{a11oy,killinchu,szl-khipu,immune}.hf.space` and `szlholdings-{governed-receipt-verifier,szl-atelier,readme}.static.hf.space`
-- Estate readiness gate that consolidation must stay in step with: [szl-estate-os estate-readiness.yml](https://github.com/szl-holdings/szl-estate-os/blob/main/.github/workflows/estate-readiness.yml)
+- Before consolidating Spaces, check the readiness workflow in `szl-estate-os`
+  at `.github/workflows/estate-readiness.yml` (repository access required).
