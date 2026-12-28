@@ -348,10 +348,19 @@ class EstateAlignmentContractTests(unittest.TestCase):
         workflow = (
             ROOT / ".github" / "workflows" / "estate-one-fabric-alignment.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("workflow_run:", workflow)
-        self.assertIn('workflows: ["Hugging Face organization front door"]', workflow)
+        publisher_path = ".github/workflows/hf-org-card-autopublish.yml"
+        publisher = (ROOT / publisher_path).read_text(encoding="utf-8")
+        publisher_name = next(
+            line.removeprefix("name: ").strip() for line in publisher.splitlines()
+            if line.startswith("name: ")
+        )
+        trigger = workflow.split("  workflow_run:\n", 1)[1].split("\n  schedule:", 1)[0]
+        self.assertIn(f"workflows: {json.dumps([publisher_name])}", trigger)
+        self.assertIn("types: [completed]", trigger)
+        self.assertIn("branches: [main]", trigger)
         local_job, live_job = workflow.split("  live-contract:\n", 1)
         self.assertIn("github.event_name != 'workflow_run'", local_job)
+        self.assertIn("github.event.workflow_run.event == 'push'", live_job)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", live_job)
         self.assertNotIn("github.event_name == 'pull_request'", live_job)
         self.assertIn("github.event_name == 'schedule'", live_job)
