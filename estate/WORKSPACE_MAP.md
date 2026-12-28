@@ -10,11 +10,11 @@ folder. Every cleanup step below waits for Stephen's named approval.
 
 1. **GitHub `main` of each `szl-holdings/<repo>` is the only source of truth for code.**
    A folder on a machine is a disposable copy. If it is not pushed, it does not exist.
-2. **One writer per `(repo, branch)` at a time.** A writer holds an agent lease
-   (`refs/leases/<repo>/<branch>` in `szl-holdings/.github`, see below) for the whole
-   time it edits or pushes that branch, and releases it when the pull request is opened.
-3. **A different agent reviews.** The lease names a `reviewer`, which must differ from
-   the `writer`. The writer never approves or merges its own work.
+2. **One writer per `(repo, branch)` at a time.** A writer holds a lease from the
+   fleet lease service (see below) for the whole time it edits or pushes that branch,
+   and releases it when the pull request is opened.
+3. **A different agent reviews.** Each task names a reviewer, who must differ from
+   the writer. The writer never approves or merges its own work.
 4. **Evidence is not code.** Logs, receipts, benchmark output and screenshots go under
    the evidence root of the host, under the task ID, never inside a checkout.
 
@@ -69,31 +69,17 @@ session), so the full laptop scan is deferred to an approved quiet window.
    delete only after a second approval.
 4. **Re-measure** with the inventory tool and record the delta here.
 
-## Agent lease tool
+## Leases: use the fleet lease service
 
-`.github/scripts/agent_lease.py` stores one lease per `(repo, branch)` as a git ref in
-this repository. A claim uses `git push --force-with-lease=<ref>:`, which the server
-accepts only if the ref does not exist, so exactly one of any number of racing agents
-wins (tested with 8 concurrent claimants, 20 runs). Renewal, takeover of an expired
-lease and release are compare-and-swap on the exact commit read.
+There is one lease mechanism: the existing fleet lease service, `szl-lease-authority`,
+running on forever-home. Stephen's instruction is "Use the lock everywhere".
 
-```bash
-python3 .github/scripts/agent_lease.py --store . claim --repo a11oy --branch claude/x \
-  --task 20261228-example --writer <session-id> --host forever-home --reviewer <other-session>
-python3 .github/scripts/agent_lease.py --store . check --repo a11oy --branch claude/x
-python3 .github/scripts/agent_lease.py --store . release --repo a11oy --branch claude/x \
-  --task 20261228-example --writer <session-id>
-python3 .github/scripts/agent_lease.py --store . list
-```
+- Board: `http://forever-home.tail0b9937.ts.net:28990` (tailnet only)
+- Laptop wrapper: `C:\SZL\fleet-lease\szl-lease.ps1`
+- Runbook: `docs/runbooks/fleet-lease.md` in `szl-holdings/szl-gpu-bridge` (PR 439)
 
-Exit codes: `0` done, `3` held by someone else, `2` any other refusal.
-
-Honest limits:
-
-- **UNVERIFIED on GitHub:** that `github.com` accepts pushes to the custom
-  `refs/leases/` namespace. It is tested only against local bare repositories. One
-  live probe (create, read, delete one ref) needs Stephen's approval.
-- **Coordination, not authorization:** a lease grants no permission. An agent that
-  ignores leases is not stopped by them; branch protection and review still are.
-- **UNSIGNED:** the lease commit is unsigned, and its author identity is
-  `agent-lease@invalid`.
+Rules 2 and 3 above depend on that service. Until it records a separate `reviewer`
+for each lease, the reviewer rule is a process rule that is not machine-checked.
+That gap has been sent to the service's owner session as a suggestion. A git-ref
+prototype was drafted in an earlier revision of this PR and then removed, so that
+there would not be a second lease mechanism.
