@@ -7710,9 +7710,8 @@
     ".github/workflows/public-estate-convergence.yml": {
       "intent_id": "public-estate-convergence-static-boundary-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:aefcbc4ec60484b0625a619041cf33d15a8ae5fe1b1729accc622f35f3582cae",
+      "source_sha256": "sha256:4b4c0224c4f43c250d049dea5f375c714ed2ff987ac7ba01c28ccdc20417fe8e",
       "credentials": [
-        "GITHUB_TOKEN",
         "SZL_GITHUB_TOKEN"
       ],
       "resources": [
@@ -7789,7 +7788,7 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/public_estate_convergence.py": "sha256:bc5d8e4059863b93ba404f5dc4affbb853bde53a873a921f8e5e47737932abe4",
-          ".github/workflows/public-estate-convergence.yml": "sha256:aefcbc4ec60484b0625a619041cf33d15a8ae5fe1b1729accc622f35f3582cae"
+          ".github/workflows/public-estate-convergence.yml": "sha256:4b4c0224c4f43c250d049dea5f375c714ed2ff987ac7ba01c28ccdc20417fe8e"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:106",
@@ -7922,9 +7921,8 @@
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/public-estate-convergence.yml:222",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/public-estate-convergence.yml:223",
           "SHELL_COMPOSITION_UNKNOWN@.github/workflows/public-estate-convergence.yml:225",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:112",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:31",
-          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:88"
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:111",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/public-estate-convergence.yml:31"
         ]
       }
     },

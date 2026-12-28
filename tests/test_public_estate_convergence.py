@@ -82,6 +82,37 @@ def test_product_has_no_misbound_pages_repair() -> None:
     assert "/repos/szl-holdings/szl-holdings.github.io/pages/builds" not in text
 
 
+def test_only_explicit_manual_repairs_receive_the_pages_credential() -> None:
+    text = WORKFLOW_PATH.read_text(encoding="utf-8")
+    dispatch = text.split("  workflow_dispatch:\n", 1)[1].split("\npermissions:", 1)[0]
+    assert "      repair:\n" in dispatch
+    assert "        type: boolean\n        default: false" in dispatch
+    job = text.split("  converge:\n", 1)[1]
+    assert "github.ref == 'refs/heads/main'" in job.split("    steps:", 1)[0]
+    probe = job.split("      - name: Probe,", 1)[1].split("      - name:", 1)[0]
+    consent = "github.event_name == 'workflow_dispatch' && inputs.repair == true"
+    assert "INPUT_REPAIR: ${{ " + consent + " }}" in probe
+    assert "SZL_GITHUB_TOKEN: ${{ " + consent + " && secrets.SZL_GITHUB_TOKEN || '' }}" in probe
+    assert text.count("secrets.SZL_GITHUB_TOKEN") == 1
+    assert text.count("--repair") == 1
+    assert 'if [ "$INPUT_REPAIR" = "true" ]; then args+=(--repair); fi' in probe
+
+
+def test_observe_only_reports_drift_without_requesting_a_build() -> None:
+    drift = [{"operational": False, "name": c.name, "root": {}} for c in convergence.CONTRACTS]
+    with (
+        mock.patch.object(sys, "argv", ["converge", "--report", "unused.json"]),
+        mock.patch.object(convergence, "verify_all", return_value=drift),
+        mock.patch.object(convergence, "token_from_environment", return_value=("test", "GH_TOKEN")),
+        mock.patch.object(convergence, "github_action") as action,
+        mock.patch.object(convergence, "write_report") as report,
+        mock.patch("builtins.print"),
+    ):
+        assert convergence.main() == 1
+        action.assert_not_called()
+        assert report.call_args.args[1]["repairs"] == []
+
+
 def test_proof_repair_requests_existing_pages_build_only() -> None:
     contract = convergence.CONTRACTS[1]
     with mock.patch.object(convergence, "github_action", return_value=201) as action:

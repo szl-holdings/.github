@@ -22,7 +22,7 @@ on:
         description: Request only bounded deploy paths when live readback fails
         required: false
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: read
@@ -84,9 +84,9 @@ jobs:
     needs: contract
     runs-on: ubuntu-latest
     timeout-minutes: 18
-    env:
-      GH_TOKEN: ${{ github.token }}
-      SZL_GITHUB_TOKEN: ${{ secrets.SZL_GITHUB_TOKEN || github.token }}
+    # Automatic probes only observe drift. Limit the cross-repository
+    # Pages credential to the probe step of an opted-in manual run.
+    # A missing credential must leave repair blocked.
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -106,10 +106,10 @@ jobs:
           python-version: "3.12.14"
 
       - name: Probe, request bounded repair, and read back
-        id: converge
         shell: bash
         env:
-          INPUT_REPAIR: ${{ github.event_name != 'workflow_dispatch' || inputs.repair }}
+          INPUT_REPAIR: ${{ github.event_name == 'workflow_dispatch' && inputs.repair == true }}
+          SZL_GITHUB_TOKEN: ${{ github.event_name == 'workflow_dispatch' && inputs.repair == true && secrets.SZL_GITHUB_TOKEN || '' }}
         run: |
           set +e
           args=(--report "$REPORT_PATH" --wait-seconds 360)
