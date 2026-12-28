@@ -32,14 +32,27 @@ so any file can be traced to one task and one writer.
 
 ## Measured snapshot (2026-12-28, read-only)
 
-Measured with `.github/scripts/workspace_inventory.py` (forever-home) and an
-equivalent PowerShell listing (laptop, top level of `C:\SZL` only). These are
-observations of copies, not claims about what is deployed.
+Measured with `.github/scripts/workspace_inventory.py` (forever-home) and a
+PowerShell listing of the top level of `C:\SZL` only (laptop). These are
+observations of copies, not claims about what is deployed. Labels: MEASURED for
+the counts below; the laptop's nested checkouts and unpushed commits are
+UNKNOWN until the tool runs there.
 
 | Host | Top-level folders | Git checkouts | Notes |
 | --- | ---: | ---: | --- |
 | BETTERWITHAGE `C:\SZL` | 712 | 90 | 21 `a11oy` checkouts on 21 different HEADs; 8 `.github`; 5 `platform`; 78 `ci-remediation-*` folders; 622 non-git folders (542 created in December) |
-| forever-home `~` | 22 `szl*` folders + `szl_cc_live` | 10 (depth ≤ 3) | about 140 GB of non-git work folders (`szl_prod` 24 GB, `szl_ops_20261226` 19 GB, `szl_sims` 19 GB, `szl_ops_20261227` 14 GB); several checkouts point at local bundles, not GitHub |
+| forever-home `/home/stephen` | 127 entries | 79 | 13 repos have duplicate checkouts (`a11oy` 9 on 7 HEADs, `frontier-console` 4 on 3, `hatun-mcp`, `szl-khipu`, `szl-org-health` 3 each); 16 dirty; **5 with unpushed commits**; 18 point at local bundles or have no origin; about 140 GB in non-git work folders |
+
+forever-home figures come from `workspace_inventory.py` at `cd6f5b0`, run read-only on
+2026-12-28 about 21:50Z; the full report is `~/szl_cc_live/ws_inv_fh_20261228.json`.
+The 5 checkouts with unpushed commits must be rescued (pushed to a named branch, or
+reported) before any cleanup touches them:
+
+- `~/szl_ops_20261225/lyte-reconcile-20261226T233531Z/vertical-pr186` (2 commits, no origin)
+- `~/szl_ops_20261225/vendor-transient-retries/a11oy` (1)
+- `~/szl_consolidation/a11oy` (1)
+- `~/szl-ops-evidence/kernel-ship-20261228T1842Z/current` (1, no origin)
+- `~/.codex/.tmp/plugins` (1, no origin; Codex's own cache, leave alone)
 
 The laptop has 3–4 GB free RAM (measured 2026-12-28 21:12–21:23Z by the operator
 session), so the full laptop scan is deferred to an approved quiet window.
