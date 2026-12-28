@@ -34,11 +34,17 @@ class WorkspaceInventoryTest(unittest.TestCase):
         (self.root / "evidence-20261228").mkdir()
         (self.root / "evidence-20261228" / "r.json").write_text("{}")
         (self.root / "a11oy_pr1" / "dirty.txt").write_text("x")
+        checkout(self.root / "bundle-copy", "/tmp/x.bundle", "4")
 
     def test_census(self):
         report = inv.collect([self.root], "test-host")
         self.assertEqual(report["schema"], inv.SCHEMA)
-        self.assertEqual(report["summary"]["checkouts"], 3)
+        self.assertEqual(report["summary"]["checkouts"], 4)
+        self.assertEqual(report["summary"]["checkouts_without_github_origin"], 1)
+        self.assertNotIn("/tmp/x.bundle", report["duplicate_checkouts"])
+        self.assertEqual(report["summary"]["dirty_checkouts"], 1)
+        # No remote-tracking refs exist, so every local commit counts as unpushed.
+        self.assertEqual(report["summary"]["checkouts_with_unpushed_commits"], 4)
         self.assertEqual(report["summary"]["folders"], 2)
         dup = report["duplicate_checkouts"]["szl-holdings/a11oy"]
         self.assertEqual((dup["checkouts"], dup["distinct_heads"], dup["dirty_checkouts"]), (2, 2, 1))

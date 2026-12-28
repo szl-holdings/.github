@@ -70,8 +70,14 @@ def describe(path: Path) -> dict:
         row.update({"repo": repo_slug(_git(path, "remote", "get-url", "origin")),
                     "head": _git(path, "rev-parse", "HEAD"),
                     "branch": _git(path, "rev-parse", "--abbrev-ref", "HEAD"),
-                    "dirty_paths": None if status is None else len(status.splitlines())})
+                    "dirty_paths": None if status is None else len(status.splitlines()),
+                    "unpushed_commits": _count(_git(path, "rev-list", "--count", "--branches",
+                                                    "--not", "--remotes"))})
     return row
+
+
+def _count(value: str | None) -> int | None:
+    return int(value) if value is not None and value.isdigit() else None
 
 
 def nested_checkouts(root: Path, depth: int = 3) -> list[Path]:
@@ -99,9 +105,14 @@ def collect(roots: list[Path], host: str) -> dict:
                 rows.append(describe(nested))
                 seen.add(nested.resolve())
     by_repo = defaultdict(list)
+    no_github = []
     for row in rows:
-        if row["kind"] == "checkout":
-            by_repo[row.get("repo") or "UNKNOWN_ORIGIN"].append(row)
+        if row["kind"] != "checkout":
+            continue
+        if row.get("repo") and re.fullmatch(r"[^/\s]+/[^/\s]+", row["repo"]):
+            by_repo[row["repo"]].append(row)
+        else:
+            no_github.append(row["path"])
     duplicates = {repo: {"checkouts": len(items),
                          "distinct_heads": len({i.get("head") for i in items}),
                          "dirty_checkouts": sum(1 for i in items if i.get("dirty_paths")),
@@ -113,8 +124,13 @@ def collect(roots: list[Path], host: str) -> dict:
             "summary": {"entries": len(rows),
                         "checkouts": sum(1 for r in rows if r["kind"] == "checkout"),
                         "folders": sum(1 for r in rows if r["kind"] == "folder"),
-                        "repos_with_duplicate_checkouts": len(duplicates)},
-            "duplicate_checkouts": duplicates, "entries": rows,
+                        "repos_with_duplicate_checkouts": len(duplicates),
+                        "checkouts_without_github_origin": len(no_github),
+                        "dirty_checkouts": sum(1 for r in rows if r.get("dirty_paths")),
+                        "checkouts_with_unpushed_commits":
+                            sum(1 for r in rows if r.get("unpushed_commits"))},
+            "duplicate_checkouts": duplicates, "without_github_origin": sorted(no_github),
+            "entries": rows,
             "scope": "READ_ONLY_OBSERVATION_NOT_AUTHORITY"}
 
 
