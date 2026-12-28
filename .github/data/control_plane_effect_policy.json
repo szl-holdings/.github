@@ -1030,7 +1030,7 @@
     ".github/workflows/control-plane-effect-gate.yml": {
       "intent_id": "cp-ebom-static-boundary-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:1a8b136d8462dcd5ce58891a5f9c94fd0be379ea3c8a8c578ca6cfbacb5f0fef",
+      "source_sha256": "sha256:ea205a0a3edf3aeff2c8cca60da8aaf0ec0efdcf5fb3545db0075c62ef45b4e9",
       "credentials": [],
       "resources": [
         {
@@ -1103,7 +1103,8 @@
       },
       "trusted_transitives": {
         ".github/scripts/control_plane_effect_gate.py": "sha256:fcfdbbde2c4b614c026cf5af36f272b8309465d4b92dd2bb0cf9ca5733c050d6",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676"
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:a0808f321c72101cb1127f296030de5853e48486ecf616b7b5a7e874ef766676",
+        ".github/scripts/test_scorecard_publication.py": "sha256:5b0e1a1c389bd4b78abdad47c6e7b3ba29c6fa311a335849db4eead432dd903e"
       },
       "reviewed_unknowns": {
         "files": {
@@ -12810,7 +12811,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e",
+      "source_sha256": "sha256:03fc70613eb43372ba51988953a92b42417e2a09a9809006ffd473595e71acc2",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"

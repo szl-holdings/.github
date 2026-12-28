@@ -111,6 +111,13 @@ jobs:
           test "${readback_after}" = "${expected_after}"
           test "$(git rev-parse --verify 'HEAD^{commit}')" = "${expected_after}"
 
+      - name: Scorecard publication outcome regression tests (offline)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -B .github/scripts/test_scorecard_publication.py 2>&1 | tee cp-ebom/scorecard-tests.log
+          python -I -B -O .github/scripts/test_scorecard_publication.py 2>&1 | tee cp-ebom/scorecard-tests-optimized.log
+
       - name: Run checker self-tests
         shell: bash
         run: |

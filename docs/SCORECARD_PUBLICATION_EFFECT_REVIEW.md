@@ -37,3 +37,12 @@ The public acoustic-validation run timed out while Sigstore repeatedly waited fo
 Under the [control-plane review procedure](CONTROL_PLANE_EFFECTS.md), a separate trust-root transition needs an eligible `REVIEW_REQUIRED` receipt, terminal exact-head checks, the full effect and dependency diff, unknowns, readback and rollback, and an exact-head attestation from the owner or explicitly delegated operator. A hard `DENY` is ineligible. The current checker admits one specific OIDC signing profile for the FORGE-9 attestor, whose controls and destination differ from this publisher. The proposed Scorecard profile would need its own fail-closed classification and tests for event, caller, source, permissions, destinations, retries and denial of private or opted-out publication. Protected branch rules apply throughout.
 
 Review status is pending. The operational workflow and consumer pins remain governed by their existing policy.
+
+## 2026-12-28 publisher repair candidate
+
+The [publisher repair and bounded review record](SCORECARD_PUBLISHER_REPAIR.md)
+records observed HTTP 400 publication rejections hidden by successful job results,
+the proposed single-invocation publisher and strict output verifier, and the
+cloud/policy handoff. The older two-invocation effect profile is not approval of
+the new graph. Source hashes alone do not admit it; tests, exact effect analysis,
+and the documented owner/protected-branch decision remain pending.
