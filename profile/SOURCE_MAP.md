@@ -7,12 +7,13 @@
 
 ## Snapshot
 
-- GitHub org [szl-holdings](https://github.com/szl-holdings): 232 public repositories (197 active, 35 archived)
+- GitHub [szl-holdings](https://github.com/szl-holdings) registry subset: 232 public repositories (197 active, 35 archived)
+- Registry membership rechecked against public repository metadata at 2026-12-28T18:45:11.809476+00:00; this is not a complete current org census.
 - Hugging Face [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS), public only, observed 2026-12-15: 164 models, 177 datasets, 82 Spaces
 - Primary languages: Python 193, TypeScript 12, n/a 9, HTML 6, JavaScript 6, Shell 2
-- Private repositories and private Hub artifacts are not listed here by design.
+- Generated repository rows require explicit public-membership evidence; visibility may change after observation.
 
-Roles come from a documented keyword rule over each repo name and description. They are a navigation aid, not a quality or readiness claim.
+Roles are maintained in the registry snapshot. They are a navigation aid, not a quality or readiness claim.
 
 ## Product surfaces and front ends (86)
 
@@ -330,7 +331,6 @@ observations and are superseded by the generated sections above wherever they di
 - [szl-inference-gateway](https://github.com/szl-holdings/szl-inference-gateway) — production x402-metered LLM inference on SaladCloud GPUs
 - [szl-router](https://github.com/szl-holdings/szl-router) — OpenAI-compatible gateway with a receipt on every answer
 - [hatun-mcp](https://github.com/szl-holdings/hatun-mcp) — doctrine-aware MCP server
-- [szl-estate-os](https://github.com/szl-holdings/szl-estate-os) — governed control plane for the GitHub, Hugging Face, and domain estate (private)
 - [killinchu](https://github.com/szl-holdings/killinchu) — counter-UAS field tool, DSSE receipt per engagement
 
 ## Python on PyPI

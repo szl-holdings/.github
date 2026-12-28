@@ -136,6 +136,12 @@ jobs:
           EVENT_SHA: ${{ github.sha }}
           EVENT_REF: ${{ github.ref }}
           EVENT_NAME: ${{ github.event_name }}
+          EVENT_WORKFLOW_NAME: ${{ github.event.workflow_run.name || '' }}
+          EVENT_WORKFLOW_PATH: ${{ github.event.workflow_run.path || '' }}
+          EVENT_WORKFLOW_REPOSITORY: ${{ github.event.workflow_run.repository.full_name || '' }}
+          EVENT_WORKFLOW_EVENT: ${{ github.event.workflow_run.event || '' }}
+          EVENT_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
+          EVENT_WORKFLOW_HEAD_SHA: ${{ github.event.workflow_run.head_sha || '' }}
           CONTRACT_ONLY: ${{ inputs.contract-only }}
           RUNTIME_IDENTITY: ${{ inputs.runtime-identity }}
           HF_REPO: ${{ inputs.hf-repo }}

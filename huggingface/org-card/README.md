@@ -18,8 +18,6 @@ license: apache-2.0
 
 # Governed intelligence. Receipted evidence. Checkable results.
 
-Source-traceable research software; claims evidenced or limited.
-
 [Command](https://huggingface.co/spaces/SZLHOLDINGS/a11oy) · [Hub](https://huggingface.co/SZLHOLDINGS) · [Evidence](https://a11oy.net) · [Product](https://a-11-oy.com) · [Source](https://github.com/szl-holdings)
 
 ## Flagships
@@ -28,11 +26,9 @@ Source-traceable research software; claims evidenced or limited.
 - **[Forge](https://github.com/szl-holdings)** — models, kernels, datasets, tooling.
 - **[Killinchu](https://huggingface.co/spaces/SZLHOLDINGS/killinchu)** — automation body; public effectors **SIMULATED**.
 
-## Pushing the frontier
+## Research
 
 [Ring-0 compute receipts](https://huggingface.co/datasets/SZLHOLDINGS/frontier-54-runs) · [x402-metered inference](https://inference.a-11-oy.com) · [checkable estate math](https://github.com/szl-holdings/lutar-lean).
-
-## Live surfaces
 
 [Receipts](https://szlholdings-readme.static.hf.space/evidence.html) · [diagrams](https://a11oy.net/diagrams/) · [router source](https://github.com/szl-holdings/szl-router).
 
@@ -71,8 +67,11 @@ The source-bound public inventory records **33 public Spaces, 150 model reposito
 
 [`deployment.json`](https://szlholdings-readme.static.hf.space/deployment.json) records the source revision; [publisher manifest](https://github.com/szl-holdings/.github/blob/main/huggingface/org-card.manifest.json). A signature proves origin, never accuracy.
 
-Reproduce with `python .github/scripts/hf_static_space_deploy.py --manifest huggingface/org-card.manifest.json --materialize preview_dir`; serve with `python -m http.server 8000`.
+Reproduce with `python .github/scripts/hf_static_space_deploy.py --manifest huggingface/org-card.manifest.json --source-sha "$(git rev-parse HEAD)" --materialize preview_dir`; serve with `python -m http.server 8000 --directory preview_dir`.
 
-Roles: three commercial flagships (A11oy, Killinchu, Forge); five public domain bodies (Terra, Killinchu, PRISM Counsel, PURIQ Finance, LYTE); six internal engines (CHAPAQ, Lyte, Killinchu, Finance, Terra, Counsel); One inference flagship (SZL Router).
+- Three commercial flagships (A11oy, Killinchu, Forge)
+- Five public domain bodies (Terra, Killinchu, PRISM Counsel, PURIQ Finance, LYTE)
+- Six internal engines (CHAPAQ, Lyte, Killinchu, Finance, Terra, Counsel)
+- One inference flagship (SZL Router)
 
 </details>

@@ -108,6 +108,7 @@ TRUST_ROOT_PATHS = frozenset({
     ".github/scripts/test_control_plane_effect_gate.py",
     ".github/workflows/control-plane-effect-gate.yml",
     "docs/CONTROL_PLANE_EFFECTS.md",
+    "scripts/responsive_estate_v3.py",
 })
 # A change to any producer or consumer of admission evidence cannot certify
 # itself: its checks may come from the changed code. It needs the owner record.

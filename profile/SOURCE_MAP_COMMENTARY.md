@@ -25,7 +25,6 @@
 - [szl-inference-gateway](https://github.com/szl-holdings/szl-inference-gateway) — production x402-metered LLM inference on SaladCloud GPUs
 - [szl-router](https://github.com/szl-holdings/szl-router) — OpenAI-compatible gateway with a receipt on every answer
 - [hatun-mcp](https://github.com/szl-holdings/hatun-mcp) — doctrine-aware MCP server
-- [szl-estate-os](https://github.com/szl-holdings/szl-estate-os) — governed control plane for the GitHub, Hugging Face, and domain estate (private)
 - [killinchu](https://github.com/szl-holdings/killinchu) — counter-UAS field tool, DSSE receipt per engagement
 
 ## Python on PyPI
