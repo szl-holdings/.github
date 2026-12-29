@@ -12,6 +12,7 @@ on:
       - "governance/router-flagship-v1.json"
       - ".github/scripts/router_flagship_contract.py"
       - ".github/tests/test_router_flagship_contract.py"
+      - ".github/tests/test_router_live_report.py"
       - ".github/workflows/router-flagship-alignment.yml"
   push:
     branches: [main]
@@ -24,6 +25,7 @@ on:
       - "governance/router-flagship-v1.json"
       - ".github/scripts/router_flagship_contract.py"
       - ".github/tests/test_router_flagship_contract.py"
+      - ".github/tests/test_router_live_report.py"
       - ".github/workflows/router-flagship-alignment.yml"
   workflow_dispatch: {}
 
@@ -70,6 +72,7 @@ jobs:
           python -I -P .github/scripts/router_flagship_contract.py \
             --report "$VALIDATION_REPORT"
           python -I -P .github/tests/test_router_flagship_contract.py
+          python -I -P .github/tests/test_router_live_report.py
           git diff --check
 
       - name: Prove exact static org-card materialization
@@ -123,105 +126,184 @@ jobs:
           import re
           import time
           import urllib.error
-          import urllib.parse
           import urllib.request
           from datetime import datetime, timezone
           from pathlib import Path
 
-          SHA = re.compile(r"^[0-9a-f]{40}$")
           github = "https://api.github.com/repos/szl-holdings/szl-router/commits/main"
           hub = "https://huggingface.co/api/spaces/SZLHOLDINGS/llm-router-live"
-          runtime = hub + "/runtime"
           endpoint = "https://szlholdings-llm-router-live.hf.space"
+          repo = "szl-holdings/szl-router"
           token = os.environ.get("HF_TOKEN", "").strip()
-          if not token:
-              raise SystemExit("HF_TOKEN is required for exact provider readback")
+          output = Path(os.environ["LIVE_REPORT"])
+          observed = {}
+          attempts = 0
 
-          def request_json(url: str, *, auth: bool = False) -> dict:
+
+          def emit(reason, status="FAILED"):
+              # Only normalized observations and fixed diagnostics. No exception text,
+              # response bodies, request headers or arbitrary upstream strings.
+              report = {
+                  "schema": "szl.router-flagship-live-alignment/v1",
+                  "observed_at": datetime.now(timezone.utc).isoformat(),
+                  "status": status,
+                  "source": repo,
+                  "space": "SZLHOLDINGS/llm-router-live",
+                  "product": "https://a-11-oy.com/code",
+                  "proof": "https://a11oy.net",
+                  "observation": observed,
+                  "credential_value_recorded": False,
+                  "reason": reason,
+                  "attempts": attempts,
+              }
+              encoded = json.dumps(report, indent=2, sort_keys=True)
+              tmp = output.with_suffix(".tmp")
+              tmp.write_text(encoded + "\n", encoding="utf-8")
+              tmp.replace(output)
+              if status != "PENDING":
+                  print(encoded)
+
+
+          def commit(value):
+              if isinstance(value, str) and re.fullmatch("[0-9a-fA-F]{40}", value) and value != "0" * 40:
+                  return value.lower()
+              return None
+
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+
+          opener = urllib.request.build_opener(NoRedirect())
+
+
+          def request_json(url, *, auth=False):
               headers = {
                   "Accept": "application/json",
                   "Cache-Control": "no-cache",
-                  "User-Agent": "szl-router-flagship-alignment/1.0",
+                  "User-Agent": "szl-router-flagship-alignment/1.1",
               }
               if auth:
                   headers["Authorization"] = f"Bearer {token}"
               request = urllib.request.Request(url, headers=headers)
-              with urllib.request.urlopen(request, timeout=20) as response:
+              with opener.open(request, timeout=20) as response:
                   if response.status != 200:
-                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                      raise ValueError("unexpected response")
                   payload = json.load(response)
               if not isinstance(payload, dict):
-                  raise RuntimeError(f"non-object JSON: {url}")
+                  raise ValueError("non-object JSON")
               return payload
 
-          source = request_json(github)
-          source_sha = str(source.get("sha", "")).lower()
-          if not SHA.fullmatch(source_sha):
-              raise SystemExit("unable to resolve exact szl-router main SHA")
+
+          emit("INITIALIZING", "PENDING")
+          if not token:
+              emit("MISSING_HF_TOKEN")
+              raise SystemExit("HF_TOKEN is required for exact provider readback")
 
           deadline = time.monotonic() + 1_200
-          observed = {}
-          last_error = ""
+          reason = "NO_OBSERVATION"
+          source_sha = None
           while time.monotonic() < deadline:
+              attempts += 1
               try:
+                  if source_sha is None:
+                      phase = "GITHUB_MAIN"
+                      source_sha = commit(request_json(github).get("sha"))
+                      if not source_sha:
+                          reason = "INVALID_MAIN_SHA"
+                          break
+                  observed = {"source_sha": source_sha}
+                  phase = "HUB_METADATA"
                   info = request_json(hub + "?expand[]=sha&expand[]=private", auth=True)
-                  run = request_json(runtime, auth=True)
-                  nonce = urllib.parse.quote(str(time.time_ns()))
-                  attestation = request_json(
-                      endpoint + "/.well-known/szl-source.json?refresh=1&nonce=" + nonce
+                  hub_sha = commit(info.get("sha"))
+                  private = info.get("private")
+                  observed.update(hub_sha=hub_sha, private=private if isinstance(private, bool) else None)
+                  phase = "HUB_RUNTIME"
+                  run = request_json(hub + "/runtime", auth=True)
+                  runtime_sha = commit(run.get("sha"))
+                  stage = run.get("stage")
+                  stages = ("RUNNING", "BUILDING", "RUNNING_BUILDING", "PAUSED", "SLEEPING",
+                            "RUNTIME_ERROR", "BUILD_ERROR", "STARTING", "CONFIG_ERROR")
+                  observed.update(runtime_sha=runtime_sha, stage=stage if stage in stages else "UNKNOWN")
+                  phase = "ATTESTATION"
+                  att = request_json(endpoint + "/.well-known/szl-source.json?refresh=1&nonce=" + str(time.time_ns()))
+                  source = att.get("source") or {}
+                  deployment = att.get("deployment") or {}
+                  attested_source = commit(source.get("commit"))
+                  attested_hf = commit(deployment.get("hf_revision"))
+                  matches = source.get("repository") == repo
+                  bound = (
+                      att.get("schema") == "szl.deployment-source/v1"
+                      and att.get("alignment_state") == "SOURCE_BOUND_DEPLOYMENT"
+                      and att.get("authority_state") == "READ_ONLY"
+                      and att.get("verification_state") == "SOURCE_BOUND"
+                      and source.get("path") == "space"
+                      and source.get("relation") == "exact-deployed-subtree"
+                      and source.get("state") == "SOURCE_BOUND"
+                      and deployment.get("hf_space") == "SZLHOLDINGS/llm-router-live"
+                      and deployment.get("revision_state") == "MEASURED"
                   )
-                  hub_sha = str(info.get("sha", "")).lower()
-                  runtime_sha = str(run.get("sha", "")).lower()
-                  stage = str(run.get("stage", "")).upper()
-                  source_block = attestation.get("source") or {}
-                  deployment = attestation.get("deployment") or {}
-                  attested_source = str(source_block.get("commit", "")).lower()
-                  attested_repo = source_block.get("repository")
-                  attested_hf = str(deployment.get("hf_revision", "")).lower()
-                  private = bool(info.get("private", True))
-                  observed = {
-                      "source_sha": source_sha,
-                      "hub_sha": hub_sha,
-                      "runtime_sha": runtime_sha,
-                      "attested_source_sha": attested_source,
-                      "attested_hf_sha": attested_hf,
-                      "attested_repository": attested_repo,
-                      "stage": stage,
-                      "private": private,
-                      "alignment_state": attestation.get("alignment_state"),
-                  }
-                  if (
-                      not private
-                      and stage == "RUNNING"
-                      and hub_sha == runtime_sha == attested_hf
-                      and attested_source == source_sha
-                      and attested_repo == "szl-holdings/szl-router"
-                      and attestation.get("alignment_state") == "SOURCE_BOUND_DEPLOYMENT"
-                  ):
+                  observed.update(
+                      attested_source_sha=attested_source,
+                      attested_hf_sha=attested_hf,
+                      attested_repository=repo if matches else None,
+                      alignment_state="SOURCE_BOUND_DEPLOYMENT" if bound else "UNVERIFIED",
+                  )
+                  if private is not False:
+                      reason = "PUBLIC_VISIBILITY_UNCONFIRMED"
+                  elif stage != "RUNNING":
+                      reason = "RUNTIME_NOT_RUNNING"
+                  elif not hub_sha or not runtime_sha or not attested_hf or not attested_source:
+                      reason = "INVALID_REVISION"
+                  elif not hub_sha == runtime_sha == attested_hf:
+                      reason = "HUB_REVISION_MISMATCH"
+                  elif attested_source != source_sha:
+                      reason = "SOURCE_REVISION_MISMATCH"
+                  elif not matches or not bound:
+                      reason = "SOURCE_BINDING_UNCONFIRMED"
+                  else:
+                      # Witness the public status surface separately. Its readiness
+                      # cannot certify inference or grant authority to a provider.
+                      phase = "READINESS"
+                      ready = request_json(endpoint + "/readyz?nonce=" + str(time.time_ns()))
+                      surface_ready = (
+                          ready.get("schema") == "szl.router-ready/v1"
+                          and ready.get("service") == "llm-router-live"
+                          and ready.get("status") == "ready"
+                          and ready.get("authority_state") == "READ_ONLY"
+                          and ready.get("access_mode") == "PUBLIC_READONLY"
+                          and ready.get("surface") == "STATUS_SURFACE"
+                          and ready.get("source_binding") == "SOURCE_BOUND"
+                          and ready.get("verification_state") == "SOURCE_BOUND"
+                          and ready.get("router_runtime") == "NOT_MEASURED"
+                          and ready.get("credential_value_recorded") is False
+                      )
+                      observed["status_surface_ready"] = surface_ready
+                      if not surface_ready:
+                          reason = "STATUS_SURFACE_NOT_READY"
+                      else:
+                          observed["router_runtime"] = "NOT_MEASURED"
+                          phase = "MAIN_RECHECK"
+                          observed["main_at_verification"] = commit(request_json(github).get("sha"))
+                          if observed["main_at_verification"] != source_sha:
+                              reason = "MAIN_CHANGED_OR_UNREADABLE"
+                              break
+                          emit("ALIGNED", "VERIFIED")
+                          raise SystemExit(0)
+              except urllib.error.HTTPError as exc:
+                  reason = f"{phase}_HTTP_{exc.code}"
+                  if exc.code in (401, 403):
                       break
-                  last_error = json.dumps(observed, sort_keys=True)
-              except Exception as exc:
-                  last_error = f"{type(exc).__name__}: {exc}"
-              time.sleep(15)
-          else:
-              raise SystemExit("router flagship did not converge: " + last_error)
-
-          report = {
-              "schema": "szl.router-flagship-live-alignment/v1",
-              "observed_at": datetime.now(timezone.utc).isoformat(),
-              "status": "VERIFIED",
-              "source": "szl-holdings/szl-router",
-              "space": "SZLHOLDINGS/llm-router-live",
-              "product": "https://a-11-oy.com/code",
-              "proof": "https://a11oy.net",
-              "observation": observed,
-              "credential_value_recorded": False,
-          }
-          Path(os.environ["LIVE_REPORT"]).write_text(
-              json.dumps(report, indent=2, sort_keys=True) + "\n",
-              encoding="utf-8",
-          )
-          print(json.dumps(report, indent=2, sort_keys=True))
+              except (OSError, ValueError, AttributeError, TypeError):
+                  reason = phase + "_READ_ERROR"
+              except Exception:
+                  reason = phase + "_UNEXPECTED_ERROR"
+                  break
+              emit(reason, "PENDING")
+              time.sleep(min(15, max(0, deadline - time.monotonic())))
+          emit(reason)
+          raise SystemExit("router flagship did not converge: " + reason)
           PY
 
       - name: Upload live alignment evidence
