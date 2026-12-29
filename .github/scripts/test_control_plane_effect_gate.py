@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from datetime import date
 from pathlib import Path
-from unittest import mock
+import unittest.mock as mock
 
 
 CHECKER_PATH = Path(__file__).with_name("control_plane_effect_gate.py")
@@ -2585,14 +2585,8 @@ without credentials, a provider request, or a Scorecard container. Structural
 tests inspect the actual YAML and the existing effect analyzer's observations.
 They do not grant effect-policy admission or fabricate publication receipts.
 """
-import importlib.util
-import json
 import os
-from pathlib import Path
 import shutil
-import subprocess
-import sys
-import unittest
 from collections import Counter
 PublicationContract_ROOT = Path(__file__).resolve().parents[2]
 PublicationContract_WORKFLOW = PublicationContract_ROOT / '.github/workflows/reusable-scorecard.yml'
