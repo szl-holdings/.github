@@ -959,7 +959,7 @@ class StaticSpaceDeployTests(unittest.TestCase):
 
     def test_production_manifest_binds_exact_reviewed_social_preview(self):
         repo_root = Path(__file__).resolve().parents[2]
-        contract, _ = deploy.load_contract(
+        contract, files = deploy.load_contract(
             repo_root, repo_root / "huggingface" / "org-card.manifest.json"
         )
         self.assertEqual(
@@ -968,8 +968,8 @@ class StaticSpaceDeployTests(unittest.TestCase):
         )
         self.assertIn(
             b"holo/preview.png filter=lfs diff=lfs merge=lfs -text",
-            (repo_root / "huggingface" / "org-card" / ".gitattributes")
-            .read_bytes().splitlines(),
+            next(item.source for item in files
+                 if item.destination == ".gitattributes").read_bytes().splitlines(),
         )
         policy = contract["runtime_transforms"]["evidence.html"]
         self.assertEqual(policy["mode"], "hf_bootstrap_social_injected")
@@ -985,6 +985,33 @@ class StaticSpaceDeployTests(unittest.TestCase):
             deploy.sha256_bytes(bootstrap),
             "7792f93053b55830155c4f95b656b36323482e646e55aea2979d228c7f290c0c",
         )
+
+    def test_provider_attributes_materialize_without_source_filename_leaking(self):
+        repo_root = Path(__file__).resolve().parents[2]
+        _, files = deploy.load_contract(
+            repo_root, repo_root / "huggingface" / "org-card.manifest.json"
+        )
+        attributes = next(item for item in files
+                          if item.destination == ".gitattributes")
+        self.assertEqual(
+            attributes.source,
+            repo_root / "huggingface" / "org-card" / "provider.gitattributes",
+        )
+        self.assertEqual(attributes.size, 194)
+        self.assertEqual(
+            attributes.sha256,
+            "f27aac1203675e8c039a89e2d5117bf8a08157efefe2aa0383b29ed5b48c4d82",
+        )
+        target = self.root / "provider-payload"
+        output = deploy.materialize(target, files, {"qualification_only": True})
+        self.assertEqual(len(output), len(files) + 1)
+        self.assertEqual((target / ".gitattributes").read_bytes(),
+                         attributes.source.read_bytes())
+        self.assertFalse((target / "provider.gitattributes").exists())
+        preview = next(item for item in files
+                       if item.destination == "holo/preview.png")
+        self.assertEqual((target / "holo/preview.png").read_bytes(),
+                         preview.source.read_bytes())
 
 if __name__ == "__main__":
     unittest.main()

@@ -91,6 +91,125 @@ TRUST_ROOT_PATHS = frozenset(
 )
 SAFE_REPO_PATH = re.compile(r"[A-Za-z0-9._/-]+")
 
+# This profile admits one reviewed executable closure, never an arbitrary
+# custom-path checkout. Leaf main is transport; exact helper bytes govern use.
+DOCTRINE_WORKFLOW = ".github/workflows/doctrine-check.yml"
+DOCTRINE_HELPER_SHA256 = {
+    ".github/scripts/doctrine_check.py": "589c6f5f072d0daa5e9ca2897431b327bce74685e887d6d6c036df01b9a11247",
+    ".github/scripts/doctrine_receipt_check.py": "cb0de3f0798035b9e9e82ed191891f06ea670d0b5c7690e726e41782ed4a78ee",
+}
+DOCTRINE_CHECKOUT_REF = "${{ github.repository == 'szl-holdings/.github' && github.sha || 'main' }}"
+DOCTRINE_LEGACY_BASH_SHA256 = "7d429fcbc48a473717b75b3395feffca1f9a1612a56cd94d56d667636ecf298a"
+DOCTRINE_GUARD_PY = r'''import hashlib
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+
+LIMIT = 1_000_000
+HELPERS = (
+    ("_szl_doctrine/.github/scripts/doctrine_check.py",
+     "589c6f5f072d0daa5e9ca2897431b327bce74685e887d6d6c036df01b9a11247"),
+    ("_szl_doctrine/.github/scripts/doctrine_receipt_check.py",
+     "cb0de3f0798035b9e9e82ed191891f06ea670d0b5c7690e726e41782ed4a78ee"),
+)
+SAFE = re.compile(r"[A-Za-z0-9_.-]+\Z", re.ASCII)
+HEX40 = re.compile(r"[0-9a-f]{40}\Z", re.ASCII)
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def read_verified(path, expected):
+    fd = None
+    try:
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                fail("helper input rejected")
+            chunks = []
+            total = 0
+            while True:
+                chunk = os.read(fd, min(65536, LIMIT + 1 - total))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                total += len(chunk)
+                if total > LIMIT:
+                    fail("helper input rejected")
+            data = b"".join(chunks)
+        except SystemExit:
+            raise
+        except (OSError, ValueError):
+            fail("helper input rejected")
+    finally:
+        if fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+    if hashlib.sha256(data).hexdigest() != expected:
+        fail("helper source verification failed")
+    return data
+
+
+def main():
+    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    commit = os.environ.get("GITHUB_SHA", "")
+    parts = repository.split("/")
+    if (len(parts) != 2 or not all(SAFE.fullmatch(p) for p in parts)
+            or not HEX40.fullmatch(commit)):
+        fail("invalid caller identity")
+    buffers = [(path, read_verified(path, digest)) for path, digest in HELPERS]
+    try:
+        result = subprocess.run(
+            ["git", "-C", "_szl_doctrine", "rev-parse", "HEAD"],
+            timeout=10, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            check=True, text=True)
+    except (OSError, subprocess.SubprocessError, UnicodeError):
+        fail("checker commit verification failed")
+    checker_commit = result.stdout.strip()
+    if not HEX40.fullmatch(checker_commit):
+        fail("checker commit verification failed")
+    if repository.casefold() == "szl-holdings/.github" and checker_commit != commit:
+        fail("checker commit mismatch")
+    witness = {
+        "schema": "szl.doctrine-helper-source/v1",
+        "caller_repository": repository,
+        "caller_commit": commit,
+        "checker_commit": checker_commit,
+        "helpers": {path.removeprefix("_szl_doctrine/"): digest
+                    for path, digest in HELPERS},
+        "helper_source_verified": True,
+    }
+    print(json.dumps(witness, sort_keys=True), flush=True)
+    saved_argv = sys.argv
+    try:
+        for index, (path, source) in enumerate(buffers):
+            sys.argv = ([path, "--local", ".", "--repo", repository] if index == 0
+                        else [path, "--local", ".", "--json"])
+            namespace = {"__name__": "__main__", "__file__": path,
+                         "__package__": None}
+            try:
+                exec(compile(source, path, "exec"), namespace)
+            except SystemExit as exc:
+                if exc.code not in (None, 0):
+                    fail("helper execution failed")
+            except BaseException:
+                fail("helper execution failed")
+    finally:
+        sys.argv = saved_argv
+
+
+if __name__ == "__main__":
+    main()
+'''
+DOCTRINE_HELPER_RUN = "set -eu\npython3 -I -B - <<'PY'\n" + DOCTRINE_GUARD_PY + "PY\n"
+
 # Exact action classifications are part of the analyzer's trusted computing
 # base. An unknown external action is denied rather than optimistically called
 # read-only.
@@ -2131,6 +2250,62 @@ def lifecycle_runtime_output_reviewed(
     )
 
 
+def canonical_doctrine_tools_checkout(inputs: Any) -> bool:
+    """Only meaningful together with the complete doctrine profile and path."""
+    return type(inputs) is dict and inputs == {
+        "repository": "szl-holdings/.github", "ref": DOCTRINE_CHECKOUT_REF,
+        "path": "_szl_doctrine", "persist-credentials": "false", "fetch-depth": "1",
+    }
+
+
+def canonical_doctrine_profile(document: Any) -> bool:
+    """Recognize the entire fixed source guard, actions and execution order."""
+    if type(document) is not dict:
+        return False
+    try:
+        jobs = document.get("jobs")
+        if type(jobs) is not dict or set(jobs) != {"doctrine"}:
+            return False
+        job = jobs["doctrine"]
+        if type(job) is not dict:
+            return False
+        steps = job.get("steps")
+        if type(steps) is not list or len(steps) != 5:
+            return False
+        legacy = steps[4]
+        if (type(legacy) is not dict or set(legacy) != {"name", "run"}
+                or type(legacy["run"]) is not str
+                or hashlib.sha256(legacy["run"].encode("utf-8")).hexdigest()
+                != DOCTRINE_LEGACY_BASH_SHA256):
+            return False
+        expected = {
+            "name": "SZL Doctrine Check",
+            "on": {
+                "workflow_call": {}, "workflow_dispatch": {},
+                "pull_request": {"types": ["opened", "synchronize", "reopened", "ready_for_review"]},
+                "push": {"branches": ["main"]},
+            },
+            "permissions": {"contents": "read"},
+            "jobs": {"doctrine": {"runs-on": "ubuntu-latest", "steps": [
+                {"uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                 "with": {"persist-credentials": "false", "fetch-depth": "1"}},
+                {"name": "Set up Python",
+                 "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+                 "with": {"python-version": "3.12"}},
+                {"name": "Fetch org doctrine checker",
+                 "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                 "with": {"repository": "szl-holdings/.github", "ref": DOCTRINE_CHECKOUT_REF,
+                          "path": "_szl_doctrine", "persist-credentials": "false", "fetch-depth": "1"}},
+                {"name": "Verify source and run doctrine helpers", "run": DOCTRINE_HELPER_RUN},
+                {"name": "SZL Doctrine Invariants (bash — jq-based Inv 4/7/8 + legacy echo)",
+                 "run": legacy["run"]},
+            ]}},
+        }
+        return document == expected
+    except (KeyError, TypeError, ValueError, UnicodeError, RecursionError):
+        return False
+
+
 def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     effects: list[RawEffect] = []
     unknowns: list[UnknownEffect] = []
@@ -2194,6 +2369,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
     if "env" in document:
         unknown("WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED", ("env",))
     dependencies = workflow_dependencies(source, path=path)
+    doctrine_profile = path == DOCTRINE_WORKFLOW and canonical_doctrine_profile(document)
     runtime_profile = path == RUNTIME_PUBLISHER and canonical_runtime_profile(document)
     runtime_signing = runtime_profile and runtime_signing_job(document)
     contract_call = path == RUNTIME_WITNESS and runtime_contract_call(document)
@@ -2410,6 +2586,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                                 or (job_name == "hf-deploy" and the_grid_caller_checkout(inputs)))
                             or constellation_profile and (runtime_tools_checkout(inputs)
                                 or (job_name == "hf-deploy" and constellation_caller_checkout(inputs)))
+                            or doctrine_profile and canonical_doctrine_tools_checkout(inputs)
                         )
                         if (
                             inputs.get("github-server-url", "https://github.com") != "https://github.com"
@@ -2918,6 +3095,14 @@ def bind_declaration(
         content = dependency_blobs.get(path)
         if content is None or sha256_bytes(content) != expected_digest:
             reasons.add("TRUSTED_TRANSITIVE_DIGEST_MISMATCH")
+
+    # The workflow guard and ordinary dependency declaration must bind the
+    # same complete bytes. A policy-only pin update cannot change this profile.
+    if workflow_path == DOCTRINE_WORKFLOW:
+        for helper, expected in DOCTRINE_HELPER_SHA256.items():
+            content = dependency_blobs.get(helper)
+            if content is None or hashlib.sha256(content).hexdigest() != expected:
+                reasons.add("DOCTRINE_HELPER_DIGEST_MISMATCH")
 
     all_effects = list(analysis["effects"])
     all_unknowns = list(analysis["unknowns"])

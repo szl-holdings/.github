@@ -58,6 +58,9 @@ jobs:
       - name: Doctrine check (line-wrap tolerant) self-test
         run: python3 .github/scripts/test_doctrine_check.py
 
+      - name: Doctrine receipt inventory self-test
+        run: python3 .github/scripts/test_doctrine_receipt_check.py
+
       # Pins the HF license-consistency private-coverage safety net (task #383):
       # the "valid token but private_seen < floor" false-green branch can't be
       # exercised with a live restricted token, so this stubbed, network-free

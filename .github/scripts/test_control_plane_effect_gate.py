@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import copy
+import hashlib
+import os
 import importlib.util
 import json
 import subprocess
@@ -2755,6 +2757,316 @@ class PublicationContract_WorkflowSourceTests(unittest.TestCase):
                 self.assertNotIn('continue-on-error', step)
         self.assertNotIn('|| true', self.source)
         self.assertNotIn('|| :', self.source)
+
+# Reviewed from Nemotron's independent draft. These tests exercise the real
+# analyzer interface and real helper buffers; no model-returned status qualifies
+# the candidate. They are appended to the existing effect-gate self-test suite.
+
+DOCTRINE_EXPECTED_HASHES = {
+    ".github/scripts/doctrine_check.py": "589c6f5f072d0daa5e9ca2897431b327bce74685e887d6d6c036df01b9a11247",
+    ".github/scripts/doctrine_receipt_check.py": "cb0de3f0798035b9e9e82ed191891f06ea670d0b5c7690e726e41782ed4a78ee",
+}
+DOCTRINE_TEST_ROOT = Path(__file__).resolve().parents[2]
+
+
+class DoctrineSourceProfileTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = (DOCTRINE_TEST_ROOT / gate.DOCTRINE_WORKFLOW).read_text()
+        cls.document, _ = gate.parse_workflow_yaml(cls.source)
+
+    def test_real_workflow_has_complete_ordinary_closure_and_read_effects(self):
+        self.assertTrue(gate.canonical_doctrine_profile(self.document))
+        self.assertEqual(gate.DOCTRINE_HELPER_SHA256, DOCTRINE_EXPECTED_HASHES)
+        result = gate.analyze_workflow_source(self.source, path=gate.DOCTRINE_WORKFLOW)
+        self.assertEqual(set(result["dependencies"]), set(DOCTRINE_EXPECTED_HASHES))
+        self.assertFalse(set(DOCTRINE_EXPECTED_HASHES) & gate.TRUSTED_TOOL_PATHS)
+        self.assertFalse({u.code for u in result["unknowns"]} & gate.NON_REVIEWABLE_UNKNOWN_CODES)
+        self.assertEqual([e.sink for e in result["effects"]].count("github.contents.checkout"), 2)
+        self.assertEqual([e.sink for e in result["effects"]].count("runner.toolchain.install"), 1)
+        self.assertFalse(any(e.access == "external-write" for e in result["effects"]))
+        self.assertEqual(result["credentials"], [])
+
+    def test_complete_guard_and_source_pins_match(self):
+        self.assertEqual(gate.DOCTRINE_HELPER_RUN,
+                         "set -eu\npython3 -I -B - <<'PY'\n" + gate.DOCTRINE_GUARD_PY + "PY\n")
+        self.assertTrue(gate.DOCTRINE_GUARD_PY.endswith("\n"))
+        for path, digest in DOCTRINE_EXPECTED_HASHES.items():
+            self.assertEqual(hashlib.sha256((DOCTRINE_TEST_ROOT / path).read_bytes()).hexdigest(), digest)
+        legacy = self.document["jobs"]["doctrine"]["steps"][4]["run"]
+        self.assertEqual(hashlib.sha256(legacy.encode()).hexdigest(),
+                         "7d429fcbc48a473717b75b3395feffca1f9a1612a56cd94d56d667636ecf298a")
+
+    def test_nonreviewable_boundaries_are_unchanged(self):
+        self.assertEqual(gate.NON_REVIEWABLE_UNKNOWN_CODES, frozenset(['ACTION_DESTRUCTIVE_INPUT_UNSUPPORTED', 'ACTION_EXTRA_EFFECT_UNSUPPORTED', 'ACTION_RESOURCE_OVERRIDE_UNSUPPORTED', 'CANONICAL_RUNTIME_INTERFACE_UNSUPPORTED', 'CANONICAL_RUNTIME_VALIDATOR_MISMATCH', 'CHECKOUT_SOURCE_BOUNDARY_UNSUPPORTED', 'CONTAINER_EXECUTION_UNSUPPORTED', 'GITHUB_PERMISSION_DEFAULT_UNRESOLVED', 'GITHUB_PERMISSION_FORM_UNSUPPORTED', 'LOCAL_ACTION_UNSUPPORTED', 'LOCAL_DEPENDENCY_MISSING', 'REUSABLE_WORKFLOW_UNSUPPORTED', 'RUNNER_SELECTION_UNSUPPORTED', 'SECRET_NAME_UNRESOLVED', 'SHELL_SELECTION_UNSUPPORTED', 'UNCLASSIFIED_EXTERNAL_ACTION', 'WORKFLOW_DEFAULTS_UNSUPPORTED', 'WORKFLOW_EXPRESSION_EXECUTION_UNSUPPORTED', 'WORKFLOW_FANOUT_UNSUPPORTED', 'WORKFLOW_SHAPE_INVALID', 'WORKING_DIRECTORY_UNSUPPORTED', 'YAML_DIRECTIVE_UNSUPPORTED', 'YAML_DUPLICATE_KEY', 'YAML_INDIRECTION_UNSUPPORTED', 'YAML_INVALID', 'YAML_LIMIT_EXCEEDED', 'YAML_MAPPING_KEY_UNSUPPORTED', 'YAML_PARSER_UNAVAILABLE']))
+
+    def test_other_workflow_path_does_not_gain_exception(self):
+        result = gate.analyze_workflow_source(self.source, path=".github/workflows/other.yml")
+        codes = {u.code for u in result["unknowns"]}
+        self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", codes)
+        self.assertIn("CHECKOUT_SOURCE_BOUNDARY_UNSUPPORTED", codes)
+
+    def test_complete_shape_required_even_with_exact_checkout_inputs(self):
+        inputs = self.document["jobs"]["doctrine"]["steps"][2]["with"]
+        self.assertTrue(gate.canonical_doctrine_tools_checkout(inputs))
+        document = copy.deepcopy(self.document)
+        document["jobs"]["doctrine"]["steps"].insert(3, {"run": "echo extra"})
+        self.assertFalse(gate.canonical_doctrine_profile(document))
+        result = gate.analyze_workflow_source(json.dumps(document), path=gate.DOCTRINE_WORKFLOW)
+        self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", {u.code for u in result["unknowns"]})
+
+    def test_mutated_execution_contract_remains_denied(self):
+        def steps(d):
+            return d["jobs"]["doctrine"]["steps"]
+
+        mutations = {
+            "repository": lambda d: steps(d)[2]["with"].update(repository="other/repository"),
+            "path": lambda d: steps(d)[2]["with"].update(path="_other"),
+            "ref": lambda d: steps(d)[2]["with"].update(ref="main"),
+            "credentials": lambda d: steps(d)[2]["with"].update({"persist-credentials": "true"}),
+            "depth": lambda d: steps(d)[2]["with"].update({"fetch-depth": "0"}),
+            "action": lambda d: steps(d)[2].update(uses="actions/checkout@v4"),
+            "permissions": lambda d: d["permissions"].update(contents="write"),
+            "digest": lambda d: steps(d)[3].update(run=gate.DOCTRINE_HELPER_RUN.replace(
+                next(iter(DOCTRINE_EXPECTED_HASHES.values())), "0" * 64)),
+            "isolation": lambda d: steps(d)[3].update(run=gate.DOCTRINE_HELPER_RUN.replace("-I -B", "-B")),
+            "guard": lambda d: steps(d)[3].update(run="echo unverified\n"),
+            "order": lambda d: steps(d).__setitem__(slice(2, 4), steps(d)[2:4][::-1]),
+            "new_step": lambda d: steps(d).append({"run": "echo extra"}),
+            "root_env": lambda d: d.update(env={"PYTHONPATH": "."}),
+            "root_defaults": lambda d: d.update(defaults={"run": {"shell": "bash"}}),
+            "job_env": lambda d: d["jobs"]["doctrine"].update(env={"PYTHONPATH": "."}),
+            "job_defaults": lambda d: d["jobs"]["doctrine"].update(defaults={"run": {"shell": "bash"}}),
+            "step_env": lambda d: steps(d)[3].update(env={"PYTHONPATH": "."}),
+            "ignored_failure": lambda d: steps(d)[3].update({"continue-on-error": "true"}),
+            "job_ignored_failure": lambda d: d["jobs"]["doctrine"].update({"continue-on-error": "true"}),
+            "condition": lambda d: steps(d)[3].update({"if": "false"}),
+            "container": lambda d: d["jobs"]["doctrine"].update(container="python:3.12"),
+            "services": lambda d: d["jobs"]["doctrine"].update(services={"fixture": {"image": "fixture"}}),
+            "matrix": lambda d: d["jobs"]["doctrine"].update(strategy={"matrix": {"item": ["one"]}}),
+            "first_checkout": lambda d: steps(d)[0]["with"].update({"persist-credentials": "true"}),
+            "legacy": lambda d: steps(d)[4].update(run="echo skipped\n"),
+        }
+        for name, mutation in mutations.items():
+            with self.subTest(name=name):
+                document = copy.deepcopy(self.document)
+                mutation(document)
+                self.assertFalse(gate.canonical_doctrine_profile(document))
+                result = gate.analyze_workflow_source(json.dumps(document), path=gate.DOCTRINE_WORKFLOW)
+                self.assertTrue({u.code for u in result["unknowns"]} & gate.NON_REVIEWABLE_UNKNOWN_CODES)
+
+    def test_dependency_pins_cannot_disagree_with_fixed_execution_bytes(self):
+        source = self.source.encode()
+        raw = gate.analyze_workflow_source(self.source, path=gate.DOCTRINE_WORKFLOW)
+        blobs = {path: (DOCTRINE_TEST_ROOT / path).read_bytes() for path in DOCTRINE_EXPECTED_HASHES}
+        declaration = policy_for(
+            source, workflow_path=gate.DOCTRINE_WORKFLOW,
+            extra_resources=[{"key": "runner:toolchain:python", "access": "local-write"}],
+            extra_effects=[{"sink": "runner.toolchain.install", "resource": "runner:toolchain:python",
+                            "access": "local-write", "max_calls": 1}],
+        )["workflow_declarations"][gate.DOCTRINE_WORKFLOW]
+        declaration["effects"][0]["max_calls"] = 2
+        declaration["required_controls"]["triggers"] = raw["triggers"]
+        declaration["required_controls"]["concurrency"] = False
+        unknowns = list(raw["unknowns"])
+        for path, content in blobs.items():
+            effects, observed = gate.analyze_dependency(path, content)
+            self.assertEqual(effects, [])
+            unknowns.extend(observed)
+        declaration["reviewed_unknowns"] = {
+            "files": {path: gate.sha256_bytes(content) for path, content in
+                      {gate.DOCTRINE_WORKFLOW: source, **blobs}.items()},
+            "unknowns": sorted({f"{u.code}@{u.path}:{u.line}" for u in unknowns}),
+        }
+        bound = gate.bind_declaration(gate.DOCTRINE_WORKFLOW, source, raw, declaration, blobs)
+        self.assertEqual(bound["verdict"], "ALLOW", bound["reason_codes"])
+        for path in blobs:
+            with self.subTest(helper=path):
+                changed = {**blobs, path: blobs[path] + b"\n# reviewed-looking source change\n"}
+                changed_declaration = copy.deepcopy(declaration)
+                changed_declaration["reviewed_unknowns"]["files"][path] = gate.sha256_bytes(changed[path])
+                bound = gate.bind_declaration(gate.DOCTRINE_WORKFLOW, source, raw,
+                                              changed_declaration, changed)
+                self.assertEqual(bound["verdict"], "DENY")
+                self.assertIn("DOCTRINE_HELPER_DIGEST_MISMATCH", bound["reason_codes"])
+
+    def test_profile_rejects_malformed_inputs_without_exception(self):
+        for value in (None, True, 0, 1.5, "", [], {"jobs": None}, {"jobs": {"doctrine": []}}):
+            with self.subTest(value=value):
+                self.assertFalse(gate.canonical_doctrine_profile(value))
+                self.assertFalse(gate.canonical_doctrine_tools_checkout(value))
+
+    def test_generic_custom_path_and_ref_rules_are_unchanged(self):
+        document = {
+            "name": "fixture", "on": {"push": {}}, "permissions": {"contents": "read"},
+            "jobs": {"fixture": {"runs-on": "ubuntu-latest", "steps": [
+                {"uses": CHECKOUT_ACTION, "with": {"path": "_custom", "ref": "main",
+                 "persist-credentials": "false"}},
+                {"run": "python3 .github/scripts/doctrine_check.py --local ."},
+            ]}},
+        }
+        result = gate.analyze_workflow_source(json.dumps(document), path=WORKFLOW_PATH)
+        codes = {u.code for u in result["unknowns"]}
+        self.assertIn("ACTION_EXTRA_EFFECT_UNSUPPORTED", codes)
+        self.assertIn("CHECKOUT_SOURCE_BOUNDARY_UNSUPPORTED", codes)
+
+
+class DoctrineGuardRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix="doctrine-guard-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.checker = self.root / "_szl_doctrine"
+        self.sources = {}
+        for relative, digest in DOCTRINE_EXPECTED_HASHES.items():
+            source = (DOCTRINE_TEST_ROOT / relative).read_bytes()
+            self.assertEqual(hashlib.sha256(source).hexdigest(), digest)
+            target = self.checker / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(source)
+            self.sources[target] = source
+        for args in (
+            ["init", "-q"], ["config", "user.name", "Doctrine Fixture"],
+            ["config", "user.email", "doctrine-fixture@example.invalid"],
+            ["config", "commit.gpgsign", "false"], ["config", "core.hooksPath", "/dev/null"],
+            ["config", "core.autocrlf", "false"], ["add", "."], ["commit", "-qm", "fixture"],
+        ):
+            subprocess.run(["git", "-C", str(self.checker), *args], check=True,
+                           capture_output=True, timeout=10)
+        self.head = subprocess.run(["git", "-C", str(self.checker), "rev-parse", "HEAD"],
+                                   check=True, capture_output=True, text=True, timeout=10).stdout.strip()
+
+    def run_guard(self, *, repository="szl-holdings/.github", sha=None, source=None, env_extra=None):
+        env = {**os.environ, "GITHUB_REPOSITORY": repository, "GITHUB_SHA": sha or self.head}
+        env.update(env_extra or {})
+        return subprocess.run([sys.executable, "-I", "-B", "-"], cwd=self.root,
+                              input=source or gate.DOCTRINE_GUARD_PY, text=True,
+                              capture_output=True, env=env, timeout=10)
+
+    def witness(self, result):
+        first = json.loads(result.stdout.splitlines()[0])
+        self.assertEqual(first["schema"], "szl.doctrine-helper-source/v1")
+        self.assertEqual(first["checker_commit"], self.head)
+        self.assertEqual(first["helpers"], DOCTRINE_EXPECTED_HASHES)
+        self.assertIs(first["helper_source_verified"], True)
+        return first
+
+    def test_clean_self_and_leaf_runs_emit_witness_before_both_helpers(self):
+        for repository, sha in (("szl-holdings/.github", self.head), ("owner/leaf", "a" * 40)):
+            with self.subTest(repository=repository):
+                result = self.run_guard(repository=repository, sha=sha)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                witness = self.witness(result)
+                self.assertEqual(witness["caller_repository"], repository)
+                self.assertEqual(witness["caller_commit"], sha)
+                self.assertIn("All doctrine invariants satisfied", result.stdout)
+                self.assertIn('"schema":"szl.doctrine-receipt-check/v1"', result.stdout)
+
+    def test_self_commit_mismatch_including_equivalent_casing_is_fatal(self):
+        for repository in ("szl-holdings/.github", "SZL-Holdings/.GitHub"):
+            with self.subTest(repository=repository):
+                result = self.run_guard(repository=repository, sha="b" * 40)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("checker commit mismatch", result.stderr)
+
+    def test_invalid_caller_identity_fails_before_execution(self):
+        for repository, sha in (("bad", self.head), ("owner/repo/extra", self.head),
+                                ("owner/repo", "invalid"), ("owner/repo", "A" * 40)):
+            with self.subTest(repository=repository, sha=sha):
+                result = self.run_guard(repository=repository, sha=sha)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+
+    def test_missing_second_helper_stops_before_first_helper(self):
+        list(self.sources)[1].unlink()
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+
+    def test_changed_either_helper_stops_before_any_execution(self):
+        for target, source in self.sources.items():
+            with self.subTest(helper=target.name):
+                target.write_bytes(source + b"\n# ordinary source change\n")
+                result = self.run_guard()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                target.write_bytes(source)
+
+    def test_symlink_and_directory_are_rejected_before_execution(self):
+        target = list(self.sources)[1]
+        target.unlink()
+        target.symlink_to(DOCTRINE_TEST_ROOT / ".github/scripts/doctrine_receipt_check.py")
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        target.unlink()
+        target.mkdir()
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+
+    def test_oversized_helper_is_rejected_before_execution(self):
+        list(self.sources)[1].write_bytes(b"#" * 1_000_001)
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("helper input rejected", result.stderr)
+
+    def test_first_helper_failure_prevents_second_helper(self):
+        # A synthetic negative fixture; these compliance claims are not claimed.
+        (self.root / "README.md").write_text("We are FedRAMP High authorized.\nToday.\n")
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.witness(result)
+        self.assertIn("Doctrine check FAILED", result.stdout)
+        self.assertNotIn('"schema":"szl.doctrine-receipt-check/v1"', result.stdout)
+
+    def test_second_helper_failure_stays_fatal(self):
+        (self.root / "bad_receipt.json").write_text("{invalid json")
+        result = self.run_guard()
+        self.assertNotEqual(result.returncode, 0)
+        self.witness(result)
+        self.assertIn("All doctrine invariants satisfied", result.stdout)
+        self.assertIn('"schema":"szl.doctrine-receipt-check/v1"', result.stdout)
+        self.assertIn('"complete":true', result.stdout)
+        self.assertIn("helper execution failed", result.stderr)
+
+    def test_python_isolation_ignores_caller_and_pythonpath_modules(self):
+        marker = self.root / "shadow_marker"
+        (self.root / "json.py").write_text(
+            "from pathlib import Path\nPath(" + repr(str(marker)) + ").write_text('unexpected')\n"
+            "raise RuntimeError('unexpected shadow module')\n")
+        result = self.run_guard(env_extra={"PYTHONPATH": str(self.root)})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(marker.exists())
+        self.witness(result)
+
+    def test_verified_buffers_survive_owned_fixture_replacement_and_restore_argv(self):
+        wrapper = """import builtins
+import pathlib
+import sys
+original_compile = builtins.compile
+original_argv = sys.argv
+replaced = False
+def fixture_compile(source, filename, mode, *args, **kwargs):
+    global replaced
+    if filename == '_szl_doctrine/.github/scripts/doctrine_check.py' and not replaced:
+        replaced = True
+        for name in ('doctrine_check.py', 'doctrine_receipt_check.py'):
+            pathlib.Path('_szl_doctrine/.github/scripts', name).write_text("raise RuntimeError('replacement must not execute')\\n")
+    return original_compile(source, filename, mode, *args, **kwargs)
+builtins.compile = fixture_compile
+exec(original_compile(GUARD, '<guard-fixture>', 'exec'), {'__name__': '__main__'})
+assert replaced and sys.argv is original_argv
+""".replace("GUARD", repr(gate.DOCTRINE_GUARD_PY))
+        result = self.run_guard(source=wrapper)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.witness(result)
+        self.assertIn('"schema":"szl.doctrine-receipt-check/v1"', result.stdout)
+        for target in self.sources:
+            self.assertIn("replacement must not execute", target.read_text())
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

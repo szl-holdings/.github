@@ -8,7 +8,7 @@
   "source_repository": "szl-holdings/.github",
   "files": [
     {
-      "source": "huggingface/org-card/.gitattributes",
+      "source": "huggingface/org-card/provider.gitattributes",
       "destination": ".gitattributes"
     },
     {

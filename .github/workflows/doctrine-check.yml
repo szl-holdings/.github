@@ -15,55 +15,147 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      # The authoritative honesty checker (doctrine_check.py) lives ONLY in the
-      # szl-holdings/.github repo, not in leaf repos. When a leaf repo calls this
-      # reusable workflow, the checkout above pulls the CALLER tree (which has no
-      # script), so we fetch the script's home repo into a separate subpath here.
-      # `--local .` below still scans the CALLER tree (default workspace root);
-      # this second checkout only supplies the script binary. persist-credentials
-      # is disabled — we only need the tree, no token stays on disk.
+      # The first checkout is caller data. The second supplies only the two
+      # fixed helper buffers. Canonical self-runs retain event-SHA binding;
+      # leaf main is transport only, and mismatched helper bytes fail before
+      # either helper executes. A later helper revision needs a reviewed pin.
       - name: Fetch org doctrine checker
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: szl-holdings/.github
+          ref: ${{ github.repository == 'szl-holdings/.github' && github.sha || 'main' }}
           path: _szl_doctrine
           persist-credentials: false
+          fetch-depth: 1
 
-      # ---------------------------------------------------------------------
-      # AUTHORITATIVE, LINE-WRAP-TOLERANT honesty invariants (Inv 1/2/3/5/6).
-      #
-      # WHY: the historical inline-bash block below is LINE-BASED (grep tests
-      # one physical line at a time), so a cosmetic reflow that split an honest
-      # sentence across two lines (trigger on one line, qualifier on the next)
-      # produced a FALSE-POSITIVE doctrine failure ORG-WIDE. That actually
-      # happened (a 2-line wrap in a11oy szl_kc_atlas.py broke check/doctrine on
-      # main and every open PR; a11oy PR #768 was needed just to re-flow text
-      # back onto one line — a bandaid the next reflow re-breaks). It was also
-      # the ONLY org guard with no self-test, because its logic was un-importable
-      # inline bash.
-      #
-      # FIX (no bandaid): doctrine_check.py ports the SAME triggers/exemptions/
-      # repo-scoping but evaluates each honesty qualifier over a WHITESPACE-
-      # NORMALIZED WINDOW (the trigger line joined with its neighbours), so a
-      # soft-wrap can never again hide a qualifier from the check — while a
-      # genuine unqualified overclaim still FAILS. It is pinned by the network-
-      # free test_doctrine_check.py in tests.yml (the org's self-test-the-guard
-      # convention), which includes the exact szl_kc_atlas line-wrap regression.
-      # This step is the AUTHORITATIVE fatal gate for Inv 1/2/3/5/6.
-      # ---------------------------------------------------------------------
-      - name: SZL Doctrine Invariants (line-wrap tolerant, Inv 1/2/3/5/6)
+      # Python's isolated mode excludes caller modules and PYTHONPATH. Both
+      # helpers are stdlib-only at their exact hashes. Verify all buffers,
+      # record their source, then run the same bytes with fatal exit handling.
+      # Honesty Inv 1/2/3/5/6 stays authoritative. The complete receipt inventory
+      # checks format/doctrine only; it does not verify cryptographic signatures.
+      - name: Verify source and run doctrine helpers
         run: |
           set -eu
-          python3 _szl_doctrine/.github/scripts/doctrine_check.py \
-            --local . --repo "${GITHUB_REPOSITORY:-}"
+          python3 -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import stat
+          import subprocess
+          import sys
 
-      - name: SZL Doctrine Invariants (bash — jq-based Inv 4/7/8/9 + legacy echo)
+          LIMIT = 1_000_000
+          HELPERS = (
+              ("_szl_doctrine/.github/scripts/doctrine_check.py",
+               "589c6f5f072d0daa5e9ca2897431b327bce74685e887d6d6c036df01b9a11247"),
+              ("_szl_doctrine/.github/scripts/doctrine_receipt_check.py",
+               "cb0de3f0798035b9e9e82ed191891f06ea670d0b5c7690e726e41782ed4a78ee"),
+          )
+          SAFE = re.compile(r"[A-Za-z0-9_.-]+\Z", re.ASCII)
+          HEX40 = re.compile(r"[0-9a-f]{40}\Z", re.ASCII)
+
+
+          def fail(message):
+              print(message, file=sys.stderr)
+              raise SystemExit(1)
+
+
+          def read_verified(path, expected):
+              fd = None
+              try:
+                  try:
+                      fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                      if not stat.S_ISREG(os.fstat(fd).st_mode):
+                          fail("helper input rejected")
+                      chunks = []
+                      total = 0
+                      while True:
+                          chunk = os.read(fd, min(65536, LIMIT + 1 - total))
+                          if not chunk:
+                              break
+                          chunks.append(chunk)
+                          total += len(chunk)
+                          if total > LIMIT:
+                              fail("helper input rejected")
+                      data = b"".join(chunks)
+                  except SystemExit:
+                      raise
+                  except (OSError, ValueError):
+                      fail("helper input rejected")
+              finally:
+                  if fd is not None:
+                      try:
+                          os.close(fd)
+                      except OSError:
+                          pass
+              if hashlib.sha256(data).hexdigest() != expected:
+                  fail("helper source verification failed")
+              return data
+
+
+          def main():
+              repository = os.environ.get("GITHUB_REPOSITORY", "")
+              commit = os.environ.get("GITHUB_SHA", "")
+              parts = repository.split("/")
+              if (len(parts) != 2 or not all(SAFE.fullmatch(p) for p in parts)
+                      or not HEX40.fullmatch(commit)):
+                  fail("invalid caller identity")
+              buffers = [(path, read_verified(path, digest)) for path, digest in HELPERS]
+              try:
+                  result = subprocess.run(
+                      ["git", "-C", "_szl_doctrine", "rev-parse", "HEAD"],
+                      timeout=10, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                      check=True, text=True)
+              except (OSError, subprocess.SubprocessError, UnicodeError):
+                  fail("checker commit verification failed")
+              checker_commit = result.stdout.strip()
+              if not HEX40.fullmatch(checker_commit):
+                  fail("checker commit verification failed")
+              if repository.casefold() == "szl-holdings/.github" and checker_commit != commit:
+                  fail("checker commit mismatch")
+              witness = {
+                  "schema": "szl.doctrine-helper-source/v1",
+                  "caller_repository": repository,
+                  "caller_commit": commit,
+                  "checker_commit": checker_commit,
+                  "helpers": {path.removeprefix("_szl_doctrine/"): digest
+                              for path, digest in HELPERS},
+                  "helper_source_verified": True,
+              }
+              print(json.dumps(witness, sort_keys=True), flush=True)
+              saved_argv = sys.argv
+              try:
+                  for index, (path, source) in enumerate(buffers):
+                      sys.argv = ([path, "--local", ".", "--repo", repository] if index == 0
+                                  else [path, "--local", ".", "--json"])
+                      namespace = {"__name__": "__main__", "__file__": path,
+                                   "__package__": None}
+                      try:
+                          exec(compile(source, path, "exec"), namespace)
+                      except SystemExit as exc:
+                          if exc.code not in (None, 0):
+                              fail("helper execution failed")
+                      except BaseException:
+                          fail("helper execution failed")
+              finally:
+                  sys.argv = saved_argv
+
+
+          if __name__ == "__main__":
+              main()
+          PY
+
+      - name: SZL Doctrine Invariants (bash — jq-based Inv 4/7/8 + legacy echo)
         run: |
           set -eu
           FAIL=0
@@ -75,7 +167,7 @@ jobs:
           # so a soft-wrap can't reintroduce the org-wide false positive. The
           # jq/numeric invariants that were never line-wrap-sensitive (Inv 4
           # Section-889 vendor count, Inv 7 kernel-commit lock, Inv 8 SBOM/
-          # signing warning, Inv 9 DSSE receipt shape) remain fatal here.
+          # signing warning) stay here; Inv 9 has its own typed inventory above.
 
           # Repo-scoped SLSA L2 evidence gate. SLSA posture is L1 honest / L2 roadmap.
           # Only the two SHIPPING products (a11oy, killinchu) wire
@@ -279,8 +371,7 @@ jobs:
               || true)
           if [ -n "$M5" ]; then
             echo "$M5" | head -10
-            echo "::error::Banned compliance positive claim — must be absent or scoped"
-            FAIL=1
+            echo "::notice::[migrated] Inv5 now enforced line-wrap-tolerantly by doctrine_check.py above (this bash echo is advisory only)."
           fi
 
           echo "=== Invariant 6: Per-file Dockerfile COPY ==="
@@ -315,39 +406,6 @@ jobs:
             echo "$M8" | head -5
             echo "::warning::Possible overclaim on SBOM/signing — verify it actually works before claiming"
           fi
-
-          echo "=== Invariant 9: DSSE receipt format ==="
-          for f in $(find . \( -name "*.dsse" -o -name "szl_receipt*.json" -o -name "dsse_*.json" -o -name "*_receipt.json" \) 2>/dev/null | grep -vE "context|schema|report" | head -3); do
-            # Historical decision-receipt indexes are immutable evidence summaries,
-            # not DSSE receipts. Recognize only the ambiguous legacy basename plus
-            # its exact top-level shape; explicitly named DSSE files remain strict.
-            case "$f" in
-              */decision_receipt.json)
-                if jq -e '
-                  type == "object" and
-                  ((keys | sort) == ["last_receipt", "receipt_count"]) and
-                  (.last_receipt | type == "object") and
-                  (.last_receipt.receipt_id | type == "string" and length > 0) and
-                  (.receipt_count | type == "number" and . >= 1 and floor == .)
-                ' "$f" >/dev/null 2>&1; then
-                  echo "  $f historical decision-receipt index (DSSE invariant not applicable)"
-                  continue
-                fi
-                ;;
-            esac
-            D=$(jq -e '.doctrine' "$f" 2>/dev/null | grep -v '"v11"' || true)
-            if [ -n "$D" ]; then
-              echo "  $f doctrine=$D"
-              echo "::error::DSSE receipt missing doctrine: v11 in $f"
-              FAIL=1
-            fi
-            L=$(jq -e '.lambda_uniqueness' "$f" 2>/dev/null | grep -vE "Conjecture|conjecture|NOT a theorem" || true)
-            if [ -n "$L" ]; then
-              echo "  $f lambda_uniqueness=$L"
-              echo "::error::DSSE receipt missing Conjecture 1 in lambda_uniqueness in $f"
-              FAIL=1
-            fi
-          done
 
           if [ "$FAIL" = "1" ]; then
             echo "::error::Doctrine check FAILED. See above for violations."
