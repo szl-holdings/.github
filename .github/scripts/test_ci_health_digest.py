@@ -366,6 +366,42 @@ class IssueAndReportTests(unittest.TestCase):
         self.assertEqual(report["authentication"]["attempts"], list(attempts))
         self.assertEqual(report["issue"]["state"], "open")
 
+    def test_failed_sweep_records_only_sanitized_http_stage_and_status(self):
+        selected = http.ReaderSelection(
+            mode="governed_pat_fallback",
+            credential_name="SZL_GITHUB_TOKEN",
+            token="synthetic-token-not-for-output",
+            repositories=repositories(123, private=3),
+            attempts=(),
+        )
+        cases = (
+            ("list workflows for restricted-fixture page 1", "workflow_inventory"),
+            ("prove default-branch workflow path restricted-fixture/private.yml@internal", "default_branch_path"),
+            ("read latest default-branch run for restricted-fixture/123@internal", "default_branch_run"),
+            ("read latest GitHub-managed dynamic run for restricted-fixture/123", "dynamic_run"),
+            ("unrecognized operation restricted-fixture", "unknown_api_operation"),
+        )
+        for operation, stage in cases:
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as directory:
+                report_path = Path(directory) / "report.json"
+                error = http.ApiError(operation=operation, status=404, detail_class="not_found_or_hidden")
+                with patch.object(chd, "select_reader", return_value=selected), patch.object(
+                    chd, "sweep", side_effect=error,
+                ), patch.object(chd, "upsert_issue", return_value={"state": "open"}) as issue:
+                    code = chd.main(["--report", str(report_path)])
+                report_text = report_path.read_text(encoding="utf-8")
+                report = json.loads(report_text)
+                body = issue.call_args.args[0]
+                self.assertEqual(code, 2)
+                self.assertEqual(report["status"], "NOT_VERIFIED")
+                self.assertIsNone(report["coverage"])
+                self.assertEqual(report["fatal"]["api"], {"stage": stage, "http_status": 404})
+                self.assertIn(stage, body)
+                self.assertIn("HTTP `404`", body)
+                self.assertIsNone(issue.call_args.kwargs["red_total"])
+                for private_value in ("restricted-fixture", "private.yml", "@internal", "synthetic-token-not-for-output"):
+                    self.assertNotIn(private_value, report_text + body)
+
     def test_complete_sweep_writes_verified_receipt(self):
         estate = repositories(123, archived=5, private=3)
         selected = http.ReaderSelection(
