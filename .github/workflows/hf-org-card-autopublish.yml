@@ -1,6 +1,8 @@
 name: Hugging Face organization front door (central)
 
 on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   pull_request:
     branches: [main]
     paths:
@@ -16,6 +18,13 @@ on:
       - ".github/scripts/test_hf_org_card_publish_cleanup.py"
       - ".github/scripts/test_hf_space_visibility.py"
       - ".github/scripts/test_hf_static_space_deploy.py"
+      - ".github/scripts/collect_holo_public.py"
+      - ".github/scripts/hf_org_card_holo.py"
+      - ".github/scripts/hf_org_card_source.py"
+      - ".github/scripts/test_hf_org_card_*.py"
+      - ".github/scripts/holo_snapshot.test.mjs"
+      - ".github/scripts/acquire_hf_publisher_token.py"
+      - ".github/scripts/test_acquire_hf_publisher_token.py"
       - ".github/workflows/hf-org-card-autopublish.yml"
       - ".github/workflows/hf-org-card-deploy.yml"
   push:
@@ -33,6 +42,13 @@ on:
       - ".github/scripts/test_hf_org_card_publish_cleanup.py"
       - ".github/scripts/test_hf_space_visibility.py"
       - ".github/scripts/test_hf_static_space_deploy.py"
+      - ".github/scripts/collect_holo_public.py"
+      - ".github/scripts/hf_org_card_holo.py"
+      - ".github/scripts/hf_org_card_source.py"
+      - ".github/scripts/test_hf_org_card_*.py"
+      - ".github/scripts/holo_snapshot.test.mjs"
+      - ".github/scripts/acquire_hf_publisher_token.py"
+      - ".github/scripts/test_acquire_hf_publisher_token.py"
       - ".github/workflows/hf-org-card-autopublish.yml"
       - ".github/workflows/hf-org-card-deploy.yml"
 
@@ -40,8 +56,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: hf-org-card-central-${{ github.event_name }}
-  cancel-in-progress: true
+  group: hf-org-card-central-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'publish' }}
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -68,10 +84,17 @@ jobs:
           python-version: "3.12.14"
 
       - name: Test organization-card publishers
-        run: >-
-          python -m unittest discover
-          -s .github/scripts
-          -p 'test_hf_*publish*.py'
+        run: |
+          set -euo pipefail
+          # Run Python and JavaScript contracts before materialization.
+          python .github/scripts/test_hf_org_card_autopublish.py
+          python .github/scripts/test_hf_org_card_publish_cleanup.py
+          python .github/scripts/test_hf_org_card_holo_collect.py
+          python .github/scripts/test_hf_org_card_holo_publish.py
+          python .github/scripts/test_hf_org_card_source_publish.py
+          python -m unittest discover -s .github/scripts -p test_hf_static_space_deploy.py
+          python -I -B .github/scripts/test_acquire_hf_publisher_token.py
+          node --test .github/scripts/holo_snapshot.test.mjs
 
       - name: Test public visibility contract
         run: >-
@@ -103,8 +126,11 @@ jobs:
           retention-days: 30
 
   publish:
-    name: Publish exact protected-main card and verify public readback
-    if: github.event_name == 'push'
+    name: Publish protected-main card and public observations; verify readback
+    if: >-
+      github.repository == 'szl-holdings/.github' &&
+      github.ref == 'refs/heads/main' && github.ref_protected == true &&
+      (github.event_name == 'push' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -126,46 +152,113 @@ jobs:
           python-version: "3.12.14"
 
       - name: Test cleanup and central publisher before provider access
-        run: >-
-          python -m unittest discover
-          -s .github/scripts
-          -p 'test_hf_org_card_*publish*.py'
+        run: |
+          set -euo pipefail
+          python .github/scripts/test_hf_org_card_autopublish.py
+          python .github/scripts/test_hf_org_card_publish_cleanup.py
+          python .github/scripts/test_hf_org_card_holo_collect.py
+          python .github/scripts/test_hf_org_card_holo_publish.py
+          python .github/scripts/test_hf_org_card_source_publish.py
+          python -I -B .github/scripts/test_acquire_hf_publisher_token.py
+          node --test .github/scripts/holo_snapshot.test.mjs
 
       - name: Install exact Hub client
         run: >-
           python -m pip install --disable-pip-version-check
           "huggingface_hub==1.19.0"
 
-      - name: Require central repository credential
+      - name: Verify committed static and generator bytes before collection
         env:
-          HF_TOKEN: ${{ secrets.HF_ORG_TOKEN || secrets.HF_ORG_TOKEN1 || secrets.HF_TOKEN || secrets.HF_WRITE_TOKEN }}
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           set -euo pipefail
-          test -n "${HF_TOKEN:-}" || {
-            echo "::error::No Hugging Face write credential is available in the central repository secret scope."
-            exit 2
-          }
+          python - <<'PY'
+          import os, sys
+          from pathlib import Path
+          sys.path.insert(0, '.github/scripts')
+          import hf_org_card_autopublish as publisher
+          root = Path.cwd()
+          manifest = root / publisher.MANIFEST_PATH
+          _, files = publisher.deploy.load_contract(root, manifest)
+          publisher.verify_reviewed_sources(root, manifest, os.environ['GITHUB_SHA'], files)
+          print('Committed static assets and collector bytes verified')
+          PY
 
-      - name: Retire exact legacy organization-card collateral
+      - name: Collect bounded public observations without an HF credential
         env:
-          HF_TOKEN: ${{ secrets.HF_ORG_TOKEN || secrets.HF_ORG_TOKEN1 || secrets.HF_TOKEN || secrets.HF_WRITE_TOKEN }}
-        run: >-
-          python .github/scripts/hf_org_card_publish_cleanup.py
-          --source-sha "${GITHUB_SHA}"
-          --wait-seconds 120
-          --report hf-org-card-cleanup-report.json
+          GITHUB_TOKEN: ${{ github.token }}
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+        run: |
+          set -euo pipefail
+          code=0
+          python .github/scripts/collect_holo_public.py \
+            --previous huggingface/org-card/holo/data.json \
+            --out "$RUNNER_TEMP/org-card-holo.json" || code=$?
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+          if [ "$code" -eq 3 ]; then
+            echo '::warning::Some public sources are unavailable; explicit error states will be published.'
+          fi
+
+      - name: Validate the derived observation before credential access
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, '.github/scripts')
+          import hf_org_card_autopublish as publisher
+          root = Path.cwd()
+          manifest = root / publisher.MANIFEST_PATH
+          _, files = publisher.deploy.load_contract(root, manifest)
+          digests = publisher.verify_reviewed_sources(root, manifest, os.environ['GITHUB_SHA'], files)
+          _, provenance = publisher.holo.apply_snapshot(
+              repo_root=root, files=files,
+              snapshot_path=Path(os.environ['RUNNER_TEMP']) / 'org-card-holo.json',
+              source_sha=os.environ['GITHUB_SHA'], source_digests=digests,
+          )
+          Path('hf-org-card-observation.json').write_text(json.dumps(provenance, indent=2) + '\n')
+          PY
+
+      - name: Select an actively validated target-scoped publisher credential
+        env:
+          HF_ORG_TOKEN_CANDIDATE: ${{ secrets.HF_ORG_TOKEN }}
+          HF_ORG_TOKEN1_CANDIDATE: ${{ secrets.HF_ORG_TOKEN1 }}
+          HF_WRITE_TOKEN_CANDIDATE: ${{ secrets.HF_WRITE_TOKEN }}
+          HF_TOKEN_CANDIDATE: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          python .github/scripts/acquire_hf_publisher_token.py \
+            --target-repo SZLHOLDINGS/README --target-type space \
+            --token-file "$RUNNER_TEMP/org-card-hf-token" \
+            --report hf-org-card-credential.json
 
       - name: Restore visibility, publish exact bytes, and verify readback
         env:
-          HF_TOKEN: ${{ secrets.HF_ORG_TOKEN || secrets.HF_ORG_TOKEN1 || secrets.HF_TOKEN || secrets.HF_WRITE_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: >-
-          python .github/scripts/hf_org_card_autopublish.py
-          --repo-root .
-          --manifest huggingface/org-card.manifest.json
-          --source-sha "${GITHUB_SHA}"
-          --wait-seconds 600
-          --report hf-org-card-autopublish-report.json
+        run: |
+          set -euo pipefail
+          set +x
+          token_file="$RUNNER_TEMP/org-card-hf-token"
+          test -f "$token_file" && test ! -L "$token_file"
+          test "$(stat -c '%a' "$token_file")" = "600"
+          HF_TOKEN="$(<"$token_file")" \
+            python .github/scripts/hf_org_card_autopublish.py \
+            --repo-root . --manifest huggingface/org-card.manifest.json \
+            --source-sha "${GITHUB_SHA}" \
+            --holo-snapshot "$RUNNER_TEMP/org-card-holo.json" \
+            --wait-seconds 600 --report hf-org-card-autopublish-report.json
+
+      - name: Remove the restricted ephemeral credential
+        if: always()
+        run: |
+          set -euo pipefail
+          set +x
+          token_file="$RUNNER_TEMP/org-card-hf-token"
+          if [ -e "$token_file" ] || [ -L "$token_file" ]; then
+            test ! -L "$token_file"
+            rm -f -- "$token_file"
+          fi
+          test ! -e "$token_file"
 
       - name: Upload immutable publication evidence
         if: always()
@@ -173,7 +266,9 @@ jobs:
         with:
           name: hf-org-card-autopublish
           path: |
-            hf-org-card-cleanup-report.json
             hf-org-card-autopublish-report.json
+            hf-org-card-credential.json
+            hf-org-card-observation.json
+            ${{ runner.temp }}/org-card-holo.json
           if-no-files-found: warn
           retention-days: 90

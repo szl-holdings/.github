@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZL Estate · Holo-Live</title>
+<meta name="description" content="SZL Holdings estate: live, sourced metrics for the GitHub org szl-holdings (source of truth), Hugging Face, Cloudflare edge, PyPI and readiness flags.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="mark">SZL</span><div><h1>ESTATE HOLO-LIVE</h1><p class="sub">Sovereign AI with receipts. Every number below carries its source and fetch time.</p></div></div>
+  <div class="status" id="status" role="status" aria-live="polite"><span class="pill dim">LOADING</span></div>
+  <div class="controls">
+    <button id="modeBtn" type="button" aria-pressed="false">2D view</button>
+    <label class="search"><span class="sr">Find an asset</span><input id="q" type="search" placeholder="Find repo, model, dataset, package..." autocomplete="off"></label>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Estate constellation">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <svg id="flat" role="img" aria-label="2D estate constellation" hidden></svg>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" role="tooltip" hidden></div>
+    <fieldset id="layers"><legend>Layers</legend></fieldset>
+    <div id="legend" aria-hidden="true">size = layer metric (log): downloads, likes or stars · glow = freshness of last update · beam density = edge requests/hour</div>
+    <noscript><p class="noscript">This view needs JavaScript. The raw numbers are in data.json.</p></noscript>
+  </section>
+  <aside id="hud" aria-label="Estate metrics"></aside>
+</main>
+<div id="drawer" role="dialog" aria-modal="false" aria-labelledby="dTitle" hidden></div>
+<footer id="prov"></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+

@@ -367,7 +367,7 @@ class PublicationBindingTests(unittest.TestCase):
                 self.assertIn(section, check.publication_contract_issues(contract))
 
     def test_requires_exact_source_destination_pairs_including_shared_mark(self):
-        self.assertEqual(len(check.REQUIRED_PUBLICATION_BINDINGS), 33)
+        self.assertEqual(len(check.REQUIRED_PUBLICATION_BINDINGS), 40)
         self.assertEqual(check.REQUIRED_PUBLICATION_BINDINGS[check.MARK_DESTINATION], check.CANONICAL_MARK)
         issues = check.publication_binding_issues(
             self.root,
@@ -405,6 +405,36 @@ class PublicationBindingTests(unittest.TestCase):
         )
         issues = check.publication_binding_issues(self.root, files)
         self.assertEqual(len(issues["mismatched"]), 1)
+
+    def test_holo_bindings_reject_each_missing_or_redirected_source(self):
+        expected = {
+            "holo/index.html": "huggingface/org-card/holo/index.html",
+            "holo/style.css": "huggingface/org-card/holo/style.css",
+            "holo/app.js": "huggingface/org-card/holo/app.js",
+            "holo/snapshot.mjs": "huggingface/org-card/holo/snapshot.mjs",
+            "holo/preview.png": "huggingface/org-card/holo/preview.png",
+            "holo/data.json": "huggingface/org-card/holo/data.json",
+            "holo/source.json": "huggingface/org-card/holo/source.json",
+        }
+        actual = {destination: source for destination, source in check.REQUIRED_PUBLICATION_BINDINGS.items()
+                  if destination.startswith("holo/")}
+        self.assertEqual(actual, expected)
+        for destination in expected:
+            with self.subTest(destination=destination):
+                missing = [item for item in self.files_for_expected_bindings()
+                           if item.destination != destination]
+                self.assertIn(destination, check.publication_binding_issues(self.root, missing)["mismatched"])
+                redirected = [SimpleNamespace(destination=item.destination, source=self.root / "unreviewed/data.json")
+                              if item.destination == destination else item
+                              for item in self.files_for_expected_bindings()]
+                self.assertIn(destination, check.publication_binding_issues(self.root, redirected)["mismatched"])
+
+    def test_holo_prefix_does_not_admit_an_unreviewed_extra_asset(self):
+        files = self.files_for_expected_bindings()
+        files.append(SimpleNamespace(destination="holo/unreviewed.json",
+                                     source=self.root / "huggingface/org-card/holo/unreviewed.json"))
+        issues = check.publication_binding_issues(self.root, files)
+        self.assertEqual(issues["unexpected"], ["holo/unreviewed.json"])
 
     def test_rejects_missing_binding(self):
         files = self.files_for_expected_bindings()[1:]

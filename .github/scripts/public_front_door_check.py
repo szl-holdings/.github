@@ -86,6 +86,13 @@ REQUIRED_PUBLICATION_BINDINGS = {
     "receipts/estate-battery-reasoning-master-v1-candidate.json": "huggingface/org-card/receipts/estate-battery-reasoning-master-v1-candidate.json",
     "receipts/estate-battery-szl-receiptagent-qwen35-0.8b-v3-candidate.json": "huggingface/org-card/receipts/estate-battery-szl-receiptagent-qwen35-0.8b-v3-candidate.json",
     "receipts/estate-battery-v2-abstention-v2-candidate.json": "huggingface/org-card/receipts/estate-battery-v2-abstention-v2-candidate.json",
+    "holo/index.html": "huggingface/org-card/holo/index.html",
+    "holo/style.css": "huggingface/org-card/holo/style.css",
+    "holo/app.js": "huggingface/org-card/holo/app.js",
+    "holo/snapshot.mjs": "huggingface/org-card/holo/snapshot.mjs",
+    "holo/preview.png": "huggingface/org-card/holo/preview.png",
+    "holo/data.json": "huggingface/org-card/holo/data.json",
+    "holo/source.json": "huggingface/org-card/holo/source.json",
 }
 REQUIRED_PUSH_PATHS = {
     "huggingface/org-card/**",
