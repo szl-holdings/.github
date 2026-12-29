@@ -1,6 +1,5 @@
 """Offline admission and byte-binding checks for the sole Holo data overlay."""
 
-import copy
 import json
 import shutil
 import subprocess

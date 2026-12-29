@@ -300,8 +300,8 @@ def classification(row, old_item, previous_date, current):
         basis = "Retained reviewed classification; repository visibility rechecked, files not reinspected"
     else:
         language = row.get("language")
-        tags = {"Python": ["python"], "Rust": ["rust"], "Lean": ["lean", "lean-project"],
-                "CoffeeScript": ["coffee"]}.get(language, [])
+        # COFFEE domain classification requires a prior reviewed tag.
+        tags = {"Python": ["python"], "Rust": ["rust"], "Lean": ["lean", "lean-project"]}.get(language, [])
         observed, basis = stamp(current), "GitHub primary-language metadata only; no file inspection"
     group = next((name for name in GROUP_ORDER if name in tags), None)
     group = group or ("python" if "python" in tags else "other" if row.get("language") else "uncovered")

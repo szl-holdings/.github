@@ -45,7 +45,7 @@ def validate(env: Mapping[str, str]) -> str:
     if contract_only != "false":
         raise ValueError("THE_GRID_PUBLISHER_INVOCATION_REJECTED:CONTRACT_ONLY")
 
-    need("CALLER_REPOSITORY", "szl-holdings/The-grid")
+    need("CALLER_REPOSITORY", "szl-holdings/the-grid")
     need("EVENT_REF", "refs/heads/main")
     if env.get("EVENT_NAME") not in {"push", "workflow_dispatch"}:
         raise ValueError("THE_GRID_PUBLISHER_INVOCATION_REJECTED:EVENT_NAME")

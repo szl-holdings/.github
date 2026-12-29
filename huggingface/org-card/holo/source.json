@@ -14,11 +14,11 @@
     },
     {
       "path": "style.css",
-      "sha256": "b2d75fb436e759be53df3f658808cfa6261dfc8cc43c823d86f8e81590abacb0"
+      "sha256": "053fb36c3d5c1b3f796dee728ed8acd101c1dcbc12682137a3625127c476331a"
     },
     {
       "path": "app.js",
-      "sha256": "982f00b11db2b094f14ea246960107e70c55a239cf2e6c5c1a98304400a61c62"
+      "sha256": "b3b75266a48f58f8a5caf46020c911cfa5b35471c4c6b3b2a6771647a20438fc"
     },
     {
       "path": "snapshot.mjs",
@@ -49,6 +49,8 @@
     "generated_bytes_are_git_committed": false
   },
   "local_adaptations": [
-    "Unknown aggregate and package totals remain UNKNOWN when public inventory or metrics are incomplete."
+    "Unknown aggregate and package totals remain UNKNOWN when public inventory or metrics are incomplete; HF aggregates require successful complete inventories and finite nonnegative values.",
+    "Renderer instances own and release animation callbacks, event listeners, resize observers and Three.js resources; mode transitions are serialized.",
+    "SVG and canvas visibility use explicit hidden attributes and matching CSS so inactive surfaces do not intercept interactions."
   ]
 }

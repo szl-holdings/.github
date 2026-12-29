@@ -7,8 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from unittest import mock
-import urllib.parse
+import unittest.mock as mock
 
 SPEC = importlib.util.spec_from_file_location("collect_holo_public", Path(__file__).with_name("collect_holo_public.py"))
 collector = importlib.util.module_from_spec(SPEC)
@@ -144,6 +143,25 @@ class PublicInventoryTests(unittest.TestCase):
         self.assertEqual(result["items"][0]["tags"], ["lean", "lean-project"])
         self.assertEqual(result["domains"]["mathlib"], 0)
         self.assertEqual(result["domains"]["audit"], 0)
+
+    def test_new_coffeescript_repository_is_not_a_coffee_materials_repository(self):
+        api, _ = client(lambda url: (200, {}, [gh_row("coffee-script", language="CoffeeScript")]))
+        result = collector.collect_github(api, {}, clock)
+        self.assertEqual(result["domains"]["coffee"], 0)
+        self.assertEqual(result["items"][0]["primary_language"], "CoffeeScript")
+        self.assertEqual(result["items"][0]["tags"], [])
+        self.assertEqual(result["items"][0]["group"], "other")
+
+    def test_reviewed_coffee_classification_keeps_its_original_observation_date(self):
+        old = {"fetched_at": OLD, "items": [{"id": "reviewed-coffee", "tags": ["coffee", "material-science"],
+                                             "classification_fetched_at": OLD,
+                                             "classification_basis": "Reviewed COFFEE-specific file classification"}]}
+        api, _ = client(lambda url: (200, {}, [gh_row("reviewed-coffee", language="CoffeeScript")]))
+        result = collector.collect_github(api, old, clock)
+        self.assertEqual(result["domains"]["coffee"], 1)
+        self.assertEqual(result["items"][0]["tags"], ["coffee", "material-science"])
+        self.assertEqual(result["items"][0]["classification_fetched_at"], OLD)
+        self.assertIn("Retained reviewed classification", result["items"][0]["classification_basis"])
 
     def test_github_foreign_owner_and_missing_visibility_are_not_exported(self):
         invalid = gh_row("secret")

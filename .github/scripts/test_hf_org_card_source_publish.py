@@ -3,12 +3,11 @@
 import hashlib
 import importlib.util
 import json
-import os
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest import mock
+import unittest.mock as mock
 
 SPEC = importlib.util.spec_from_file_location("hf_org_card_source", Path(__file__).with_name("hf_org_card_source.py"))
 source = importlib.util.module_from_spec(SPEC)

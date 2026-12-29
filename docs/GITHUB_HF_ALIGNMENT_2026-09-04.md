@@ -37,7 +37,7 @@ One product, two IMMUNE URLs. Do not delete Channel A or Channel B.
 | [SZLHOLDINGS/lyte](https://huggingface.co/spaces/SZLHOLDINGS/lyte) | [lyte-lattice](https://github.com/szl-holdings/lyte-lattice) | [a-11-oy.com/lyte](https://a-11-oy.com/lyte) |
 | [SZLHOLDINGS/vertical-services](https://huggingface.co/spaces/SZLHOLDINGS/vertical-services) | [vertical-services](https://github.com/szl-holdings/vertical-services) | Hub homepage set this pass |
 | [SZLHOLDINGS/szl-command-lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab) | [szl-command-lab](https://github.com/szl-holdings/szl-command-lab) | Hub homepage set this pass |
-| [SZLHOLDINGS/david-leads](https://huggingface.co/spaces/SZLHOLDINGS/david-leads) | [david-leads](https://github.com/szl-holdings/david-leads) | already Hub |
+| [SZLHOLDINGS/david-leads](https://huggingface.co/spaces/SZLHOLDINGS/david-leads) | `david-leads` (repository access required) | already Hub |
 | [SZLHOLDINGS/szl-constellation](https://huggingface.co/spaces/SZLHOLDINGS/szl-constellation) | [szl-constellation](https://github.com/szl-holdings/szl-constellation) | Hub homepage set this pass |
 | [SZLHOLDINGS/szl-frontier](https://huggingface.co/spaces/SZLHOLDINGS/szl-frontier) | [szl-frontier](https://github.com/szl-holdings/szl-frontier) | already Hub |
 | [SZLHOLDINGS/szl-model-inference-lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-model-inference-lab) | fold into szl-serve / szl-command-lab | Space runtime |

@@ -1,6 +1,6 @@
 name: Reusable - The-grid HF Deploy from Dockerfile
 
-# Sole reusable publisher for szl-holdings/The-grid -> SZLHOLDINGS/the-grid.
+# Sole reusable publisher for szl-holdings/the-grid -> SZLHOLDINGS/the-grid.
 # The pushed set follows Dockerfile COPY sources. Publication and public
 # readback share one Space writer lock.
 
@@ -135,7 +135,7 @@ jobs:
       - name: Checkout caller source of truth
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: szl-holdings/The-grid
+          repository: szl-holdings/the-grid
           path: caller
           ref: ${{ github.sha }}
           persist-credentials: false
@@ -214,7 +214,7 @@ jobs:
             exit 2
           fi
           echo "source_sha=${SOURCE_SHA}" >> "$GITHUB_OUTPUT"
-          echo "Deploying szl-holdings/The-grid -> SZLHOLDINGS/the-grid (${SOURCE_SHA})"
+          echo "Deploying szl-holdings/the-grid -> SZLHOLDINGS/the-grid (${SOURCE_SHA})"
 
       - name: Require governed publisher
         env:
@@ -235,7 +235,7 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/hf-publisher-venv/bin/python" -I -P tools/.github/scripts/hf_deploy_from_dockerfile.py \
             --repo-root caller \
-            --github-repo szl-holdings/The-grid \
+            --github-repo szl-holdings/the-grid \
             --hf-repo SZLHOLDINGS/the-grid \
             --ref "$SOURCE_SHA" \
             --source-sha "$SOURCE_SHA" \
