@@ -1,0 +1,9 @@
+{
+ "source": "unauthenticated https://huggingface.co/api/{models,datasets,spaces}?author=SZLHOLDINGS",
+ "as_of_utc": "2026-12-15T07:27:52+00:00",
+ "public": {
+  "models": 164,
+  "datasets": 177,
+  "spaces": 82
+ }
+}

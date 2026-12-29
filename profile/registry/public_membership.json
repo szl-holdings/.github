@@ -1,0 +1,1399 @@
+{
+  "schema": "szl.public-repository-membership/v1",
+  "source": "https://api.github.com/orgs/szl-holdings/repos",
+  "observed_at": "2026-12-28T18:45:11.809476+00:00",
+  "repositories": [
+    {
+      "id": 1200488980,
+      "name": ".github",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1398714915,
+      "name": "a-11-oy.github.io",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1225834126,
+      "name": "a11oy",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350590138,
+      "name": "a11oy-factory",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1303381164,
+      "name": "a11oy-net",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509763,
+      "name": "abstention-receipt-wall",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1447324491,
+      "name": "acoustic-validation",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1446960340,
+      "name": "aifor-science-protocol",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1423849593,
+      "name": "alloyscape-sandbox-artifex",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1423849555,
+      "name": "alloyscape-sandbox-pliny",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1462440307,
+      "name": "amaru",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1263627834,
+      "name": "anatomy",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350262705,
+      "name": "ayllu",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357556334,
+      "name": "ayllu-hf-space",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1433726264,
+      "name": "ChaskaLLM",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1398917768,
+      "name": "ci-witness-action",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495560002,
+      "name": "commander-bridge",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350602435,
+      "name": "cosmos",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350268698,
+      "name": "counsel",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510365,
+      "name": "counsel-assurance",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1423939093,
+      "name": "curation-atlas",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1256090281,
+      "name": "developers",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1255771078,
+      "name": "docs-site",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295929955,
+      "name": "energy-attest-holo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1464948038,
+      "name": "estate-cards",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507632,
+      "name": "estate-gardener",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509572,
+      "name": "estate-holo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495560291,
+      "name": "estate-ops-dashboard",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1490620620,
+      "name": "estate-receipt-kernel",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495560407,
+      "name": "estate-release-heatmap",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509691,
+      "name": "eternal-auditor",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1315304754,
+      "name": "evidence-doctrine",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350647964,
+      "name": "evidence-studio",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1298913764,
+      "name": "evidence-typed-formula-governance",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1298914315,
+      "name": "fail-closed-governed-ai-services",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508359,
+      "name": "finance",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1446978987,
+      "name": "formal-ai-underwriting",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508583,
+      "name": "foundation-confirmation-v2",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461107819,
+      "name": "frontier-54-runs",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461892174,
+      "name": "frontier-55-runs",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356497015,
+      "name": "frontier-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1393319171,
+      "name": "frontier-compass",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1462237853,
+      "name": "frontier-console",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509354,
+      "name": "frontier-showcase",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1478627132,
+      "name": "frontier-unification",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495559608,
+      "name": "gate-replay",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1316278319,
+      "name": "gdw-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1351782328,
+      "name": "governance-as-code",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507414,
+      "name": "governed-agent-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1278133766,
+      "name": "governed-inference-meter",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295931607,
+      "name": "governed-norm-holo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295443121,
+      "name": "governed-receipt-spec",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510219,
+      "name": "governed-receipt-verifier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1255793212,
+      "name": "hatun-mcp",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350765354,
+      "name": "holographic-unify",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1287104990,
+      "name": "immune",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350617629,
+      "name": "immune-lattice",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1256234448,
+      "name": "khipu-consensus",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1470236850,
+      "name": "khipu-hologram",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350285550,
+      "name": "khipu-lab",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350627370,
+      "name": "khipu-pages",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508106,
+      "name": "khipu-playground",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510035,
+      "name": "khipu-proof-loom",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1268772805,
+      "name": "khipu-sda-core",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1352762551,
+      "name": "khipu-x1",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510156,
+      "name": "khipu-yachay",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1255732312,
+      "name": "killinchu",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295931629,
+      "name": "lambda-gate-holo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1255935956,
+      "name": "lean-kernel",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1459319961,
+      "name": "lean-rlvr-proving-ground",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495560155,
+      "name": "leanproof-heatmap",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1482961713,
+      "name": "lip-core",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509832,
+      "name": "living-anatomy",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509974,
+      "name": "llm-router-live",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1236199242,
+      "name": "lutar-lean",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507687,
+      "name": "lyte",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350761199,
+      "name": "lyte-lattice",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350647948,
+      "name": "lyte-services",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509503,
+      "name": "measured-honesty-census",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1473885383,
+      "name": "memory-covenant-spec",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507490,
+      "name": "newton-trust-upgrade",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350219946,
+      "name": "nexus",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508502,
+      "name": "oac-system-health-lab",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1225835095,
+      "name": "ouroboros",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1192658924,
+      "name": "platform",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510290,
+      "name": "prove-it",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350596989,
+      "name": "puriq-live",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510460,
+      "name": "puriq-markets",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461898377,
+      "name": "puzzle-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1484246481,
+      "name": "qedrank-salad-port",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356554726,
+      "name": "quant-curve",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295940016,
+      "name": "receipt-chain-live",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1398924122,
+      "name": "registry-mirror",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356480717,
+      "name": "retrieval-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1462440462,
+      "name": "rosie",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1436720593,
+      "name": "scientific-evidence-gate",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1317498573,
+      "name": "sda",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1462440160,
+      "name": "sentra",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1462381640,
+      "name": "szl-abstention-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1489259041,
+      "name": "szl-adversarial-arena",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1487854910,
+      "name": "szl-armor",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1458202271,
+      "name": "szl-asset-registry",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350261579,
+      "name": "szl-atelier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508760,
+      "name": "szl-bench-suite",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349816095,
+      "name": "szl-block-kv",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822616,
+      "name": "szl-blocked",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1236100068,
+      "name": "szl-brand",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509054,
+      "name": "szl-brand-campaign",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1258622327,
+      "name": "szl-build-env",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1355430099,
+      "name": "szl-calibration",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1489263292,
+      "name": "szl-carbon-pnl",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507756,
+      "name": "szl-chief-engineer",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357216305,
+      "name": "szl-ci-witness",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350597416,
+      "name": "szl-command-lab",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356628355,
+      "name": "szl-constellation",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1236095244,
+      "name": "szl-cookbook",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507346,
+      "name": "szl-cosmos",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495432625,
+      "name": "szl-cosmos-holo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1458614660,
+      "name": "szl-cram",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508290,
+      "name": "szl-cram-demo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356808830,
+      "name": "szl-crosscheck",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507890,
+      "name": "szl-cyber-shield",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1468091647,
+      "name": "szl-data-core",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1332912576,
+      "name": "szl-defensive-control-plane",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1258631185,
+      "name": "szl-doctrine",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508037,
+      "name": "szl-dream-architect",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350628333,
+      "name": "szl-drift",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357125394,
+      "name": "szl-eclipse",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1277848866,
+      "name": "szl-energy-attest",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509273,
+      "name": "szl-energy-hologram",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508646,
+      "name": "szl-energy-ledger",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1458439484,
+      "name": "szl-energy-mcp",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356520605,
+      "name": "szl-engine-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1400839679,
+      "name": "szl-evidence-core",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1352934191,
+      "name": "szl-evidence-litellm",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1388954230,
+      "name": "szl-evidence-mandate",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350267254,
+      "name": "szl-experiments",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1257681703,
+      "name": "szl-fleet-overlay",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295841276,
+      "name": "szl-forge",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510101,
+      "name": "szl-forge-lab",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295686491,
+      "name": "szl-formula-ledger",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822695,
+      "name": "szl-formulas",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508900,
+      "name": "szl-foundation-confirmation",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350738821,
+      "name": "szl-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507555,
+      "name": "szl-frontier-deck",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1351803342,
+      "name": "szl-gov",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1277848144,
+      "name": "szl-governed-norm",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822612,
+      "name": "szl-govsign",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295480220,
+      "name": "szl-guardrail-receipt",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1292957573,
+      "name": "szl-holdings.github.io",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1460903613,
+      "name": "szl-humanitarian-causal-twin",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461880683,
+      "name": "szl-inference-gateway",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507819,
+      "name": "szl-infra-warden",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822638,
+      "name": "szl-invariants",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1458610734,
+      "name": "szl-kernel-attest",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1317620238,
+      "name": "szl-kernels",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295941334,
+      "name": "szl-kernels-live",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350153937,
+      "name": "szl-khipu",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461888252,
+      "name": "szl-khipu-scholar",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1256687378,
+      "name": "szl-lake",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1277848449,
+      "name": "szl-lambda-gate",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1468094500,
+      "name": "szl-ledger",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1489231807,
+      "name": "szl-lineage-ledger",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508161,
+      "name": "szl-marketing",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508984,
+      "name": "szl-marketing-1-1",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349816092,
+      "name": "szl-maskmod",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1257681521,
+      "name": "szl-mesh",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1406278610,
+      "name": "szl-microscopy-pilot",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486506996,
+      "name": "szl-model-inference-lab",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461020480,
+      "name": "szl-muhu-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1493992967,
+      "name": "szl-nedo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350138128,
+      "name": "szl-nemo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1294023580,
+      "name": "szl-org-health",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350231964,
+      "name": "szl-organ-integrity",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1242794241,
+      "name": "szl-otel-mesh",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822659,
+      "name": "szl-ouroboros",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1258325711,
+      "name": "szl-papers",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357259404,
+      "name": "szl-pin",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1352762372,
+      "name": "szl-platform",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1464593275,
+      "name": "szl-portal",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349822620,
+      "name": "szl-provctl",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1295941247,
+      "name": "szl-provctl-live",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508211,
+      "name": "szl-provenance-pitch",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1301181479,
+      "name": "szl-quant",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356550314,
+      "name": "szl-quant-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1303218785,
+      "name": "szl-quant-witness",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350282397,
+      "name": "szl-real-estate",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1284536721,
+      "name": "szl-receipt",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349816074,
+      "name": "szl-receipt-attn",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509195,
+      "name": "szl-receipt-constellation",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509428,
+      "name": "szl-receipts-chain",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1429890887,
+      "name": "szl-repo-template",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486507959,
+      "name": "szl-research-council",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356500291,
+      "name": "szl-retrieval-bench",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1268124739,
+      "name": "szl-router",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509631,
+      "name": "szl-router-control",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1402383536,
+      "name": "szl-science-forum-corpus",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509900,
+      "name": "szl-science-gate-studio",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1492740372,
+      "name": "szl-scientific-ml-curriculum",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350596632,
+      "name": "szl-second-brain",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1387473640,
+      "name": "szl-seismic-review",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349818620,
+      "name": "szl-serve",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1389873753,
+      "name": "szl-skills",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1489279245,
+      "name": "szl-solvability-margins",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1350282386,
+      "name": "szl-sovereign-os",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1446017355,
+      "name": "szl-specdecode",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1291561410,
+      "name": "szl-substrate",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1302781369,
+      "name": "szl-telemetry",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1236096031,
+      "name": "szl-trust",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1378595524,
+      "name": "szl-typesafe-triage",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1253586464,
+      "name": "szl-uds-deployment",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1352441650,
+      "name": "szl-v14",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1478628843,
+      "name": "szl-verified-frontier",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357201155,
+      "name": "szl-vertical-forge",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1465995520,
+      "name": "szl-vertical-portal",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1356577355,
+      "name": "szl-wave1-report",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1400464055,
+      "name": "szlholdings.com",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508437,
+      "name": "terra",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486510531,
+      "name": "terra-assurance",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1357527802,
+      "name": "the-grid",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1495559807,
+      "name": "trace-receipts",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486509124,
+      "name": "training-ledger-explorer",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1486508820,
+      "name": "truth-router",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1255894911,
+      "name": "uds-bundles",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1355443631,
+      "name": "vertical-services",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1461101535,
+      "name": "vgl-cold-replay",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1240055655,
+      "name": "vsp-otel",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1256382109,
+      "name": "warhacker-demo",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1460851262,
+      "name": "wink-observatory",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1265641110,
+      "name": "yarqa",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1497411239,
+      "name": "yarqa-argo-receipts",
+      "visibility": "public",
+      "private": false
+    },
+    {
+      "id": 1349920042,
+      "name": "YARQA-ATTN",
+      "visibility": "public",
+      "private": false
+    }
+  ]
+}
