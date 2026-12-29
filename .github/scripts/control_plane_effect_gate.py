@@ -1156,188 +1156,192 @@ SCORECARD_PUBLISH_GUARD = (
 )
 
 
+SCORECARD_SINGLE_PUBLISH_GUARD = '${{ inputs.publish-results && github.repository_owner == \'szl-holdings\' && github.event.repository.visibility == \'public\' && toJSON(github.event.repository.fork) == \'false\' && github.ref_protected && github.ref == format(\'refs/heads/{0}\', github.event.repository.default_branch) && contains(fromJSON(\'["push", "schedule", "workflow_dispatch"]\'), github.event_name) }}'
+SCORECARD_PUBLICATION_VERIFIER_SCRIPT = 'python3 -I - <<\'PY\'\nimport json\nimport os\n\ndef boolean_output(raw, label, *, allow_missing=False):\n    if allow_missing and raw == "":\n        return None\n    try:\n        value = json.loads(raw)\n    except (TypeError, ValueError):\n        raise SystemExit(f"Invalid {label}: expected a JSON boolean or exact boolean string.")\n    if type(value) is bool:\n        return value\n    if type(value) is str and value in ("true", "false"):\n        return value == "true"\n    if allow_missing and (value is None or value == ""):\n        return None\n    raise SystemExit(f"Invalid {label}: expected a boolean or exact \'true\'/\'false\'.")\n\nif os.environ.get("ANALYSIS_RESULT") != "success":\n    raise SystemExit("Scorecard analysis did not succeed; publication is not verified.")\nrequired = boolean_output(\n    os.environ.get("PUBLICATION_REQUIRED_JSON", ""), "publication_required"\n)\npublished = boolean_output(\n    os.environ.get("RESULTS_PUBLISHED_JSON", ""), "results_published",\n    allow_missing=not required,\n)\nif required and published is not True:\n    raise SystemExit("Publication was required but results_published is missing or false.")\nif not required and published is True:\n    raise SystemExit("Action reported publication outside the required publication context.")\nif required:\n    print("Scorecard action reported results_published=true; independent provider readback remains required.")\nelse:\n    print("Publication was not required; no successful publication is claimed.")\nPY\n'
+
 def scorecard_reusable_publish_scope(document: Mapping[str, Any]) -> bool:
-    """Admit id-token:write on the reusable Scorecard analysis and publish jobs.
+    """Admit id-token:write only on the single-invocation Scorecard analysis job.
 
-    ossf/scorecard-action v2 requires id-token:write on the job that runs
-    the action with publish_results enabled, so GitHub OIDC can sign results
-    for api.scorecard.dev. Without it the action falls back to Sigstore
-    device-code auth and hangs until the job timeout (measured on callers
-    pinned to a9c3fac). The signed-publication isolation (#1083, #1104)
-    splits publication into its own pinned job: analysis measures the repo
-    and uploads the SARIF artifact with publish_results disabled, and only
-    the publish job re-runs the pinned action with publish_results enabled
-    behind the default-branch public-repository condition.
-
-    Top-level permissions stay contents:read. Exactly three jobs may hold
-    a write grant: analysis (contents+actions+id-token), publish
-    (contents+actions+id-token), and the existing SARIF uploader
-    (actions+contents+security-events). Only analysis and publish may hold
-    id-token:write. The analysis job may use the existing repo_token input;
-    the publish job admits no secret or token expression at all.
-    The publish job must also run behind the exact reviewed
-    default-branch public-repository guard (``SCORECARD_PUBLISH_GUARD``); a
-    missing or mutated condition fails closed.
+    The reviewed workflow measures and conditionally publishes in one pinned
+    ossf/scorecard-action invocation. Publication is enabled only by the exact
+    SCORECARD_SINGLE_PUBLISH_GUARD expression, with fail_on_publish_error enabled.
+    verify-publication has no permissions and checks the action's reported
+    output; that output is not an independent provider readback or receipt.
+    code-scanning retains the separately scoped SARIF upload permission.
     """
     if document.get("permissions") != {"contents": "read"}:
         return False
-    if references_credentials(document.get("env", {})):
+    if document.get("env") not in (None, {}):
         return False
+
     jobs = document.get("jobs")
     if not isinstance(jobs, dict) or set(jobs) != {
-        "analysis",
-        "publish",
-        "code-scanning",
+        "analysis", "verify-publication", "code-scanning"
     }:
         return False
     analysis = jobs["analysis"]
-    publish = jobs["publish"]
+    verifier = jobs["verify-publication"]
     uploader = jobs["code-scanning"]
-    if not all(isinstance(item, dict) for item in (analysis, publish, uploader)):
+    if not all(isinstance(job, dict) for job in (analysis, verifier, uploader)):
         return False
-    id_token_grant = {"contents": "read", "actions": "read", "id-token": "write"}
-    if analysis.get("permissions") != id_token_grant:
+
+    if analysis.get("permissions") != {
+        "contents": "read", "actions": "read", "id-token": "write"
+    }:
         return False
-    if publish.get("permissions") != id_token_grant:
-        return False
-    # The publish job runs only behind the reviewed default-branch public-
-    # repository guard. A missing or mutated condition would hand the scoped
-    # OIDC exemption to untrusted contexts, so the guard is pinned exactly
-    # as parsed (YAML-folded to one line).
-    if publish.get("if") != SCORECARD_PUBLISH_GUARD:
+    if verifier.get("permissions") != {}:
         return False
     if uploader.get("permissions") != {
-        "actions": "read",
-        "contents": "read",
-        "security-events": "write",
+        "actions": "read", "contents": "read", "security-events": "write"
     }:
         return False
-    if set(analysis) - {"name", "runs-on", "permissions", "timeout-minutes", "steps"}:
-        return False
-    if set(publish) - {
-        "name",
-        "if",
-        "needs",
-        "runs-on",
-        "timeout-minutes",
-        "permissions",
-        "steps",
+
+    if set(analysis) != {
+        "name", "runs-on", "timeout-minutes", "outputs", "permissions", "steps"
     }:
         return False
-    # The reviewed uploader shape has no job-level condition.
-    if set(uploader) - {"name", "runs-on", "permissions", "needs", "timeout-minutes", "steps"}:
+    if set(verifier) != {
+        "name", "needs", "if", "runs-on", "timeout-minutes", "permissions", "steps"
+    }:
         return False
-    for job in (analysis, publish, uploader):
+    if set(uploader) != {
+        "name", "if", "runs-on", "permissions", "needs", "steps"
+    }:
+        return False
+    for job in (analysis, verifier, uploader):
         if job.get("runs-on") != "ubuntu-latest":
             return False
-    # The only permitted credential expression is the analysis repo_token input.
+    if analysis.get("timeout-minutes") != "15" or verifier.get("timeout-minutes") != "2":
+        return False
+
     if references_credentials({k: v for k, v in analysis.items() if k != "steps"}):
         return False
-    if references_credentials(publish) or references_credentials(uploader):
+    if references_credentials(verifier) or references_credentials(uploader):
         return False
-    analysis_steps = analysis.get("steps")
-    expected_uses = (
+
+    outputs = analysis.get("outputs")
+    if not isinstance(outputs, dict) or set(outputs) != {
+        "publication_required", "results_published", "publication_status"
+    }:
+        return False
+    if outputs.get("publication_required") != SCORECARD_SINGLE_PUBLISH_GUARD:
+        return False
+    if outputs.get("results_published") != "${{ steps.scorecard.outputs.results_published }}":
+        return False
+    if outputs.get("publication_status") != "${{ steps.scorecard.outputs.publication_status }}":
+        return False
+
+    steps = analysis.get("steps")
+    expected = (
         "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
         "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
         "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
         "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
     )
-    if not isinstance(analysis_steps, list) or len(analysis_steps) != 4:
+    if not isinstance(steps, list) or len(steps) != len(expected):
         return False
     scorecard_inputs = None
     artifact_inputs = None
-    for step, uses in zip(analysis_steps, expected_uses):
-        if (
-            not isinstance(step, dict)
-            or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != uses
-        ):
+    for index, (step, uses) in enumerate(zip(steps, expected)):
+        allowed = {"name", "uses", "with", "if"}
+        if index == 2:
+            allowed = {"name", "id", "uses", "with"}
+        if not isinstance(step, dict) or set(step) - allowed or step.get("uses") != uses:
+            return False
+        if index == 2 and step.get("id") != "scorecard":
+            return False
+        if index != 2 and "id" in step:
+            return False
+        if index in (0, 1) and "if" in step:
+            return False
+        if index == 3 and step.get("if") != "${{ always() }}":
             return False
         inputs = lowered_inputs(step.get("with"))
         if inputs is None:
             return False
-        # Reject secret/token expressions on every analysis input except repo_token.
+        if index == 0 and inputs != {"egress-policy": "audit"}:
+            return False
+        if index == 1 and inputs != {"persist-credentials": "false"}:
+            return False
         screened = dict(inputs)
-        if uses.startswith("ossf/scorecard-action@"):
+        if index == 2:
             scorecard_inputs = inputs
             screened.pop("repo_token", None)
-        if uses in UPLOAD_ARTIFACT_ACTIONS:
+        if index == 3:
             artifact_inputs = inputs
         if references_credentials(screened) or references_credentials(
             {k: v for k, v in step.items() if k != "with"}
         ):
             return False
-    if not scorecard_inputs or scorecard_inputs.get("publish_results") != "false":
+    if not scorecard_inputs or set(scorecard_inputs) != {
+        "results_file", "results_format", "publish_results",
+        "fail_on_publish_error", "repo_token"
+    }:
         return False
-    if scorecard_inputs.get("results_format") != "sarif" or scorecard_inputs.get("results_file") != "results.sarif":
+    if scorecard_inputs.get("results_file") != "results.sarif":
         return False
-    if scorecard_inputs.get("repo_token") not in (None, "${{ secrets.repo-token || github.token }}"):
+    if scorecard_inputs.get("results_format") != "sarif":
         return False
-    if set(scorecard_inputs) - {"results_file", "results_format", "publish_results", "repo_token", "file_mode"}:
+    if scorecard_inputs.get("publish_results") != SCORECARD_SINGLE_PUBLISH_GUARD:
         return False
-    if artifact_inputs is None or artifact_inputs.get("name") != "scorecard-results":
+    if scorecard_inputs.get("fail_on_publish_error") != "true":
         return False
-    # The publish job repeats the pinned measure-and-sign steps with
-    # publish_results enabled and no credential expression at all.
-    publish_steps = publish.get("steps")
-    expected_publish_uses = (
-        "step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
-        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
-        "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
-    )
-    if not isinstance(publish_steps, list) or len(publish_steps) != 3:
+    if scorecard_inputs.get("repo_token") != "${{ secrets.repo-token || github.token }}":
         return False
-    publish_inputs = None
-    for step, uses in zip(publish_steps, expected_publish_uses):
-        if (
-            not isinstance(step, dict)
-            or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != uses
-        ):
-            return False
-        inputs = lowered_inputs(step.get("with"))
-        if inputs is None:
-            return False
-        if uses.startswith("ossf/scorecard-action@"):
-            publish_inputs = inputs
-        if references_credentials(inputs) or references_credentials(
-            {k: v for k, v in step.items() if k != "with"}
-        ):
-            return False
-    if not publish_inputs or publish_inputs.get("publish_results") != "true":
+    if artifact_inputs != {
+        "name": "scorecard-results", "path": "results.sarif",
+        "if-no-files-found": "error", "retention-days": "7"
+    }:
         return False
-    if publish_inputs.get("results_format") != "sarif" or publish_inputs.get("results_file") != "results.sarif":
+
+    if verifier.get("needs") != "analysis" or verifier.get("if") != "${{ always() }}":
         return False
-    if set(publish_inputs) - {"results_file", "results_format", "publish_results"}:
+    verify_steps = verifier.get("steps")
+    if not isinstance(verify_steps, list) or len(verify_steps) != 1:
         return False
-    publish_needs = publish.get("needs")
-    publish_needs = [publish_needs] if isinstance(publish_needs, str) else publish_needs
-    if publish_needs != ["analysis"]:
+    check = verify_steps[0]
+    if not isinstance(check, dict) or set(check) != {"name", "shell", "env", "run"}:
         return False
-    # Reuse the exact SARIF-uploader exemption shape.
+    if check.get("shell") != "bash" or not isinstance(check.get("run"), str):
+        return False
+    if check.get("env") != {
+        "ANALYSIS_RESULT": "${{ needs.analysis.result }}",
+        "PUBLICATION_REQUIRED_JSON": "${{ toJSON(needs.analysis.outputs.publication_required) }}",
+        "RESULTS_PUBLISHED_JSON": "${{ toJSON(needs.analysis.outputs.results_published) }}",
+    }:
+        return False
+    # Pin the reviewed verifier structurally by its exact parsed script; this is
+    # not a whole-workflow hash and does not replace the surrounding checks.
+    if check["run"] != SCORECARD_PUBLICATION_VERIFIER_SCRIPT:
+        return False
+
+    if uploader.get("if") != "${{ !cancelled() }}":
+        return False
+    needs = uploader.get("needs")
+    needs = [needs] if isinstance(needs, str) else needs
+    if needs != ["analysis"]:
+        return False
     upload_steps = uploader.get("steps")
     if not isinstance(upload_steps, list) or len(upload_steps) != 2:
         return False
     step_inputs = []
     for step, action in zip(upload_steps, (DOWNLOAD_ARTIFACT_ACTION, UPLOAD_SARIF_ACTION)):
-        if (
-            not isinstance(step, dict)
-            or set(step) - {"name", "uses", "with", "if"}
-            or step.get("uses") != action
-        ):
+        if not isinstance(step, dict) or set(step) - {"name", "uses", "with", "if"}:
+            return False
+        if step.get("uses") != action or "if" in step:
             return False
         inputs = lowered_inputs(step.get("with"))
-        if inputs is None:
+        if inputs is None or references_credentials(inputs):
             return False
         step_inputs.append(inputs)
     download_inputs, upload_inputs = step_inputs
-    if download_artifact_resource(download_inputs) is None or sarif_upload_resource(upload_inputs) is None:
+    if download_artifact_resource(download_inputs) is None:
         return False
-    if download_inputs.get("name") != "scorecard-results":
+    if sarif_upload_resource(upload_inputs) is None:
         return False
-    needs = uploader.get("needs")
-    needs = [needs] if isinstance(needs, str) else needs
-    return needs == ["analysis"]
+    if download_inputs != {"name": "scorecard-results"}:
+        return False
+    return upload_inputs == {"sarif_file": "results.sarif", "category": "scorecard"}
 
 
 def scoped_write_permissions(
