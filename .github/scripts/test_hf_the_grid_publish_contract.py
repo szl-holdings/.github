@@ -19,7 +19,7 @@ def publication() -> dict[str, str]:
     return {
         "WORKFLOW_REPOSITORY": "szl-holdings/.github",
         "WORKFLOW_SHA": "1" * 40,
-        "CALLER_REPOSITORY": "szl-holdings/The-grid",
+        "CALLER_REPOSITORY": "szl-holdings/the-grid",
         "EVENT_SHA": "2" * 40,
         "EVENT_REF": "refs/heads/main",
         "EVENT_NAME": "push",
@@ -63,6 +63,12 @@ class TheGridPublisherAdmission(unittest.TestCase):
         witness["EVENT_SHA"] = "3" * 40
         with self.assertRaisesRegex(ValueError, "EVENT_SHA"):
             CONTRACT.validate(witness)
+
+    def test_obsolete_caller_spelling_is_not_an_alias(self) -> None:
+        env = publication()
+        env["CALLER_REPOSITORY"] = "szl-holdings/The-grid"
+        with self.assertRaisesRegex(ValueError, "CALLER_REPOSITORY"):
+            CONTRACT.validate(env)
 
     def test_retarget_stale_source_and_effect_inputs_fail_closed(self) -> None:
         mutations = {

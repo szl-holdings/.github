@@ -1102,8 +1102,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:a02ce0cec14c8f8afb7bfa80636e2b22d8653c8dc58902a5e0b1026e54853c87",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:bb6caf10065228d98eb0ca7a2677e6f8c98e575ae4017c63e5c66132bd231f18"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:11d9722bc1d04928fbe2df75bb1cdfd08ece17a9da038e327197fc17172fc62a",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:2fa8643f2db880938dc23acccfdd338ffb1b6148a7dc962e7474eec61ef3e1e9"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4220,8 +4220,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:a02ce0cec14c8f8afb7bfa80636e2b22d8653c8dc58902a5e0b1026e54853c87",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:bb6caf10065228d98eb0ca7a2677e6f8c98e575ae4017c63e5c66132bd231f18"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:11d9722bc1d04928fbe2df75bb1cdfd08ece17a9da038e327197fc17172fc62a",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:2fa8643f2db880938dc23acccfdd338ffb1b6148a7dc962e7474eec61ef3e1e9"
       },
       "reviewed_unknowns": {
         "files": {
@@ -9595,9 +9595,9 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
+          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:e070b8caf4c5c6523e18efa3bdbc5023a6ad46eee2a8dd7048380a06faaa1b94",
           ".github/workflows/reusable-hf-deploy-the-grid-source-witness.yml": "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9"
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d"
         },
         "unknowns": [
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_the_grid_publish_contract.py:4",
@@ -9610,7 +9610,7 @@
     ".github/workflows/reusable-hf-deploy-the-grid.yml": {
       "intent_id": "canonical-the-grid-ubuntu24-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
+      "source_sha256": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_TOKEN"
@@ -9621,11 +9621,11 @@
           "access": "read"
         },
         {
-          "key": "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence",
+          "key": "github:repository:szl-holdings/the-grid:artifact:hf-deploy-evidence",
           "access": "external-write"
         },
         {
-          "key": "github:repository:szl-holdings/The-grid:contents",
+          "key": "github:repository:szl-holdings/the-grid:contents",
           "access": "read"
         },
         {
@@ -9641,14 +9641,14 @@
           "access": "local-write"
         },
         {
-          "key": "stepsecurity:monitor:szl-holdings/The-grid",
+          "key": "stepsecurity:monitor:szl-holdings/the-grid",
           "access": "external-write"
         }
       ],
       "effects": [
         {
           "sink": "github.artifact.upload",
-          "resource": "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence",
+          "resource": "github:repository:szl-holdings/the-grid:artifact:hf-deploy-evidence",
           "access": "external-write",
           "max_calls": 1
         },
@@ -9660,7 +9660,7 @@
         },
         {
           "sink": "github.contents.checkout",
-          "resource": "github:repository:szl-holdings/The-grid:contents",
+          "resource": "github:repository:szl-holdings/the-grid:contents",
           "access": "read",
           "max_calls": 1
         },
@@ -9672,7 +9672,7 @@
         },
         {
           "sink": "runner.guard.telemetry",
-          "resource": "stepsecurity:monitor:szl-holdings/The-grid",
+          "resource": "stepsecurity:monitor:szl-holdings/the-grid",
           "access": "external-write",
           "max_calls": 1
         },
@@ -9712,8 +9712,8 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
-          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
+          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:e070b8caf4c5c6523e18efa3bdbc5023a6ad46eee2a8dd7048380a06faaa1b94",
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
         },
         "unknowns": [
@@ -11620,7 +11620,7 @@
           ".github/scripts/test_hf_seismic_publish_contract.py": "sha256:e8c0b3bf75e0a128313f9fd8805c8a9943a47fce57db0639f64db301b8a8198c",
           ".github/scripts/test_hf_source_bound_baseline.py": "sha256:ba444e68085a860dda654936089d2dac2f774991f8aa444f85788677f8828ec7",
           ".github/scripts/test_hf_space_lifecycle_reconcile.py": "sha256:ba82032048bf4d2a07b72a8afec6f092b793003456000da61e8bfe29793a9c14",
-          ".github/scripts/test_hf_the_grid_publish_contract.py": "sha256:28092caf71996560cd3dacb557f4f36e165d287448cff3ec9aaafd64a8be67f8",
+          ".github/scripts/test_hf_the_grid_publish_contract.py": "sha256:1dda5488cb4b3fcd7b6f7dab4b551b5ecb4ba7eadf14a870d3390bba28690b81",
           ".github/scripts/test_lean_numbers.py": "sha256:19a392035dae5fd3824b52bfb96318d0b8bea9762ee1e14a68fdf92eeabd213e",
           ".github/scripts/test_overclaim_sweep.py": "sha256:cc52af7de1e2bb1b3e103d5ad59685d286a7f41c34cd4688efc79d9bfa29169c",
           ".github/scripts/test_public_repo_link_check.py": "sha256:b8f1abc16ed6adf534a63f1ffd53165948951664788a7cbdca7e1b1408917de0",
@@ -12810,7 +12810,7 @@
     ".github/workflows/reusable-scorecard.yml": {
       "intent_id": "ossf-scorecard-reusable-sarif-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e",
+      "source_sha256": "sha256:03fc70613eb43372ba51988953a92b42417e2a09a9809006ffd473595e71acc2",
       "credentials": [
         "GITHUB_TOKEN",
         "repo"
@@ -12901,19 +12901,53 @@
       ],
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-scorecard.yml": "sha256:285059d8ffbd8f6b57b9098a87cde15de9ed322f97fe4582546dc3e3d0ccc07e"
+          ".github/workflows/reusable-scorecard.yml": "sha256:03fc70613eb43372ba51988953a92b42417e2a09a9809006ffd473595e71acc2"
         },
         "unknowns": [
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:115",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:120",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:44",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:49",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:54",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:62",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:89",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:94",
-          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:99",
-          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1"
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:153",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:158",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:53",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:58",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:64",
+          "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:81",
+          "PYTHON_SOURCE_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:102",
+          "SECRET_EXPRESSION_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:1",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:101",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:102",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:103",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:105",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:106",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:107",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:108",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:109",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:110",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:111",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:112",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:113",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:114",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:115",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:116",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:117",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:118",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:120",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:121",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:122",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:123",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:124",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:125",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:126",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:127",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:128",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:129",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:130",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:131",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:132",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:133",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:134",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:135",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:136",
+          "SHELL_COMMAND_UNCLASSIFIED@.github/workflows/reusable-scorecard.yml:137",
+          "WORKFLOW_ENVIRONMENT_REVIEW_REQUIRED@.github/workflows/reusable-scorecard.yml:97"
         ]
       }
     },

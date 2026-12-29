@@ -1,16 +1,10 @@
 name: Reusable — OSSF Scorecard
 
-# Runs the OpenSSF Scorecard against the caller repo and hands the SARIF to
-# the estate-canonical two-job code-scanning upload shape. The analysis job
-# holds id-token:write so publish_results can use GitHub OIDC (ossf/scorecard-action
-# v2); without it the action hangs on Sigstore device-code auth until timeout.
-# The writer job holds contents:read + security-events:write and only performs
-# the pinned download-artifact read and the pinned upload-sarif write.
-#
-# NOTE: We deliberately do NOT include `branch_protection_rule` as a trigger
-# in caller workflows because that event runs without a checked-out commit
-# context and produces a `startup_failure` on the Scorecard analysis job.
-# Use `schedule` + `push: branches: [main]` instead.
+# Measure once, publish only for the reviewed public protected default-branch
+# contexts, and verify the action's publication output in a permissionless job.
+# The provider permits only one Scorecard invocation/job with OIDC authority.
+# A reported publication is not an independent provider readback or receipt.
+# Caller branch_protection_rule events remain unsupported.
 
 on:
   workflow_call:
@@ -20,6 +14,10 @@ on:
         required: false
         type: boolean
         default: true
+    outputs:
+      results_published:
+        description: 'Provider action output only; publication verification must also pass.'
+        value: ${{ jobs.analysis.outputs.results_published }}
     secrets:
       repo-token:
         description: 'Optional PAT with contents:read for private repositories (scorecard ListCommits needs a real user token). Falls back to github.token.'
@@ -33,10 +31,21 @@ jobs:
     name: Scorecard analysis
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      publication_required: >-
+        ${{ inputs.publish-results &&
+        github.repository_owner == 'szl-holdings' &&
+        github.event.repository.visibility == 'public' &&
+        toJSON(github.event.repository.fork) == 'false' &&
+        github.ref_protected &&
+        github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+        contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name) }}
+      results_published: ${{ steps.scorecard.outputs.results_published }}
+      publication_status: ${{ steps.scorecard.outputs.publication_status }}
     permissions:
       contents: read
       actions: read
-      id-token: write  # GitHub OIDC for publish_results; do not move to the SARIF job
+      id-token: write  # Only the single Scorecard invocation may request OIDC.
     steps:
       - name: Harden runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -49,59 +58,88 @@ jobs:
           persist-credentials: false
 
       - name: Run Scorecard
+        id: scorecard
         uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
         with:
           results_file: results.sarif
           results_format: sarif
-          publish_results: false
+          publish_results: >-
+            ${{ inputs.publish-results &&
+            github.repository_owner == 'szl-holdings' &&
+            github.event.repository.visibility == 'public' &&
+            toJSON(github.event.repository.fork) == 'false' &&
+            github.ref_protected &&
+            github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+            contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name) }}
+          fail_on_publish_error: true
           repo_token: ${{ secrets.repo-token || github.token }}
 
       - name: Upload artifact
+        if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scorecard-results
           path: results.sarif
+          if-no-files-found: error
           retention-days: 7
 
-  publish:
-    name: Publish signed Scorecard to OpenSSF
-    # The official action signs a fresh measurement of this commit. Keep its
-    # GitHub identity token out of artifact production and SARIF ingestion.
-    if: >-
-      inputs.publish-results &&
-      github.repository_owner == 'szl-holdings' &&
-      github.event.repository.visibility == 'public' &&
-      toJSON(github.event.repository.fork) == 'false' &&
-      github.ref_protected &&
-      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
-      contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event_name)
+  verify-publication:
+    name: Verify Scorecard publication outcome
     needs: analysis
+    if: ${{ always() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      actions: read
-      id-token: write
+    timeout-minutes: 2
+    permissions: {}
     steps:
-      - name: Harden runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
-        with:
-          egress-policy: audit
+      - name: Require the actual publication output when publication is required
+        shell: bash
+        env:
+          ANALYSIS_RESULT: ${{ needs.analysis.result }}
+          PUBLICATION_REQUIRED_JSON: ${{ toJSON(needs.analysis.outputs.publication_required) }}
+          RESULTS_PUBLISHED_JSON: ${{ toJSON(needs.analysis.outputs.results_published) }}
+        run: |
+          python3 -I - <<'PY'
+          import json
+          import os
 
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+          def boolean_output(raw, label, *, allow_missing=False):
+              if allow_missing and raw == "":
+                  return None
+              try:
+                  value = json.loads(raw)
+              except (TypeError, ValueError):
+                  raise SystemExit(f"Invalid {label}: expected a JSON boolean or exact boolean string.")
+              if type(value) is bool:
+                  return value
+              if type(value) is str and value in ("true", "false"):
+                  return value == "true"
+              if allow_missing and (value is None or value == ""):
+                  return None
+              raise SystemExit(f"Invalid {label}: expected a boolean or exact 'true'/'false'.")
 
-      - name: Publish Scorecard
-        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-        with:
-          results_file: results.sarif
-          results_format: sarif
-          publish_results: true
+          if os.environ.get("ANALYSIS_RESULT") != "success":
+              raise SystemExit("Scorecard analysis did not succeed; publication is not verified.")
+          required = boolean_output(
+              os.environ.get("PUBLICATION_REQUIRED_JSON", ""), "publication_required"
+          )
+          published = boolean_output(
+              os.environ.get("RESULTS_PUBLISHED_JSON", ""), "results_published",
+              allow_missing=not required,
+          )
+          if required and published is not True:
+              raise SystemExit("Publication was required but results_published is missing or false.")
+          if not required and published is True:
+              raise SystemExit("Action reported publication outside the required publication context.")
+          if required:
+              print("Scorecard action reported results_published=true; independent provider readback remains required.")
+          else:
+              print("Publication was not required; no successful publication is claimed.")
+          PY
 
   code-scanning:
     name: Upload SARIF to code scanning
+    # The action writes SARIF before publication; retain it on publication failure.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
