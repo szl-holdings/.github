@@ -1102,8 +1102,8 @@
         "readback": true
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:5def3d7a56da4c4a9cb13c7879c3e8591176b633cdb61a998cfffbd568088727",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b2623f6178775d0ad6d4f54d0813fb98f2371ae4d4966fa9da922256ee509938"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:829b1a3af04446e8c3c59fb82608da12d61a07bc22c504f403006658649fe54a",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9af92ec48a7c187779355ff76e4259dc261d63234977dda4857d9950fc6512b4"
       },
       "reviewed_unknowns": {
         "files": {
@@ -4220,8 +4220,8 @@
         "readback": false
       },
       "trusted_transitives": {
-        ".github/scripts/control_plane_effect_gate.py": "sha256:5def3d7a56da4c4a9cb13c7879c3e8591176b633cdb61a998cfffbd568088727",
-        ".github/scripts/test_control_plane_effect_gate.py": "sha256:b2623f6178775d0ad6d4f54d0813fb98f2371ae4d4966fa9da922256ee509938"
+        ".github/scripts/control_plane_effect_gate.py": "sha256:829b1a3af04446e8c3c59fb82608da12d61a07bc22c504f403006658649fe54a",
+        ".github/scripts/test_control_plane_effect_gate.py": "sha256:9af92ec48a7c187779355ff76e4259dc261d63234977dda4857d9950fc6512b4"
       },
       "reviewed_unknowns": {
         "files": {
@@ -11620,7 +11620,7 @@
           ".github/scripts/test_hf_seismic_publish_contract.py": "sha256:e8c0b3bf75e0a128313f9fd8805c8a9943a47fce57db0639f64db301b8a8198c",
           ".github/scripts/test_hf_source_bound_baseline.py": "sha256:ba444e68085a860dda654936089d2dac2f774991f8aa444f85788677f8828ec7",
           ".github/scripts/test_hf_space_lifecycle_reconcile.py": "sha256:ba82032048bf4d2a07b72a8afec6f092b793003456000da61e8bfe29793a9c14",
-          ".github/scripts/test_hf_the_grid_publish_contract.py": "sha256:28092caf71996560cd3dacb557f4f36e165d287448cff3ec9aaafd64a8be67f8",
+          ".github/scripts/test_hf_the_grid_publish_contract.py": "sha256:1dda5488cb4b3fcd7b6f7dab4b551b5ecb4ba7eadf14a870d3390bba28690b81",
           ".github/scripts/test_lean_numbers.py": "sha256:19a392035dae5fd3824b52bfb96318d0b8bea9762ee1e14a68fdf92eeabd213e",
           ".github/scripts/test_overclaim_sweep.py": "sha256:cc52af7de1e2bb1b3e103d5ad59685d286a7f41c34cd4688efc79d9bfa29169c",
           ".github/scripts/test_public_repo_link_check.py": "sha256:b8f1abc16ed6adf534a63f1ffd53165948951664788a7cbdca7e1b1408917de0",
