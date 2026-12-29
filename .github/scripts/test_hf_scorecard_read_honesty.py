@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import importlib.util
+import io
 import json
 import os
 import sys
@@ -141,7 +142,8 @@ class HubReadHonestyTests(unittest.TestCase):
         missing = prober.organization_auth("SZLHOLDINGS", None)
         self.assertFalse(missing["verified"])
 
-    def test_public_listing_without_identity_cannot_be_complete(self):
+    @patch.object(prober, "hub_get", return_value=(None, 0))
+    def test_public_listing_without_identity_cannot_be_complete(self, _hub):
         assets = [{"id": "SZLHOLDINGS/one", "private": False,
                    "cardData": {"license": "apache-2.0"}}]
         with tempfile.TemporaryDirectory() as directory, patch.object(
@@ -515,7 +517,8 @@ class HubReadHonestyTests(unittest.TestCase):
         self.assertTrue(all(row["label"] == scorecard.UNAVAILABLE for row in card_rows))
         self.assertEqual(board.score()["measured_checks"], 1)
 
-    def test_skip_cards_main_does_not_manufacture_card_counters(self):
+    @patch.object(prober, "hub_get", return_value=(None, 0))
+    def test_skip_cards_main_does_not_manufacture_card_counters(self, _hub):
         assets = [{"id": "SZLHOLDINGS/one", "private": False,
                    "cardData": {"license": "apache-2.0"}}]
         with tempfile.TemporaryDirectory() as directory, patch.object(
@@ -531,7 +534,8 @@ class HubReadHonestyTests(unittest.TestCase):
             self.assertFalse(summary["cards_checked"])
             self.assertNotIn("missing_stamp", summary)
 
-    def test_main_writes_failure_evidence_and_exits_nonzero_for_401(self):
+    @patch.object(prober, "hub_get", return_value=(None, 401))
+    def test_main_writes_failure_evidence_and_exits_nonzero_for_401(self, _hub):
         with tempfile.TemporaryDirectory() as directory, patch.object(
                 prober, "list_repos", return_value=([], 401, {
                     "label": "UNAVAILABLE", "listing_complete": False,
@@ -539,13 +543,58 @@ class HubReadHonestyTests(unittest.TestCase):
             out = Path(directory) / "hf.json"
             argv = ["hf_space_prober.py", "--skip-cards", "--out-json", str(out),
                     "--out-md", str(Path(directory) / "hf.md")]
-            with patch.object(sys, "argv", argv):
+            with patch.object(sys, "argv", argv), patch("sys.stdout", new_callable=io.StringIO) as log:
                 self.assertEqual(prober.main(), 1)
+            self.assertNotIn("0 spaces", log.getvalue())
+            self.assertIn("UNKNOWN spaces", log.getvalue())
+            for kind in prober.OVERVIEW_COUNTS:
+                self.assertIn(f"{kind} http=401 public=UNKNOWN observed=UNKNOWN", log.getvalue())
             summary = json.loads(out.read_text())["summary"]
             self.assertEqual(summary["read_state"], "UNAVAILABLE")
             self.assertFalse(summary["listing_complete"])
             self.assertNotIn("missing_stamp", summary)
             self.assertNotIn("public_not_running", summary)
+
+    def test_inventory_comparison_is_diagnostic_only(self):
+        def listing(kind, _org, _token):
+            assets = [
+                {"id": f"SZLHOLDINGS/{kind}-{label}", "private": private,
+                 "runtime": {"stage": "RUNNING"}, "cardData": {"license": "mit"}}
+                for label, private in (("one", False), ("hidden", True))
+            ]
+            return assets, 200, {"label": "MEASURED", "listing_complete": True,
+                                 "listing_pages": 1, "listing_rows": len(assets)}
+
+        for expected, comparison, rc in (
+                (1, "PUBLIC_ONLY_MATCH", 1), (2, "TOTAL_MATCH", 0),
+                (3, "MISMATCH", 1), (None, "UNAVAILABLE", 1)):
+            totals = {} if expected is None else {k: expected for k in prober.OVERVIEW_COUNTS}
+            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as directory:
+                out = Path(directory) / "hf.json"
+                argv = ["hf_space_prober.py", "--skip-cards", "--out-json", str(out),
+                        "--out-md", str(Path(directory) / "hf.md")]
+                auth = {"label": "MEASURED", "verified": True, "organization_role": "read"}
+                inventory = {"verified": bool(totals), "expected_totals": totals}
+                with patch.object(sys, "argv", argv), patch.dict(
+                        os.environ, {"HF_ORG_TOKEN": "test-only-value"}), patch.object(
+                        prober, "organization_auth", return_value=auth), patch.object(
+                        prober, "list_repos", side_effect=listing), patch.object(
+                        prober, "organization_inventory_totals", return_value=(totals, inventory)), \
+                        patch("sys.stdout", new_callable=io.StringIO) as log:
+                    self.assertEqual(prober.main(), rc)
+                report = json.loads(out.read_text())
+                summary = report["summary"]
+                self.assertEqual(summary["read_state"], "COMPLETE" if rc == 0 else "UNAVAILABLE")
+                self.assertEqual(summary["organization_inventory"]["totals_reconciled"], rc == 0)
+                self.assertNotIn("hidden", log.getvalue())
+                self.assertNotIn("test-only-value", log.getvalue())
+                for kind in prober.OVERVIEW_COUNTS:
+                    self.assertIn(f"{kind} http=200 public=1 observed=2", log.getvalue())
+                    self.assertEqual(summary["read_coverage"][kind]["overview_comparison"], comparison)
+                if rc:
+                    board = scorecard.Board()
+                    self.assertFalse(scorecard.audit_hf_report(board, report))
+                    self.assertEqual(board.score()["measured_checks"], 0)
 
     def test_unavailable_runtime_exits_nonzero_and_retains_evidence(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(
