@@ -192,6 +192,46 @@ class OrgCardPublishCleanupTests(unittest.TestCase):
         self.assertNotIn("hf_1234567890secretvalue", payload)
         self.assertIn("[REDACTED]", payload)
 
+    def test_provider_failures_keep_status_without_echoing_provider_data(self):
+        examples = (
+            (401, 'User Access Token "private-label" is expired', "AUTH_EXPIRED"),
+            (401, "Invalid token", "AUTH_REJECTED"),
+            (403, "Access denied", "ACCESS_DENIED"),
+            (404, "Not found", "TARGET_NOT_FOUND"),
+            (409, "Changed", "CONFLICT"),
+            (429, "Rate limited", "RATE_LIMITED"),
+            (503, "Unavailable", "PROVIDER_UNAVAILABLE"),
+            (422, "Invalid request", "HTTP_ERROR"),
+        )
+        for status, message, expected in examples:
+            with self.subTest(status=status, message=message):
+                exc = RuntimeError(f"Request ID: private-id\n{message}\nopaque-secret")
+                exc.response = types.SimpleNamespace(status_code=status)
+                stream = io.StringIO()
+                with (
+                    tempfile.TemporaryDirectory() as directory,
+                    mock.patch.object(cleanup, "cleanup_legacy_paths", side_effect=exc),
+                    mock.patch("sys.stdout", stream),
+                ):
+                    report = Path(directory) / "cleanup.json"
+                    rc = cleanup.main(["--source-sha", "c" * 40, "--report", str(report)])
+                    payload = report.read_text(encoding="utf-8")
+                self.assertEqual(rc, 1)
+                self.assertEqual(stream.getvalue(), payload)
+                result = cleanup.json.loads(payload)
+                self.assertEqual(result["state"], "FAILED")
+                self.assertEqual(result["http_status"], status)
+                self.assertEqual(result["error_code"], expected)
+                self.assertNotIn("private-", payload)
+                self.assertNotIn("opaque-secret", payload)
+
+    def test_untrusted_text_alone_cannot_forge_an_authentication_failure(self):
+        result = cleanup.failure_summary(RuntimeError('401: Token "private-label" is expired'))
+        self.assertEqual(result["error_code"], "UNEXPECTED_ERROR")
+        self.assertNotIn("http_status", result)
+        self.assertNotIn("private-label", str(result))
+        self.assertEqual(cleanup.failure_summary(TimeoutError())["error_code"], "TIMEOUT")
+
 
 if __name__ == "__main__":
     unittest.main()

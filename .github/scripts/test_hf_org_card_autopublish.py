@@ -153,6 +153,59 @@ class OrgCardAutopublishTests(unittest.TestCase):
         self.assertNotIn("secret-provider-token", payload)
         self.assertIn("[REDACTED]", payload)
 
+    def test_failure_report_preserves_state_without_provider_diagnostics(self):
+        failure = publisher.deploy.PublicationVerificationError(
+            "private-request-id",
+            {
+                "state": "COMMIT_CREATED_UNVERIFIED",
+                "hf_commit": "b" * 40,
+                "runtime_files_match": False,
+                "manifest_status": 503,
+                "smoke_final_url": "https://example.invalid/?key=private-query",
+                "runtime_file_readback": [{"error": "private-details", "status": 503}],
+            },
+        )
+        rejected = RuntimeError('User Access Token "private-label" is expired')
+        rejected.response = mock.Mock(status_code=401)
+        for exc, state, code in (
+            (failure, "COMMIT_CREATED_UNVERIFIED", "READBACK_UNVERIFIED"),
+            (rejected, "FAILED", "AUTH_EXPIRED"),
+            (publisher.AuthorityError("private-detail"), "FAILED", "AUTHORITY_REJECTED"),
+        ):
+            with (
+                self.subTest(state=state, code=code),
+                tempfile.TemporaryDirectory() as directory,
+                mock.patch.object(publisher, "publish_org_card", side_effect=exc),
+                mock.patch("sys.stdout", io.StringIO()) as stream,
+            ):
+                path = Path(directory) / "publish.json"
+                rc = publisher.main(["--source-sha", "a" * 40, "--report", str(path)])
+                payload = path.read_text(encoding="utf-8")
+                self.assertEqual(rc, 1)
+                self.assertEqual(stream.getvalue(), payload)
+                self.assertNotIn("private-", payload)
+                result = publisher.json.loads(payload)
+                self.assertEqual(result["state"], state)
+                self.assertEqual(result["error_code"], code)
+                if exc is failure:
+                    self.assertEqual(result["hf_commit"], "b" * 40)
+                    self.assertFalse(result["runtime_files_match"])
+                    self.assertEqual(result["manifest_status"], 503)
+                    self.assertEqual(result["runtime_file_readback"][0]["status"], 503)
+
+    def test_signed_redirect_urls_never_appear_in_evidence(self):
+        payload = publisher.safe_evidence({
+            "state": "VERIFIED",
+            "files": [
+                {"final_url": "https://cdn.example.invalid/artifact?sig=private-query#private-data"},
+                {"final_url": "https://private-user:private-key@example.invalid/file"},
+                {"matches": True, "observed_size": 512},
+            ],
+        })
+        self.assertNotIn("private-", str(payload))
+        self.assertEqual(payload["files"][0]["final_url"], "https://cdn.example.invalid/artifact")
+        self.assertTrue(payload["files"][2]["matches"])
+
 
 if __name__ == "__main__":
     unittest.main()

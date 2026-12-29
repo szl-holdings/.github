@@ -22,11 +22,6 @@ SOURCE_REPOSITORY = "szl-holdings/.github"
 WORKFLOW_PATH = ".github/workflows/hf-org-card-autopublish.yml"
 SCHEMA = "szl.hf-org-card-legacy-cleanup/v1"
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
-TOKEN_RE = re.compile(
-    r"(?:hf_[A-Za-z0-9]{8,}|Bearer\s+[A-Za-z0-9._~+/-]+=*|"
-    r"gh[oprsu]_[A-Za-z0-9_]{8,}|github_pat_[A-Za-z0-9_]{8,})",
-    re.I,
-)
 LEGACY_PATHS = (
     "GOVERNANCE.md",
     "MODELS.txt",
@@ -53,10 +48,6 @@ class CleanupReport:
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), sort_keys=True, indent=2) + "\n"
-
-
-def redact(value: str) -> str:
-    return TOKEN_RE.sub("[REDACTED]", value)
 
 
 def assert_authority(source_sha: str, environ: dict[str, str]) -> None:
@@ -183,6 +174,43 @@ def cleanup_legacy_paths(
     )
 
 
+def failure_summary(exc: Exception, default: str = "UNEXPECTED_ERROR") -> dict[str, Any]:
+    """Classify provider failures without retaining exceptions, URLs or request metadata."""
+    try:
+        status = exc.response.status_code  # type: ignore[attr-defined]
+    except AttributeError:
+        try:
+            status = exc.code  # type: ignore[attr-defined]  # urllib HTTPError
+        except AttributeError:
+            status = None
+    code = default
+    result: dict[str, Any] = {}
+    if type(status) is int and 400 <= status <= 599:
+        result["http_status"] = status
+        code = {
+            401: "AUTH_REJECTED",
+            403: "ACCESS_DENIED",
+            404: "TARGET_NOT_FOUND",
+            409: "CONFLICT",
+            429: "RATE_LIMITED",
+        }.get(status, "PROVIDER_UNAVAILABLE" if status >= 500 else "HTTP_ERROR")
+        if status == 401:
+            # Only a real 401 can be refined by the Hub's explicit expiry reason.
+            try:
+                reason = str(exc)
+            except Exception:
+                reason = ""
+            if re.search(r'\btoken(?:\s+"[^"\r\n]*")?\s+(?:is|has)\s+expired\b', reason, re.I):
+                code = "AUTH_EXPIRED"
+    elif isinstance(exc, TimeoutError):
+        code = "TIMEOUT"
+    elif isinstance(exc, CleanupError):
+        code = "CLEANUP_REJECTED"
+    result["error_code"] = code
+    result["error"] = f"{code} [REDACTED]"
+    return result
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     result.add_argument("--source-sha", required=True)
@@ -210,8 +238,8 @@ def main(argv: list[str] | None = None) -> int:
             {
                 "schema": SCHEMA,
                 "state": "FAILED",
-                "source_revision": args.source_sha,
-                "error": redact(f"{type(exc).__name__}: {exc}"),
+                "source_revision": args.source_sha if SHA40.fullmatch(args.source_sha) else None,
+                **failure_summary(exc),
             },
             sort_keys=True,
             indent=2,
