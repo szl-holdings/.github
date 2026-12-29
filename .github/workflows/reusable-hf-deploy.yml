@@ -142,6 +142,7 @@ jobs:
           EVENT_WORKFLOW_EVENT: ${{ github.event.workflow_run.event || '' }}
           EVENT_WORKFLOW_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
           EVENT_WORKFLOW_HEAD_SHA: ${{ github.event.workflow_run.head_sha || '' }}
+          EVENT_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id || '' }}
           CONTRACT_ONLY: ${{ inputs.contract-only }}
           RUNTIME_IDENTITY: ${{ inputs.runtime-identity }}
           HF_REPO: ${{ inputs.hf-repo }}
@@ -275,6 +276,16 @@ jobs:
           echo "source_sha=${SOURCE_SHA}" >> "$GITHUB_OUTPUT"
           echo "source_binding=${SOURCE_BINDING}" >> "$GITHUB_OUTPUT"
           echo "Deploying ${GH_REPO} -> ${HF_REPO} @ ${DEPLOY_REF} (${SOURCE_SHA})"
+
+      - name: Corroborate workflow_run provenance against the provider record
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CALLER_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/hf-publisher-venv/bin/python" -I -P tools/.github/scripts/hf_workflow_run_provenance.py             --output hf-workflow-run-provenance.json
 
       - name: Require governed publisher
         env:
