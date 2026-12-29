@@ -962,6 +962,15 @@ class StaticSpaceDeployTests(unittest.TestCase):
         contract, _ = deploy.load_contract(
             repo_root, repo_root / "huggingface" / "org-card.manifest.json"
         )
+        self.assertEqual(
+            contract["runtime_transforms"]["holo/index.html"],
+            contract["runtime_transforms"]["evidence.html"],
+        )
+        self.assertIn(
+            b"holo/preview.png filter=lfs diff=lfs merge=lfs -text",
+            (repo_root / "huggingface" / "org-card" / ".gitattributes")
+            .read_bytes().splitlines(),
+        )
         policy = contract["runtime_transforms"]["evidence.html"]
         self.assertEqual(policy["mode"], "hf_bootstrap_social_injected")
         social = deploy.hf_social_meta_bytes(policy)

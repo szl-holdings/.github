@@ -41,6 +41,23 @@ class OrgCardAutopublishTests(unittest.TestCase):
     def test_exact_protected_main_authority_is_accepted(self):
         publisher.assert_authority("a" * 40, self.authority_env())
 
+    def test_schedule_requires_the_same_protected_source_authority(self):
+        environment = self.authority_env()
+        environment["GITHUB_EVENT_NAME"] = "schedule"
+        publisher.assert_authority("a" * 40, environment)
+        environment["GITHUB_REF_PROTECTED"] = "false"
+        with self.assertRaises(publisher.AuthorityError):
+            publisher.assert_authority("a" * 40, environment)
+
+    def test_schedule_refuses_to_republish_without_new_observations(self):
+        environment = self.authority_env()
+        environment["GITHUB_EVENT_NAME"] = "schedule"
+        with self.assertRaisesRegex(publisher.AuthorityError, "fresh Holo"):
+            publisher.publish_org_card(
+                repo_root=Path.cwd(), manifest_path=Path('manifest.json'),
+                source_sha="a" * 40, wait_seconds=10, environ=environment,
+            )
+
     def test_branch_dispatch_rerun_and_missing_tokens_are_rejected(self):
         mutations = {
             "GITHUB_EVENT_NAME": "workflow_dispatch",
@@ -73,6 +90,7 @@ class OrgCardAutopublishTests(unittest.TestCase):
             root = Path(directory)
             with (
                 mock.patch.object(publisher.deploy, "assert_local_source"),
+                mock.patch.object(publisher, "verify_reviewed_sources", return_value={}),
                 mock.patch.object(
                     publisher.deploy,
                     "load_contract",
@@ -104,6 +122,7 @@ class OrgCardAutopublishTests(unittest.TestCase):
             root = Path(directory)
             with (
                 mock.patch.object(publisher.deploy, "assert_local_source"),
+                mock.patch.object(publisher, "verify_reviewed_sources", return_value={}),
                 mock.patch.object(
                     publisher.deploy,
                     "load_contract",
