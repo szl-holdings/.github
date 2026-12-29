@@ -5103,7 +5103,7 @@
           ".github/scripts/test_acquire_hf_publisher_token.py": "sha256:a4545b51f3ed5831e96ac2247e11838c7b4febe585adcf464e2028cbbc21d8d7",
           ".github/scripts/test_hf_org_card_autopublish.py": "sha256:328a2cadb4c72c92b347a52992bc418618c5c99b50a4f317c4741bd33f5e5250",
           ".github/scripts/test_hf_org_card_holo_collect.py": "sha256:9d8187a5a1629cfb2f4d491472bb2e1a11dd19e29abb02366d9866e4b0997c89",
-          ".github/scripts/test_hf_org_card_holo_publish.py": "sha256:a0a229a8c9d06f8b10d7f9f3461f3ba277d38ff0527db90ac0fceb7b77f0abd1",
+          ".github/scripts/test_hf_org_card_holo_publish.py": "sha256:a04c2508231c94cc7c3de99b4a2aa86c9cd982e1b00259a8b93e00bdd00c6a7c",
           ".github/scripts/test_hf_org_card_publish_cleanup.py": "sha256:bfab19e1fe176400081f288b96d40e572ee5b632acaeaea0dbff6eda2366198a",
           ".github/scripts/test_hf_org_card_source_publish.py": "sha256:bd206425bd148f707d52f87079d0bde7c8a04c6a038a87fc29004f6fc3292185",
           ".github/scripts/test_hf_space_visibility.py": "sha256:08eb3de2ae3f53f07b85209a675d47d3b07f1fa8e901dfec69d6414203ab36d3",
