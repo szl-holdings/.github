@@ -394,6 +394,21 @@ jobs:
             --manifest hf-deploy-manifest.json \
             --hf-repo "$HF_REPO"
 
+      - name: Bind deployment source facts after publication
+        if: steps.hf.outputs.source_binding == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_REPO: ${{ steps.hf.outputs.hf_repo }}
+          DEPLOY_RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/hf-publisher-venv/bin/python" -I -P tools/.github/scripts/hf_source_binding_facts.py \
+            --mode bind \
+            --repo-id "$HF_REPO" \
+            --manifest hf-deploy-manifest.json \
+            --run-id "$DEPLOY_RUN_ID" \
+            --output hf-source-facts.json
+
       - name: Require both exact publication inputs
         run: |
           test -s hf-deploy-manifest.json
@@ -406,6 +421,7 @@ jobs:
           path: |
             hf-deploy-manifest.json
             hf-source-binding-bind.json
+            hf-source-facts.json
           if-no-files-found: error
           retention-days: 90
 
