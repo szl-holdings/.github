@@ -60,13 +60,14 @@ def contains_value(value: Any, expected: str) -> bool:
 
 
 class CanonicalA11oyVerifier:
-    def __init__(self, token: str, generation: str, publish: bool) -> None:
+    def __init__(self, token: str, generation: str, publish: bool, report_out: Path) -> None:
         expected = os.environ.get("A11OY_EXPECTED_GITHUB_SHA", "").strip().lower()
         if not SHA_RE.fullmatch(expected):
             raise RuntimeError("A11OY_EXPECTED_GITHUB_SHA must be an exact 40-character SHA")
         self.token = token
         self.generation = generation
         self.publish = publish
+        self.report_out = report_out
         self.expected_github_sha = expected
         self.api = HfApi(token=token)
         self.http = requests.Session()
@@ -275,6 +276,8 @@ class CanonicalA11oyVerifier:
             "schema": "szl.hf-a11oy-singleton-report/v1",
             "organization": ORG,
             "generation": self.generation,
+            "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+            "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
             "publish": self.publish,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "expected_github_source_sha": self.expected_github_sha,
@@ -306,8 +309,6 @@ class CanonicalA11oyVerifier:
 
     def persist_report(self, report: dict[str, Any]) -> None:
         rendered = (json.dumps(report, indent=2, sort_keys=True) + "\n").encode()
-        Path("reports").mkdir(exist_ok=True)
-        Path("reports/hf-estate-upgrade-latest.json").write_bytes(rendered)
         if not self.publish:
             return
         if not self.api.repo_exists(EVIDENCE_DATASET, repo_type="dataset"):
@@ -329,8 +330,11 @@ class CanonicalA11oyVerifier:
         report = self.report()
         self.persist_report(report)
         report = self.report()
-        Path("reports/hf-estate-upgrade-latest.json").write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        # Only create an attempt-specific local candidate after all live stages
+        # (including any requested Hub publication) have finished.
+        self.report_out.parent.mkdir(parents=True, exist_ok=True)
+        with self.report_out.open("x", encoding="utf-8") as out:
+            out.write(json.dumps(report, indent=2, sort_keys=True) + "\n")
         return report
 
 
@@ -339,16 +343,21 @@ def main() -> int:
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--generation", default=os.environ.get("GITHUB_SHA")
                         or f"manual-{int(time.time())}")
+    parser.add_argument("--report-out", required=True, type=Path,
+                        help="Fresh local candidate path; never use a tracked historical report")
     args = parser.parse_args()
+    if args.report_out.exists():
+        print("FATAL: report candidate already exists", file=sys.stderr)
+        return 2
     token = os.environ.get("HF_ORG_TOKEN") or os.environ.get("HF_ORG_TOKEN1") \
         or os.environ.get("HF_TOKEN")
     if not token:
         print("FATAL: no supported Hugging Face credential is configured", file=sys.stderr)
         return 2
     try:
-        report = CanonicalA11oyVerifier(token, args.generation, args.publish).run()
+        report = CanonicalA11oyVerifier(token, args.generation, args.publish, args.report_out).run()
     except Exception as exc:  # noqa: BLE001
-        print(f"FATAL: {exc!r}", file=sys.stderr)
+        print(f"FATAL: verifier failed ({type(exc).__name__})", file=sys.stderr)
         return 2
     print(json.dumps(report["summary"], indent=2))
     return 1 if report["summary"]["error"] else 0
