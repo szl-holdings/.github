@@ -2322,7 +2322,7 @@ class CanonicalTheGridPublisherTests(unittest.TestCase):
 
     def test_target_checkout_lock_tool_revision_branch_guard_and_source_drift_deny(self):
         changes = (
-            ("repository: szl-holdings/The-grid", "repository: szl-holdings/other"),
+            ("repository: szl-holdings/the-grid", "repository: szl-holdings/other"),
             ("--hf-repo SZLHOLDINGS/the-grid", "--hf-repo SZLHOLDINGS/other"),
             ("group: hf-deploy-SZLHOLDINGS/the-grid",
              "group: hf-deploy-SZLHOLDINGS/other"),

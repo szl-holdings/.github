@@ -9595,9 +9595,9 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
+          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:e070b8caf4c5c6523e18efa3bdbc5023a6ad46eee2a8dd7048380a06faaa1b94",
           ".github/workflows/reusable-hf-deploy-the-grid-source-witness.yml": "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9"
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d"
         },
         "unknowns": [
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/hf_the_grid_publish_contract.py:4",
@@ -9610,7 +9610,7 @@
     ".github/workflows/reusable-hf-deploy-the-grid.yml": {
       "intent_id": "canonical-the-grid-ubuntu24-publisher-v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
+      "source_sha256": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d",
       "credentials": [
         "GITHUB_TOKEN",
         "HF_TOKEN"
@@ -9621,11 +9621,11 @@
           "access": "read"
         },
         {
-          "key": "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence",
+          "key": "github:repository:szl-holdings/the-grid:artifact:hf-deploy-evidence",
           "access": "external-write"
         },
         {
-          "key": "github:repository:szl-holdings/The-grid:contents",
+          "key": "github:repository:szl-holdings/the-grid:contents",
           "access": "read"
         },
         {
@@ -9641,14 +9641,14 @@
           "access": "local-write"
         },
         {
-          "key": "stepsecurity:monitor:szl-holdings/The-grid",
+          "key": "stepsecurity:monitor:szl-holdings/the-grid",
           "access": "external-write"
         }
       ],
       "effects": [
         {
           "sink": "github.artifact.upload",
-          "resource": "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence",
+          "resource": "github:repository:szl-holdings/the-grid:artifact:hf-deploy-evidence",
           "access": "external-write",
           "max_calls": 1
         },
@@ -9660,7 +9660,7 @@
         },
         {
           "sink": "github.contents.checkout",
-          "resource": "github:repository:szl-holdings/The-grid:contents",
+          "resource": "github:repository:szl-holdings/the-grid:contents",
           "access": "read",
           "max_calls": 1
         },
@@ -9672,7 +9672,7 @@
         },
         {
           "sink": "runner.guard.telemetry",
-          "resource": "stepsecurity:monitor:szl-holdings/The-grid",
+          "resource": "stepsecurity:monitor:szl-holdings/the-grid",
           "access": "external-write",
           "max_calls": 1
         },
@@ -9712,8 +9712,8 @@
       "reviewed_unknowns": {
         "files": {
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
-          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056",
-          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9",
+          ".github/scripts/hf_the_grid_publish_contract.py": "sha256:e070b8caf4c5c6523e18efa3bdbc5023a6ad46eee2a8dd7048380a06faaa1b94",
+          ".github/workflows/reusable-hf-deploy-the-grid.yml": "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d",
           "requirements/hf-publisher.lock": "sha256:463b543da8418dd37f458f9893cf1d5f8cb21d04b249121b3b5155b6729b42e0"
         },
         "unknowns": [

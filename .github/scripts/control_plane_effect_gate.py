@@ -327,9 +327,9 @@ THE_GRID_VALIDATOR = ".github/scripts/hf_the_grid_publish_contract.py"
 THE_GRID_EVIDENCE_ARTIFACT = "hf-deploy-evidence-${{ github.run_id }}-${{ github.run_attempt }}"
 # The-grid has a separate fixed interface. It shares the reviewed publisher
 # helper closure but intentionally has no application source-variable effect.
-THE_GRID_PUBLISHER_DIGEST = "sha256:eae8b96e80615bcb2fd42e6b4c06c1b5158c55c1bf233d0cf498193dad40fcc9"
+THE_GRID_PUBLISHER_DIGEST = "sha256:6369f92a94520aee838dc4ea23697bc86ef976b8d5f0cb7cc7f9e8637264c93d"
 THE_GRID_WITNESS_DIGEST = "sha256:2f7b009fe23b613331e16bb90eed7ca1e3e8507b604c2ba0a61b3159d0cf16d0"
-THE_GRID_VALIDATOR_DIGEST = "sha256:2c11646478044367d148de01f082ad10825671671c48bfb7f581fdc90c3a7056"
+THE_GRID_VALIDATOR_DIGEST = "sha256:e070b8caf4c5c6523e18efa3bdbc5023a6ad46eee2a8dd7048380a06faaa1b94"
 THE_GRID_TOOLS = frozenset({THE_GRID_VALIDATOR, RUNTIME_LOCK,
     ".github/scripts/hf_deploy_from_dockerfile.py"})
 CONSTELLATION_PUBLISHER = ".github/workflows/reusable-hf-deploy-constellation.yml"
@@ -1473,7 +1473,7 @@ def seismic_caller_checkout(inputs: Mapping[str, str]) -> bool:
 
 
 def the_grid_caller_checkout(inputs: Mapping[str, str]) -> bool:
-    return inputs == {"repository": "szl-holdings/The-grid", "ref": "${{ github.sha }}",
+    return inputs == {"repository": "szl-holdings/the-grid", "ref": "${{ github.sha }}",
                       "path": "caller", "persist-credentials": "false", "fetch-depth": "1"}
 
 
@@ -1724,7 +1724,7 @@ def runtime_artifact_resource(path: str, name: str, *, read: bool = False) -> st
     if path == SEISMIC_PUBLISHER and name == SEISMIC_EVIDENCE_ARTIFACT and not read:
         return "github:repository:szl-holdings/szl-seismic-review:artifact:hf-deploy-evidence"
     if path == THE_GRID_PUBLISHER and name == THE_GRID_EVIDENCE_ARTIFACT and not read:
-        return "github:repository:szl-holdings/The-grid:artifact:hf-deploy-evidence"
+        return "github:repository:szl-holdings/the-grid:artifact:hf-deploy-evidence"
     if path == CONSTELLATION_PUBLISHER and name == CONSTELLATION_EVIDENCE_ARTIFACT and not read:
         return "github:repository:szl-holdings/szl-receipt-constellation:artifact:hf-deploy-evidence"
     if path == ".github/workflows/hf-public-smoke-contract.yml" and name in {
@@ -2367,7 +2367,7 @@ def analyze_workflow_source(source: str, *, path: str) -> dict[str, Any]:
                             lines[(*step_location, "uses")],
                             ("stepsecurity:monitor:szl-holdings/a11oy" if runtime_profile else
                              "stepsecurity:monitor:szl-holdings/szl-seismic-review" if seismic_profile else
-                             "stepsecurity:monitor:szl-holdings/The-grid" if the_grid_profile else
+                             "stepsecurity:monitor:szl-holdings/the-grid" if the_grid_profile else
                              "stepsecurity:monitor:szl-holdings/szl-receipt-constellation" if constellation_profile else
                              "stepsecurity:monitor:szl-holdings/.github"),
                         ))
