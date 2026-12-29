@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -161,6 +162,80 @@ class DoctrineWrapTolerance(unittest.TestCase):
                    "We are NOT pursuing FedRAMP High; it is\n"
                    "explicitly out of scope for this release.\n")
             self.assertNotIn("Inv5", _invs(d))
+
+    def test_inv5_legacy_workflow_cannot_override_wrapped_qualifier(self):
+        """The actual legacy shell must stay advisory after the Python gate."""
+        workflow_path = os.path.join(_HERE, "..", "workflows", "doctrine-check.yml")
+        with open(workflow_path, encoding="utf-8") as handle:
+            workflow = handle.read()
+        start = workflow.index('          echo "=== Invariant 5:')
+        end = workflow.index('          echo "=== Invariant 6:', start)
+        block = "\n".join(line[10:] for line in workflow[start:end].splitlines())
+        with tempfile.TemporaryDirectory() as d:
+            _write(d, "claims.md",
+                   "The following compliance claims are not claimed:\n"
+                   "Iron Bank / FedRAMP / CMMC L2+ / SWFT / Mission Owner claims.\n")
+            self.assertNotIn("Inv5", _invs(d))
+            result = subprocess.run(
+                ["bash", "-c", 'set -eu\nFAIL=0\n' + block + '\nexit "$FAIL"\n'],
+                cwd=d, text=True, capture_output=True, timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("[migrated] Inv5", result.stdout)
+
+    def test_workflow_keeps_python_honesty_gate_fatal(self):
+        workflow_path = os.path.join(_HERE, "..", "workflows", "doctrine-check.yml")
+        with open(workflow_path, encoding="utf-8") as handle:
+            workflow = handle.read()
+        start = workflow.index("      - name: Verify source and run doctrine helpers")
+        end = workflow.index("      - name:", start + 1)
+        step = workflow[start:end]
+        self.assertIn("set -eu", step)
+        self.assertIn("python3 -I -B -", step)
+        self.assertIn("_szl_doctrine/.github/scripts/doctrine_check.py", step)
+        self.assertIn("exec(compile(source, path, \"exec\"), namespace)", step)
+        self.assertNotIn("continue-on-error", step)
+        self.assertNotIn("|| true", step)
+
+    def test_workflow_rejects_unverified_checker_source_before_execution(self):
+        workflow_path = os.path.join(_HERE, "..", "workflows", "doctrine-check.yml")
+        with open(workflow_path, encoding="utf-8") as handle:
+            workflow = handle.read()
+        checkout_start = workflow.index("      - name: Fetch org doctrine checker")
+        witness_start = workflow.index("      - name: Verify source and run doctrine helpers", checkout_start)
+        checkout = workflow[checkout_start:witness_start]
+        self.assertIn("ref: ${{ github.repository == 'szl-holdings/.github' && github.sha || 'main' }}", checkout)
+        self.assertIn("persist-credentials: false", checkout)
+        start = workflow.index("        run: |\n", witness_start) + len("        run: |\n")
+        lines = []
+        for line in workflow[start:].splitlines():
+            if line and not line.startswith("          "):
+                break
+            lines.append(line[10:])
+        block = "\n".join(lines)
+        with tempfile.TemporaryDirectory() as root:
+            checker = os.path.join(root, "_szl_doctrine")
+            scripts = os.path.join(checker, ".github", "scripts")
+            os.makedirs(scripts)
+            payloads = {"doctrine_check.py": b"fixture honesty source\n", "doctrine_receipt_check.py": b"fixture receipt source\n"}
+            for name, data in payloads.items():
+                with open(os.path.join(scripts, name), "wb") as handle:
+                    handle.write(data)
+            for args in [
+                ["git", "init", "-q", checker],
+                ["git", "-C", checker, "add", "."],
+                ["git", "-C", checker, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"],
+            ]:
+                subprocess.run(args, capture_output=True, check=True, timeout=10)
+            head = subprocess.check_output(["git", "-C", checker, "rev-parse", "HEAD"], text=True, timeout=10).strip()
+            for repository, caller_sha in [("szl-holdings/.github", head), ("szl-holdings/fixture-leaf", "a" * 40)]:
+                result = subprocess.run(
+                    ["bash", "-c", block], cwd=root, text=True, capture_output=True,
+                    env={**os.environ, "GITHUB_REPOSITORY": repository, "GITHUB_SHA": caller_sha}, timeout=10,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("helper source verification failed", result.stderr)
 
     def test_dockerfile_copy_dot_fails(self):
         with tempfile.TemporaryDirectory() as d:

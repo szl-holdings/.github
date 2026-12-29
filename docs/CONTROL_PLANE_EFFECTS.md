@@ -307,3 +307,63 @@ Before policy expiry:
 
 Expired intent, a weakened default, broader resource matching, or an unreviewed
 trust expansion must remain denied.
+
+## Source-bound doctrine helper profile
+
+The doctrine profile applies only to `.github/workflows/doctrine-check.yml`
+with its complete reviewed five-step shape, pinned actions, read-only Contents
+permission, checkouts with credential persistence disabled, fixed paths, and
+fixed execution order. Fetches still use the implicit GitHub token.
+It admits the org helper checkout's custom path and reference only when that
+entire contract matches. The general checkout rules and all nonreviewable
+unknown classifications are unchanged. Extra execution controls, steps,
+environment values, altered actions or an altered guard do not gain this
+exception.
+
+The caller checkout supplies data. The second checkout supplies exactly these
+two ordinary, analyzed dependencies:
+
+| Helper | Expected SHA256 |
+| --- | --- |
+| `.github/scripts/doctrine_check.py` | `589c6f5f072d0daa5e9ca2897431b327bce74685e887d6d6c036df01b9a11247` |
+| `.github/scripts/doctrine_receipt_check.py` | `cb0de3f0798035b9e9e82ed191891f06ea670d0b5c7690e726e41782ed4a78ee` |
+
+The fixed inline runner uses `python3 -I -B`, reads both regular files with
+bounded reads and no final symlink following, and checks both digests before
+compiling either helper. It then executes those retained byte buffers without
+reopening their source paths. At these exact revisions both helpers import
+only the standard library; isolated mode excludes caller modules and
+`PYTHONPATH` from the import path. The Python toolchain and runner remain
+separate declared trust assumptions.
+
+The resolved checker Git commit, caller identity, and accepted helper digests
+are emitted before execution. Canonical self-runs require the resolved commit
+to equal the event SHA, with case-insensitive repository identity. Leaf callers
+use `main` only to transport the helper files: mismatched bytes fail before
+either helper executes. This deliberately replaces the previous floating-main
+execution trust. A later helper revision requires a reviewed workflow/profile
+pin update; an older leaf workflow can fail closed after main advances until
+its owner adopts the matching reviewed revision.
+
+Honesty checks remain the first fatal helper. A failing first helper prevents
+receipt inventory, and a failing inventory remains fatal. Helper failures are
+normalized to exit 1; this preserves failure, not the original nonzero numeric
+exit code. Receipt validation remains format-and-doctrine checking and does
+not claim cryptographic signature verification.
+
+The declaration retains both checkout occurrences and the Python setup site,
+with no named secret or external-write grant. During canonical analysis the
+current static resource model maps both read sites to the canonical repository.
+When reused by a leaf, the first checkout is that caller's data; this canonical
+declaration is not a complete resource inventory of arbitrary downstream
+callers. Each leaf still requires its own exact-head hosted qualification.
+
+Both helper files remain ordinary dependencies, never trusted-tool exemptions.
+The binder also requires their actual Git blobs to match the fixed execution
+digests. A policy-only dependency-pin change therefore fails with
+`DOCTRINE_HELPER_DIGEST_MISMATCH`. Every eligible unknown occurrence remains
+visible and must match the complete reviewed source-bound set; no hard denial
+can be waived through that set. The analyzer, its existing self-tests, the
+documentation and the policy change together constitute a trust-root
+transition and must retain `REVIEW_REQUIRED` until accepted through the normal
+owner decision and protected checks.
