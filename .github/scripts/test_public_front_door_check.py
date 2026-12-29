@@ -436,6 +436,21 @@ class PublicationBindingTests(unittest.TestCase):
         issues = check.publication_binding_issues(self.root, files)
         self.assertEqual(issues["unexpected"], ["holo/unreviewed.json"])
 
+    def test_provider_attributes_reject_active_source_git_configuration(self):
+        self.assertEqual(
+            check.REQUIRED_PUBLICATION_BINDINGS[".gitattributes"],
+            "huggingface/org-card/provider.gitattributes",
+        )
+        redirected = [
+            SimpleNamespace(
+                destination=item.destination,
+                source=self.root / "huggingface/org-card/.gitattributes",
+            ) if item.destination == ".gitattributes" else item
+            for item in self.files_for_expected_bindings()
+        ]
+        issues = check.publication_binding_issues(self.root, redirected)
+        self.assertIn(".gitattributes", issues["mismatched"])
+
     def test_rejects_missing_binding(self):
         files = self.files_for_expected_bindings()[1:]
         issues = check.publication_binding_issues(self.root, files)

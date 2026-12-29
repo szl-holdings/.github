@@ -38,7 +38,7 @@ jobs:
           CHECKER_REF: ${{ inputs.checker-ref }}
         run: |
           set -euo pipefail
-          git clone --quiet https://github.com/szl-holdings/.github .
+          git clone --quiet --no-checkout https://github.com/szl-holdings/.github .
           if git rev-parse --verify --quiet "$CHECKER_REF" -- >/dev/null; then
             git checkout --quiet "$CHECKER_REF"
           else

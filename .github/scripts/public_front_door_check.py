@@ -53,7 +53,7 @@ CANONICAL_WEBP_SHA256 = (
     "aebd33ebc112f5c7f0e543415e6485ec92b0ed6d480f82391cc0b922ce50d405"
 )
 REQUIRED_PUBLICATION_BINDINGS = {
-    ".gitattributes": "huggingface/org-card/.gitattributes",
+    ".gitattributes": "huggingface/org-card/provider.gitattributes",
     "README.md": "huggingface/org-card/README.md",
     "HONEST_DISCLOSURE.md": "huggingface/org-card/HONEST_DISCLOSURE.md",
     "index.html": "huggingface/org-card/index.html",

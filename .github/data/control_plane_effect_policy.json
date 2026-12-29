@@ -5107,7 +5107,7 @@
           ".github/scripts/test_hf_org_card_publish_cleanup.py": "sha256:bfab19e1fe176400081f288b96d40e572ee5b632acaeaea0dbff6eda2366198a",
           ".github/scripts/test_hf_org_card_source_publish.py": "sha256:bd206425bd148f707d52f87079d0bde7c8a04c6a038a87fc29004f6fc3292185",
           ".github/scripts/test_hf_space_visibility.py": "sha256:08eb3de2ae3f53f07b85209a675d47d3b07f1fa8e901dfec69d6414203ab36d3",
-          ".github/scripts/test_hf_static_space_deploy.py": "sha256:b40175d7d61d5db8a4d8258b81bb38ef51d550ac273fd0c5ba05f122c70ad06d",
+          ".github/scripts/test_hf_static_space_deploy.py": "sha256:1331361e4ed5bbc375edf3da70d40c603a3eb54e393de3d40533a0ff3d3f470d",
           ".github/workflows/hf-org-card-autopublish.yml": "sha256:eb26cc828a49a31fbdfaaa3d7a56b3b640ae23bd26c75c61f2dac27a0d54be89",
           ".github/workflows/hf-org-card-deploy.yml": "sha256:4705ec85ed180a5033183ccb56d90c386e34a42db830797e0d65a1f9eefbb748"
         },
@@ -5454,12 +5454,12 @@
           ".github/scripts/hf_org_card_embed_check.py": "sha256:cbad680620761246393ee7ef261366fbc5224527bfc31a69ff9988ef86e25008",
           ".github/scripts/hf_space_visibility.py": "sha256:6f9d05d30323230bc8569147e24d95a2a08107fef27112c4ef994086a0834394",
           ".github/scripts/hf_static_space_deploy.py": "sha256:93b280bc64fa9e308d7d9cd540f2888d04f668804b6431403dc00a397a9d3663",
-          ".github/scripts/public_front_door_check.py": "sha256:8f8d3621c459351f97699f8ca1e5d457b7d1dbcb1891531ae8337fad48a3058c",
+          ".github/scripts/public_front_door_check.py": "sha256:a73153718b491dfb4c9516f7b04d5adae392cd258fbb7c4858c77a3bf142bca4",
           ".github/scripts/test_hf_org_card_embed_check.py": "sha256:4aef83f6c4f0065cef17f0bad8a171e402ce49191f42611ef590c125c577d572",
           ".github/scripts/test_hf_space_visibility.py": "sha256:08eb3de2ae3f53f07b85209a675d47d3b07f1fa8e901dfec69d6414203ab36d3",
-          ".github/scripts/test_hf_static_space_deploy.py": "sha256:b40175d7d61d5db8a4d8258b81bb38ef51d550ac273fd0c5ba05f122c70ad06d",
+          ".github/scripts/test_hf_static_space_deploy.py": "sha256:1331361e4ed5bbc375edf3da70d40c603a3eb54e393de3d40533a0ff3d3f470d",
           ".github/scripts/test_profile_inventory_contract.py": "sha256:3c9c79e14cce631e2d422bd7668420a50af9f1aefb459a4a54b582940097fb25",
-          ".github/scripts/test_public_front_door_check.py": "sha256:dda22c1de4497706a6caf7141a6703e7edc8d42b63994fc7c70f7cc6e0954541",
+          ".github/scripts/test_public_front_door_check.py": "sha256:d5d35663f8e1e2aaa4bd7879d9233b7e9422d904d909f852d6674214a44c5096",
           ".github/workflows/hf-org-card-deploy.yml": "sha256:4705ec85ed180a5033183ccb56d90c386e34a42db830797e0d65a1f9eefbb748",
           ".github/workflows/hf-org-card-embed-check.yml": "sha256:09995193d41fed94241f695f856b5be74bfd333d4f737f541ef867ef7422a61c"
         },
@@ -5516,7 +5516,7 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_profile_inventory_contract.py:8",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:3",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:5",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:541",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:556",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_org_card_embed_check.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_space_visibility.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_static_space_deploy.py:1",
@@ -5620,12 +5620,12 @@
         "files": {
           ".github/scripts/hf_org_card_embed_check.py": "sha256:cbad680620761246393ee7ef261366fbc5224527bfc31a69ff9988ef86e25008",
           ".github/scripts/prepare_org_card_preview.py": "sha256:4d00ce1860ad4ce1d8e369a11765643836585593bbde89fd0fa86029b15b0018",
-          ".github/scripts/public_front_door_check.py": "sha256:8f8d3621c459351f97699f8ca1e5d457b7d1dbcb1891531ae8337fad48a3058c",
+          ".github/scripts/public_front_door_check.py": "sha256:a73153718b491dfb4c9516f7b04d5adae392cd258fbb7c4858c77a3bf142bca4",
           ".github/scripts/render_profile_inventory.py": "sha256:bf665cb5fbb208a5b6f943abb938865ead901c068197f59b1012b6b9259f4451",
           ".github/scripts/test_hf_org_card_embed_check.py": "sha256:4aef83f6c4f0065cef17f0bad8a171e402ce49191f42611ef590c125c577d572",
           ".github/scripts/test_org_card_browser.py": "sha256:c1cf3e9420f11a432b5e9c9f38d41c992be7dc4d8f49b0bb5f3e645489f3a85d",
           ".github/scripts/test_profile_inventory_contract.py": "sha256:3c9c79e14cce631e2d422bd7668420a50af9f1aefb459a4a54b582940097fb25",
-          ".github/scripts/test_public_front_door_check.py": "sha256:dda22c1de4497706a6caf7141a6703e7edc8d42b63994fc7c70f7cc6e0954541",
+          ".github/scripts/test_public_front_door_check.py": "sha256:d5d35663f8e1e2aaa4bd7879d9233b7e9422d904d909f852d6674214a44c5096",
           ".github/workflows/hf-org-card-embed-check.yml": "sha256:09995193d41fed94241f695f856b5be74bfd333d4f737f541ef867ef7422a61c"
         },
         "unknowns": [
@@ -5655,7 +5655,7 @@
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_profile_inventory_contract.py:8",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:3",
           "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:5",
-          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:541",
+          "PYTHON_IMPORT_UNRESOLVED@.github/scripts/test_public_front_door_check.py:556",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/hf_org_card_embed_check.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/prepare_org_card_preview.py:1",
           "PYTHON_SOURCE_REVIEW_REQUIRED@.github/scripts/public_front_door_check.py:1",
@@ -11736,7 +11736,7 @@
           ".github/scripts/hf_collection_navigation_check.py": "sha256:11debeda2a40faad3089810119ce879379a50e9a1f33c7ad4cdc72c2bc2788fb",
           ".github/scripts/hf_deploy_from_dockerfile.py": "sha256:c536aed5d5d67d7904058a3f0df56d6821790be0a89465172e9a09c2622bb28d",
           ".github/scripts/hf_space_source_binding.py": "sha256:83dd4a2a26cddc851bd1b05d605607c2c947eb053fbf8e545c658ca0d5e67ec3",
-          ".github/scripts/public_front_door_check.py": "sha256:8f8d3621c459351f97699f8ca1e5d457b7d1dbcb1891531ae8337fad48a3058c",
+          ".github/scripts/public_front_door_check.py": "sha256:a73153718b491dfb4c9516f7b04d5adae392cd258fbb7c4858c77a3bf142bca4",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_attestation_queue_precondition.py": "sha256:2297e04803bad3cb164fcda8376df3d91e822cf6e20f313c3a70936a8ad3d653",
           ".github/scripts/test_build_drift_alert.py": "sha256:c2185652af353d2e1efafb1e2d02291a6a39a513a9ddc9d42e65ba95f547272c",
@@ -12329,12 +12329,12 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/anatomy-map-drift.yml": "sha256:20f1dbac921f92a6fc57f72270a17765e4a5f9cb2d9a2ceffc9233bbf8ca84b6",
           ".github/scripts/anatomy_map_drift.py": "sha256:303ed5b5a689ed81e6fb59206a46407b2e3471c8bf9e31523e2e767946b4ff5d",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
           ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3",
+          ".github/workflows/anatomy-map-drift.yml": "sha256:20f1dbac921f92a6fc57f72270a17765e4a5f9cb2d9a2ceffc9233bbf8ca84b6",
           ".github/workflows/anatomy-map-product-drift.yml": "sha256:2344397a0d117ae5b2c9b204ba3eaa24f174106a25d15545d13dac8fbd4ee28c",
-          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8"
+          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:9553fda87cdf74da2334945fba573ea0b0778052432028c1c7035c53660a3c1b"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/anatomy-map-drift.yml:52",
@@ -12575,7 +12575,7 @@
     ".github/workflows/reusable-anatomy-map-drift.yml": {
       "intent_id": "reusable_anatomy_map_drift_v1",
       "valid_until": "2027-02-28",
-      "source_sha256": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8",
+      "source_sha256": "sha256:9553fda87cdf74da2334945fba573ea0b0778052432028c1c7035c53660a3c1b",
       "credentials": [
         "GITHUB_TOKEN"
       ],
@@ -12639,10 +12639,10 @@
       "trusted_transitives": {},
       "reviewed_unknowns": {
         "files": {
-          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:a4e7dc8860e7c1ae9b9ab0fcc6af288c767421ce8405d721c9e5fb134b46d2b8",
           ".github/scripts/anatomy_map_drift.py": "sha256:303ed5b5a689ed81e6fb59206a46407b2e3471c8bf9e31523e2e767946b4ff5d",
           ".github/scripts/test_anatomy_map_drift.py": "sha256:d5fbe9dd28dfe2e1373f848939f31f45da51f7ed7ffd0f6082a27e68a367fa99",
-          ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3"
+          ".github/scripts/test_anatomy_product_contract.py": "sha256:f5994a123494611b33f2915e9f39bb6e504dd01185fef0de57af69736f7fc7b3",
+          ".github/workflows/reusable-anatomy-map-drift.yml": "sha256:9553fda87cdf74da2334945fba573ea0b0778052432028c1c7035c53660a3c1b"
         },
         "unknowns": [
           "ACTION_INPUTS_REVIEW_REQUIRED@.github/workflows/reusable-anatomy-map-drift.yml:34",
