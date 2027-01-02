@@ -54,6 +54,25 @@ Receipts: [battery](https://huggingface.co/datasets/SZLHOLDINGS/model-eval-recei
 - Estate students 0.8B–4B: 0–2/6 FAIL · Qwen3-8B/14B: 1/6 FAIL
 - Copy-constrained decoding: 21.9% capture — 16× the floor
 
+## Estate status (observed 2027-01-02)
+
+Each state is tracked on its own, and this page never rolls them up into one green badge. **PUBLISHED** means the source or artifact is public. **RUNNING** means a live endpoint answered. **EVALUATED** means a published measurement exists. **VERIFIED** means a signed, independently checkable receipt exists. An unobserved state reads UNKNOWN.
+
+| Surface | PUBLISHED | RUNNING | EVALUATED | VERIFIED |
+|---|---|---|---|---|
+| [a11oy](https://github.com/szl-holdings/a11oy) governed runtime | yes · [Space](https://huggingface.co/spaces/SZLHOLDINGS/a11oy) | service up; [healthz](https://a-11-oy.com/api/a11oy/healthz) `operational_readiness.status: NOT_READY` | UNKNOWN | no. Execution authority is not admitted. |
+| [Inference guard](https://inference.a-11-oy.com/health) | yes | `ready: true`, scope `model_metadata` | no. `inference_verified: false` | no |
+| [Kernel Hub](https://huggingface.co/SZLHOLDINGS) kernels | 14 kernels | n/a | partial. See [szl-kernels](https://github.com/szl-holdings/szl-kernels). | UNKNOWN |
+| [lutar-lean](https://github.com/szl-holdings/lutar-lean) | yes | n/a | Lean build. Its card reports 163 sorries, and Conjecture 1 is open. | no |
+| [killinchu](https://killinchu.a-11-oy.com) | yes | site answers HTTP 200 | n/a | effectors are **SIMULATED** |
+
+**Inventory observed 2027-01-02 from the GitHub GraphQL and Hub APIs (a dated observation, not a live count):**
+
+- **GitHub `szl-holdings`:** 404 repositories. 252 are active and 152 are archived. Default-branch CI on active repos: 221 success, 11 failure, 5 pending, 15 with no checks.
+- **Hugging Face `SZLHOLDINGS`:** public assets are 123 model repos, 156 datasets, 91 Spaces and 14 Kernel Hub kernels. Private repos are counted separately in the audit.
+
+Repo counts do not show that anything was trained, is operating, or is any good. [Full audit, gaps and evolve list](ESTATE_AUDIT_2027-01-02.md).
+
 ## Current state
 
 <!-- szl:public-inventory:start -->

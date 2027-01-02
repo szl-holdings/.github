@@ -1,0 +1,205 @@
+repo,verdict,category,why,nemotron_rank,nemotron_agree,ci,last_push
+.github,keep,org infrastructure,"Organization profile, doctrine, reusable workflows, and community health provide useful supporting infrastructure.",,,SUCCESS,2026-12-29
+a11oy,evolve,governed-AI product,"Governed-AI command center combines deny-by-default controls, signed receipts, and explicit trust limits.",4,True,SUCCESS,2027-01-02
+a11oy-factory,evolve,decision compiler,Decision Cell Compiler and admitted Lyte cell provide a concrete compiler and product core.,2,True,SUCCESS,2026-12-30
+a11oy-net,keep,proof website,"Static public proof origin and diligence atlas are useful showcase infrastructure, not runtime.",,,FAILURE,2027-01-02
+abstention-receipt-wall,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-15
+acoustic-validation,evolve,scientific validation,Falsifiable acoustic validation software is a substantive research framework with extensible scientific potential.,2,True,SUCCESS,2026-12-31
+aifor-science-protocol,keep,research protocol,"Version-frozen preregistered protocol is valuable experiment backing, not an evolving engine.",,,SUCCESS,2026-12-31
+alloyscape-sandbox-artifex,retire-candidate,sandbox archive,"Explicitly labeled a builder sandbox archive, with no evolving core indicated.",,,SUCCESS,2026-12-14
+alloyscape-sandbox-pliny,retire-candidate,sandbox archive,"Explicitly labeled a builder sandbox archive, with no evolving core indicated.",,,SUCCESS,2026-12-14
+amaru,keep,health telemetry service,Bounded health and telemetry endpoint provides useful estate support; CI remains pending.,,,PENDING,2026-12-28
+anatomy,keep,visualization showcase,Three-dimensional governed-AI visualization is a useful showcase rather than the underlying runtime core.,,,FAILURE,2026-12-30
+ayllu,evolve,agent council,Evidence-bound agent council has product potential; failing CI requires repair before expansion.,1,False,FAILURE,2026-12-29
+ayllu-hf-space,keep,deployment binding,HF Space bind target usefully supports deployment while canonical Ayllu source remains elsewhere.,,,SUCCESS,2026-12-28
+ChaskaLLM,keep,model source,"Published model source and HF weights are useful, but feature expansion is explicitly deferred.",,,SUCCESS,2026-12-30
+ci-witness-action,evolve,CI verification action,Offline-verifiable CI receipts packaged as a GitHub Action can become a reusable verification product.,2,True,SUCCESS,2026-12-31
+commander-bridge,keep,HF Space mirror,"Source mirror for its HF Space; useful alignment support, not an independently described technical core.",,,SUCCESS,2026-12-28
+counsel,retire-candidate,duplicate archive,"Explicitly superseded, read-only duplicate of ayllu; archival copy should not receive further investment.",,,PENDING,2026-12-25
+counsel-assurance,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-27
+curation-atlas,keep,curation dashboard,Evidence-bounded curation audit and research dashboard provides useful estate support.,,,SUCCESS,2026-12-28
+developers,retire-candidate,archived duplicate,Explicitly archived duplicate; canonical content belongs in a11oy-net.,,,SUCCESS,2026-12-26
+estate-cards,keep,showcase cards,Receipt-honest showcase cards and deterministic graphs provide valuable estate presentation support.,,,SUCCESS,2026-12-30
+estate-gardener,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+estate-holo,keep,HF Space backing,Backing repository for an estate hologram Space; no independent technical core is described.,,,SUCCESS,2026-12-29
+estate-ops-dashboard,keep,operations mirror,Source mirror for an operations dashboard Space; useful support rather than a separate core engine.,,,SUCCESS,2026-12-29
+estate-receipt-kernel,evolve,verification kernel,Strict fail-closed verification kernel with an explicit DSSE profile and hash chain.,2,True,SUCCESS,2026-12-14
+estate-release-heatmap,keep,release mirror,Source mirror for a release heatmap Space; useful support rather than a separate core engine.,,,SUCCESS,2026-12-29
+eternal-auditor,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-14
+evidence-doctrine,evolve,verification,Fail-closed Decision-SLSA evaluators provide a concrete verification core across two implementation languages.,2,True,SUCCESS,2026-12-28
+evidence-studio,keep,evidence aggregation,Canonical one-writer merge sink supports receipt and hologram Spaces rather than defining a new engine.,,,SUCCESS,2026-12-29
+finance,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-19
+formal-ai-underwriting,evolve,formal verification,Signed training-data receipts and Lean-checked receipt logic offer a distinctive formal verification core.,2,True,SUCCESS,2026-12-31
+foundation-confirmation-v2,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+frontier-54-runs,keep,evidence mirror,Protocol collaboration evidence mirror provides useful public backing rather than an empty duplicate.,,,SUCCESS,2026-12-15
+frontier-55-runs,keep,evidence mirror,Public protocol-facing run evidence is useful backing for the flagship frontier experiment.,,,SUCCESS,2026-12-14
+frontier-bench,evolve,inference benchmarking,Vendor-neutral OpenAI-compatible harness can anchor rigorous comparisons across frontier inference engines.,3,True,SUCCESS,2026-12-28
+frontier-compass,keep,research observer,Read-only nightly claims observer provides useful research monitoring and Lean-reproduction backing.,,,SUCCESS,2026-12-30
+frontier-console,evolve,observability console,Receipts-native fleet and proof observability is a substantial governed-AI product surface.,2,True,SUCCESS,2026-12-29
+frontier-unification,keep,estate workstream,Estate-level coordination workstream; no separable technical core is described.,,,SUCCESS,2026-12-18
+gate-replay,keep,HF Space mirror,"Source mirror for its HF Space; useful alignment support, not an independently described technical core.",,,SUCCESS,2026-12-25
+gdw-frontier,evolve,observability,Self-defending observability is a distinctive core; modeled claims should remain explicitly bounded.,1,False,SUCCESS,2026-12-29
+governance-as-code,evolve,receipt standard,Receipt format and CI gates can anchor interoperable governed-action verification.,2,True,SUCCESS,2026-12-28
+governed-agent-bench,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+governed-receipt-spec,evolve,receipt specification,Open inference-receipt format could become a foundational interoperability and verification standard.,3,True,SUCCESS,2026-12-28
+governed-receipt-verifier,keep,HF Space backing,Backing repository for a verifier Space; no separate verification kernel is described here.,,,SUCCESS,2026-12-28
+hatun-mcp,evolve,governed MCP server,Doctrine-aware MCP server with sixteen governed tools is a concrete integration and enforcement core.,3,True,SUCCESS,2027-01-02
+holographic-unify,keep,estate hologram,"Noncanonical estate command hologram can remain a showcase, but failing CI lowers maintenance priority.",,,FAILURE,2026-12-29
+immune,evolve,fail-closed kernel,Fail-closed admission and hash-sealing kernel offers a substantial governed-execution core.,3,True,SUCCESS,2026-12-30
+khipu-consensus,evolve,witnessed consensus,Multi-party witnessed BFT agreement with independent signatures is a distinctive verification primitive.,3,True,SUCCESS,2026-12-28
+khipu-hologram,keep,HF mirror,Bootstrap mirror preserves a Space lacking an identified original GitHub source repository.,,,SUCCESS,2026-12-25
+khipu-playground,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+khipu-proof-loom,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-25
+khipu-sda-core,evolve,anomaly engine,Clean-room anomaly and SDA engine with signed receipts is a substantial technical core.,3,True,SUCCESS,2026-12-28
+khipu-x1,evolve,governed accelerator,Software-emulated accelerator reference offers a credible path toward governed LLM hardware acceleration.,2,True,SUCCESS,2026-12-28
+khipu-yachay,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-28
+killinchu,evolve,counter-UAS reference,"Tracks, fusion, ROE, BFT, and signed interdiction evidence form a substantial counter-UAS reference core.",3,True,SUCCESS,2026-12-30
+lean-kernel,retire-candidate,archived duplicate,Explicitly archived duplicate; canonical formalization belongs in lutar-lean.,,,SUCCESS,2026-12-29
+lean-rlvr-proving-ground,evolve,verified RL training,Lean-kernel referees and honesty-shaped RLVR rewards combine verification and training in an extensible core.,3,True,SUCCESS,2026-12-28
+leanproof-heatmap,keep,HF Space mirror,"Source mirror for its HF Space; useful alignment support, not an independently described technical core.",,,SUCCESS,2026-12-14
+lip-core,evolve,protocol core,Reference interchange crate for a versioned protocol write rule provides a focused interoperability core.,2,True,SUCCESS,2026-12-14
+living-anatomy,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-29
+llm-router-live,keep,HF Space backing,Backing repository for a router Space; the fields do not describe a separate inference engine.,,,SUCCESS,2026-12-14
+lutar-lean,evolve,formal verification,Lean formalization of the Λ aggregator offers verification research potential despite the open conjecture.,3,True,SUCCESS,2026-12-31
+lyte,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-19
+lyte-lattice,keep,frontier hologram,Named-frontier BIND hologram is explicitly nonflagship and useful primarily as estate showcase support.,,,SUCCESS,2026-12-28
+lyte-services,keep,factory backing,"Lyte window reuses the factory compiler, making this backing package rather than a separate core.",,,SUCCESS,2026-12-29
+measured-honesty-census,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-28
+memory-covenant-spec,evolve,governed memory protocol,"Open specification, reference gateway, and conformance suite form a substantial governed-memory foundation.",2,True,SUCCESS,2026-12-28
+newton-trust-upgrade,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+nexus,evolve,analog computing,Analog-computing workstation with reference programs is a distinctive product worth deeper technical validation.,2,True,SUCCESS,2026-12-29
+oac-system-health-lab,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+platform,evolve,runtime platform,"Substrate runtime, agentic loops, MCP tooling, and CI gates form a substantial extensible platform core.",4,True,SUCCESS,2027-01-01
+prove-it,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-28
+puriq-live,evolve,formula execution,Live execution of the formula corpus against public signals creates a concrete research engine.,2,True,SUCCESS,2026-12-30
+puriq-markets,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-27
+puzzle-frontier,evolve,certified evaluation,"Solver-certified puzzles and contamination-free evaluation form a substantive, extensible model-assessment core.",2,True,SUCCESS,2026-12-19
+qedrank-salad-port,keep,benchmark port,Pinned upstream ProofBench harness port provides focused build and evaluation support.,,,SUCCESS,2026-12-14
+quant-curve,evolve,quantization optimization,Quality-resource Pareto frontiers and promotion gates extend quantization benchmarking into actionable optimization.,2,True,SUCCESS,2026-12-29
+registry-mirror,keep,container mirror,Digest-preserving container mirror usefully extends distribution while GHCR remains canonical.,,,SUCCESS,2026-12-31
+retrieval-bench,evolve,retrieval benchmarking,"Sparse, dense, hybrid, and reranking lanes make this a broad honest retrieval-evaluation engine.",2,True,SUCCESS,2026-12-29
+rosie,keep,health telemetry service,Bounded health and telemetry endpoint provides useful estate support; CI remains pending.,,,PENDING,2026-12-28
+scientific-evidence-gate,evolve,evidence verification,Receipt-based scientific evidence gating is a concrete verification core with broader governed-AI potential.,2,True,SUCCESS,2026-12-28
+sda,keep,investor showcase,Investor-facing surface showcases khipu-sda-core rather than defining the underlying detection engine.,,,SUCCESS,2026-12-28
+sentra,keep,health telemetry service,Bounded health and telemetry endpoint provides useful estate support; CI remains pending.,,,PENDING,2026-12-19
+szl-abstention-frontier,evolve,abstention evaluation,Paired calibration harness and acceptance measurements form a concrete model-evaluation research core.,2,True,SUCCESS,2026-12-24
+szl-adversarial-arena,evolve,adversarial training,Governed adversarial distillation arena with robustness duels and explicit ASR measurement.,2,True,SUCCESS,2026-12-25
+szl-armor,evolve,DNA archive codec,Duplex-safe DNA archive codec with explicit strand constraints and Golay coding.,2,True,SUCCESS,2026-12-15
+szl-asset-registry,keep,asset registry,Dated asset inventory and source-link review provide useful provenance and discovery support.,,,SUCCESS,2026-12-30
+szl-atelier,keep,model-card showcase,Public model-card walkthrough is a useful showcase rather than a separate technical engine.,,,SUCCESS,2026-12-29
+szl-bench-suite,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+szl-block-kv,evolve,inference kernel,Original Triton paged KV caching with SHA3 receipts targets a core inference bottleneck.,2,True,SUCCESS,2026-12-28
+szl-blocked,keep,fail-closed support,"Honest fail-closed package is useful backing infrastructure, not an independent kernel breakthrough.",,,SUCCESS,2026-12-28
+szl-brand,keep,brand assets,Brand assets and visual templates support communication without constituting technical core.,,,SUCCESS,2026-12-30
+szl-build-env,keep,developer tooling,Development topology and runtime acceptance tooling provide useful engineering and verification support.,,,SUCCESS,2026-12-30
+szl-calibration,evolve,calibration verification,Exact calibration metrics plus honest hash-chained evidence form a reusable model-assurance core.,2,True,SUCCESS,2026-12-28
+szl-carbon-pnl,evolve,carbon accounting,Receipt-driven cross-repository carbon accounting using GPU-hour receipts and dependency census inputs.,1,True,SUCCESS,2026-12-14
+szl-chief-engineer,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+szl-ci-witness,keep,CI audit support,Estate CI receipting is valuable audit support alongside the standalone witness action.,,,SUCCESS,2026-12-29
+szl-command-lab,keep,command showcase,Nonflagship holographic command body provides measured-energy and fail-closed training demonstrations.,,,SUCCESS,2026-12-30
+szl-constellation,keep,estate visualization,WebGL estate archive and vertical showcase provide useful visibility rather than core infrastructure.,,,SUCCESS,2026-12-29
+szl-cookbook,retire-candidate,archived duplicate,Explicitly archived duplicate; canonical development belongs in szl-forge.,,,SUCCESS,2026-12-30
+szl-cosmos,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-30
+szl-cosmos-holo,keep,showcase mirror,Source mirror for a Three.js holographic showcase; useful presentation support rather than a core engine.,,,SUCCESS,2026-12-25
+szl-cram,evolve,training research,"Receipt-bound CRAM reimplementation, audit, and frontier extensions form a substantive research engine.",2,True,SUCCESS,2026-12-14
+szl-cram-demo,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-28
+szl-crosscheck,evolve,receipt verification,Independent receipt-chain comparison is a strong verification primitive for detecting divergent implementations.,2,True,SUCCESS,2026-12-28
+szl-cyber-shield,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+szl-data-core,evolve,receipt data core,"Receipt-verified entity storage is foundational, though failing CI needs repair.",1,False,FAILURE,2026-12-31
+szl-defensive-control-plane,evolve,defensive security,Evidence-bound ingestion and governed response form a substantial defensive-security control-plane core.,2,True,SUCCESS,2027-01-01
+szl-doctrine,keep,governance workflows,Doctrine and organization-wide governance workflows provide useful operational support.,,,SUCCESS,2026-12-29
+szl-dream-architect,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-29
+szl-drift,keep,drift verification,Origin-drift receipt comparisons are useful estate verification support with conjectural scope.,,,SUCCESS,2026-12-28
+szl-eclipse,evolve,verifier testing,Mutation testing receipt verifiers against ten attack classes directly strengthens verifier assurance.,2,True,SUCCESS,2026-12-28
+szl-energy-attest,evolve,energy attestation,Measured-or-null energy attestation provides a concrete verification primitive for governed compute.,2,True,SUCCESS,2026-12-29
+szl-energy-hologram,keep,HF Space backing,Backing repository for a hologram Space; useful showcase support rather than a separately described engine.,,,SUCCESS,2026-12-25
+szl-energy-ledger,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-26
+szl-energy-mcp,evolve,metering server,"Receipt-gated, fail-closed energy metering is a concrete product integration worth evolving.",2,True,SUCCESS,2026-12-14
+szl-engine-bench,retire-candidate,inference benchmarking,Overlaps frontier-bench; duplicate inference-engine benchmarking scope warrants consolidation or retirement.,,,SUCCESS,2026-12-28
+szl-evidence-core,evolve,receipt primitives,"Shared canonicalization and digest primitives underpin every receipt, making this central verification infrastructure.",3,True,SUCCESS,2026-12-31
+szl-evidence-litellm,evolve,inference receipts,Standalone tamper-evident LiteLLM receipts can become a practical governed-inference integration product.,2,True,SUCCESS,2026-12-28
+szl-evidence-mandate,evolve,evidence verification,"Scientific evidence gating, mutation testing, and audits make this a strong verification core.",2,True,SUCCESS,2026-12-30
+szl-fleet-overlay,keep,evidence archive,Frozen provenance snapshot remains useful as evidence despite its terminal archived status.,,,FAILURE,2026-12-30
+szl-forge,evolve,model training,QLoRA dataset and training kit provides a concrete model-training core for SZL-1.,3,True,SUCCESS,2026-12-31
+szl-forge-lab,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-28
+szl-formulas,evolve,formula research,"Locked, exactly proven canonical formulas form a distinctive research base for governed computation.",2,True,SUCCESS,2026-12-28
+szl-frontier,evolve,governed memory,"Deny-by-default governed memory is a distinct, high-potential AI infrastructure core.",3,True,SUCCESS,2026-12-30
+szl-frontier-deck,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+szl-gov,evolve,estate audit,Signed offline-verifiable estate audit and honesty gates form a strong verification layer.,2,True,SUCCESS,2026-12-30
+szl-govsign,evolve,governance signatures,DSSE and in-toto signing are foundational verification primitives for the governed-kernel ecosystem.,2,True,SUCCESS,2026-12-28
+szl-guardrail-receipt,evolve,guardrail receipts,Guardrail-agnostic signed receipt emission is a reusable verification layer for diverse LLM controls.,2,True,SUCCESS,2026-12-28
+szl-holdings.github.io,keep,organization website,Public website usefully presents the organization's provenance infrastructure and doctrine.,,,SUCCESS,2026-12-28
+szl-humanitarian-causal-twin,evolve,causal research,Evidence-bound synthetic water-infrastructure research provides a focused causal-twin research core.,1,True,SUCCESS,2026-12-14
+szl-inference-gateway,evolve,inference gateway,Production metered GPU inference gateway is a concrete deployable product and inference core.,3,True,SUCCESS,2026-12-30
+szl-infra-warden,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+szl-invariants,evolve,receipt verification,"Eight falsifiable receipt invariants provide a focused, testable foundation for governed execution.",2,True,SUCCESS,2026-12-28
+szl-kernel-attest,evolve,kernel attestation,Ring-0 workload attestation is a distinctive kernel-level verification core for governed execution.,3,True,SUCCESS,2026-12-14
+szl-kernels,evolve,governed kernels,Canonical governed-kernel suite and receipted MiniEmbed artifact anchor the technical kernel portfolio.,2,True,SUCCESS,2026-12-28
+szl-khipu,evolve,kernels and training,Live kernels and tiny trained silhouettes connect executable research with trainable model development.,3,True,SUCCESS,2026-12-31
+szl-khipu-scholar,evolve,provenance-first training,"Provenance-first corpus, QA dataset, and LoRA adapters form a distinctive research and training core.",2,True,SUCCESS,2026-12-31
+szl-lake,evolve,receipt storage,Append-only DSSE receipt storage is foundational evidence infrastructure with meaningful verification potential.,2,True,SUCCESS,2027-01-02
+szl-lambda-gate,evolve,aggregation kernel,"Universal Λ aggregation kernel is a focused, extensible governance primitive.",2,True,SUCCESS,2026-12-28
+szl-ledger,evolve,event ledger,"Deterministic versioned events, append/read APIs, and validation form a solid ledger core.",2,True,SUCCESS,2026-12-27
+szl-lineage-ledger,evolve,lineage verification,Verifiable sha256 model lineage proofs anchored to wave-logs form a concrete provenance core.,2,True,SUCCESS,2026-12-27
+szl-marketing,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-26
+szl-maskmod,evolve,attention kernel,Original receipted Triton score-mod and block-sparse masking extend the differentiated attention kernel family.,2,True,SUCCESS,2026-12-28
+szl-mesh,evolve,CRDT convergence,Deterministic disconnected-state CRDT convergence is a substantive distributed-systems kernel with source authority.,3,True,SUCCESS,2026-12-29
+szl-microscopy-pilot,keep,research pilot,Bounded reproducible microscopy pilot is useful research backing rather than a demonstrated core product.,,,SUCCESS,2026-12-28
+szl-model-inference-lab,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-30
+szl-muhu-frontier,keep,methodology research,"Source-bound methodology research is useful backing, but no distinct engine or product is described.",,,SUCCESS,2026-12-16
+szl-nedo,evolve,optimizer research,Governed Neural Deformable Optimizer lane with Blackwell wiring and a named upstream foundation.,2,True,SUCCESS,2026-12-21
+szl-nemo,keep,conformance tooling,"Recipe-conformance rule checking is useful verification support, explicitly not an LLM or CUDA kernel.",,,SUCCESS,2026-12-29
+szl-org-health,keep,operations dashboard,"Live dashboard usefully consolidates CI, security, Space health, and DNS posture.",,,SUCCESS,2026-12-30
+szl-otel-mesh,keep,research evidence,Archived DOI-backed research artifact retains value as immutable evidence.,,,SUCCESS,2026-12-26
+szl-ouroboros,evolve,loop accounting,Bounded loop-tax accounting is distinctive kernel research; failing CI requires immediate repair.,1,False,FAILURE,2026-12-31
+szl-papers,keep,research corpus,"Academic preprints, thesis lineage, bounty problems, and prior-art disclosures provide valuable research backing.",,,SUCCESS,2026-12-31
+szl-pin,keep,provenance pinning,Deterministic estate-head pinning supports provenance and release coordination without being a product core.,,,SUCCESS,2026-12-28
+szl-platform,evolve,governed platform,Receipt-first monorepo integrates audit and simulation infrastructure into a broad governed-AI platform core.,3,True,SUCCESS,2026-12-30
+szl-portal,keep,estate portal,Estate front door and honest link index provide useful navigation support.,,,PENDING,2026-12-25
+szl-provctl,evolve,provenance verification,In-toto and SLSA provenance control is a core verification capability worth deepening.,2,True,SUCCESS,2026-12-28
+szl-provenance-pitch,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-14
+szl-quant,evolve,quant research engine,Receipt-producing quantitative research engine has technical potential despite its paper-only scope.,2,True,SUCCESS,2027-01-02
+szl-quant-bench,retire-candidate,quantization benchmarking,Overlaps quant-curve; duplicate quantization benchmarking scope warrants consolidation or retirement.,,,SUCCESS,2026-12-28
+szl-quant-witness,keep,ledger witness,Independent ledger observation and signed cross-logging provide useful supporting verification for szl-quant.,,,SUCCESS,2027-01-02
+szl-real-estate,evolve,underwriting product,Public-records underwriting is a concrete product with honestly bounded measured coverage.,2,True,SUCCESS,2026-12-28
+szl-receipt,evolve,receipt library,Shared DSSE/ECDSA receipt signing with honest unsigned fallback is foundational verification infrastructure.,3,True,SUCCESS,2026-12-28
+szl-receipt-attn,evolve,attention kernel,Original receipted Triton fused attention is a clear kernel-engineering core with differentiation potential.,3,True,SUCCESS,2026-12-28
+szl-receipt-constellation,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-27
+szl-receipts-chain,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-28
+szl-repo-template,keep,repository template,"Reusable hygiene, citation, and licensing template supports consistent repositories without being a technical core.",,,SUCCESS,2026-12-15
+szl-research-council,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-26
+szl-retrieval-bench,retire-candidate,retrieval benchmarking,Overlaps retrieval-bench; duplicate retrieval benchmark scope warrants consolidation or retirement.,,,SUCCESS,2026-12-29
+szl-router,evolve,LLM routing,Flagship OpenAI-compatible routing with verifiable receipts is a clear inference infrastructure core.,4,True,SUCCESS,2026-12-30
+szl-science-forum-corpus,keep,research corpus,"Rights-gated provenance-aware corpus and protocol are valuable research backing, with no core engine stated.",,,SUCCESS,2027-01-01
+szl-science-gate-studio,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-14
+szl-scientific-ml-curriculum,keep,research curriculum,Scientific ML curriculum provides research support; notebook scope and failing CI do not establish a core engine.,,,FAILURE,2026-12-31
+szl-second-brain,keep,retrieval showcase,"Handles-only retrieval hologram is a useful navigator and public showcase, not a flagship engine.",,,SUCCESS,2026-12-30
+szl-seismic-review,keep,research pilot,"Evidence-bound seismic pilot with blinded review is valuable research backing, not yet a core engine.",,,SUCCESS,2026-12-29
+szl-serve,evolve,inference serving,Canonical honest CPU serving path connects Khipu GGUF artifacts to governed inference.,2,True,SUCCESS,2026-12-28
+szl-skills,keep,agent skills,Claude skills package is useful integration support for fail-closed evidence and decisions.,,,SUCCESS,2026-12-28
+szl-solvability-margins,evolve,training research,"Combines solvability-weighted DPO margins, a TIAR consistency shell, and distillation receipts for training research.",2,True,SUCCESS,2026-12-14
+szl-sovereign-os,evolve,operator kernel,Fail-closed operator kernel with multiple organs and verticals is a substantial product architecture.,3,True,SUCCESS,2026-12-29
+szl-specdecode,evolve,speculative inference,Original draft-then-verify decoding with SHA3 acceptance receipts is a distinctive inference core.,2,True,SUCCESS,2026-12-30
+szl-substrate,evolve,shared substrate,Installable shared substrate removes substantial duplication and underpins both product codebases.,2,True,SUCCESS,2026-12-29
+szl-trust,keep,proof portal,Public trust portal preserves proof artifacts and deterministic replay receipts for verification.,,,SUCCESS,2026-12-30
+szl-typesafe-triage,evolve,triage engine,Deterministic typed triage with versioned policies and receipts is a reusable decision engine.,2,True,SUCCESS,2026-12-28
+szl-v14,keep,estate tooling,Read-only estate control plane and audit bundle provide useful backing infrastructure alongside the platform.,,,SUCCESS,2026-12-28
+szl-verified-frontier,evolve,formal verification,Rust kernels plus Lean and Coq formal work offer ambitious verified-computing potential; CI needs repair.,1,False,FAILURE,2026-12-31
+szl-vertical-forge,keep,vertical generator,"Audited configuration-to-landing-shell generation is useful vertical delivery support, not a core engine.",,,SUCCESS,2026-12-28
+szl-vertical-portal,keep,estate portal,Public estate front door with measured census and fail-closed CI validation.,,,SUCCESS,2026-12-14
+szl-wave1-report,keep,verification reporting,Consolidated verification reporting is useful backing for the benchmark harness estate.,,,SUCCESS,2026-12-28
+szlholdings.com,keep,company website,"Company domain-of-record page is useful public web infrastructure, not a technical product core.",,,SUCCESS,2026-12-31
+terra,keep,HF Space backing,Explicit backing repository for its Hugging Face Space; no separate core is claimed.,,,SUCCESS,2026-12-19
+the-grid,keep,interactive showcase,Canonical HF Space source is useful product-showcase backing; no broader technical core is stated.,,,SUCCESS,2026-12-29
+trace-receipts,keep,HF Space mirror,"Source mirror for its HF Space; useful alignment support, not an independently described technical core.",,,SUCCESS,2026-12-29
+training-ledger-explorer,keep,HF Space backing,HF Space backing repository with successful CI; no independent technical core is described.,,,SUCCESS,2026-12-14
+uds-bundles,keep,deployment packaging,"Airgap deployment bundles support both products, though failing CI needs attention.",,,FAILURE,2026-12-30
+vertical-services,evolve,vertical services,Live deployable services unify five vertical products around policy gates and observability.,2,True,SUCCESS,2026-12-30
+vessels,keep,HF Space backing,HF Space backing repository; missing language metadata alone does not establish a stub or independent core.,,,SUCCESS,2026-12-26
+vgl-cold-replay,keep,reproducibility kit,Cold-replay kit usefully supports reproduction of protocol sprint evidence from public artifacts.,,,SUCCESS,2026-12-14
+vsp-otel,evolve,signed telemetry,"Signed-span collection, export, and deployment packaging form a reusable verifiable-observability core.",3,True,SUCCESS,2026-12-29
+willay,evolve,ML language,"ML language built around honest types and receipts, with direct language and verification potential.",3,True,SUCCESS,2026-12-30
+wink-observatory,keep,evaluation observatory,"Live 3D protocol instrument provides useful evaluation, witness-record, and receipt support.",,,SUCCESS,2026-12-30
+yarqa,evolve,CFD provenance engine,Converting CFD velocity fields into auditable compartment models is a distinctive technical engine.,2,True,SUCCESS,2026-12-29
+yarqa-argo-receipts,evolve,receipts research,Concrete bounded CPU prototype for provenance and replayable receipts across five public Argo profiles.,1,True,SUCCESS,2026-12-30
+YARQA-ATTN,evolve,attention kernel,Original receipt-aware YARQA attention adds another differentiated kernel silhouette worth rigorous benchmarking.,2,True,SUCCESS,2026-12-28
